@@ -435,12 +435,96 @@ What came of it (built 2026-11-01):
 - **`merge.py` again placed each research section before DW's `## Sources`**;
   both were moved to the end.
 
+## Batches 3 to 5: twenty drummers (claimed 2026-12-24)
+
+The owner asked for twenty in one run, a drummer at a time. These are the top
+21 of the re-ranked long list (`rank.py`, 2026-12-24), less Paul Motian, who
+has one song with a tab out of ten. All are 15-a candidates: keep the record
+ids. The family rule is set aside for this run, since it takes the head of the
+list whole. Built in this order, each merged before the next one starts.
+
+| Drummer         | Record                    | Style key        | Likeness          | Research | Drummers-tab group                               | Copy from                   |
+| --------------- | ------------------------- | ---------------- | ----------------- | -------- | ------------------------------------------------ | --------------------------- |
+| Mark Guiliana   | `drummer:mark-guiliana`   | `markguiliana`   | `MARK_GUILIANA`   | EJ       | Live electronic and drum and bass drummers (new) | `yussefdayes`, `brianblade` |
+| Carmine Appice  | `drummer:carmine-appice`  | `carmineappice`  | `CARMINE_APPICE`  | EK       | Hard rock drummers                               | `bonham`, `cozypowell`      |
+| Glenn Kotche    | `drummer:glenn-kotche`    | `glennkotche`    | `GLENN_KOTCHE`    | EL       | Indie rock drummers                              | `selway`, `mikejoyce`       |
+| Bill Stevenson  | `drummer:bill-stevenson`  | `billstevenson`  | `BILL_STEVENSON`  | EM       | Hardcore punk drummers                           | `earlhudson`, `barker`      |
+| Keith Carlock   | `drummer:keith-carlock`   | `keithcarlock`   | `KEITH_CARLOCK`   | EN       | Fusion drummers                                  | `gadd`, `stevesmith`        |
+| Meg White       | `drummer:meg-white`       | `megwhite`       | `MEG_WHITE`       | EO       | Garage rock and proto-punk drummers (new)        | `tommyramone`, `ringo`      |
+| Dennis Chambers | `drummer:dennis-chambers` | `dennischambers` | `DENNIS_CHAMBERS` | EP       | Fusion drummers                                  | `cobham`, `garibaldi`       |
+| Stephen Perkins | `drummer:stephen-perkins` | `stephenperkins` | `STEPHEN_PERKINS` | EQ       | Alternative rock drummers                        | `chadsmith`, `mattcameron`  |
+| Janet Weiss     | `drummer:janet-weiss`     | `janetweiss`     | `JANET_WEISS`     | ER       | Indie rock drummers                              | `moon`, `helders`           |
+| Chris Adler     | `drummer:chris-adler`     | `chrisadler`     | `CHRIS_ADLER`     | ES       | Groove, nu and industrial metal drummers (new)   | `haake`, `jordison`         |
+| Jim Gordon      | `drummer:jim-gordon`      | `jimgordon`      | `JIM_GORDON`      | ET       | Pop and session drummers                         | `halblaine`, `porcaro`      |
+| Steven Adler    | `drummer:steven-adler`    | `stevenadler`    | `STEVEN_ADLER`    | EU       | Hard rock drummers                               | `rudd`, `rogertaylor`       |
+| Sean Reinert    | `drummer:sean-reinert`    | `seanreinert`    | `SEAN_REINERT`    | EV       | Progressive metal drummers (new)                 | `portnoy`, `lombardo`       |
+| Vinnie Paul     | `drummer:vinnie-paul`     | `vinniepaul`     | `VINNIE_PAUL`     | EW       | Groove, nu and industrial metal drummers         | `jordison`, `chrisadler`    |
+| Dave Weckl      | `drummer:dave-weckl`      | `daveweckl`      | `DAVE_WECKL`      | EX       | Fusion drummers                                  | `colaiuta`, `stevesmith`    |
+| Manu Katché     | `drummer:manu-katche`     | `manukatche`     | `MANU_KATCHE`     | EY       | Pop and session drummers                         | `porcaro`, `copeland`       |
+| Rick Allen      | `drummer:rick-allen`      | `rickallen`      | `RICK_ALLEN`      | EZ       | Hard rock drummers                               | `rudd`, `stevenadler`       |
+| Mike Mangini    | `drummer:mike-mangini`    | `mikemangini`    | `MIKE_MANGINI`    | FA       | Progressive metal drummers                       | `portnoy`, `colaiuta`       |
+| Jerome Brailey  | `drummer:jerome-brailey`  | `jeromebrailey`  | `JEROME_BRAILEY`  | FB       | Funk drummers                                    | `garibaldi`, `errico`       |
+| Michael Giles   | `drummer:michael-giles`   | `michaelgiles`   | `MICHAEL_GILES`   | FC       | Progressive and math rock drummers               | `bruford`, `carlpalmer`     |
+
+**What each fork should watch for** (leads to check, not facts):
+
+1. **Mark Guiliana.** Beat Music and Mehliana, and David Bowie's _Blackstar_
+   (2015-16). Acoustic drums made to sound programmed: check which songs layer
+   a machine under him.
+2. **Carmine Appice.** Vanilla Fudge, Cactus, Beck, Bogert & Appice, Rod
+   Stewart (1977-81). On Stewart's records check each credit.
+3. **Glenn Kotche.** Wilco from _Yankee Hotel Foxtrot_ on. Ken Coomer drummed
+   before him, and is on some of that album's sessions.
+4. **Bill Stevenson.** Descendents, Black Flag (1983-85) and ALL. _Damaged_ is
+   Robo's. Tempos from the record.
+5. **Keith Carlock.** Steely Dan's _Everything Must Go_ (2003), Wayne Krantz,
+   Toto's _XIV_. Live Steely Dan clips of older songs are not the records he
+   made.
+6. **Meg White.** The White Stripes, 1999-2007. Score the space as she played
+   it; add nothing the record does not have.
+7. **Dennis Chambers.** John Scofield's _Blue Matter_ and _Loud Jazz_, P-Funk
+   from 1978, Santana. Few human tabs: few songs is fine.
+8. **Stephen Perkins.** Jane's Addiction, 1987-90, and Porno for Pyros. Hand
+   percussion and tom grooves; say what is overdubbed.
+9. **Janet Weiss.** Sleater-Kinney from _Dig Me Out_ (1997) to 2019, and Quasi.
+   _Call the Doctor_ and before are not hers.
+10. **Chris Adler.** Lamb of God, 2000-17, and Megadeth's _Dystopia_. Later
+    Lamb of God records are Art Cruz's.
+11. **Jim Gordon.** _Layla_, _Apache_ (Incredible Bongo Band), _Rikki Don't
+    Lose That Number_, _You're So Vain_. Some credits are shared or disputed
+    (King Errisson's percussion, Jim Keltner): settle each. His record states
+    his later crime and illness plainly and once, if at all; the style's hint
+    keeps to the drumming.
+12. **Steven Adler.** _Appetite for Destruction_ (1987) and _G N' R Lies_; on
+    _Use Your Illusion_ only "Civil War" is his. The rest is Matt Sorum's.
+13. **Sean Reinert.** Death's _Human_ (1991) and Cynic's _Focus_ (1993), then
+    _Traced in Air_. Other Death albums are other drummers.
+14. **Vinnie Paul.** Pantera, 1990-2000. Kick patterns that follow the guitar;
+    the triggered kick is an acoustic kit's, so a sampled kit.
+15. **Dave Weckl.** Chick Corea Elektric Band, 1986-91, and his own _Master
+    Plan_ (1990). Where he played electronic pads on a record, say so.
+16. **Manu Katché.** Peter Gabriel's _So_ and _Us_, Sting's _The Soul Cages_,
+    Robbie Robertson. Several drummers share those albums: check track by
+    track.
+17. **Rick Allen.** Def Leppard. From _Hysteria_ (1987) he plays an electronic
+    kit with his feet taking the left arm's part, so those songs may use an
+    electronic kit, and no bar may need a second hand. _Pyromania_'s (1983)
+    drums are largely programmed: check what is his.
+18. **Mike Mangini.** Dream Theater, 2011-21, Annihilator, Extreme's _Waiting
+    for the Punchline_. Long songs in many meters: a section to each.
+19. **Jerome Brailey.** Parliament and Funkadelic, 1975-78, and Mutiny. "Flash
+    Light" and other P-Funk credits are often given to the wrong drummer: check
+    each.
+20. **Michael Giles.** _In the Court of the Crimson King_ (1969) and _In the
+    Wake of Poseidon_ (1970). Written fills and free passages: leave out what
+    the grid cannot hold.
+
 ## The brief each fork gets
 
 Paste this to each fork, with its row from the batch table and `S`, the
 scratchpad the batch runs from.
 
-> You are one fork of eight. Build one drummer completely, in your own folder
+> You are building one drummer in a batch. Build that drummer completely, in your own folder
 > `<OUT>` = `$S/drummers/<key>/`. The parent merges your files into the repo
 > with the repo's `scripts/lineage/batch/merge.py`.
 >
@@ -449,8 +533,8 @@ scratchpad the batch runs from.
 > `npm run validate`.
 >
 > **Machine etiquette.** One process at a time, in the foreground: nothing in
-> the background, no parallel downloads, no watcher loops. Seven other forks
-> share the machine. Downloads go in their own new empty directory under
+> the background, no parallel downloads, no watcher loops. The owner is
+> using the machine. Downloads go in their own new empty directory under
 > `<OUT>/dl/`; keep audio small (22050 Hz mono wav) and video short
 > (`--download-sections`, 480p). **Every HTTP request sends a generic
 > User-Agent (`Mozilla/5.0`), never the owner's name or email.** macOS has no
@@ -500,7 +584,7 @@ scratchpad the batch runs from.
 > (`kenneyjones`, `budgie`, `mikejoyce`) in
 > `prisma/seeds/app-beatbreaker/data/styles.ts`;
 > `lib/app/breaks/catalogue/schemas.ts`; in `lib/app/breaks/`, `sections.ts`
-> (a song: at most 32 distinct bars, 26 sections, 32 arrangement slots),
+> (a song's limits are its constants: read them there, not here),
 > `meter.ts`, `lanes.ts`, `generate.ts` and `critic.ts`; the model's
 > `README.md`, `schema/*.json`, `lib/app/lineage/check.ts`, `build.ts`,
 > `layout.ts` (`GENRE_FAMILY`: list any genre you add) and
@@ -510,7 +594,14 @@ scratchpad the batch runs from.
 > Quality, not a quota: there is no minimum, and a drummer who played on few
 > songs worth hearing gets few. Each reproduces the flow of the record:
 > intro, verse, chorus, bridge, solo, outro as sections in the record's
-> order. Accuracy over speed. For each: **confirm from a discography or the
+> order. A section is a part of the
+> record, as long as the record plays it, and its bars are `written` in the
+> record's order; a repeat is `{ again, times }`, not bars copied out nor a
+> section a bar. A tempo change is a section's `tempoRatio` or `tempo` map, a
+> beat of triplets or quintuplets a `tuplets` span with `grid: true`, a change
+> of kit a section's own `params.kit`. A bar in another meter still starts a
+> section. If a limit stops a song, say which one in `notes.md`; never bend
+> the song to fit. Accuracy over speed. For each: **confirm from a discography or the
 > sleeve that your drummer plays on it** (the 15-b lines are mostly
 > `likely`); tempo from the tab's tempo map and the record beat-tracked;
 > meter and swing; structure with bar counts; the part per section as lane
