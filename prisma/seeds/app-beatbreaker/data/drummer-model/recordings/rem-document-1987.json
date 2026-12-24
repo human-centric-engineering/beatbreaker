@@ -34,7 +34,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=78785"
         }
-      ]
+      ],
+      "style_key": "billberry",
+      "song_key": "its-the-end-of-the-world"
     },
     {
       "title": "The One I Love",
@@ -52,7 +54,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=78784"
         }
-      ]
+      ],
+      "style_key": "billberry",
+      "song_key": "the-one-i-love"
     },
     {
       "title": "Finest Worksong",

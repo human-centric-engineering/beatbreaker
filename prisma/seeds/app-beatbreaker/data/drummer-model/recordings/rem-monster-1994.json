@@ -28,6 +28,24 @@
           "url": "https://www.songsterr.com/a/wa/song?id=16412"
         }
       ]
+    },
+    {
+      "title": "Strange Currencies",
+      "drummer_ids": ["drummer:bill-berry"],
+      "drums": {
+        "description": "A slow 6/8: eighths on the hat, the snare on 4, crashes in the chorus.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:bill-berry-record-alignment",
+            "src:monster-rem-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "billberry",
+      "song_key": "strange-currencies",
+      "youtube": "https://www.youtube.com/watch?v=EVwbhCtpHqU"
     }
   ]
 }

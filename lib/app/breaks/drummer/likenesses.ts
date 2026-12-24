@@ -4467,6 +4467,32 @@ const JOHN_DENSMORE: Persona = {
   kit: { shell: '#e2571f', finish: 'satin', hardware: 'chrome', rug: '#201e22' },
 };
 
+/**
+ * Bill Berry with R.E.M. on Late Night with David Letterman, 6 October 1983, playing "Radio Free
+ * Europe" (the show's own upload, YouTube dW62Q0TTgS0, seen best at 0:59 to 1:01, 1:27 and
+ * 3:58 to 4:15): twenty-five, slim, thick dark brown hair in a shaggy fringe over the ears,
+ * clean-shaven, a white sleeveless T-shirt. The kit is in a pale grey pearl with chrome
+ * hardware, drawn as pale satin, since the model's oyster wrap renders a light shell dark. The shirt's black letters ("BLUE") are not drawn, and his trousers and shoes are
+ * behind the kit, a guess.
+ */
+const BILL_BERRY: Persona = {
+  id: 'billberry',
+  name: 'Bill Berry',
+  figure: 'male',
+  build: 'slim',
+  skin: '#e2b08e',
+  hair: '#33231a',
+  hairStyle: 'shaggy',
+  beard: 'none',
+  top: 'vest',
+  shirt: '#efeeea',
+  trousers: '#23252e',
+  shoes: '#2a2a2c',
+  accent: '#c9ccd0',
+  headphones: false,
+  kit: { shell: '#c9ccd0', finish: 'satin', hardware: 'chrome', rug: '#3a2f2b' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4605,6 +4631,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   manukatche: MANU_KATCHE,
   trecool: TRE_COOL,
   johndensmore: JOHN_DENSMORE,
+  billberry: BILL_BERRY,
 };
 
 /**

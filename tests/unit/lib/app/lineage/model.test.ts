@@ -235,6 +235,7 @@ describe('the drummer model', () => {
       'drummer:art-blakey',
       'drummer:benny-benjamin',
       'drummer:bernard-purdie',
+      'drummer:bill-berry',
       'drummer:bill-bruford',
       'drummer:bill-ward',
       'drummer:billy-cobham',

@@ -25052,3 +25052,88 @@ not a pounder." "Yeah, that's right"); figures and fills from the songs. The lik
   https://colinraffel.com/projects/lmd/
 - The records, on The Doors' channel: qoX6AKuYWL8, tHOK87ozcho, zJxJaV_oTd4, rtU0ss9Zki4,
   qvI4c2EjpvM, wkNU7KTG2Wo and 7G2-FPlvY58 (YouTube), lined up; the film, edq9egDwPQI
+
+## EQ. Bill Berry (2026-12-24)
+
+The `billberry` style plays **songs** the way `johndensmore` does: each New picks one of his
+records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/bill-berry.json`) was a candidate and is now a draft at schema
+1.6.0, with `sources/bill-berry.json`. He joins the Alternative rock drummers.
+
+**Who he is.** William Thomas Berry, born on 31 July 1958 in Duluth, Minnesota. R.E.M.'s drummer
+from 1980. He had an aneurysm on stage in Lausanne on 1 March 1995, came back, and left in
+October 1997 (Wikipedia). So nothing on _Up_ (1998) or later is his.
+
+**What he does.** Drums from the fourth grade: school band, pep band, a country-club combo. "I
+was a pretty good jazz drummer for a kid. Today I can't play jazz to save my life." He gave up at
+the end of high school, and for R.E.M. "grabbed the sticks like hammers and played like Gene Krupa
+would". Krupa "is still my hero". "I play a lot of toms, and not just rollarounds. I like to use them
+as figures in beats" (all Modern Drummer, 1988). Man on the Moon does just that.
+
+**His hands and his kit.** A "power rock grip"; traditional "never. It hurts my wrist and arms". A
+basic Tama set in 1987 with three toms, a remote hi-hat, two crashes, a splash and a really heavy
+ride: "I play the bell on it almost constantly." No electronic drums (Modern Drummer).
+
+**Which records are his.** Wikipedia's personnel has him on drums on _Murmur_, _Document_, _Green_,
+_Out of Time_, _Automatic for the People_ and _Monster_. The band swapped instruments, so _Out of Time_ was
+checked by track: he drums on Losing My Religion and Shiny Happy People, and plays bass on Half a World Away
+and Country Feedback. On Radio Free Europe Mitch Easter overdubbed a second snare, and "a lot of
+the snare sound comes from that overdub" (Sound on Sound). For _Document_ Berry cut every song twice, once to
+a click; he guesses half the takes used have it.
+
+**The songs.** The scores are for the bars kept.
+
+| Song                                                      | Year | Tempo (record) | Bars from (Lakh)                                                                                  | On the record (by chance)          |
+| --------------------------------------------------------- | ---- | -------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Radio Free Europe                                         | 1983 | 157            | "Radio Free Europe.mid", d40669aea4f0ddd840bc2a57fe7b7417                                         | kicks 98% (37%), snares 99% (34%)  |
+| It's the End of the World as We Know It (And I Feel Fine) | 1987 | 205            | "It's The End of the World as We Know It (and I Feel Fine).mid", c433dcc24b44ac50cce350ba08796ae7 | kicks 98% (47%), snares 98% (47%)  |
+| The One I Love                                            | 1987 | 127.5          | "The One I Love.mid", 4f7b340324c3aeca4032ec9aacc225ec                                            | kicks 99% (32%), snares 95% (36%)  |
+| Orange Crush                                              | 1988 | 120            | "Orange Crush.mid", 49283fa0fb7d5c7f93f300ee3ea352af                                              | kicks 94% (47%), snares 97% (36%)  |
+| Losing My Religion                                        | 1991 | 125            | "Losing My Religion.mid", e8022123e913f165f5cc2d0bcd9354ba                                        | kicks 98% (48%), snares 100% (32%) |
+| Shiny Happy People                                        | 1991 | 125, waltz 87  | "Shiny Happy People.1.mid", f9e70f51897e709e5eff2b67072d6f0d                                      | kicks 98% (40%), snares 96% (34%)  |
+| Man on the Moon                                           | 1992 | 118            | "Man on the Moon.1.mid", f787a7e8647c8dedd8f50703259471b1                                         | kicks 93% (54%), snares 99% (31%)  |
+| Strange Currencies                                        | 1994 | 91, in 6/8     | "Strange Currencies.mid", 6b57c111b2ed9cc8623637af0d717b27                                        | kicks 95% (30%), snares 100% (28%) |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI
+Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the record. A
+note counts as on the record when an onset in its band falls within 45 ms. Hats, ride, bell,
+toms, cross-sticks and crashes cannot be checked this way and rest on the sequence.
+
+**Cymbals read again.** Several files write the hat on a splash or china note. On the
+record's treble that lane either dies at once, and is read as a closed hat (Radio Free Europe,
+End of the World, Orange Crush), or rings on, and is read as a crash (The One I Love, Strange Currencies).
+
+**The weak places.** The opening snare fill of End of the World: 95%, but 60% by chance. The kick in bars 102
+to 109 of Radio Free Europe (75%) and in bars 83 to 90 of Man on the Moon (76%). The sixteenths of the fills in The One I
+Love. Shiny Happy People's waltz has few hits to count: 86% of 28 kicks, all 16 snares.
+
+**Bars cut or missing.** The One I Love loses its free ending, Orange Crush three bars of snare
+sixteenths that the record does not bear out. End of the World lacks about a minute of the
+record, Radio Free Europe the last 25 seconds, Shiny Happy People the last half minute, and Orange Crush 13 seconds of the
+bridge. Nothing was added.
+
+**Left out, and why.** Everybody Hurts: a Univox drum machine takes his place on most of it
+(Wikipedia). Fall on Me: 100% and 92%, but the chorus writes a snare where the record has the kick.
+Driver 8: only 24 bars. Bang and Blame (88% and 89%) falls to 56% in one passage. The Wake-Up Bomb (94%
+and 79%), Undertow, Texarkana, Radio Song and Drive: too loose. Bittersweet Me, E-Bow the Letter, Find the River
+and Star 69 have little or no kick in the file; What's the Frequency, Kenneth?, Nightswimming and Country Feedback
+have no drums. The Great Beyond (1999) is not his. So nothing from _Reckoning_, _Fables of the
+Reconstruction_, _Lifes Rich Pageant_ or _New Adventures in Hi-Fi_.
+
+**The style.** The sampled DRS kit, an even studio set; weight 0.7 ("I just hit them as hard as I can", but
+"I know drummers who hit harder than me"); figures and fills from the songs. The likeness is
+Late Night with David Letterman, 6 October 1983: shaggy dark hair, a white sleeveless T-shirt, a pale grey
+pearl kit. His trousers and shoes are hidden there and are a guess.
+
+### Sources (EQ)
+
+- Wikipedia: Bill Berry; Murmur; Document; Green; Out of Time; Automatic for the People; Monster; New
+  Adventures in Hi-Fi; Losing My Religion; Orange Crush; Everybody Hurts
+- "Bill Berry" (Modern Drummer, May 1988), read in the Internet Archive's scan text:
+  https://archive.org/stream/modern-drummer-issue-102/md102cs_djvu.txt
+- "Classic Tracks: REM 'Radio Free Europe'" (Sound on Sound, November 2009):
+  https://www.soundonsound.com/techniques/classic-tracks-rem-radio-free-europe
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records, on R.E.M.'s channel: njoIPDlA7gs, KjjxH9O_PjA, rWH9bPLX1RM, wPfzuFVuFMk, japBNRP47-8, HEeucik5Zr4,
+  SNqxWkQ9MP4 and EVwbhCtpHqU (YouTube), lined up; the Letterman show, dW62Q0TTgS0
