@@ -25500,3 +25500,51 @@ https://www.musicradar.com/news/drums/classic-albums-featuring-simon-kirke-62651
 https://vwmusicrocks.com/an-interview-with-simon-kirke-of-bad-company-free/; https://dmme.net/?p=269;
 https://blues.gr/profiles/blogs/q-a-with-drummer-simon-kirke-kept-the-beat-for-two-of-the-most-po;
 https://scottkfish.com/2019/02/10/simon-kirke-drum-practice-routines-1983/; the band's own film vqdCZ0yHNa4 (1970).
+
+## EX. Chris Frantz (2026-12-24)
+
+The drummer of Talking Heads (1975 to 1991) and Tom Tom Club. Four songs from 1980 to 1986, read from the Lakh MIDI Dataset's clean_midi files and lined up with the takes on
+the band's own channel. Hit is the share of the kept notes with an onset of the record within 45 ms, after the corrections below; chance is the same with the
+notes moved at random; "as filed" is the whole file before any correction.
+
+| Song                   | Take                      | File (MD5)                       | Kick, chance | Snare, chance | As filed   |
+| ---------------------- | ------------------------- | -------------------------------- | ------------ | ------------- | ---------- |
+| Once in a Lifetime     | Remain in Light, 1980     | 44b649bc93f34c626b454f707e593036 | 90%, 37%     | 96%, 38%      | 90%, 96%   |
+| Burning Down the House | Speaking in Tongues, 1983 | f2d67ffcacd03851f7bda224bd72a2fa | 100%, 39%    | 100%, 38%     | 100%, 100% |
+| And She Was            | Little Creatures, 1985    | 746ef0d02c4e267fcce4ddddae276609 | 100%, 24%    | 98%, 34%      | 100%, 98%  |
+| Wild Wild Life         | True Stories, 1986        | 68cbf8d12229739504a02bddc4a8c491 | 100%, 28%    | 98%, 34%      | 100%, 97%  |
+
+**Album or Stop Making Sense.** Both files that could follow the film were lined up with both takes; the album is scored each time. Once in a Lifetime has 64% of its kicks and 75%
+of its snares on the 1983 take, so it follows the album. Burning Down the House has 100% and 97% there, because the bar is the same, but the live take runs at 107 to 111 against the album's 102 to 103 and has
+music the file lacks before bar 98; on the album every bar falls in place. And She Was and Wild Wild Life are later than the film.
+
+**Once in a Lifetime, by section** (kick, snare): intro 94, 100; first verse 88, 100; choruses and the bars between 93, 99; second verse 88, 100; second chorus 91, 98; bridge 84, 100; last choruses 92, 100; the way out 91, 83. The kick on 2, under the snare, is the weak one: 60% are on the record. It is kept, as filed.
+
+**What was changed.** And She Was: the kick on the "and" of 2 is taken out of 33 bars, where a second file (667e18eb58621c5d9b0c8c940efadacb) has none and the record's onset is weak. As every kick also hit before, the
+match does not show it: averaged over the verses, the low band there stands at 3.7 against 8.4 in the bars that keep the kick. Once in a Lifetime: the tom on the "and" of 4 is taken
+out of 24 bars in the choruses, where the record is silent at that point. Nothing is added.
+
+**Whose part is it.** Wikipedia's personnel lists name Frantz as the only drummer on all four albums. Remain in Light was put together from long loops of jams, with Robert Palmer and José Rossy
+among the percussionists; no drum machine is credited. Steve Scales plays percussion on Burning Down the House and on Little Creatures. True Stories has no percussion credit on Wild Wild Life. Shaker, tambourine and cowbell are left out. So are the toms over the groove of Burning Down
+the House, which with hats and snare need three hands in 33 bars; the break where they play alone is kept. No source says who played either. Of Genius of Love he says he added the "tom-tom here and there" after the bass, so some may be his.
+
+**His own words.** Genius of Love: "It's played by hand, but it's a loop part. It doesn't have any fills or anything" (Songfacts). "I don't use a ride cymbal. I think rides are mainly for jazz" (MusicRadar); the files write a ride at the end of And She Was and in seven
+bars of Wild Wild Life, kept and marked. On Take Me to the River, Eno said "play it as slow as possible without messing up". True Stories came as demos, "just a beatbox drum machine and a guitar". Al Jackson Jr. "is the best"; Ringo Starr and Charlie Watts were his
+first idols.
+
+**Kits.** Slingerland, then Rogers, Tama and Pearl, without dates (MusicRadar). The film shows a black kit.
+
+**Feel.** All four are straight: the off-beat at 11.8 to 12.8 of 24.
+
+**Left out** (kick, snare). Take Me to the River: 69%, 74% on the album (45%, 21% by chance) and 75%, 76% on the 1983 take. The sequence is the band's arrangement, not Al Green's, but its kick doubles the bass and its snare fills are not on either record. Psycho Killer: 94%, 84%
+(30%, 26% by chance). The chorus holds, with the snare on 1 and 3 in the file and the brighter strokes there on the record; but the one snare stroke of its verse is on the record only about half the time, it has no hats to speak of, it plays the verse through the bridge and the last chorus, and it stops 40 seconds early.
+In the film that song has a drum machine. A second Wild Wild Life has another kick (86%). The dataset has no Tom Tom Club and no other Talking Heads title.
+
+**Not settled.** Hats, cymbals and toms rest on the files. Modern Drummer (May 1984) is behind a paywall; his memoir, Remain in Love (2020), was not read. Reverb's piece on the drums of Burning Down the House and Equipboard refused
+automated access (403).
+
+Sources: Wikipedia (Chris Frantz, the four albums, Once in a Lifetime, Burning Down the House, Psycho Killer, Stop Making Sense);
+https://www.musicradar.com/news/drums/interview-chris-frantz-on-tom-tom-club-talking-heads-and-drum-solos-518146;
+https://www.musicradar.com/tuition/drums/chris-frantzs-top-5-tips-for-drummers-621451; MusicRadar on Once in a Lifetime;
+https://www.songfacts.com/blog/interviews/chris-frantz-of-talking-heads; https://www.songfacts.com/blog/playingmysong/chris-frantz-genius-of-love;
+https://www.thelineofbestfit.com/features/interviews/talking-heads-chris-frantz-nine-favourite-songs; A24's clip from the film, 3Z2LhwMprLQ.

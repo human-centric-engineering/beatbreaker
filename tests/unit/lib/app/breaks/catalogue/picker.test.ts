@@ -154,6 +154,7 @@ describe('drummerSection', () => {
       'copeland',
       'rogertaylorduran',
       'clemburke',
+      'chrisfrantz',
       'mikejoyce',
       'reni',
       'helders',

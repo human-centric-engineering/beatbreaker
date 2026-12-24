@@ -25,16 +25,18 @@
         "description": "An interlocking, looped groove in which the kit is one layer among the percussion, built up in the studio from repeated parts.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:remain-in-light-wikipedia"]
+          "source_ids": ["src:remain-in-light-wikipedia", "src:chris-frantz-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=5IsSpAOD6K8",
+      "youtube": "https://www.youtube.com/watch?v=fR0jgT9UX0Q",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=450464"
         }
-      ]
+      ],
+      "style_key": "chrisfrantz",
+      "song_key": "once-in-a-lifetime"
     },
     {
       "title": "Born Under Punches (The Heat Goes On)",

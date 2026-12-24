@@ -4659,6 +4659,31 @@ const SIMON_KIRKE: Persona = {
   kit: { shell: '#a8803a', finish: 'gloss', hardware: 'chrome', rug: '#4a3a2c' },
 };
 
+/**
+ * Chris Frantz with Talking Heads in Stop Making Sense, filmed in December 1983, playing "Burning Down the House"
+ * (A24's clip from the film, YouTube 3Z2LhwMprLQ, side on at 1:55 to 1:58, the kit from the front at 1:03): thirty-two, average build,
+ * thick curly light brown hair over the ears, clean-shaven, a turquoise short-sleeved polo shirt, pale trousers, a black kit with
+ * chrome hardware on a black riser. The rest of the band are in greys. The model draws a round neck for the
+ * collar. His shoes are hidden, a guess, and his curls are tighter than the model's. The microphone in front of his face is not drawn.
+ */
+const CHRIS_FRANTZ: Persona = {
+  id: 'chrisfrantz',
+  name: 'Chris Frantz',
+  figure: 'male',
+  build: 'average',
+  skin: '#e6b799',
+  hair: '#6e4c31',
+  hairStyle: 'shaggy',
+  beard: 'none',
+  top: 'tee',
+  shirt: '#1f9fae',
+  trousers: '#b9aea6',
+  shoes: '#d8d4cc',
+  accent: '#1f9fae',
+  headphones: false,
+  kit: { shell: '#15161a', finish: 'gloss', hardware: 'chrome', rug: '#1c1d20' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4804,6 +4829,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   libertydevitto: LIBERTY_DEVITTO,
   petercriss: PETER_CRISS,
   simonkirke: SIMON_KIRKE,
+  chrisfrantz: CHRIS_FRANTZ,
 };
 
 /**

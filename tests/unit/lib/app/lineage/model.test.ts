@@ -248,6 +248,7 @@ describe('the drummer model', () => {
       'drummer:chad-smith',
       'drummer:changuito',
       'drummer:charlie-watts',
+      'drummer:chris-frantz',
       'drummer:cindy-blackman-santana',
       'drummer:clay-aeschliman',
       'drummer:clem-burke',
