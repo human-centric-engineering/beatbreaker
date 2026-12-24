@@ -24417,3 +24417,99 @@ sweatband, a red lacquered touring kit.
 - The records: 7UIrXIqQ1nQ, fTkHFQC3wow, mmasR6_1lBo, 1k8craCGpgs,
   vlw5MqGI7xQ, YalgKfrOdsI; uH64qV71uUQ, 4fKOzeUBIMI, -GlUFI6iWdU,
   kxVbQRZ_zm4 (YouTube), beat-tracked
+
+## EJ. Steven Adler (2026-12-24)
+
+The `stevenadler` style plays **songs** the way `cozypowell` and `stevesmith`
+do: each New picks one of his records, and its tempo and grooves come with it.
+His record (`drummer-model/drummers/steven-adler.json`) was a 15-a candidate
+and is now a draft at schema 1.6.0, with `sources/steven-adler.json`. He files
+with the Hard rock drummers, beside Roger Taylor and Ian Paice, two of the
+drummers he learned from.
+
+**Who he is.** Born Michael Coletti in Cleveland on 22 January 1965 and raised
+in Los Angeles, where he met Saul Hudson (Slash) at Bancroft Junior High. They
+formed Road Crew in 1983; he joined Guns N' Roses in June 1985, played on
+_Appetite for Destruction_ (1987) and _G N' R Lies_ (1988), and was dismissed
+on 11 July 1990. Adler's Appetite ran from 2003 to 2011 (Wikipedia).
+
+**What he does.** "I always liked drummers like Roger Taylor, Keith Moon, Ian
+Paice, John Densmore. I just learned from playing to those drummers." Of the
+sound: "I told him I wanted my bass drum to sound like a cannon and my snare
+to sound like a machine gun" (Rhythm, June 2012). Izzy Stradlin: the songs
+"were written with Steve playing the drums and his sense of swing was the push
+and pull that give the songs their feel" (Wikipedia). The album's drums took
+six days, and "Sweet Child O' Mine" was "played one time" (Blabbermouth). On
+the two songs here the beat is plain: the hat open in quarters, the snare on 2
+and 4, the kick on 1 and 3 with a push on the "and" of 4, a crash on each
+section's 1.
+
+**Which records are his.** Wikipedia's personnel for both songs has "Steven
+Adler – drums". On _Use Your Illusion_ only "Civil War" is his, its drum track
+"heavily edited"; the rest is Matt Sorum's.
+
+**The songs.**
+
+| Song                  | Year | Tempo (record)              | Meter | Bars from                                                             | On the record (by chance)         | Sections                                                                                                          |
+| --------------------- | ---- | --------------------------- | ----- | --------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Welcome to the Jungle | 1987 | 123, the breakdown 129      | 4/4   | Lakh, "Welcome to the Jungle.2.mid", 96d4202e4892b15c01bdc746457bc83c | kicks 91% (39%), snares 96% (42%) | the tom lead-in, riff, three verses and choruses, bridge, solo, tom breakdown, last choruses, ending              |
+| Sweet Child o' Mine   | 1987 | 125, 127 from the breakdown | 4/4   | Lakh, "Sweet Child O' Mine.1.mid", 8f36d26f294bfa1d7b95fa4d51134a93   | kicks 98% (31%), snares 99% (36%) | the drums' entry, riff, two verses and choruses, solo on the ride, chorus, long solo, breakdown, build, last part |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh
+MIDI Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0). They are not
+transcriptions with an author. Each was laid over the album take bar by bar by
+dynamic programming on the drums' onsets, and a note counts as on the record
+when an onset in its band falls within 45 ms. The hats and cymbals cannot be
+checked as well as the kick and snare: they rest on the sequence. The names of
+the parts are read from the bars.
+
+**Readings.** Jungle's file is written at double time and read at the
+record's. It starts here at bar 13: the file's cymbals in bars 5 to 12 could
+not be found on the record. In the breakdown the record plays the tom figure
+three bars longer than the file (the line-up closes with no gap at three, and
+not at two or fewer), so bar 104 is played three times more. The file has quarters on a
+high bongo in the choruses (GM note 60); no such sound was found on the
+record, so they are left out, and those bars are kick and snare only. Four
+cowbell notes in bar 101 are kept. Sweet Child is the file's bars 16 to 176:
+the cymbals before and the free ending after are not borne out by the record.
+Two snare strokes 40 ms apart in bar 173 are written as a flam.
+
+**Left out, and why.** Paradise City: two files with the same bars but for
+one; the snare lines up (93%) but the kick does not (78% against 40% by
+chance), and about half a minute of the record's fast coda is missing. Civil
+War: both files hold a kick and a snare and no cymbal or tom. Mr. Brownstone,
+Nightrain, Rocket Queen and Patience: the files have no drums.
+
+**Library notes.** The library's links for both songs are the official videos,
+whose audio is not the album take: Sweet Child's runs 5:03 against 5:54. It
+calls Jungle "shuffle-tinged"; the sequence is straight.
+
+**Open questions.** What his right hand plays in Jungle's choruses, and what
+he plays before its bar 13. His snare and cymbals on the album.
+
+**The style.** Studio rock (Big Rusty's damped kick under the DRS kit's
+cracking snare, Crocell's big cymbals). Weight 0.9; figures and fills from the
+two songs; phraseMark crash 0.8. The likeness is the film for "Sweet Child
+o' Mine", directed by Nigel Dick: a mane of teased blond hair, a black "TSOL"
+T-shirt, a dark kit; the film is black and white, so the colours are a reading.
+
+### Sources (EJ)
+
+- Wikipedia: Steven Adler; Appetite for Destruction; Sweet Child o' Mine;
+  Welcome to the Jungle
+- "Interview: Steven Adler & Matt Sorum, the Guns N' Roses story" (Rhythm, via
+  MusicRadar, 18 June 2012):
+  https://www.musicradar.com/news/drums/interview-steven-adler-matt-sorum-the-guns-n-roses-story-549356
+- "Original Guns N' Roses drummer Steven Adler explains his 'timing' issues"
+  (Blabbermouth):
+  https://blabbermouth.net/news/original-guns-n-roses-drummer-steven-adler-explains-his-timing-issues-on-appetite-for-destruction-album
+- "Steven Adler: How Guns N' Roses made Appetite for Destruction" (Classic
+  Rock, via Louder):
+  https://www.loudersound.com/features/steven-adler-how-guns-n-roses-made-appetite-for-destruction
+- "Steven Adler's 1988 Tama Rockstar drum kit is up for sale" (MusicRadar, 23
+  August 2019):
+  https://www.musicradar.com/news/steven-adlers-1988-tama-rockstar-drum-kit-is-up-for-sale
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records: CP3sn7T0rxY, D2gWc5Sw75w and 2Ou85hM1xm8 (YouTube), lined up; the
+  film, 1w7OgIMMRc4

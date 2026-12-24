@@ -4260,6 +4260,36 @@ const STEVE_SMITH: Persona = {
   kit: { shell: '#b3141c', finish: 'gloss', hardware: 'chrome', rug: '#2a2422' },
 };
 
+/**
+ * Steven Adler in the film for "Sweet Child o' Mine", at Mendiola's Ballroom, Huntington Park,
+ * directed by Nigel Dick (the band's channel, YouTube 1w7OgIMMRc4, at the kit at 1:10, 1:19,
+ * 2:04, 2:10, 2:37 and 4:28; the place and director from the song's Wikipedia article): in his
+ * early twenties, slim, a great teased mane of blond hair past the shoulders with a fringe over the
+ * brow, clean-shaven, a black T-shirt with the sleeves short and "TSOL" across the chest. The
+ * film is black and white: a dark kit with chrome hardware, drawn black, as the Pearl kit he
+ * cut the album on was (MusicRadar, 23 August 2019). The shirt's lettering is not drawn, and the hair
+ * stops nearer the shoulders than his did; his trousers and shoes are behind the kit, a guess, and
+ * the colours of skin and hair are read from a black and white film.
+ */
+const STEVEN_ADLER: Persona = {
+  id: 'stevenadler',
+  name: 'Steven Adler',
+  figure: 'male',
+  build: 'slim',
+  skin: '#ebc3a2',
+  hair: '#e6cf94',
+  hairStyle: 'frizz',
+  beard: 'none',
+  top: 'tee',
+  shirt: '#141416',
+  trousers: '#1b1c22',
+  shoes: '#e8e8e8',
+  footwear: 'trainers',
+  accent: '#e6cf94',
+  headphones: false,
+  kit: { shell: '#101012', finish: 'gloss', hardware: 'chrome', rug: '#2a2422' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4391,6 +4421,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   rogerhawkins: ROGER_HAWKINS,
   cozypowell: COZY_POWELL,
   stevesmith: STEVE_SMITH,
+  stevenadler: STEVEN_ADLER,
 };
 
 /**

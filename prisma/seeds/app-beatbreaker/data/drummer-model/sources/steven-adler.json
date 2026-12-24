@@ -1,0 +1,64 @@
+[
+  {
+    "id": "src:rhythm-adler-sorum-2012",
+    "type": "magazine",
+    "title": "Interview: Steven Adler & Matt Sorum, the Guns N' Roses story (Rhythm, via MusicRadar, 18 June 2012)",
+    "url": "https://www.musicradar.com/news/drums/interview-steven-adler-matt-sorum-the-guns-n-roses-story-549356",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "\"I told him I wanted my bass drum to sound like a cannon and my snare to sound like a machine gun\"; \"I always liked drummers like Roger Taylor, Keith Moon, Ian Paice, John Densmore. I just learned from playing to those drummers\"; Pearl gave him an endorsement first, Tama six months later."
+  },
+  {
+    "id": "src:blabbermouth-steven-adler-timing",
+    "type": "news",
+    "title": "Original Guns N' Roses drummer Steven Adler explains his 'timing' issues on Appetite for Destruction (Blabbermouth)",
+    "url": "https://blabbermouth.net/news/original-guns-n-roses-drummer-steven-adler-explains-his-timing-issues-on-appetite-for-destruction-album",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "From Inside Metal (TradioV): the album's drums took six days, and Sweet Child O' Mine \"was played one time\"."
+  },
+  {
+    "id": "src:loudersound-steven-adler-appetite",
+    "type": "magazine",
+    "title": "Steven Adler: How Guns N' Roses made Appetite for Destruction (Classic Rock, via Louder)",
+    "url": "https://www.loudersound.com/features/steven-adler-how-guns-n-roses-made-appetite-for-destruction",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "\"You want to hear swing, feel, groove - that's how I play.\""
+  },
+  {
+    "id": "src:musicradar-steven-adler-tama-2019",
+    "type": "news",
+    "title": "Steven Adler's 1988 Tama Rockstar drum kit is up for sale (MusicRadar, 23 August 2019)",
+    "url": "https://www.musicradar.com/news/steven-adlers-1988-tama-rockstar-drum-kit-is-up-for-sale",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "\"Most associated with his black Pearl kit that he tracked Appetite For Destruction with before later signing an endorsement with Tama.\""
+  },
+  {
+    "id": "src:sweet-child-o-mine-video",
+    "type": "recording",
+    "title": "Guns N' Roses, Sweet Child O' Mine (official music video, directed by Nigel Dick)",
+    "url": "https://www.youtube.com/watch?v=1w7OgIMMRc4",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Black and white; Adler at the kit at 1:10, 1:19, 2:04, 2:10, 2:37 and 4:28. The audio is an edit, about 50 seconds shorter than the album take."
+  },
+  {
+    "id": "src:lakh-midi-clean",
+    "type": "transcription",
+    "title": "Lakh MIDI Dataset, clean_midi subset (Colin Raffel)",
+    "url": "https://colinraffel.com/projects/lmd/",
+    "reliability": 0.4,
+    "accessed": "2026-12-24",
+    "notes": "CC BY 4.0. Fan-made MIDI sequences by unknown hands, not transcriptions with an author. Each drummer's files and MD5s are in the song comments and in that drummer's alignment source."
+  },
+  {
+    "id": "src:steven-adler-record-alignment",
+    "type": "analysis",
+    "title": "Steven Adler's records laid against their sequences (dynamic programming over drum-band onsets, 2026-12-24)",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Files: \"Welcome to the Jungle.2.mid\" (MD5 96d4202e4892b15c01bdc746457bc83c), \"Sweet Child O' Mine.1.mid\" (MD5 8f36d26f294bfa1d7b95fa4d51134a93). Share of the sequence's kicks and snares with an onset on the record within 45 ms: Welcome to the Jungle 91% and 96% (39% and 42% by chance), Sweet Child o' Mine 98% and 99% (31% and 36%); records at about 123 and 125. Paradise City's kicks 78% (40%), and about half a minute of its coda missing."
+  }
+]

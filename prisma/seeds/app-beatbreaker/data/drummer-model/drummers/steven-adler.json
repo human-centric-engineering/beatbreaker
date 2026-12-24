@@ -2,28 +2,96 @@
   "meta": {
     "id": "drummer:steven-adler",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
-    "completeness": 0.15,
+    "record_status": "draft",
+    "completeness": 0.4,
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "open_questions": [
+      "Welcome to the Jungle before bar 13: the sequence has cymbals that could not be found on the record; the song starts at the tom lead-in.",
+      "Welcome to the Jungle's choruses: what his right hand plays. The sequence has quarters on a high bongo, which the record does not show.",
+      "Paradise City, Nightrain, Mr. Brownstone, Rocket Queen: no usable drum source was found that allows automated reading. A human drum transcription supplied by the owner would let them in.",
+      "His handedness, and the snare and cymbals he recorded the album with: no source read says."
+    ]
   },
   "identity": {
     "name": "Steven Adler",
+    "full_name": "Steven Adler (born Michael Coletti)",
     "born": {
-      "date": "1965",
+      "date": "1965-01-22",
+      "place": "Cleveland, Ohio, USA",
       "evidence": {
         "confidence": "widely_reported",
         "source_ids": ["src:steven-adler-wikipedia"]
       }
     },
     "nationality": ["American"],
+    "handedness": "unknown",
+    "kit_orientation": "right_handed",
+    "setup_type": "drum_kit",
+    "primary_instruments": ["drum kit"],
     "active": {
       "from": 1983,
-      "ongoing": true
+      "ongoing": true,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:steven-adler-wikipedia"],
+        "note": "Formed Road Crew with Slash after returning to Hollywood in 1983; touring under his own name since 2019."
+      }
     },
-    "summary": "Guns N' Roses' drummer on Appetite for Destruction."
+    "roles": ["band_member", "bandleader"],
+    "summary": "Guns N' Roses' drummer from 1985 to 1990, on Appetite for Destruction and G N' R Lies. A loud, plain backbeat with a lift in it: the open hat in quarters, a crash on each section's 1, few fills."
   },
+  "formation": {
+    "first_instrument": "drums",
+    "institutions": [],
+    "traditions": [
+      {
+        "tradition": "1970s rock, learned from records",
+        "impact": "\"I always liked drummers like Roger Taylor, Keith Moon, Ian Paice, John Densmore. I just learned from playing to those drummers.\"",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:rhythm-adler-sorum-2012"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "year": 1983,
+        "event": "Formed Road Crew with his school friend Slash; Duff McKagan answered their advertisement.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:steven-adler-wikipedia"]
+        }
+      },
+      {
+        "year": 1985,
+        "event": "Joined Guns N' Roses in June.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:steven-adler-wikipedia"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:steven-adler-guns-n-roses",
+      "label": "Guns N' Roses, 1985-1990",
+      "years": {
+        "from": 1985,
+        "to": 1990
+      },
+      "context": "Appetite for Destruction (1987) and G N' R Lies (1988); \"Civil War\" is his only track on the Use Your Illusion albums, its drums heavily edited. Dismissed on 11 July 1990.",
+      "defining_traits": [
+        "the open hat in quarters",
+        "a crash on each section's 1",
+        "a loose, swinging feel on a plain beat"
+      ],
+      "kit_setup_id": "kit:steven-adler-appetite-1987",
+      "key_recording_ids": ["rec:guns-n-roses-appetite-for-destruction-1987"]
+    }
+  ],
   "style_profile": {
     "genres": [
       {
@@ -31,8 +99,305 @@
         "weight": 1.0,
         "authority": 0.6
       }
+    ],
+    "versatility": 0.25,
+    "groove_vs_chops": 0.15,
+    "role_tendency": "driver",
+    "descriptors": ["hard rock", "swing", "plain grooves", "loose"]
+  },
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "centre",
+      "evidence": {
+        "confidence": "inferred",
+        "source_ids": ["src:steven-adler-record-alignment", "src:steven-adler-wikipedia"],
+        "note": "No source measures his placement. Stradlin called his swing \"the push and pull that give the songs their feel\"."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "notes": "The sequences are written straight; the lift Stradlin and Adler describe is not in them."
+    },
+    "dynamics": {
+      "range": 0.3,
+      "default_level": "ff",
+      "balance": "The kick and snare in front: \"my bass drum to sound like a cannon and my snare to sound like a machine gun\"."
+    },
+    "density": {
+      "groove_notes_per_bar": [6, 16],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.5
+    },
+    "consistency": 0.7,
+    "tempo_comfort_bpm": [100, 130],
+    "timekeeping_context": ["free"],
+    "descriptors": ["loose", "loud", "swinging"]
+  },
+  "technique_profile": {
+    "hand_techniques": [
+      {
+        "name": "The open hat in quarters",
+        "description": "The verses of both songs: the hat struck open on the beat, moving to eighths, or to the ride, as the song lifts.",
+        "weight": 0.7,
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:steven-adler-record-alignment"]
+        }
+      }
+    ],
+    "foot_techniques": [
+      {
+        "name": "The push into the bar",
+        "description": "The kick on the \"and\" of 4 into the next bar's 1 (Welcome to the Jungle's verses, Sweet Child o' Mine).",
+        "weight": 0.5,
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:steven-adler-record-alignment"]
+        }
+      }
+    ],
+    "rudiments": [
+      {
+        "name": "Single-stroke roll",
+        "usage": ["fill"],
+        "weight": 0.3
+      }
+    ],
+    "coordination": {
+      "independence": 0.2,
+      "linear_playing": 0.05,
+      "ostinato_usage": 0.3,
+      "polyrhythm_usage": 0.0,
+      "odd_meter_fluency": 0.0,
+      "double_bass": 0.0,
+      "devices": [],
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "Lakh MIDI Dataset sequences read bar by bar: Welcome to the Jungle, Sweet Child o' Mine, Paradise City",
+          "Rhythm (June 2012); Blabbermouth; Louder; MusicRadar (2012, 2019)",
+          "Wikipedia: Steven Adler, Appetite for Destruction and the two songs' articles"
+        ],
+        "note": "No cross-rhythm or metric device is named in any source read. The tom figure in Welcome to the Jungle's breakdown sets the rack tom in threes of sixteenths (steps 1, 4, 7, 10) over the kick in eighths; it is a fan's sequence, so it is noted and not claimed as a device."
+      }
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["loud", "big kick", "cracking snare"],
+    "cymbal_character": "A crash on each section's 1, and on 1 and the \"and\" of 2 in Sweet Child o' Mine's choruses.",
+    "by_era": [
+      {
+        "era_id": "era:steven-adler-guns-n-roses",
+        "description": "Rumbo Recorders, January 1987, with Mike Clink: \"I wanted my bass drum to sound like a cannon and my snare to sound like a machine gun\"."
+      }
+    ],
+    "sample_hints": {
+      "80s": "A big damped kick, a hard cracking snare, large crashes, close and dry."
+    },
+    "evidence": {
+      "confidence": "verified",
+      "source_ids": ["src:rhythm-adler-sorum-2012", "src:appetite-for-destruction-wikipedia"]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:steven-adler-swing",
+      "label": "Swing on a plain rock beat",
+      "category": "feel",
+      "description": "Izzy Stradlin: the songs \"were written with Steve playing the drums and his sense of swing was the push and pull that give the songs their feel\".",
+      "audibility": "noticeable_to_drummers",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:guns-n-roses-appetite-for-destruction-1987"
+        }
+      ],
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:steven-adler-wikipedia"]
+      }
+    },
+    {
+      "id": "trait:steven-adler-open-hat",
+      "label": "The open hat in quarters",
+      "category": "groove",
+      "description": "The hat open on the beat under the verses of Welcome to the Jungle and Sweet Child o' Mine.",
+      "audibility": "obvious",
+      "frequency": "frequent",
+      "heard_on": [
+        {
+          "recording_id": "rec:guns-n-roses-appetite-for-destruction-1987"
+        }
+      ],
+      "pattern_ids": [
+        "pattern:steven-adler-jungle-verse",
+        "pattern:steven-adler-sweet-child-verse"
+      ],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:steven-adler-record-alignment"]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:steven-adler-jungle-verse",
+        "name": "Welcome to the Jungle: the verse",
+        "type": "groove",
+        "function": "The open hat in quarters, the snare on 2 and 4, the kick on 1, 3 and the \"and\" of 4.",
+        "style_ids": ["style:hard-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:steven-adler-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 123,
+          "playable_range_bpm": [122, 124]
+        },
+        "lanes": {
+          "hihat": "o...o...o...o...",
+          "snare": "....x.......x...",
+          "kick": "x.......x.....x."
+        },
+        "source": {
+          "recording_id": "rec:guns-n-roses-appetite-for-destruction-1987",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1987", "verse"]
+      },
+      {
+        "id": "pattern:steven-adler-jungle-bridge",
+        "name": "Welcome to the Jungle: the bridge",
+        "type": "groove_variation",
+        "function": "The open hat in eighths, the kick on 1, the \"and\" of 2 and the \"and\" of 3.",
+        "style_ids": ["style:hard-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:steven-adler-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 123,
+          "playable_range_bpm": [122, 124]
+        },
+        "lanes": {
+          "hihat": "o.o.o.o.o.o.o.o.",
+          "snare": "....x.......x...",
+          "kick": "x.....x...x....."
+        },
+        "source": {
+          "recording_id": "rec:guns-n-roses-appetite-for-destruction-1987",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1987", "bridge"]
+      },
+      {
+        "id": "pattern:steven-adler-sweet-child-verse",
+        "name": "Sweet Child o' Mine: the verse",
+        "type": "groove",
+        "function": "The open hat in quarters, the kick on 1, the \"and\" of 2, 3 and the \"and\" of 4.",
+        "style_ids": ["style:hard-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:steven-adler-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 125,
+          "playable_range_bpm": [124, 126]
+        },
+        "lanes": {
+          "hihat": "o...o...o...o...",
+          "snare": "....x.......x...",
+          "kick": "x.....x.x.....x."
+        },
+        "source": {
+          "recording_id": "rec:guns-n-roses-appetite-for-destruction-1987",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1987", "verse"]
+      }
     ]
   },
+  "equipment": [
+    {
+      "id": "kit:steven-adler-appetite-1987",
+      "label": "The black Pearl kit, 1987",
+      "era_ids": ["era:steven-adler-guns-n-roses"],
+      "context": "studio",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "snare"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "floor_tom_1"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "ride"
+        },
+        {
+          "instrument": "crash_1"
+        },
+        {
+          "instrument": "crash_2"
+        }
+      ],
+      "layout_notes": "A black Pearl kit on the album, then a Tama endorsement; a Tama Rockstar of 1988 sold in 2019 (MusicRadar). The drums and cymbals listed are those the two songs use; sizes, and the cymbals he had, are not in any source read.",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:musicradar-steven-adler-tama-2019", "src:rhythm-adler-sorum-2012"]
+      }
+    }
+  ],
   "affiliations": [
     {
       "name": "Guns N' Roses",
@@ -59,7 +424,86 @@
       }
     }
   ],
+  "relationships": [
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Roger Taylor",
+        "kind": "drummer",
+        "id": "drummer:roger-taylor"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:rhythm-adler-sorum-2012"],
+        "note": "\"I always liked drummers like Roger Taylor, Keith Moon, Ian Paice, John Densmore.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Keith Moon",
+        "kind": "drummer",
+        "id": "drummer:keith-moon"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:rhythm-adler-sorum-2012"],
+        "note": "\"I always liked drummers like Roger Taylor, Keith Moon, Ian Paice, John Densmore.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Ian Paice",
+        "kind": "drummer",
+        "id": "drummer:ian-paice"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:rhythm-adler-sorum-2012"],
+        "note": "\"I always liked drummers like Roger Taylor, Keith Moon, Ian Paice, John Densmore.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "John Densmore",
+        "kind": "drummer",
+        "id": "drummer:john-densmore"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:rhythm-adler-sorum-2012"],
+        "note": "\"I always liked drummers like Roger Taylor, Keith Moon, Ian Paice, John Densmore.\""
+      }
+    }
+  ],
   "key_recording_ids": ["rec:guns-n-roses-appetite-for-destruction-1987"],
+  "beatbreaker": {
+    "style_key": "stevenadler",
+    "headline_pattern_ids": [
+      "pattern:steven-adler-jungle-verse",
+      "pattern:steven-adler-sweet-child-verse",
+      "pattern:steven-adler-jungle-bridge"
+    ],
+    "default_kit_sound": "A big damped kick, a cracking snare and large crashes, close and dry",
+    "generation_rules": [
+      "The hat open in quarters, or closed in eighths, the snare hard on 2 and 4, the kick on 1 and 3 with a push on the \"and\" of 4.",
+      "A crash on the section's 1.",
+      "Short snare fills on beat 4; toms in eighths into a new part."
+    ],
+    "avoid": ["Double bass drum", "Busy ghost notes", "Long fills"],
+    "lineage_display": {
+      "primary_ancestors": ["drummer:roger-taylor", "drummer:keith-moon", "drummer:ian-paice"],
+      "primary_descendants": [],
+      "lineage_blurb": "Learned by playing along to Roger Taylor, Keith Moon and Ian Paice, and took that swing into Los Angeles hard rock."
+    },
+    "tags": ["hard rock", "80s", "guns n' roses", "backbeat"]
+  },
   "legacy": {
     "contribution": {
       "description": "His tense yet swinging beats gave Appetite for Destruction (1987) much of its swagger: Slash credited the album's feel and energy largely to him, and said the songs were written around his sense of swing.",
@@ -68,9 +512,5 @@
         "source_ids": ["src:steven-adler-wikipedia", "src:rollingstone-100-drummers-2016"]
       }
     }
-  },
-  "beatbreaker": {
-    "group": "Hard rock drummers",
-    "build_priority": 1
   }
 }

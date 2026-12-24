@@ -338,6 +338,7 @@ describe('the drummer model', () => {
       'drummer:steve-gadd',
       'drummer:steve-jordan',
       'drummer:steve-smith',
+      'drummer:steven-adler',
       'drummer:stewart-copeland',
       'drummer:taylor-hawkins',
       'drummer:terry-bozzio',
