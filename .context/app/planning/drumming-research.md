@@ -24608,3 +24608,87 @@ reading.
 - The records, on Pantera's channel: XNjKN0_wx3s, H_FGvWihZLQ, ImXNU8Kg4H0,
   cSZf8ZYHV7o, NLP0xP2M4S8, aYErFMmDBb8 and Um6wZvfjZcM (YouTube), lined up; the
   film, AkFqg5wAuFk
+
+## EL. Jim Gordon (2026-12-24)
+
+The `jimgordon` style plays **songs** the way `vinniepaul` does: each New picks
+one of his records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/jim-gordon.json`) was a candidate and is now a draft at
+schema 1.6.0, with `sources/jim-gordon.json` and four new recordings. He joins the
+Pop and session drummers.
+
+**Who he is.** James Beck Gordon, born in Los Angeles on 14 July 1945, died on 13
+March 2023. At 17 he passed up a music scholarship to UCLA to back the Everly
+Brothers, and became Hal Blaine's protégé in the Los Angeles studios. He toured
+with Delaney & Bonnie and with Joe Cocker's Mad Dogs & Englishmen, was the drummer
+of Derek and the Dominos, and joined Traffic in 1971 (Wikipedia). His illness and
+his crime are stated once, in the record.
+
+**What he does.** He could "organize his drum parts quickly and duplicate them
+perfectly in take after take", with "a more deliberate rock feel accented by a
+strong backbeat" than the players he grew up on (The Arts Fuse, 2024, on Joel
+Selvin's biography). At Criteria his kit was in a round drum booth, with a
+microphone on every drum (Sound on Sound).
+
+**Which records are his.** Each credit is from Wikipedia's personnel for the song
+or the album: _Layla and Other Assorted Love Songs_, sole drummer; What Is Life;
+Wichita Lineman, the session of 27 May 1968; _No Secrets_, tracks 3 and 5; _Pretzel
+Logic_, all but track 2; _Sundown_, tracks 1 to 3 and 5 to 9.
+
+**The songs.**
+
+| Song                         | Year | Tempo (record) | Bars from (Lakh)                                                       | On the record (by chance)         |
+| ---------------------------- | ---- | -------------- | ---------------------------------------------------------------------- | --------------------------------- |
+| Layla                        | 1970 | 115            | "Layla.1.mid", 287c4825d862e5dff57f414d093ed6a4                        | kicks 92% (37%), snares 96% (39%) |
+| Bell Bottom Blues            | 1970 | 67             | "Bell Bottom Blues.2.mid", 73f4f536d3d42293bd789b342985e38c            | kicks 92% (32%), snares 98% (27%) |
+| What Is Life                 | 1970 | 131            | "What Is Life.mid", c6818561bf04e44db8865af9cfeb2259                   | kicks 87% (60%), snares 91% (35%) |
+| Rikki Don't Lose That Number | 1974 | 116            | "Rikki Don't Lose That Number.3.mid", 9e3d9ab48a772bc4ec8f4be5f247250f | kicks 97% (33%), snares 96% (30%) |
+| Wichita Lineman              | 1968 | 85             | "Wichita Lineman.mid", 6699e4ed2fc9b8b83f9f7d01f3405f03                | kicks 99% (35%), snares 89% (33%) |
+| We Have No Secrets           | 1972 | 115            | "(We Have) No Secrets.mid", 97125a5ecb564e57fa8da06f047f44e2           | kicks 93% (40%), snares 90% (34%) |
+| Sundown                      | 1974 | 106            | "Sundown.1.mid", 754aebf4aa8288c3591fa7c0f9772413                      | kicks 99% (38%), snares 93% (28%) |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh
+MIDI Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the
+record. A note counts as on the record when an onset in its band falls within 45
+ms. Hats, ride, cross-stick and cymbals cannot be checked this way and rest on the
+sequence. The names of the parts are read from the bars.
+
+**Bars played again.** Three records are longer than their files. Layla's coda has
+twelve more bars, What Is Life four and Sundown seven. In each the bars around the gap
+are one groove, and playing the bars beside it again lines up; which hat or
+crash falls in them is a guess.
+
+**Readings.** Bell Bottom Blues was recorded across the sequencer's bar lines at a
+steady 64, and is read on that beat from its four-count. We Have No Secrets starts
+at bar 12, where the drums come in, and the record has one beat more before bar 91.
+Layla leaves out the solo, where the file has no snare and the record does, and
+stops where the file does, about a minute and a half early. Tambourines and claps are left out as
+overdubs. The Arts Fuse has him leave a beat out in Sundown's verses; the file does
+not, and still fits.
+
+**Left out, and why.** The Low Spark of High Heeled Boys: kicks 69% (22% by
+chance), and 171 seconds of the record missing. Pretzel Logic, Midnight at the
+Oasis, Classical Gas and After Midnight: too loose a match. Carefree Highway: one
+bar over and over. Rainy Day People: about twenty bars that are not on the record.
+Rockin' Pneumonia: no credit found. Summer Breeze, Hummingbird and Diamond Girl:
+several drummers, not named by track. My Sweet Lord: disputed with Ringo Starr. Keep
+On Growing, Apache and You're So Vain: no sequence found.
+
+**The style.** SM Drums, a 1960s Ludwig; weight 0.65; figures and fills from the
+songs. The likeness is The Johnny Cash Show, November 1970: brown curls, a printed
+white shirt, a natural wood kit.
+
+### Sources (EL)
+
+- Wikipedia: Jim Gordon (musician); Layla and Other Assorted Love Songs; What Is
+  Life; Wichita Lineman; No Secrets; Pretzel Logic; Rikki Don't Lose That Number;
+  Sundown (the song and the album)
+- "Drums & Demons" reviewed (The Arts Fuse, 2024): https://artsfuse.org/?p=287539
+- "Classic Tracks: Derek & The Dominos, Layla" (Sound on Sound):
+  https://www.soundonsound.com/techniques/classic-tracks-derek-dominos-layla
+- Drummerworld: https://www.drummerworld.com/drummers/Jim_Gordon.html
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records, on the artists' channels: TngViNw2pOo, tQjxIvcGGdE, 5Y5olEjNjAw,
+  BsImSBO-ya4, V7GmuV3Dog4, 4aMGK19UlmA and 1IBdZ645S-o (YouTube), lined up; the film,
+  uZC9285n_Vc, a fan's upload used for the likeness only

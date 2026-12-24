@@ -33,7 +33,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=103"
         }
-      ]
+      ],
+      "style_key": "jimgordon",
+      "song_key": "layla"
     },
     {
       "title": "Bell Bottom Blues",
@@ -45,7 +47,9 @@
           "source_ids": ["src:layla-and-other-assorted-love-songs-wikipedia"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=tQjxIvcGGdE"
+      "youtube": "https://www.youtube.com/watch?v=tQjxIvcGGdE",
+      "style_key": "jimgordon",
+      "song_key": "bell-bottom-blues"
     },
     {
       "title": "Keep On Growing",

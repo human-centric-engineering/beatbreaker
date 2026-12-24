@@ -101,6 +101,7 @@ describe('drummerSection', () => {
       'porcaro',
       'newmark',
       'stevejordan',
+      'jimgordon',
       'ringo',
       'watts',
       'moon',

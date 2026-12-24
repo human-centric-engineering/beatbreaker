@@ -1,0 +1,39 @@
+{
+  "id": "rec:glen-campbell-wichita-lineman-1968",
+  "title": "Wichita Lineman",
+  "artist": "Glen Campbell",
+  "year": 1968,
+  "type": "studio_track",
+  "style_ids": ["style:pop-rock-session", "style:country"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:wichita-lineman-song-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:jim-gordon",
+      "name": "Jim Gordon",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Wichita Lineman",
+      "drummer_ids": ["drummer:jim-gordon"],
+      "drums": {
+        "description": "A cross-stick backbeat, then the ride, with whole bars of almost nothing between.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:jim-gordon-record-alignment",
+            "src:wichita-lineman-song-wikipedia"
+          ]
+        }
+      },
+      "style_key": "jimgordon",
+      "song_key": "wichita-lineman",
+      "youtube": "https://www.youtube.com/watch?v=V7GmuV3Dog4"
+    }
+  ]
+}

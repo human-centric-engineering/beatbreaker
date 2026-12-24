@@ -4321,6 +4321,34 @@ const VINNIE_PAUL: Persona = {
   kit: { shell: '#16161a', finish: 'gloss', hardware: 'chrome', rug: '#1c1c22' },
 };
 
+/**
+ * Jim Gordon with Derek and the Dominos on The Johnny Cash Show, November 1970, playing "It's Too
+ * Late" (film on YouTube, uZC9285n_Vc, at the kit at 0:58 and 2:38 to 2:46): twenty-five, tall and
+ * broad, short curly auburn-brown hair, clean-shaven, a white short-sleeved shirt printed all over in
+ * pink, teal and yellow. The kit in natural golden wood with chrome hardware: two toms on the bass drum and
+ * a floor tom. His trousers and shoes are behind the kit, a guess, and the print is drawn as scattered
+ * motifs in two of its colours. His curls were looser and shorter than the hair here.
+ */
+const JIM_GORDON: Persona = {
+  id: 'jimgordon',
+  name: 'Jim Gordon',
+  figure: 'male',
+  build: 'muscular',
+  skin: '#e2b08e',
+  hair: '#6b4129',
+  hairStyle: 'curly',
+  beard: 'none',
+  top: 'tee',
+  shirt: '#e4e2da',
+  motifs: ['#c23a78', '#3f9f94'],
+  trousers: '#2b3a5c',
+  shoes: '#6a4a30',
+  footwear: 'shoes',
+  accent: '#c23a78',
+  headphones: false,
+  kit: { shell: '#b9782f', finish: 'gloss', hardware: 'chrome', rug: '#3a2f2a' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4454,6 +4482,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   stevesmith: STEVE_SMITH,
   stevenadler: STEVEN_ADLER,
   vinniepaul: VINNIE_PAUL,
+  jimgordon: JIM_GORDON,
 };
 
 /**

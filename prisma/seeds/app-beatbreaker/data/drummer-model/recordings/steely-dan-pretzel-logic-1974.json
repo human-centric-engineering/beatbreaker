@@ -7,7 +7,24 @@
   "style_ids": ["style:pop-rock-session", "style:blues-rock"],
   "drum_performances": [
     {
-      "drummer_id": "drummer:jim-gordon"
+      "drummer_id": "drummer:jim-gordon",
+      "name": "Jim Gordon",
+      "drummer_role": "co_drummer",
+      "why_it_matters": "The album's main drummer: every track but Night by Night.",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:pretzel-logic-wikipedia"]
+      }
+    },
+    {
+      "drummer_id": "drummer:jeff-porcaro",
+      "name": "Jeff Porcaro",
+      "drummer_role": "co_drummer",
+      "why_it_matters": "Night by Night, and additional drums on Parker's Band.",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:pretzel-logic-wikipedia"]
+      }
     }
   ],
   "tracks": [
@@ -27,7 +44,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=19389"
         }
-      ]
+      ],
+      "style_key": "jimgordon",
+      "song_key": "rikki"
     }
   ]
 }

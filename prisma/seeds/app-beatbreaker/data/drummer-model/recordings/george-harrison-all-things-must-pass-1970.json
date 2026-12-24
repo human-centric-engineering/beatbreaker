@@ -1,0 +1,39 @@
+{
+  "id": "rec:george-harrison-all-things-must-pass-1970",
+  "title": "All Things Must Pass",
+  "artist": "George Harrison",
+  "year": 1970,
+  "type": "album",
+  "style_ids": ["style:pop-rock-session"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:what-is-life-song-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:jim-gordon",
+      "name": "Jim Gordon",
+      "drummer_role": "co_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "What Is Life",
+      "drummer_ids": ["drummer:jim-gordon"],
+      "drums": {
+        "description": "A driving backbeat, with a cross-stick groove for the parts between.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:jim-gordon-record-alignment",
+            "src:what-is-life-song-wikipedia"
+          ]
+        }
+      },
+      "style_key": "jimgordon",
+      "song_key": "what-is-life",
+      "youtube": "https://www.youtube.com/watch?v=5Y5olEjNjAw"
+    }
+  ]
+}

@@ -474,7 +474,8 @@ ranking, and the family rule is set aside. Keep the record ids.
 2. **Vinnie Paul.** Pantera, 1990-2000. He says he used
    no triggers on record (Modern Drummer, 1994), so a sampled kit.
 3. **Jim Gordon.** _Layla_, Traffic, Steely Dan. Some credits are shared or
-   disputed: settle each. The style's hint keeps to the drumming.
+   disputed: settle each. The style's hint keeps to the drumming. Low Spark is not
+   scored: its sequence matches 69% of kicks and lacks 171 s.
 4. **Rick Allen.** Def Leppard. From _Hysteria_ (1987) his feet take the left
    arm's part on an electronic kit, so those songs may use one, and no bar may
    need a second hand. _Pyromania_ (1983) is largely programmed: check what is
