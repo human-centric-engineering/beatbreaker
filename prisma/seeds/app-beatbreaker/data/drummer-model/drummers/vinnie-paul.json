@@ -2,27 +2,55 @@
   "meta": {
     "id": "drummer:vinnie-paul",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
+    "record_status": "draft",
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "completeness": 0.45,
+    "open_questions": [
+      "Which kit is on Vulgar Display of Power: Wikipedia says Tama, he told MusicRadar Remo; and for Becoming he told MusicRadar Pearl, where the 1994 Modern Drummer interview and Wikipedia have Remo.",
+      "Cowboys from Hell, Domination, Primal Concrete Sledge, 5 Minutes Alone: no sequence whose kick matches the record was found. A drum transcription supplied by the owner would let them in.",
+      "I'm Broken's meters: the bar lines are read from where the crashes and backbeats fall, not from a source.",
+      "Hats, ride and cymbals in every song but Walk rest on the sequences alone.",
+      "Mouth for War's opening: he describes a floor tom and snare part, the sequence has kick and snare, and the line-up cannot tell the two low drums apart.",
+      "His handedness: he leads with his left foot, and no source read says which hand he writes with."
+    ]
   },
   "identity": {
     "name": "Vinnie Paul",
     "full_name": "Vincent Paul Abbott",
     "born": {
-      "date": "1964-03-11"
+      "date": "1964-03-11",
+      "place": "Abilene, Texas, USA",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:vinnie-paul-wikipedia"]
+      }
     },
     "died": {
-      "date": "2018-06-22"
+      "date": "2018-06-22",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:vinnie-paul-wikipedia"]
+      }
     },
     "nationality": ["American"],
     "home_scenes": ["Texas"],
     "active": {
       "from": 1981,
-      "to": 2018
+      "to": 2018,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:vinnie-paul-wikipedia"],
+        "note": "From the founding of Pantera to his death with Hellyeah still active."
+      }
     },
-    "summary": "Pantera's drummer and co-founder, beside his brother Dimebag Darrell."
+    "summary": "Pantera's drummer and co-founder, beside his brother Dimebag Darrell. The kick locked to the guitar riff, two bass drums led from the left foot, and a plain, heavy backbeat over them.",
+    "handedness": "unknown",
+    "kit_orientation": "right_handed",
+    "setup_type": "drum_kit",
+    "primary_instruments": ["drum kit"],
+    "roles": ["band_member", "producer"]
   },
   "style_profile": {
     "genres": [
@@ -35,7 +63,11 @@
         "style_id": "style:thrash-metal",
         "weight": 0.4
       }
-    ]
+    ],
+    "versatility": 0.3,
+    "groove_vs_chops": 0.4,
+    "role_tendency": "driver",
+    "descriptors": ["groove metal", "double bass", "heavy", "locked to the guitar"]
   },
   "affiliations": [
     {
@@ -44,6 +76,10 @@
       "years": {
         "from": 1981,
         "to": 2003
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:vinnie-paul-wikipedia"]
       }
     },
     {
@@ -52,6 +88,10 @@
       "years": {
         "from": 2003,
         "to": 2004
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:vinnie-paul-wikipedia"]
       }
     },
     {
@@ -60,12 +100,17 @@
       "years": {
         "from": 2006,
         "to": 2018
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:vinnie-paul-wikipedia"]
       }
     }
   ],
   "key_recording_ids": [
     "rec:pantera-cowboys-from-hell-1990",
-    "rec:pantera-vulgar-display-of-power-1992"
+    "rec:pantera-vulgar-display-of-power-1992",
+    "rec:pantera-far-beyond-driven-1994"
   ],
   "legacy": {
     "contribution": {
@@ -77,8 +122,29 @@
     }
   },
   "beatbreaker": {
-    "group": "Groove, nu and industrial metal drummers",
-    "build_priority": 1
+    "style_key": "vinniepaul",
+    "headline_pattern_ids": [
+      "pattern:vinnie-paul-walk-verse",
+      "pattern:vinnie-paul-mouth-for-war-riff",
+      "pattern:vinnie-paul-hollow-double-kick"
+    ],
+    "default_kit_sound": "A close metal kit: a clicking, deep kick, a cracking snare and big cymbals",
+    "generation_rules": [
+      "The kick follows the riff, in sixteenths and short runs on two feet; the snare stays on 2 and 4.",
+      "The hat half open in quarters or eighths; crashes in quarters over a kick run.",
+      "A crash on the 1 of a part."
+    ],
+    "avoid": ["Ghost notes in the groove", "Fills \"in the middle of nowhere\""],
+    "lineage_display": {
+      "primary_ancestors": [
+        "drummer:alex-van-halen",
+        "drummer:peter-criss",
+        "drummer:tommy-aldridge"
+      ],
+      "primary_descendants": [],
+      "lineage_blurb": "Took Alex Van Halen's shuffling double bass and Phil Rudd's plain backbeat into groove metal, with the kick tied to his brother's guitar."
+    },
+    "tags": ["groove metal", "90s", "pantera", "double bass"]
   },
   "relationships": [
     {
@@ -92,7 +158,8 @@
       "evidence": {
         "confidence": "verified",
         "source_ids": ["src:vinnie-paul-wikipedia"]
-      }
+      },
+      "scope": "individual"
     },
     {
       "type": "influenced_by",
@@ -105,7 +172,8 @@
       "evidence": {
         "confidence": "verified",
         "source_ids": ["src:vinnie-paul-wikipedia"]
-      }
+      },
+      "scope": "individual"
     },
     {
       "type": "influenced_by",
@@ -118,6 +186,440 @@
       "evidence": {
         "confidence": "verified",
         "source_ids": ["src:vinnie-paul-wikipedia"]
+      },
+      "scope": "individual"
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "John Bonham",
+        "kind": "drummer",
+        "id": "drummer:john-bonham"
+      },
+      "scope": "individual",
+      "strength": 0.5,
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:musicradar-vinnie-paul-tips"],
+        "note": "\"John Bonham always had the best groove ever, and he had the best feel.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Phil Rudd",
+        "kind": "drummer",
+        "id": "drummer:phil-rudd"
+      },
+      "scope": "individual",
+      "strength": 0.5,
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:musicradar-vinnie-paul-tips"],
+        "note": "\"Phil Rudd is another amazing groove drummer - he just laid it down and made it simple.\""
+      }
+    }
+  ],
+  "formation": {
+    "first_instrument": "tuba",
+    "institutions": [],
+    "traditions": [
+      {
+        "tradition": "Corps-style marching percussion, in a high school drum line",
+        "impact": "\"The rudiments that I learned from marching band definitely apply to what I do.\"",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:moderndrummer-vinnie-paul-1994"]
+        }
+      },
+      {
+        "tradition": "1970s hard rock, learned from records",
+        "impact": "\"Playing along with badass records is how I developed my groove.\" He names John Bonham and Phil Rudd.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:musicradar-vinnie-paul-tips"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "year": 1981,
+        "event": "Founded Pantera with his brother Darrell.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:vinnie-paul-wikipedia"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:vinnie-paul-pantera",
+      "label": "Pantera, 1981-2003",
+      "years": {
+        "from": 1981,
+        "to": 2003
+      },
+      "context": "Cowboys from Hell (1990), Vulgar Display of Power (1992) and Far Beyond Driven (1994), all with Terry Date and with himself among the producers or engineers.",
+      "defining_traits": [
+        "the kick locked to the guitar riff",
+        "runs and double strokes on two bass drums",
+        "a plain, heavy backbeat"
+      ],
+      "kit_setup_id": "kit:vinnie-paul-pantera-1994",
+      "key_recording_ids": [
+        "rec:pantera-cowboys-from-hell-1990",
+        "rec:pantera-vulgar-display-of-power-1992",
+        "rec:pantera-far-beyond-driven-1994"
+      ]
+    },
+    {
+      "id": "era:vinnie-paul-damageplan-hellyeah",
+      "label": "Damageplan and Hellyeah, 2003-2018",
+      "years": {
+        "from": 2003,
+        "to": 2018
+      },
+      "context": "Damageplan with his brother until December 2004, then Hellyeah from 2006."
+    }
+  ],
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "centre",
+      "evidence": {
+        "confidence": "inferred",
+        "source_ids": ["src:vinnie-paul-record-alignment"],
+        "note": "No source measures his placement."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "notes": "Walk is a true 12/8 shuffle (\"one of the only shuffle feel things we did\"); the other songs are written straight."
+    },
+    "dynamics": {
+      "range": 0.25,
+      "default_level": "ff",
+      "balance": "\"I like a lot of attack and a lot of low end.\""
+    },
+    "density": {
+      "groove_notes_per_bar": [8, 24],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.4
+    },
+    "consistency": 0.85,
+    "tempo_comfort_bpm": [73, 160],
+    "timekeeping_context": ["free"],
+    "descriptors": ["heavy", "machine-like", "locked to the riff"]
+  },
+  "technique_profile": {
+    "hand_techniques": [
+      {
+        "name": "The sticks held backwards",
+        "description": "He held the tapered end, carved for grip, and struck with the butt.",
+        "weight": 0.5,
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:vinnie-paul-wikipedia"]
+        }
+      }
+    ],
+    "foot_techniques": [
+      {
+        "name": "Left-foot lead on two bass drums",
+        "description": "\"I lead with my left foot because it just feels more natural to me\": the left keeps the eighths it kept on the hat, the right plays the notes between.",
+        "weight": 0.9,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:moderndrummer-vinnie-paul-1994"]
+        }
+      },
+      {
+        "name": "Double strokes with the right foot",
+        "description": "\"Bouncing the right foot, creating a double stroke in between each 16th note\" (Becoming).",
+        "weight": 0.8,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": [
+            "src:musicradar-vinnie-paul-beats-2014",
+            "src:moderndrummer-vinnie-paul-1994"
+          ]
+        }
+      }
+    ],
+    "rudiments": [
+      {
+        "name": "Single-stroke roll",
+        "usage": ["fill"],
+        "weight": 0.4
+      },
+      {
+        "name": "Double-stroke roll",
+        "usage": ["groove"],
+        "weight": 0.4
+      }
+    ],
+    "coordination": {
+      "independence": 0.5,
+      "linear_playing": 0.05,
+      "ostinato_usage": 0.5,
+      "polyrhythm_usage": 0.05,
+      "odd_meter_fluency": 0.4,
+      "double_bass": 0.95,
+      "devices": [],
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "Lakh MIDI Dataset sequences read bar by bar: Walk, Mouth for War, Hollow, Cemetery Gates, Becoming, I'm Broken, Cowboys from Hell",
+          "Modern Drummer (August 1994); MusicRadar (2014 and the groove tips); Rolling Stone (2018); Bonedo on Walk",
+          "Wikipedia: Vinnie Paul, Cowboys from Hell, Vulgar Display of Power, Far Beyond Driven, Becoming"
+        ],
+        "note": "No source read names a cross-rhythm or a metric device. I'm Broken's riff turns through 4/4, 7/16 and 6/8 as its sequence falls, which is a reading of the bar lines and not a sourced claim."
+      }
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["glassy kick attack", "thick low end", "big drums"],
+    "cymbal_character": "Half-open hats in quarters, crashes on the 1 of a part and on the riff's stops.",
+    "by_era": [
+      {
+        "era_id": "era:vinnie-paul-pantera",
+        "description": "An AKG 414 inside the kick, little muffling, silver dollars on the batter head and hard wooden beaters: \"that nice, glassy attack and that thick low end\". He says no triggers on record; on stage in 1994 a ddrum sample under the kick for the low end in arenas."
+      }
+    ],
+    "sample_hints": {
+      "90s": "A clicking, deep kick, a cracking snare, loud toms, dry and close."
+    },
+    "evidence": {
+      "confidence": "verified",
+      "source_ids": ["src:musicradar-vinnie-paul-beats-2014", "src:moderndrummer-vinnie-paul-1994"]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:vinnie-paul-guitar-lock",
+      "label": "Kick locked to the guitar",
+      "category": "musical_approach",
+      "description": "\"Metal music is about the guitar and drums locking in and operating like a machine together.\" He kept no bass in his monitors.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:pantera-cowboys-from-hell-1990"
+        },
+        {
+          "recording_id": "rec:pantera-vulgar-display-of-power-1992"
+        },
+        {
+          "recording_id": "rec:pantera-far-beyond-driven-1994"
+        }
+      ],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:musicradar-vinnie-paul-tips", "src:moderndrummer-vinnie-paul-1994"]
+      }
+    },
+    {
+      "id": "trait:vinnie-paul-kick-doubles",
+      "label": "Double strokes inside a kick run",
+      "category": "technique",
+      "description": "A bounce of the right foot between the sixteenths, which Dimebag Darrell heard and wrote Becoming around.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:pantera-far-beyond-driven-1994"
+        }
+      ],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:musicradar-vinnie-paul-beats-2014", "src:rollingstone-vinnie-paul-2018"]
+      }
+    },
+    {
+      "id": "trait:vinnie-paul-straight-hat",
+      "label": "Quarter notes on the hat",
+      "category": "groove",
+      "description": "\"The hi-hat was quarter notes right on the downbeat so it was almost like an AC/DC beat\" (Walk).",
+      "audibility": "obvious",
+      "frequency": "frequent",
+      "heard_on": [
+        {
+          "recording_id": "rec:pantera-vulgar-display-of-power-1992"
+        }
+      ],
+      "pattern_ids": ["pattern:vinnie-paul-walk-verse"],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:musicradar-vinnie-paul-beats-2014", "src:bonedo-pantera-walk"]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:vinnie-paul-walk-verse",
+        "name": "Walk: the verse",
+        "type": "groove",
+        "function": "A 12/8 shuffle in four pulses: the half-open hat on each, the snare on 2 and 4, the kick on 1 and 3.",
+        "style_ids": ["style:groove-metal"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:vinnie-paul-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record. The tempo counts quarters: 119 to the dotted quarter."
+        },
+        "time_signature": {
+          "numerator": 12,
+          "denominator": 8
+        },
+        "steps_per_beat": 2,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 178,
+          "playable_range_bpm": [177, 180]
+        },
+        "lanes": {
+          "hihat": "o.....o.....o.....o.....",
+          "snare": "......x...........x.....",
+          "kick": "x...........x..........."
+        },
+        "source": {
+          "recording_id": "rec:pantera-vulgar-display-of-power-1992",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1992"]
+      },
+      {
+        "id": "pattern:vinnie-paul-mouth-for-war-riff",
+        "name": "Mouth for War: the riff",
+        "type": "groove",
+        "function": "The open hat in quarters, the snare on 2 and 4, the kick with the guitar.",
+        "style_ids": ["style:groove-metal"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:vinnie-paul-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 156,
+          "playable_range_bpm": [154, 158]
+        },
+        "lanes": {
+          "hihat": "o...o...o...o...",
+          "snare": "....x.......x...",
+          "kick": "x.x...x...x...xx"
+        },
+        "source": {
+          "recording_id": "rec:pantera-vulgar-display-of-power-1992",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1992"]
+      },
+      {
+        "id": "pattern:vinnie-paul-hollow-double-kick",
+        "name": "Hollow: the double kick",
+        "type": "groove",
+        "function": "Sixteenths on two bass drums under crashes in quarters, a sixteenth left out on 2 and on 4 for the snare.",
+        "style_ids": ["style:groove-metal"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:vinnie-paul-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 101,
+          "playable_range_bpm": [98, 102]
+        },
+        "lanes": {
+          "crash_1": "x...x...x...x...",
+          "snare": "....x.......x...",
+          "kick": "xxxx.xxxxxxx.xxx"
+        },
+        "source": {
+          "recording_id": "rec:pantera-vulgar-display-of-power-1992",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1992"]
+      }
+    ]
+  },
+  "equipment": [
+    {
+      "id": "kit:vinnie-paul-pantera-1994",
+      "label": "The Pantera kit, about 1994",
+      "era_ids": ["era:vinnie-paul-pantera"],
+      "context": "studio",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "kick_2"
+        },
+        {
+          "instrument": "snare"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "tom_2"
+        },
+        {
+          "instrument": "floor_tom_1"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "ride"
+        },
+        {
+          "instrument": "crash_1"
+        },
+        {
+          "instrument": "crash_2"
+        }
+      ],
+      "layout_notes": "Remo drums with Acousticon shells in 1994, two bass drums, Sabian cymbals. He later gave the sizes as 24\" x 24\" kicks and 14\" x 14\", 15\" x 15\" and 18\" x 18\" toms, with a 12-ply birch Sonor snare, but called that kit a Pearl. The cymbals listed are those the songs use.",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": [
+          "src:moderndrummer-vinnie-paul-1994",
+          "src:musicradar-vinnie-paul-beats-2014",
+          "src:vinnie-paul-wikipedia"
+        ]
       }
     }
   ]

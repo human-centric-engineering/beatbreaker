@@ -471,8 +471,8 @@ ranking, and the family rule is set aside. Keep the record ids.
 
 1. **Steven Adler.** _Appetite for Destruction_ (1987) and _G N' R Lies_. On
    _Use Your Illusion_ only "Civil War" is his; the rest is Matt Sorum's.
-2. **Vinnie Paul.** Pantera, 1990-2000. The triggered kick is an acoustic
-   kit's, so a sampled kit.
+2. **Vinnie Paul.** Pantera, 1990-2000. He says he used
+   no triggers on record (Modern Drummer, 1994), so a sampled kit.
 3. **Jim Gordon.** _Layla_, Traffic, Steely Dan. Some credits are shared or
    disputed: settle each. The style's hint keeps to the drumming.
 4. **Rick Allen.** Def Leppard. From _Hysteria_ (1987) his feet take the left

@@ -4290,6 +4290,37 @@ const STEVEN_ADLER: Persona = {
   kit: { shell: '#101012', finish: 'gloss', hardware: 'chrome', rug: '#2a2422' },
 };
 
+/**
+ * Vinnie Paul in the film for "Walk" (1992; the band's channel, YouTube AkFqg5wAuFk, at the kit at
+ * 0:17, 0:35, 0:44 to 0:48 and 0:58, the "Vulgar Display of Power" backdrop behind him): in his late
+ * twenties, big in the chest and arms, a dark cap on backwards over long dark curls that fall past the
+ * shoulders, a moustache and goatee, a black T-shirt with a pale skull printed on it, black shorts,
+ * pale gloves. A dark kit with chrome hardware and two bass drums. The film is lit red and violet, so
+ * the colours of the skin, the cap, the gloves and the shells are a reading. The shirt's print is not
+ * drawn, and his shoes are never in shot: white trainers are a guess.
+ */
+const VINNIE_PAUL: Persona = {
+  id: 'vinniepaul',
+  name: 'Vinnie Paul',
+  figure: 'male',
+  build: 'heavy',
+  skin: '#e3b496',
+  hair: '#2a1d17',
+  hairStyle: 'long',
+  beard: 'goatee',
+  top: 'tee',
+  shirt: '#141416',
+  trousers: '#17181c',
+  legs: 'shorts',
+  shoes: '#e8e8e8',
+  footwear: 'trainers',
+  accent: '#18181b',
+  hat: 'cap',
+  headphones: false,
+  gloves: '#e4e1da',
+  kit: { shell: '#16161a', finish: 'gloss', hardware: 'chrome', rug: '#1c1c22' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4422,6 +4453,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   cozypowell: COZY_POWELL,
   stevesmith: STEVE_SMITH,
   stevenadler: STEVEN_ADLER,
+  vinniepaul: VINNIE_PAUL,
 };
 
 /**

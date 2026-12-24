@@ -24513,3 +24513,98 @@ T-shirt, a dark kit; the film is black and white, so the colours are a reading.
   https://colinraffel.com/projects/lmd/
 - The records: CP3sn7T0rxY, D2gWc5Sw75w and 2Ou85hM1xm8 (YouTube), lined up; the
   film, 1w7OgIMMRc4
+
+## EK. Vinnie Paul (2026-12-24)
+
+The `vinniepaul` style plays **songs** the way `stevenadler` does: each New
+picks one of his records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/vinnie-paul.json`) was a candidate and is now a draft
+at schema 1.6.0, with `sources/vinnie-paul.json`. He opens the Groove, nu and
+industrial metal drummers.
+
+**Who he is.** Vincent Paul Abbott, born in Abilene, Texas, on 11 March 1964,
+died on 22 June 2018. He founded Pantera with his brother Darrell in 1981, then
+Damageplan (2003 to 2004), and played in Hellyeah from 2006 (Wikipedia). The
+school band gave him a tuba; his father sent him back for drums. He played in a
+corps-style high school drum line (Modern Drummer, August 1994).
+
+**What he does.** "Metal music is about the guitar and drums locking in and
+operating like a machine together" (MusicRadar). On two bass drums he led from
+the left: "I just moved my left foot to the second drum and continued to play
+the 8ths with my left and the other notes with my right" (Modern Drummer).
+Becoming is "just a bounce with the right foot on every other note"; on Walk
+"the hi-hat was quarter notes right on the downbeat" (MusicRadar, 2014). He
+held his sticks backwards (Wikipedia).
+
+**No triggers on record.** The batch note calls his kick triggered. He says
+otherwise: "I don't use any triggers" (Modern Drummer, 1994), and Terry Date
+says of sampling the drums, "we never did" (Rolling Stone). On stage in arenas a
+ddrum sample sat under the kick. The sound was an AKG 414 in the drum, silver
+dollars on the batter head and wooden beaters (MusicRadar, 2014).
+
+**Which records are his.** Wikipedia's personnel for all three albums has him on
+drums, with congas on "Planet Caravan".
+
+**The songs.**
+
+| Song           | Year | Tempo (record)                       | Meter          | Bars from (Lakh)                                       | On the record (by chance)         |
+| -------------- | ---- | ------------------------------------ | -------------- | ------------------------------------------------------ | --------------------------------- |
+| Walk           | 1992 | 119 a dotted quarter, 129 at the end | 12/8           | "Walk.mid", 447ea138620bdd0f56e76689e151e1fe           | kicks 96% (56%), snares 94% (38%) |
+| Mouth for War  | 1992 | 156                                  | 4/4, two 19/16 | "Mouth for War.mid", d3aa26d6851ee13e0015e2d4a347aec3  | kicks 92% (58%), snares 95% (42%) |
+| Hollow         | 1992 | 94, then 98 to 102                   | 12/8, then 4/4 | "Hollow.mid", 82a425a422b4617bca2fa1986e3a7828         | kicks 96% (51%), snares 95% (32%) |
+| Cemetery Gates | 1990 | 145                                  | 4/4, one 3/4   | "Cemetary Gates.mid", f7fae0faf455cfe3249f08c81b6a74b8 | kicks 93% (55%), snares 92% (36%) |
+| Becoming       | 1994 | 129                                  | 4/4            | "Becoming.mid", 19ce40bf7eeb27e7a6360c4a3ce69b16       | kicks 84% (65%), snares 97% (39%) |
+| I'm Broken     | 1994 | 74                                   | changes        | "I'm Broken.mid", d5238983e5149782dde88d0d32741011     | kicks 98% (48%), snares 97% (34%) |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh
+MIDI Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the
+album take. A note counts as on the record when an onset in its band falls
+within 45 ms. Chance is high for the kick because he plays so many. Hats, ride
+and cymbals cannot be checked this way and rest on the sequence, except Walk's
+hat. The names of the parts are read from the bars.
+
+**Readings.** Walk's file writes the quarter-note cymbal as a splash; it is the
+half-open hat here, on his word and Bonedo's lesson. Mouth for War's bar lines
+slip by three sixteenths twice, so two bars are in 19/16; he also speaks of a
+floor tom part at its front, where the file has kick and snare. Hollow leaves out
+bar 1, bars 46 to 49 (shorter than the record's gap) and everything from bar
+115, which is not on the record, and a foot hat in sixteenths that the record's
+high band does not show. Becoming plays bar 68 twice, as the record does. Its
+thirty-second kicks, averaged over each bar's repeats, stand out from the places
+between them. I'm Broken's bar lines are drawn from its crashes and backbeats: a
+reading. No note is moved in any of them.
+
+**Left out, and why.** Cowboys from Hell: the snare fits (98%), but the kick
+does not (79% against 57% by chance), and in twelve bars the kicks fall where the
+record has none. Planet Caravan: congas only, one bar over and over. Suicide
+Note Pt. II: a lone kick.
+
+**Library notes.** The links for Walk, Mouth for War and Cemetery Gates are
+the official videos, not the album takes. Sources disagree on kits: Wikipedia
+has Tama on _Vulgar Display of Power_, he says Remo; for Becoming he says Pearl
+in 2014, but Remo in 1994.
+
+**The style.** Crocell, a metal band's kit. Weight 1; figures and fills from the
+songs. The likeness is the film for "Walk": a cap on backwards, long dark hair,
+a goatee, pale gloves. The film is lit red and violet, so the colours are a
+reading.
+
+### Sources (EK)
+
+- Wikipedia: Vinnie Paul; Cowboys from Hell; Vulgar Display of Power; Far Beyond
+  Driven; Becoming
+- "Vinnie Paul: The King of Thrash Metal Drumming" (Modern Drummer, August 1994):
+  https://www.moderndrummer.com/2018/06/vinnie-paul-the-king-of-thrash-metal-drumming
+- "How to play Vinnie Paul's biggest beats" (MusicRadar, 2014):
+  https://www.musicradar.com/news/drums/how-to-play-vinnie-pauls-biggest-beats-604584
+- "Vinnie Paul: 5 drum tips for groove playing" (MusicRadar):
+  https://www.musicradar.com/tuition/drums/vinnie-paul-5-drum-tips-for-groove-playing-601728
+- "How Vinnie Paul and Pantera Revolutionized the Art of Metal" (Rolling Stone, 2018):
+  https://www.rollingstone.com/music/music-news/how-vinnie-paul-and-pantera-revolutionized-the-art-of-metal-666086/
+- "Pantera: Walk auf dem Schlagzeug lernen" (Bonedo, in German):
+  https://www.bonedo.de/artikel/pantera-walk-auf-dem-schlagzeug-lernen-mit-noten-und-audios/
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records, on Pantera's channel: XNjKN0_wx3s, H_FGvWihZLQ, ImXNU8Kg4H0,
+  cSZf8ZYHV7o, NLP0xP2M4S8, aYErFMmDBb8 and Um6wZvfjZcM (YouTube), lined up; the
+  film, AkFqg5wAuFk

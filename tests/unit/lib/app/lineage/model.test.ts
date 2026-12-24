@@ -352,6 +352,7 @@ describe('the drummer model', () => {
       'drummer:travis-barker',
       'drummer:uriel-jones',
       'drummer:vinnie-colaiuta',
+      'drummer:vinnie-paul',
       'drummer:woody-woodmansey',
       'drummer:yussef-dayes',
       'drummer:zigaboo-modeliste',

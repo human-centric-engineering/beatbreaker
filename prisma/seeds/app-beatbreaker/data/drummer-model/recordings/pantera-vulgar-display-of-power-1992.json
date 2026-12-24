@@ -22,13 +22,15 @@
           "source_ids": ["src:vulgar-display-of-power-wikipedia"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=AkFqg5wAuFk",
+      "youtube": "https://www.youtube.com/watch?v=XNjKN0_wx3s",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=22271"
         }
-      ]
+      ],
+      "style_key": "vinniepaul",
+      "song_key": "walk-pantera"
     },
     {
       "title": "Mouth for War",
@@ -40,13 +42,15 @@
           "source_ids": ["src:vulgar-display-of-power-wikipedia"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=a3JSbOt7CLo",
+      "youtube": "https://www.youtube.com/watch?v=H_FGvWihZLQ",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=49891"
         }
-      ]
+      ],
+      "style_key": "vinniepaul",
+      "song_key": "mouth-for-war"
     },
     {
       "title": "Fucking Hostile",
@@ -64,6 +68,24 @@
           "url": "https://www.songsterr.com/a/wa/song?id=49882"
         }
       ]
+    },
+    {
+      "title": "Hollow",
+      "drummer_ids": ["drummer:vinnie-paul"],
+      "drums": {
+        "description": "A 12/8 ballad on the ride that turns into a heavy 4/4 riff with double kick.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:vinnie-paul-record-alignment",
+            "src:vulgar-display-of-power-wikipedia"
+          ]
+        }
+      },
+      "style_key": "vinniepaul",
+      "song_key": "hollow",
+      "youtube": "https://www.youtube.com/watch?v=ImXNU8Kg4H0"
     }
   ]
 }
