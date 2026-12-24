@@ -1,0 +1,39 @@
+{
+  "id": "rec:lionel-richie-dancing-on-the-ceiling-1986",
+  "title": "Dancing on the Ceiling",
+  "artist": "Lionel Richie",
+  "year": 1986,
+  "type": "album",
+  "style_ids": ["style:pop-rock-session"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:dancing-on-the-ceiling-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:jr-robinson",
+      "name": "John 'JR' Robinson",
+      "drummer_role": "co_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Dancing on the Ceiling",
+      "drummer_ids": ["drummer:jr-robinson"],
+      "drums": {
+        "description": "Straight eighths on the hats and a run of eighths on the snare to end the phrase.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": [
+            "src:dancing-on-the-ceiling-album-wikipedia",
+            "src:lakh-midi-clean",
+            "src:jr-robinson-record-alignment"
+          ]
+        }
+      },
+      "youtube": "https://www.youtube.com/watch?v=ovo6zwv6DX4",
+      "style_key": "jrrobinson",
+      "song_key": "dancing-on-the-ceiling"
+    }
+  ]
+}

@@ -4713,6 +4713,33 @@ const BOBBY_ELLIOTT: Persona = {
   kit: { shell: '#2a56a8', finish: 'sparkle', hardware: 'chrome', rug: '#3a3640' },
 };
 
+/**
+ * John "JR" Robinson in Yamaha's promotional photo of 1985 (Wikimedia Commons, "John JR Robinson in mid-80s"):
+ * about thirty, light brown hair brushed up short on top and long at the neck (the model's is short all round), a moustache, a dark blue denim jacket open over a white
+ * T-shirt, and jeans. White Yamaha drums with black hoops and black front heads, chrome stands. The photo has two bass
+ * drums and two mounted toms; the model draws one bass drum. His shoes are hidden behind the kit: white is a guess. The rug is not his:
+ * the studio floor in the photo is bare.
+ */
+const JR_ROBINSON: Persona = {
+  id: 'jrrobinson',
+  name: "John 'JR' Robinson",
+  figure: 'male',
+  build: 'average',
+  skin: '#dba685',
+  hair: '#80552f',
+  hairStyle: 'tousled',
+  beard: 'moustache',
+  top: 'jacket',
+  shirt: '#24375f',
+  under: '#f1f1ee',
+  neckwear: 'tee',
+  trousers: '#35507e',
+  shoes: '#e8e6e0',
+  accent: '#c9a24a',
+  headphones: false,
+  kit: { shell: '#efeeea', finish: 'gloss', hardware: 'chrome', rug: '#5b5661' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4860,6 +4887,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   simonkirke: SIMON_KIRKE,
   chrisfrantz: CHRIS_FRANTZ,
   bobbyelliott: BOBBY_ELLIOTT,
+  jrrobinson: JR_ROBINSON,
 };
 
 /**

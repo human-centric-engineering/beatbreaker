@@ -1,0 +1,40 @@
+{
+  "id": "rec:pointer-sisters-so-excited-1982",
+  "title": "So Excited!",
+  "artist": "The Pointer Sisters",
+  "year": 1982,
+  "type": "album",
+  "style_ids": ["style:pop-rock-session", "style:rnb-soul"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:so-excited-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:jr-robinson",
+      "name": "John 'JR' Robinson",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "I'm So Excited",
+      "drummer_ids": ["drummer:jr-robinson"],
+      "drums": {
+        "description": "A fast, plain backbeat with a kick that pushes into the next bar, and a snare fill every eighth bar.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": [
+            "src:im-so-excited-song-wikipedia",
+            "src:jr-robinson-slapklatz",
+            "src:lakh-midi-clean",
+            "src:jr-robinson-record-alignment"
+          ]
+        }
+      },
+      "youtube": "https://www.youtube.com/watch?v=VCW7W6gCFS8",
+      "style_key": "jrrobinson",
+      "song_key": "im-so-excited"
+    }
+  ]
+}

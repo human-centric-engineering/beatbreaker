@@ -1,0 +1,40 @@
+{
+  "id": "rec:eric-clapton-change-the-world-1996",
+  "title": "Change the World",
+  "artist": "Eric Clapton",
+  "year": 1996,
+  "type": "studio_track",
+  "style_ids": ["style:pop-rock-session"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:change-the-world-song-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:jr-robinson",
+      "name": "John 'JR' Robinson",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Change the World",
+      "drummer_ids": ["drummer:jr-robinson"],
+      "drums": {
+        "description": "A rim stroke on 2 and 4 in the verses, then the snare, with the ride in the choruses.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": [
+            "src:change-the-world-song-wikipedia",
+            "src:jr-robinson-slapklatz",
+            "src:lakh-midi-clean",
+            "src:jr-robinson-record-alignment"
+          ]
+        }
+      },
+      "youtube": "https://www.youtube.com/watch?v=nXB4xBnP22o",
+      "style_key": "jrrobinson",
+      "song_key": "change-the-world"
+    }
+  ]
+}

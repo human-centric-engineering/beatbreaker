@@ -25602,3 +25602,47 @@ https://web.archive.org/web/20110727162049/http://www.hollies.co.uk/bandprofileb
 http://mikedolbear.com/british-drum-icons/drummer-bobby-elliot/; https://www.musicradar.com/news/drums/the-drummers-of-60s-british-pop-620800;
 https://www.youtube.com/watch?v=v-Gntx2Xp0o (Percussion Discussion Podcast); https://www.youtube.com/watch?v=un7ZrJWNZPk (the band's upload of a podcast);
 https://www.youtube.com/watch?v=Mk0XFhL26YE (Sony's credits for Carrie Anne); https://www.youtube.com/watch?v=eUWZqbumaZo and Y_zw5JElVc0 (film).
+
+## EZ. John 'JR' Robinson (2026-12-24)
+
+The drummer of Rufus from 1978 and Quincy Jones's drummer from Off the Wall on. Eight songs from 1979 to 1996, read from the Lakh MIDI Dataset's clean_midi files and lined up with
+official uploads. Hit is the share of the kept notes with an onset of the record within 45 ms, after the corrections below; chance is the same with the notes moved at random; "as filed" is the kept
+bars before any correction, but with the toms and percussion named below left out.
+
+| Song                           | Record                    | File (MD5)                       | Kick, chance | Snare, chance | As filed  |
+| ------------------------------ | ------------------------- | -------------------------------- | ------------ | ------------- | --------- |
+| Don't Stop 'Til You Get Enough | Michael Jackson, 1979     | 1f4f9c5b4da2e269c5ed28f793b06b26 | 99%, 28%     | 99%, 41%      | same      |
+| Rock with You                  | Michael Jackson, 1979     | 1c96807d3bdeb078f517be3226de631f | 93%, 27%     | 100%, 29%     | same      |
+| Off the Wall                   | Michael Jackson, 1979     | 95711c28d17b5d6b67253a787ef2640f | 100%, 33%    | 98%, 37%      | same      |
+| Give Me the Night              | George Benson, 1980       | 0f40dfee5fbb80871c46e00d932886ac | 100%, 33%    | 98%, 37%      | 100%, 94% |
+| I'm So Excited                 | The Pointer Sisters, 1982 | 0654748aa9a89aa3008e9c19948fe085 | 98%, 35%     | 91%, 39%      | 98%, 90%  |
+| Saving All My Love for You     | Whitney Houston, 1985     | d98e8f67633505b2e7fd2ff7a5c2439b | 100%, 27%    | 93%, 26%      | same      |
+| Dancing on the Ceiling         | Lionel Richie, 1986       | c580733326d7cb631cac3d700bbc7aba | 98%, 44%     | 97%, 33%      | same      |
+| Change the World               | Eric Clapton, 1996        | cf737935e1a7faf683fb860300441afa | 99%, 30%     | 98%, 24%      | same      |
+
+**Credits.** Wikipedia's personnel lists, song by song. Off the Wall: Robinson on tracks 1 to 6 and 8 to 10, and on each song's own page. Give Me the Night: tracks 1 to 6, 8 and 10, and the song's page; Carlos Vega has 7 and 9. I'm So
+Excited: the song's page, and the only drummer on the album. Saving All My Love for You: the song's page; the album lists five drummers without tracks. Dancing on the Ceiling: tracks 1 and 8. Change the World: the article's account of the session, and his own. He also tells
+of cutting Don't Stop 'Til You Get Enough, Rock with You and I'm So Excited (SlapKlatz). No drum machine is credited on any of the eight.
+
+**What was changed.** Give Me the Night: two strokes come out of a roll that returns five times (bars 88, 104, 114, 124, 134), heard in none of them. The break, bars 89 to 96, is cut: 57% of its kicks and 50% of its snares are on the record. A tom figure
+and a cowbell are taken to be percussion. I'm So Excited: one stroke out of the fill in bars 172, 180, 236 and 244; two pushed crashes put on the grid. Nothing is added but bars: Don't Stop repeats its own bar 10 for 59 bars after bar 121, where the
+file has a second break that the record does not. Those bars score 100% for either drum up to 337 seconds; in the fade the kick falls to 56 to 81%.
+
+**By section.** Rock with You, kick: verses 100%, introduction and choruses 88 to 96%, nearly all of it one soft stroke before beat 3, heard about half the time. I'm So Excited, snare: 100, 97, 95, 96, 88, 84. The extended version (F6m53yhdrGA), which the file follows bar for bar,
+gives the whole file 100% and 93%. Saving All My Love for You, snare: 100, 97, 100, 83, 92, 79, 94; the misses are soft strokes in fills. Don't Stop's break: snare 84%.
+
+**Which take.** Don't Stop is the 6:05 version, not the 4:14 video. I'm So Excited is the 3:53 upload; whether it is the 1982 record or the 1984 remix is not stated. Dancing on the Ceiling is the official video, 5:16 with its spoken scene: the other upload is a 2012 re-recording.
+
+**Feel.** Straight throughout: the off-beat is at 12.0 to 12.5 of 24 where it could be measured. Saving All My Love for You is in 6/8, 1.82 seconds a bar. He says: "I always focus with the bass drum exactly on the beat, no matter what kind of thing it is" (Modern Drummer, 2011).
+
+**His own words.** The Rock with You fill sets "straight 16s and triplets" against each other; Quincy Jones had asked for an opening the whole world would know the song by, and the next take was the record. There were no drum overdubs, only claps (Drum Channel). He
+says the parts on Off the Wall were his. He recorded Give Me the Night in a day during the 1980 Rufus tour.
+
+**Left out** (kick, snare). Slow Hand 100%, 100% and We Are the World 95%, 99%: both pass, but each is one plain pattern and eight is the limit. Ain't Nobody 80%, 85%, the synth bass over the kick. All Night Long 82%, 92%. Just a Gigolo 88%, 90%, about
+16 bars missing. Higher Love 91%, 91%: drum machines, his playing and samples of him are mixed and cannot be told apart. The songs of Bad: a drum programmer is credited beside him; not scored. Thriller: he says he is not on it.
+
+**Not settled.** Hats, cymbals, toms and rim strokes rest on the files. He dates the Rock with You session to early 1980, after the album came out.
+
+Sources: Wikipedia (John Robinson, the songs and their albums); http://slapklatz.com/endorsers/john-jr-robinson/stories-behind-the-biggest-hits/;
+https://www.youtube.com/watch?v=avAu_mlzGkA; https://www.moderndrummer.com/2011/02/john-jr-robinson/; https://web.archive.org/web/20200717035749/http://dmme.net/interview-with-john-jr-robinson.html;
+the 1985 photograph, https://commons.wikimedia.org/wiki/File:John_JR_Robinson_in_mid-80s.jpg.

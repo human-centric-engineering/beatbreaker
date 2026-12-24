@@ -2,10 +2,18 @@
   "meta": {
     "id": "drummer:jr-robinson",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
+    "record_status": "draft",
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "completeness": 0.5,
+    "open_questions": [
+      "Hats, ride, crashes, toms and what is a rim stroke rest on the sequences in every song.",
+      "Which mix of I'm So Excited the 3:53 upload is: the 1982 record or the 1984 remix.",
+      "Which kit and cymbals are on which record: no source read ties one to these songs.",
+      "He dates the Rock with You session to early 1980; the album came out in 1979.",
+      "His Modern Drummer features of 1981 and 1987 are behind a paywall and were not read, nor was his memoir, King of the Groove (2024)."
+    ]
   },
   "identity": {
     "name": "John 'JR' Robinson",
@@ -18,14 +26,21 @@
       "evidence": {
         "confidence": "widely_reported",
         "source_ids": ["src:jr-robinson-wikipedia"]
-      }
+      },
+      "place": "Creston, Iowa, United States"
     },
     "active": {
-      "from": 1975,
-      "ongoing": true
+      "from": 1974,
+      "ongoing": true,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:jr-robinson-wikipedia", "src:jr-robinson-dmme"],
+        "note": "Studio work at Berklee from 1974, by his account."
+      }
     },
     "primary_instruments": ["drum kit"],
-    "summary": "Quincy Jones's drummer on Off the Wall and one of the most-recorded drummers in history."
+    "summary": "Quincy Jones's drummer on Off the Wall and one of the most-recorded drummers in history.",
+    "home_scenes": ["Los Angeles"]
   },
   "style_profile": {
     "genres": [
@@ -42,7 +57,11 @@
         "style_id": "style:disco",
         "weight": 0.4
       }
-    ]
+    ],
+    "versatility": 0.8,
+    "groove_vs_chops": 0.15,
+    "role_tendency": "accompanist",
+    "descriptors": ["steady", "plain", "tight", "polished"]
   },
   "affiliations": [
     {
@@ -51,11 +70,32 @@
       "years": {
         "from": 1978,
         "to": 1983
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:jr-robinson-wikipedia"]
+      }
+    },
+    {
+      "name": "Quincy Jones",
+      "type": "session_regular",
+      "years": {
+        "from": 1979
+      },
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jr-robinson-dmme"],
+        "note": "\"I've been Quincy's drummer since 1979.\""
       }
     }
   ],
   "key_recording_ids": [
     "rec:michael-jackson-off-the-wall-1979",
+    "rec:george-benson-give-me-the-night-1980",
+    "rec:pointer-sisters-so-excited-1982",
+    "rec:whitney-houston-whitney-houston-1985",
+    "rec:lionel-richie-dancing-on-the-ceiling-1986",
+    "rec:eric-clapton-change-the-world-1996",
     "rec:rufus-and-chaka-khan-aint-nobody-1983",
     "rec:daft-punk-ram-2013"
   ],
@@ -69,7 +109,593 @@
     }
   },
   "beatbreaker": {
-    "group": "Pop and session drummers",
-    "build_priority": 1
-  }
+    "style_key": "jrrobinson",
+    "headline_pattern_ids": [
+      "pattern:jr-robinson-dont-stop",
+      "pattern:jr-robinson-rock-with-you",
+      "pattern:jr-robinson-rock-with-you-fill",
+      "pattern:jr-robinson-off-the-wall"
+    ],
+    "default_kit_sound": "A tight, dry studio kit",
+    "generation_rules": [
+      "The kick on the beat; a plain backbeat.",
+      "Vary the hats from song to song, not within the bar.",
+      "A short snare fill at the end of a phrase."
+    ],
+    "avoid": ["Ghost notes", "Double kick", "Long tom fills"],
+    "tags": ["pop", "disco", "funk", "session", "quincy jones", "1970s", "1980s", "usa"]
+  },
+  "formation": {
+    "first_instrument": "piano",
+    "started_age": 8,
+    "traditions": [
+      {
+        "tradition": "Big-band swing",
+        "impact": "His mother played him big-band records and explained the word \"swing\"; of Buddy Rich he says there is \"a continuous forward motion\".",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:jr-robinson-moderndrummer-2011", "src:jr-robinson-dmme"]
+        }
+      },
+      {
+        "tradition": "British rock",
+        "impact": "He heard Charlie Watts and Ringo Starr on record, and with his boyhood band went on to Cream and Hendrix.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:jr-robinson-moderndrummer-2011", "src:jr-robinson-dmme"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "event": "Began on a 1940s Ludwig kit at eight, after piano at five, and had a band of his own at ten.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:jr-robinson-dmme"]
+        }
+      },
+      {
+        "year": 1973,
+        "event": "Went to Berklee, where Alan Dawson changed his bass drum foot to heel down and Gary Chaffee taught him.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:jr-robinson-wikipedia"]
+        }
+      },
+      {
+        "year": 1978,
+        "event": "Rufus asked him up on stage at a club outside Cleveland where his band was opening for them; within weeks he had joined.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:jr-robinson-wikipedia"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:jr-robinson-rufus",
+      "label": "Rufus and the Quincy Jones sessions, 1978-1983",
+      "years": {
+        "from": 1978,
+        "to": 1983
+      },
+      "context": "On tour with Rufus and Chaka Khan and in the studio for Quincy Jones. He says he worked out the parts of Off the Wall himself.",
+      "defining_traits": [
+        "kick exactly on the beat",
+        "plain backbeat",
+        "the hats carry the change"
+      ],
+      "key_recording_ids": [
+        "rec:michael-jackson-off-the-wall-1979",
+        "rec:george-benson-give-me-the-night-1980",
+        "rec:pointer-sisters-so-excited-1982",
+        "rec:rufus-and-chaka-khan-aint-nobody-1983"
+      ]
+    },
+    {
+      "id": "era:jr-robinson-session",
+      "label": "Los Angeles sessions, from 1983",
+      "years": {
+        "from": 1983
+      },
+      "context": "Pop, soul and film sessions, often beside drum machines.",
+      "defining_traits": ["slow ballads kept plain", "short snare fills at phrase ends"],
+      "kit_setup_id": "kit:jr-robinson-yamaha-1985",
+      "key_recording_ids": [
+        "rec:whitney-houston-whitney-houston-1985",
+        "rec:lionel-richie-dancing-on-the-ceiling-1986",
+        "rec:steve-winwood-back-in-the-high-life-1986",
+        "rec:eric-clapton-change-the-world-1996"
+      ]
+    }
+  ],
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "centre",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jr-robinson-moderndrummer-2011"],
+        "note": "\"I always focus with the bass drum exactly on the beat, no matter what kind of thing it is.\" His account, not measured."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "ratio_by_tempo": [
+        {
+          "bpm": 97,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 119,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 133,
+          "ratio": 0.5
+        }
+      ],
+      "notes": "Measured from the cymbals on Change the World, Off the Wall and Dancing on the Ceiling: the off-beat falls at 12.0 to 12.2 of 24, straight."
+    },
+    "dynamics": {
+      "range": 0.35,
+      "default_level": "mf",
+      "balance": "Kick and snare even and forward; the hats give the detail."
+    },
+    "density": {
+      "groove_notes_per_bar": [8, 24],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.6
+    },
+    "consistency": 0.95,
+    "tempo_comfort_bpm": [97, 182],
+    "interaction": "Holds one bar and lets the song change over it.",
+    "descriptors": ["even", "unhurried"],
+    "timekeeping_context": ["click", "free"]
+  },
+  "technique_profile": {
+    "hand_techniques": [
+      {
+        "name": "Matched grip, held loosely",
+        "description": "He changed from traditional grip because his left hand lacked power: \"I never grip the drumsticks tight, though, ever.\"",
+        "weight": 0.5,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:jr-robinson-moderndrummer-2011"]
+        }
+      }
+    ],
+    "foot_techniques": [
+      {
+        "name": "Heel-down bass drum",
+        "description": "Alan Dawson moved him to a heel-down foot at Berklee; it took years to master.",
+        "weight": 0.6,
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:jr-robinson-wikipedia"]
+        }
+      }
+    ],
+    "coordination": {
+      "independence": 0.5,
+      "linear_playing": 0.1,
+      "ostinato_usage": 0.8,
+      "polyrhythm_usage": 0.1,
+      "odd_meter_fluency": 0.2,
+      "double_bass": 0.1,
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "Modern Drummer web exclusive (2011)",
+          "DMME.net interview",
+          "SlapKlatz: Behind 10 of JR's biggest hits",
+          "Drum Channel: Behind the Rock With You Sessions, captions",
+          "Wikipedia: John Robinson and the pages for the eight songs"
+        ],
+        "note": "None found that a source notates. He describes the Rock with You fill in words: straight sixteenths against triplets."
+      }
+    },
+    "voice_language": {
+      "hihat": "Sixteenths, quarters, or an open stroke on every beat; on Off the Wall, he says, with the bead of the stick and not the shank.",
+      "snare": "A plain backbeat, then a run of eighths or sixteenths to end the phrase.",
+      "cymbals": "A crash at the head of a section."
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["dry", "tight", "close"],
+    "by_era": [
+      {
+        "era_id": "era:jr-robinson-rufus",
+        "description": "Rock with You was cut in the small, low room of Westlake's Studio B with Bruce Swedien. He says Quincy Jones balanced a mix from the tip of the vocal and the tip of the bass drum."
+      },
+      {
+        "era_id": "era:jr-robinson-session",
+        "description": "On Ain't Nobody and Higher Love he played the kick and snare first and added other parts after, to keep the hats out of the snare microphone."
+      }
+    ],
+    "evidence": {
+      "confidence": "verified",
+      "source_ids": [
+        "src:jr-robinson-drum-channel-rock-with-you",
+        "src:jr-robinson-dmme",
+        "src:jr-robinson-slapklatz"
+      ]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:jr-robinson-fill",
+      "label": "The pick-up fill of Rock with You",
+      "category": "fill",
+      "description": "Asked by Quincy Jones for an opening the whole world would know the song by, he set triplets against straight sixteenths; the next take was the record.",
+      "audibility": "obvious",
+      "frequency": "rare",
+      "heard_on": [
+        {
+          "recording_id": "rec:michael-jackson-off-the-wall-1979"
+        }
+      ],
+      "pattern_ids": ["pattern:jr-robinson-rock-with-you-fill"],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jr-robinson-drum-channel-rock-with-you", "src:jr-robinson-slapklatz"]
+      }
+    },
+    {
+      "id": "trait:jr-robinson-kick",
+      "label": "The kick exactly on the beat",
+      "category": "groove",
+      "description": "\"I always focus with the bass drum exactly on the beat, no matter what kind of thing it is.\"",
+      "audibility": "subtle",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:michael-jackson-off-the-wall-1979"
+        },
+        {
+          "recording_id": "rec:george-benson-give-me-the-night-1980"
+        }
+      ],
+      "pattern_ids": ["pattern:jr-robinson-off-the-wall", "pattern:jr-robinson-dont-stop"],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jr-robinson-moderndrummer-2011"]
+      }
+    },
+    {
+      "id": "trait:jr-robinson-one-bar",
+      "label": "One bar, held",
+      "category": "groove",
+      "description": "Don't Stop 'Til You Get Enough keeps one bar going for nearly the whole record, but for a break.",
+      "audibility": "obvious",
+      "frequency": "frequent",
+      "heard_on": [
+        {
+          "recording_id": "rec:michael-jackson-off-the-wall-1979"
+        }
+      ],
+      "pattern_ids": ["pattern:jr-robinson-dont-stop"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:jr-robinson-record-alignment"]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:jr-robinson-dont-stop",
+        "name": "Don't Stop 'Til You Get Enough: the groove",
+        "type": "groove",
+        "function": "A kick that skips before 2 and doubles into 3.",
+        "style_ids": ["style:disco"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:jr-robinson-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 119,
+          "playable_range_bpm": [111, 127]
+        },
+        "lanes": {
+          "hihat": "xxxxxxxxxxxxxxxx",
+          "snare": "....x.......x...",
+          "kick": "x..x...xx......."
+        },
+        "source": {
+          "recording_id": "rec:michael-jackson-off-the-wall-1979",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1979"]
+      },
+      {
+        "id": "pattern:jr-robinson-rock-with-you",
+        "name": "Rock with You: the chorus",
+        "type": "groove",
+        "function": "Sixteenths on the hats and a soft kick leading into 3.",
+        "style_ids": ["style:disco"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:jr-robinson-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 114,
+          "playable_range_bpm": [106, 122]
+        },
+        "lanes": {
+          "hihat": "xxxxxxxxxxxxxxxx",
+          "snare": "....x.......x...",
+          "kick": "x......xx......."
+        },
+        "source": {
+          "recording_id": "rec:michael-jackson-off-the-wall-1979",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1979"]
+      },
+      {
+        "id": "pattern:jr-robinson-rock-with-you-fill",
+        "name": "Rock with You: the pick-up, second half",
+        "type": "fill",
+        "function": "Sixteenths on the snare from beat 3 with a kick at the end. The triplet run before it is not shown.",
+        "style_ids": ["style:disco"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:jr-robinson-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 114,
+          "playable_range_bpm": [106, 122]
+        },
+        "lanes": {
+          "snare": "........xxxxx...",
+          "kick": ".............x.."
+        },
+        "source": {
+          "recording_id": "rec:michael-jackson-off-the-wall-1979",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1979"]
+      },
+      {
+        "id": "pattern:jr-robinson-off-the-wall",
+        "name": "Off the Wall: the chorus",
+        "type": "groove",
+        "function": "Four on the floor, the hat open before 2 and at the end of the bar.",
+        "style_ids": ["style:disco"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:jr-robinson-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 119,
+          "playable_range_bpm": [111, 127]
+        },
+        "lanes": {
+          "hihat": "x.x.x.o.x.x.x.o.",
+          "snare": "....x.......x...",
+          "kick": "x...x...x...x..."
+        },
+        "source": {
+          "recording_id": "rec:michael-jackson-off-the-wall-1979",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1979"]
+      }
+    ]
+  },
+  "equipment": [
+    {
+      "id": "kit:jr-robinson-yamaha-1985",
+      "label": "The white Yamaha of 1985",
+      "era_ids": ["era:jr-robinson-session"],
+      "years": {
+        "from": 1985,
+        "to": 1985
+      },
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "kick_2"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "tom_2"
+        },
+        {
+          "instrument": "floor_tom_1"
+        },
+        {
+          "instrument": "snare"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "ride"
+        },
+        {
+          "instrument": "crash_1"
+        },
+        {
+          "instrument": "crash_2"
+        }
+      ],
+      "layout_notes": "From a promotional photograph: white shells with black hoops, two bass drums, two mounted toms, Zildjian cymbals. He endorsed Slingerland from about 1979, Yamaha from 1981, Paiste from 2006 and Drum Workshop from 2009. Not tied to any of the eight records.",
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:jr-robinson-yamaha-photo-1985", "src:jr-robinson-wikipedia"]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "cites_as_influence",
+      "target": {
+        "name": "Charlie Watts",
+        "kind": "drummer",
+        "id": "drummer:charlie-watts"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jr-robinson-moderndrummer-2011"],
+        "note": "Among the first he listened to."
+      }
+    },
+    {
+      "type": "cites_as_influence",
+      "target": {
+        "name": "Buddy Rich",
+        "kind": "drummer",
+        "id": "drummer:buddy-rich"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jr-robinson-moderndrummer-2011", "src:jr-robinson-dmme"],
+        "note": "\"To me, a complete package.\""
+      }
+    },
+    {
+      "type": "cites_as_influence",
+      "target": {
+        "name": "Gene Krupa",
+        "kind": "drummer",
+        "id": "drummer:gene-krupa"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jr-robinson-dmme"],
+        "note": "He hears him as \"basically a pop drummer\": four to the floor, but swinging."
+      }
+    },
+    {
+      "type": "cites_as_influence",
+      "target": {
+        "name": "Ginger Baker",
+        "kind": "drummer",
+        "id": "drummer:ginger-baker"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jr-robinson-dmme"],
+        "note": "His boyhood band turned to Cream songs."
+      }
+    },
+    {
+      "type": "cites_as_influence",
+      "target": {
+        "name": "Ian Paice",
+        "kind": "drummer",
+        "id": "drummer:ian-paice"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jr-robinson-dmme"],
+        "note": "\"He's always been very influential in my life.\""
+      }
+    },
+    {
+      "type": "studied_with",
+      "target": {
+        "name": "Alan Dawson",
+        "kind": "drummer",
+        "id": "drummer:alan-dawson"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:jr-robinson-wikipedia"],
+        "note": "At Berklee."
+      }
+    },
+    {
+      "type": "studied_with",
+      "target": {
+        "name": "Gary Chaffee",
+        "kind": "drummer"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:jr-robinson-wikipedia"],
+        "note": "At Berklee."
+      }
+    },
+    {
+      "type": "studied_with",
+      "target": {
+        "name": "Ed Soph",
+        "kind": "drummer"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jr-robinson-dmme"],
+        "note": "\"One of my teachers.\""
+      }
+    }
+  ]
 }

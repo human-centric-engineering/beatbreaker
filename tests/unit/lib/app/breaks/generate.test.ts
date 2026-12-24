@@ -55,7 +55,7 @@ function hasNaN(nodes: SvgNode[]): boolean {
 }
 
 describe('the style table', () => {
-  it('is 64 styles and 145 drummers in 15 meters — the numbers the site copy quotes', () => {
+  it('is 64 styles and 146 drummers in 15 meters — the numbers the site copy quotes', () => {
     const drummers = TEST_STYLE_KEYS.filter((k) => STYLES[k].params.drummer);
     expect(TEST_STYLE_KEYS.length - drummers.length).toBe(64);
     expect([...drummers].sort()).toEqual([
@@ -133,6 +133,7 @@ describe('the style table', () => {
       'johndensmore',
       'jordison',
       'joshfreese',
+      'jrrobinson',
       'kenneyjones',
       'kennyclarke',
       'klek',
@@ -208,7 +209,7 @@ describe('the style table', () => {
     // 13 time signatures: 4/4 is there three times, in sixteenths, sextuplets and eighths
     expect(METER_KEYS).toHaveLength(15);
     expect(new Set(METER_KEYS.map((k) => k.split('-')[0])).size).toBe(13);
-    expect(COMBOS).toHaveLength(3135);
+    expect(COMBOS).toHaveLength(3150);
   });
 });
 

@@ -1,0 +1,39 @@
+{
+  "id": "rec:whitney-houston-whitney-houston-1985",
+  "title": "Whitney Houston",
+  "artist": "Whitney Houston",
+  "year": 1985,
+  "type": "album",
+  "style_ids": ["style:rnb-soul", "style:pop-rock-session"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:saving-all-my-love-for-you-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:jr-robinson",
+      "name": "John 'JR' Robinson",
+      "drummer_role": "co_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Saving All My Love for You",
+      "drummer_ids": ["drummer:jr-robinson"],
+      "drums": {
+        "description": "A slow six-eight, on the rim in the verses, with short fills on the snare.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": [
+            "src:saving-all-my-love-for-you-wikipedia",
+            "src:lakh-midi-clean",
+            "src:jr-robinson-record-alignment"
+          ]
+        }
+      },
+      "youtube": "https://www.youtube.com/watch?v=dSD5Zt_Xxz0",
+      "style_key": "jrrobinson",
+      "song_key": "saving-all-my-love-for-you"
+    }
+  ]
+}
