@@ -4381,6 +4381,36 @@ const RICK_ALLEN: Persona = {
   kit: { shell: '#17181d', finish: 'gloss', hardware: 'chrome', rug: '#26262c' },
 };
 
+/**
+ * Manu Katché with Peter Gabriel at the Lycabettus Theatre, Athens, 1987, playing "Sledgehammer"
+ * (Gabriel's own upload of the concert film, YouTube W9oYSawDEkA, at the kit at 0:44, 4:37 and
+ * 5:18): about twenty-eight, slim, short black hair brushed flat back from a high forehead, a thin
+ * moustache, a loose white short-sleeved shirt with a small collar buttoned to the neck, a singer's headset
+ * microphone. The kit in light blue with chrome hardware, small cymbals on many stands round
+ * it. The headset is not drawn, the moustache is left off (the ones in the wardrobe are far heavier), the
+ * sleeves are drawn long and rolled up, and his trousers and shoes are behind the kit, a guess.
+ */
+const MANU_KATCHE: Persona = {
+  id: 'manukatche',
+  name: 'Manu Katché',
+  figure: 'male',
+  build: 'slim',
+  skin: '#8a5a3c',
+  hair: '#14100e',
+  hairStyle: 'slick',
+  hairTexture: 'coily',
+  beard: 'none',
+  top: 'button-up',
+  shirt: '#eeebe4',
+  rolled: true,
+  trousers: '#23222a',
+  shoes: '#1c1a1a',
+  footwear: 'shoes',
+  accent: '#3f8fc4',
+  headphones: false,
+  kit: { shell: '#3f8fc4', finish: 'gloss', hardware: 'chrome', rug: '#26262c' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4516,6 +4546,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   vinniepaul: VINNIE_PAUL,
   jimgordon: JIM_GORDON,
   rickallen: RICK_ALLEN,
+  manukatche: MANU_KATCHE,
 };
 
 /**

@@ -13,15 +13,30 @@
     {
       "drummer_id": "drummer:manu-katche",
       "name": "Manu Katché",
-      "drummer_role": "sole_drummer"
+      "drummer_role": "co_drummer",
+      "why_it_matters": "Sledgehammer to In Your Eyes: the album's tracks 2 to 5.",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:so-album-wikipedia"]
+      }
+    },
+    {
+      "drummer_id": "drummer:stewart-copeland",
+      "name": "Stewart Copeland",
+      "drummer_role": "co_drummer",
+      "why_it_matters": "The hi-hat on Red Rain, and the drums on Big Time.",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:so-album-wikipedia"]
+      }
     }
   ],
   "tracks": [
     {
       "title": "Red Rain",
-      "drummer_ids": ["drummer:manu-katche"],
+      "drummer_ids": ["drummer:stewart-copeland"],
       "drums": {
-        "description": "A deep, rolling tom and snare part under Stewart Copeland's hi-hat overdub.",
+        "description": "A deep, rolling tom and snare part by Jerry Marotta, under Stewart Copeland's hi-hat.",
         "evidence": {
           "confidence": "widely_reported",
           "source_ids": ["src:so-album-wikipedia"]
@@ -51,7 +66,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=78127"
         }
-      ]
+      ],
+      "style_key": "manukatche",
+      "song_key": "sledgehammer"
     },
     {
       "title": "In Your Eyes",
@@ -69,7 +86,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=50365"
         }
-      ]
+      ],
+      "style_key": "manukatche",
+      "song_key": "in-your-eyes"
     }
   ]
 }

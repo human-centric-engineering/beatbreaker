@@ -297,6 +297,7 @@ describe('the drummer model', () => {
       'drummer:lars-ulrich',
       'drummer:lenny-white',
       'drummer:levon-helm',
+      'drummer:manu-katche',
       'drummer:matt-cameron',
       'drummer:matt-helders',
       'drummer:max-roach',

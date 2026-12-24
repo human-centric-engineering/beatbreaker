@@ -13,7 +13,22 @@
     {
       "drummer_id": "drummer:manu-katche",
       "name": "Manu Katché",
-      "drummer_role": "sole_drummer"
+      "drummer_role": "co_drummer",
+      "why_it_matters": "The album's main drummer; Kenwood Dennard plays Little Wing.",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:nothing-like-the-sun-album-wikipedia"]
+      }
+    },
+    {
+      "drummer_id": "drummer:andy-newmark",
+      "name": "Andy Newmark",
+      "drummer_role": "co_drummer",
+      "why_it_matters": "Additional drums.",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:nothing-like-the-sun-album-wikipedia"]
+      }
     }
   ],
   "tracks": [
@@ -33,7 +48,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=18977"
         }
-      ]
+      ],
+      "style_key": "manukatche",
+      "song_key": "englishman-in-new-york"
     },
     {
       "title": "Fragile",
@@ -52,6 +69,60 @@
           "url": "https://www.songsterr.com/a/wa/song?id=23952"
         }
       ]
+    },
+    {
+      "title": "Be Still My Beating Heart",
+      "drummer_ids": ["drummer:manu-katche"],
+      "drums": {
+        "description": "One cross-stick a bar, on 2, under sixteenths on the hat.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:manu-katche-record-alignment",
+            "src:nothing-like-the-sun-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "manukatche",
+      "song_key": "be-still-my-beating-heart",
+      "youtube": "https://www.youtube.com/watch?v=Ng4P6FWVdcE"
+    },
+    {
+      "title": "We'll Be Together",
+      "drummer_ids": ["drummer:manu-katche"],
+      "drums": {
+        "description": "A dance backbeat, the kick later taken off the 1.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:manu-katche-record-alignment",
+            "src:nothing-like-the-sun-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "manukatche",
+      "song_key": "we-ll-be-together",
+      "youtube": "https://www.youtube.com/watch?v=KYps5LfOaGg"
+    },
+    {
+      "title": "They Dance Alone (Cueca Solo)",
+      "drummer_ids": ["drummer:manu-katche"],
+      "drums": {
+        "description": "A slow cross-stick on 2 and 4 with a soft drag on the snare.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:manu-katche-record-alignment",
+            "src:nothing-like-the-sun-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "manukatche",
+      "song_key": "they-dance-alone",
+      "youtube": "https://www.youtube.com/watch?v=KORlks3EJdM"
     }
   ]
 }

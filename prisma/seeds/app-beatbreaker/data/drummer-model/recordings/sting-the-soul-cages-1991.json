@@ -1,0 +1,75 @@
+{
+  "id": "rec:sting-the-soul-cages-1991",
+  "title": "The Soul Cages",
+  "artist": "Sting",
+  "year": 1991,
+  "type": "album",
+  "style_ids": ["style:pop-rock-session"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:the-soul-cages-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:manu-katche",
+      "name": "Manu Katché",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "All This Time",
+      "drummer_ids": ["drummer:manu-katche"],
+      "drums": {
+        "description": "A bouncing kick under a quarter-note hat, the ride for the chorus, the snare on every beat for the break.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:manu-katche-record-alignment",
+            "src:the-soul-cages-wikipedia"
+          ]
+        }
+      },
+      "style_key": "manukatche",
+      "song_key": "all-this-time",
+      "youtube": "https://www.youtube.com/watch?v=4LdUme7QZLY"
+    },
+    {
+      "title": "Mad About You",
+      "drummer_ids": ["drummer:manu-katche"],
+      "drums": {
+        "description": "Slow: a cross-stick for the verses, the snare opening up, the ride in the middle.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:manu-katche-record-alignment",
+            "src:the-soul-cages-wikipedia"
+          ]
+        }
+      },
+      "style_key": "manukatche",
+      "song_key": "mad-about-you",
+      "youtube": "https://www.youtube.com/watch?v=MxtYzo0OLXs"
+    },
+    {
+      "title": "The Soul Cages",
+      "drummer_ids": ["drummer:manu-katche"],
+      "drums": {
+        "description": "A heavy, even backbeat, the ride taking over for the end.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:manu-katche-record-alignment",
+            "src:the-soul-cages-wikipedia"
+          ]
+        }
+      },
+      "style_key": "manukatche",
+      "song_key": "the-soul-cages",
+      "youtube": "https://www.youtube.com/watch?v=PjCo_gmZJ5E"
+    }
+  ]
+}

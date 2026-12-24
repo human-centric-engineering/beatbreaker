@@ -24790,3 +24790,92 @@ shorts, a dark Ludwig kit.
 - The records on YouTube: wgTUiH7R5-c, XJBrrOarTfs, 4O76L_x_zfA and hYnrtSLPUZQ, on the
   band's channel, and hYQiMn8AukA, a fan's upload used only to line up All I Want Is
   Everything; the film, qSnxHmpfUkA
+
+## EN. Manu Katché (2026-12-24)
+
+The `manukatche` style plays **songs** the way `jimgordon` does: each New picks one
+of his records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/manu-katche.json`) was a candidate and is now a draft at
+schema 1.6.0, with `sources/manu-katche.json` and a new recording, _The Soul Cages_.
+He joins the Pop and session drummers.
+
+**Who he is.** Born on 27 October 1958 in Saint-Maur-des-Fossés, near Paris, of
+Ivorian descent (Wikipedia). Piano came first, then classical percussion at the
+Conservatoire, which he says he left after a year and a half; he worked in Paris as a
+session drummer until he met Peter Gabriel in 1986 (Modern Drummer, 2010). Sting's
+records of 1987 and 1991 followed, and from 2005 his own albums on ECM.
+
+**What he does.** "High-pitched sounds, distinctive syncopation, tiny splash cymbals
+used as punctuation, tom hits where nobody else plays them, and playing between beats
+rather than on them" (Sound on Sound, 2005). Sledgehammer took two or three takes
+with a taxi on its way (MusicRadar, 2017; three, in Sound on Sound).
+
+**Which records are his.** From Wikipedia's personnel for each album. _So_: drums on
+tracks 2 to 5; Sledgehammer is the second, In Your Eyes the fifth, with additional
+drums by Jerry Marotta. _...Nothing Like the Sun_: tracks 1 to 10; Kenwood
+Dennard plays on 11, and Andy Newmark has "additional drums" on no named track. _The Soul Cages_:
+the only drummer.
+
+**The songs.**
+
+| Song                      | Year | Tempo (record) | Bars from (Lakh)                                                        | On the record (by chance)          |
+| ------------------------- | ---- | -------------- | ----------------------------------------------------------------------- | ---------------------------------- |
+| Sledgehammer              | 1986 | 96             | "Sledgehammer.mid", 0c3ba923489886ec496195d6e4bd4209                    | kicks 97% (36%), snares 94% (29%)  |
+| In Your Eyes              | 1986 | 89             | "In Your Eyes.mid", 9f215cbbfda79653ebba2b3ee64b780c                    | kicks 98% (46%), snares 93% (29%)  |
+| Englishman in New York    | 1987 | 102            | "English Man In New York.3.mid", 6ed7f01079ba0eeecff68f8104e51d84       | kicks 89% (33%), snares 85% (33%)  |
+| Be Still My Beating Heart | 1987 | 101            | "Be Still My Beating Heart.mid", a16b9842d972d194243ee68192215f4c       | kicks 91% (45%), snares 97% (29%)  |
+| We'll Be Together         | 1987 | 116            | "We'll Be Together.2.mid", 5c9b82a4ea28ba4aae9d76eb66958751             | kicks 96% (43%), snares 98% (36%)  |
+| They Dance Alone          | 1987 | 66             | "They Dance Alone (Gueca Solo).1.mid", 81b1ff859335f7ead85f55a567156670 | kicks 94% (32%), snares 88% (23%)  |
+| All This Time             | 1991 | 127            | "All This Time.mid", 891ae9e81decbcea18c29b29bd41d9ba                   | kicks 98% (27%), snares 100% (31%) |
+| Mad About You             | 1991 | 85             | "Mad About You.mid", 1f3b22ed58d2f4f696be2f45c894a8c2                   | kicks 99% (35%), snares 99% (33%)  |
+| The Soul Cages            | 1991 | 105            | "The Soul Cages.2.mid", 8fb40b850e6be7e5f222e9dcdb154513                | kicks 100% (35%), snares 99% (24%) |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI
+Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the record. A
+note counts as on the record when an onset in its band falls within 45 ms. Hats, ride,
+cross-stick, toms, cymbals and splashes cannot be checked this way and rest on the
+sequence. The scores are for the whole file, before the cuts below. The names of the
+parts are read from the bars.
+
+**Bars played again, and bars cut.** All This Time has thirty-two more bars than its
+file before bar 72. Of four stretches tried there, bars 40 to 71 fit best, so they are
+played again. In Your Eyes is about ten bars shorter on the record, in a part where
+every bar is alike; bars 53 to 63 go. Sledgehammer stops at bar 112, before the snare
+goes loose, and leaves out bars 95 to 99. They Dance Alone stops at bar 82: the record
+then has 25 seconds the file lacks. Englishman in New York leaves out the hip-hop
+beat, whose kicks do not fit.
+
+**What is not his.** Tambourines, congas, cabasas and shakers are left out: Mino
+Cinélu is the percussionist of the 1987 album, and six are credited on _The Soul
+Cages_. In Your Eyes also loses the file's toms, since talking drum and a second
+drummer are on the track. Sledgehammer has a Linn 9000 credited, and the file does not
+mark its hits.
+
+**Left out, and why.** Don't Give Up: no snare in the file, a Linn on the record.
+Steam: his electronic drums and the programming cannot be told apart. That Voice Again
+(87% and 84%, by chance 46% and 37%), Digging in the Dirt (kicks 87% against 56%),
+Straight to My Heart (snares 85% against 45%), Planet of New Orleans (kicks 83%
+against 36%) and Fragile (snares 69%): too loose. Red Rain is Jerry Marotta's. _Brand
+New Day_ is shared with Vinnie Colaiuta, not split by track. No sequence was found of
+Robbie Robertson's, Joni Mitchell's or his Tears for Fears tracks.
+
+**The style.** The bright, tight kit, for the high sound; weight 0.6; figures and
+fills from the songs. The likeness is Athens, 1987: a white shirt, black hair brushed
+back, a light blue kit.
+
+### Sources (EN)
+
+- Wikipedia: Manu Katché; So; ...Nothing Like the Sun; The Soul Cages; Us; On Every
+  Street; Live in Athens 1987
+- "Manu Katché: Gearing Up: Web Exclusive" (Modern Drummer, 2010):
+  https://www.moderndrummer.com/?p=1955
+- "Manu Katché" (Sound on Sound, 2005):
+  https://www.soundonsound.com/people/manu-katche
+- "Manu Katche on TV stardom" (MusicRadar, 2017):
+  https://musicradar.com/news/manu-katche-on-tv-stardom-a-list-sessions-and-groove-writing-tips
+- Yamaha Artists: https://yamaha.com/artists/manukatche.html
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records, on the artists' channels: OBdYYVF0Mk4, kU8OJAOMbPg, _HATOKmdaKc,
+  Ng4P6FWVdcE, KYps5LfOaGg, KORlks3EJdM, 4LdUme7QZLY, MxtYzo0OLXs and PjCo_gmZJ5E
+  (YouTube), lined up; the film, W9oYSawDEkA
