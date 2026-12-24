@@ -18,16 +18,22 @@
         "description": "A plain, stomping eighth-note backbeat with handclap-style snare on 2 and 4, made for arena singalongs.",
         "evidence": {
           "confidence": "verified",
-          "source_ids": ["src:peter-criss-wikipedia", "src:dressed-to-kill-album-wikipedia"]
+          "source_ids": [
+            "src:peter-criss-wikipedia",
+            "src:dressed-to-kill-album-wikipedia",
+            "src:peter-criss-record-alignment"
+          ]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=EFMD7Usflbg",
+      "youtube": "https://www.youtube.com/watch?v=K9paKQ9VdRA",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=307"
         }
-      ]
+      ],
+      "style_key": "petercriss",
+      "song_key": "rock-and-roll-all-nite"
     }
   ]
 }

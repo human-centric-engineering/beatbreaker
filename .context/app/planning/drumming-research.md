@@ -25408,3 +25408,44 @@ Hats, ride, foot hat, toms, crashes and cross-sticks rest on the files alone.
 - [cymbal.wiki](https://cymbal.wiki/wiki/Liberty_DeVitto)
 - [Prelude/Angry Young Man, Houston, 1979](https://www.youtube.com/watch?v=kjZhuA6v99s) (official film)
 - The Lakh MIDI Dataset, clean_midi subset. Not read: Modern Drummer, November 1982 (behind a paywall); classicrockrevisited.com (refuses automated access).
+
+## EV. Peter Criss (2026-12-24)
+
+Kiss's drummer from 1973 to 1980. Eight songs from 1974 to 1977, read from the Lakh MIDI Dataset's clean_midi files and lined up with the takes on the band's
+channel. Hit is the share of the file's notes with an onset of the record within 45 ms; chance is the same with the notes moved at random.
+
+| Song                   | Take                   | File (MD5)                       | Kick, chance | Snare, chance |
+| ---------------------- | ---------------------- | -------------------------------- | ------------ | ------------- |
+| Strutter               | Kiss, 1974             | 670ed9ec3f26dc3a001dab697f543713 | 95%, 47%     | 92%, 37%      |
+| Got to Choose          | Hotter Than Hell, 1974 | a6e6872f0401deb5668158382b6fdb51 | 99%, 51%     | 100%, 38%     |
+| Rock and Roll All Nite | Dressed to Kill, 1975  | 221fee97d8075c31814affb58bd2ed29 | 93%, 38%     | 93%, 31%      |
+| Deuce                  | Alive!, 1975           | c35cf1980886091c9829d8af46ea7b45 | 94%, 54%     | 92%, 51%      |
+| Firehouse              | Alive!, 1975           | abdc9e973b863edf275eb7b6591ba1ad | 95%, 55%     | 89%, 45%      |
+| Shout It Out Loud      | Destroyer, 1976        | 5b33100025d82a57b3a23ed8dd1e7d9b | 99%, 42%     | 93%, 34%      |
+| Shock Me               | Love Gun, 1977         | ef76eb4e81ca5b4673fa5cbbc3cc4791 | 97%, 33%     | 90%, 32%      |
+| Plaster Caster         | Love Gun, 1977         | c98052c5678596500ce50bac325ce13a | 100%, 33%    | 99%, 35%      |
+
+**Live or studio.** Deuce and Firehouse fit Alive! better than the 1974 album (whole file, studio: 94% and 87%; 87% and 81%). Got to Choose fits both, and the
+studio take is scored.
+
+**Firehouse's snare.** By section: introduction 15 of 17, first verse 14 of 15, stops 12 of 13, chorus 23 of 27, second verse 28 of 32, bars 50-61 18 of 23,
+solo 50 of 55, snare alone 23 of 23, last chorus 25 of 28. Bar 57's fill has five of the misses and bar 44's three. Without bar 57 it is 91%.
+
+**Feel.** All eight are straight: the off-beat falls between 12.2 and 13.0 of 24 on the record's cymbals. Detroit Rock City is a shuffle, near 16.
+
+**Credits.** Wikipedia lists Criss as the only drummer on all six albums. On Alive! only his drum tracks were left without overdubs (Ultimate Classic Rock). He
+plays one song on Dynasty and none on Unmasked.
+
+**His own words.** Jazz before rock, Gene Krupa, Charlie Watts behind Strutter's opening fill, a cha-cha pattern in Deuce (Beat); Mitch Mitchell and the
+fills of Shock Me (MusicRadar); some six months of lessons with Krupa (That Music Magazine).
+
+**Left out** (kick, snare): Detroit Rock City 83%, 67%; She 96%, 73% (91%, 70% on Alive!); Black Diamond 86%, 89% on Alive!; Christine Sixteen 88%, 86%; I
+Want You 79%, 92%; Strange Ways 82%, 98%; Mr. Speed 87%, 84%; Hard Luck Woman 65%, 100%; God of Thunder 78%, 75%; Take Me 63%, 91%; Calling Dr. Love 74%, 71%.
+Love Gun's file has no hats. Beth has no rock kit part to score.
+
+**Not settled.** Hats, cymbals, toms and cowbell rest on the files. No reliable source gives his drum or cymbal sizes.
+
+Sources: Wikipedia (Peter Criss and the six albums); https://beat.com.au/?p=57563;
+https://www.musicradar.com/news/drums/6-career-defining-records-of-peter-criss-215270; https://thatmusicmag.com/krupa-and-the-catman/;
+https://www.moderndrummer.com/article/peter-criss/; https://ultimateclassicrock.com/kiss-alive/; the band's own videos Ff9efKdyz84 (1975) and
+6v0SLja6TrM (1995).

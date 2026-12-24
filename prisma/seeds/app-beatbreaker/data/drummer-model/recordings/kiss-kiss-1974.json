@@ -15,10 +15,14 @@
       "title": "Strutter",
       "drummer_ids": ["drummer:peter-criss"],
       "drums": {
-        "description": "A swinging, shuffle-tinged hard-rock backbeat; Criss brought a jazz and swing drummer's lilt to Kiss.",
+        "description": "An uptempo hard-rock backbeat in straight eighths, opened by a tom fill, with the kick pushing off the beat.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:peter-criss-wikipedia", "src:kiss-kiss-album-wikipedia"]
+          "source_ids": [
+            "src:peter-criss-wikipedia",
+            "src:kiss-kiss-album-wikipedia",
+            "src:peter-criss-record-alignment"
+          ]
         }
       },
       "youtube": "https://www.youtube.com/watch?v=1DDus_S-Tr4",
@@ -27,7 +31,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=7287"
         }
-      ]
+      ],
+      "style_key": "petercriss",
+      "song_key": "strutter"
     },
     {
       "title": "Black Diamond",

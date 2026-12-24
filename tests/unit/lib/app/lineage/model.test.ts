@@ -320,6 +320,7 @@ describe('the drummer model', () => {
       'drummer:nicko-mcbrain',
       'drummer:omar-hakim',
       'drummer:paul-cook',
+      'drummer:peter-criss',
       'drummer:peter-erskine',
       'drummer:phil-collins',
       'drummer:phil-rudd',

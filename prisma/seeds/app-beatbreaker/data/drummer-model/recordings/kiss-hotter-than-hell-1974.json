@@ -1,0 +1,39 @@
+{
+  "id": "rec:kiss-hotter-than-hell-1974",
+  "title": "Hotter Than Hell",
+  "artist": "Kiss",
+  "year": 1974,
+  "type": "album",
+  "style_ids": ["style:hard-rock"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:hotter-than-hell-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:peter-criss",
+      "name": "Peter Criss",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Got to Choose",
+      "drummer_ids": ["drummer:peter-criss"],
+      "drums": {
+        "description": "Tom patterns over a pedalled hat in the choruses, a slow backbeat with the kick on 3, its \"and\" and the \"and\" of 4 between.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:peter-criss-record-alignment",
+            "src:hotter-than-hell-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "petercriss",
+      "song_key": "got-to-choose",
+      "youtube": "https://www.youtube.com/watch?v=m76tw-nU1tM"
+    }
+  ]
+}

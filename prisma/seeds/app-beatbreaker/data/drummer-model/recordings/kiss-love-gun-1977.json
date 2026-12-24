@@ -28,6 +28,43 @@
           "url": "https://www.songsterr.com/a/wa/song?id=7286"
         }
       ]
+    },
+    {
+      "title": "Shock Me",
+      "drummer_ids": ["drummer:peter-criss"],
+      "drums": {
+        "description": "A backbeat pulled off the beat in the verse, soft strokes between, and a long solo on the ride.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:peter-criss-record-alignment",
+            "src:love-gun-wikipedia",
+            "src:peter-criss-musicradar-2009"
+          ]
+        }
+      },
+      "style_key": "petercriss",
+      "song_key": "shock-me",
+      "youtube": "https://www.youtube.com/watch?v=BAjLI9GQh_A"
+    },
+    {
+      "title": "Plaster Caster",
+      "drummer_ids": ["drummer:peter-criss"],
+      "drums": {
+        "description": "Quarters on the hats in the verse and the ride in the chorus, over a syncopated kick.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:peter-criss-record-alignment",
+            "src:love-gun-wikipedia"
+          ]
+        }
+      },
+      "style_key": "petercriss",
+      "song_key": "plaster-caster",
+      "youtube": "https://www.youtube.com/watch?v=B78LoKpBfNI"
     }
   ]
 }

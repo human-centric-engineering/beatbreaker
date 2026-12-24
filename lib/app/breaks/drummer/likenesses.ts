@@ -4602,6 +4602,38 @@ const LIBERTY_DEVITTO: Persona = {
   kit: { shell: '#b9bcc0', finish: 'metal', hardware: 'chrome', rug: '#1d1b1c' },
 };
 
+/**
+ * Peter Criss sitting in with Kiss for MTV Unplugged, 1995, on "Rock and Roll All Nite" (the band's
+ * own upload, YouTube 6v0SLja6TrM, close up at 1:33 to 1:38 and 3:22): forty-nine, slim,
+ * light brown hair with a fringe, longer at the collar than it is drawn, clean-shaven, round tinted glasses in thin gold frames,
+ * an earring, a loose navy and white check shirt open at the neck, a black kit with chrome hardware. He is drawn as
+ * he played that day, with no make-up: the Cat face paint of his Kiss years is a trademarked stage
+ * design, and it is not drawn or suggested here. His beads are drawn as one thin chain; his trousers and shoes
+ * are behind the kit, a guess.
+ */
+const PETER_CRISS: Persona = {
+  id: 'petercriss',
+  name: 'Peter Criss',
+  figure: 'male',
+  build: 'slim',
+  skin: '#dfae8c',
+  hair: '#8a6a48',
+  hairStyle: 'mop',
+  beard: 'none',
+  top: 'button-up',
+  shirt: '#c9cad6',
+  plaid: { band: '#3a3f5c', line: '#23273d' },
+  neckwear: 'open',
+  trousers: '#22232b',
+  shoes: '#17171a',
+  accent: '#d8b24a',
+  glasses: { shape: 'round', frame: '#c9a24a', tint: '#7a3a2c' },
+  earrings: true,
+  chain: { metal: '#c8c8cc' },
+  headphones: false,
+  kit: { shell: '#121214', finish: 'gloss', hardware: 'chrome', rug: '#3a2a4a' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4745,6 +4777,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   seankinney: SEAN_KINNEY,
   dannyseraphine: DANNY_SERAPHINE,
   libertydevitto: LIBERTY_DEVITTO,
+  petercriss: PETER_CRISS,
 };
 
 /**

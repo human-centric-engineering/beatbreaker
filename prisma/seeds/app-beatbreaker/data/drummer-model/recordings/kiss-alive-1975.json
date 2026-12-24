@@ -15,5 +15,45 @@
   "evidence": {
     "confidence": "widely_reported",
     "source_ids": ["src:peter-criss-wikipedia"]
-  }
+  },
+  "tracks": [
+    {
+      "title": "Deuce",
+      "drummer_ids": ["drummer:peter-criss"],
+      "drums": {
+        "description": "Snare and kick on every beat, then a syncopated snare pattern under quarters on the hats.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:peter-criss-record-alignment",
+            "src:kiss-alive-album-wikipedia",
+            "src:kiss-alive-ultimate-classic-rock"
+          ]
+        }
+      },
+      "style_key": "petercriss",
+      "song_key": "deuce",
+      "youtube": "https://www.youtube.com/watch?v=3xZeaPO92Mo"
+    },
+    {
+      "title": "Firehouse",
+      "drummer_ids": ["drummer:peter-criss"],
+      "drums": {
+        "description": "A loping backbeat full of stops, the snare on every beat in the chorus.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:peter-criss-record-alignment",
+            "src:kiss-alive-album-wikipedia",
+            "src:kiss-alive-ultimate-classic-rock"
+          ]
+        }
+      },
+      "style_key": "petercriss",
+      "song_key": "firehouse",
+      "youtube": "https://www.youtube.com/watch?v=_kDu-EDPDd0"
+    }
+  ]
 }
