@@ -143,6 +143,7 @@ describe('drummerSection', () => {
       'carlpalmer',
       'bozzio',
       'aeschliman',
+      'clivebunker',
       'maxweinberg',
       'hayward',
       'paulcook',

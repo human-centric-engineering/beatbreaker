@@ -25703,3 +25703,52 @@ https://www.rollingstone.com/music/music-news/korns-1994-debut-lp-the-oral-histo
 https://www.loudersound.com/bands-artists/the-stories-behind-every-song-on-korn-debut-album;
 https://www.musicradar.com/news/guitars/james-munky-shaffer-talks-korns-debut-album-track-by-track-it-blew-people-away-629737;
 https://drummerszone.com/artists/david-silveria/3140/profile/; the band's own film SGK00Q7xx-s.
+
+## FB. Clive Bunker (2026-12-24)
+
+Jethro Tull's first drummer, 1967 to 1971. Five songs from 1969 to 1971, read from the Lakh MIDI Dataset's clean_midi files and lined up with the takes on the band's
+own channel. Hit is the share of the kept notes with an onset of the record within 45 ms, after the corrections below; chance is the same with the notes moved at random; "as filed" is
+before any correction.
+
+| Song                | Take           | File (MD5)                       | Kick, chance | Snare, chance | As filed  |
+| ------------------- | -------------- | -------------------------------- | ------------ | ------------- | --------- |
+| Living in the Past  | single, 1969   | 2c20744ec808ad4da8b189afae9c9039 | 93%, 56%     | 95%, 34%      | 93%, 91%  |
+| A New Day Yesterday | Stand Up, 1969 | 82d4568e79994cf5bafed8c92153d6d9 | 98%, 46%     | 87%, 41%      | 96%, 86%  |
+| Aqualung            | Aqualung, 1971 | 1cd79072b26f1ff071e13c47b6312e4c | 97%, 42%     | 93%, 36%      | 95%, 89%  |
+| Cross-Eyed Mary     | Aqualung, 1971 | 80c98bd683a2cbb9aeda05e8f72bff3a | 95%, 35%     | 95%, 37%      | 93%, 89%  |
+| Locomotive Breath   | Aqualung, 1971 | 4cad0f144b4b862f55f7a9512f550458 | 100%, 38%    | 90%, 40%      | 100%, 85% |
+
+The corrected figures flatter a little: a note taken out because the record is silent there can no longer miss.
+
+**Which takes.** The original album or single performances: 8mSIX8G_0Mk, JajGBIfGWZM, 0Idy43XYwLo, 0ufuH4vZ77w and c4JqvK3Fwn8, none of them Steven Wilson's remixes. Living in
+the Past was mixed again for the 1972 album; which mix the upload has is not settled.
+
+**Credits.** Wikipedia's personnel lists name Bunker on Stand Up, on Living in the Past, on Aqualung, and on the pages for the songs Aqualung and Cross-Eyed Mary. He left after that album; Barriemore Barlow followed.
+
+**Locomotive Breath is shared.** Ian Anderson: "I went out and played to [that] with a hi-hat and bass drum. Then Clive [Bunker] went out and added the tom-toms and the cymbals" (Rolling
+Stone, 2018, quoted on Wikipedia). The kick on every beat and the hats are Anderson's. The song is kept for the runs, and its comment, `feel` and the hint say so.
+
+**What was changed.** Living in the Past: the ride in eighths, not sixteenths (the record's cymbal band has nothing between the eighths, and the other file gives them to a tambourine), and no snare on the second
+sixteenth of beat 4 in 17 fills. Aqualung: bars 103 to 122, where the file pastes the half-time verse, play the fast verse's bar, as the record does: from 80% and 78% to 92% and 95% over bars 91 to 122.
+Cross-Eyed Mary: soft strokes out of the introduction, one snare out of six bars, one kick out of three, one kick a sixteenth later in two and gone in one, and a "low tom" in eighths read as hats.
+Locomotive Breath: one snare sixteenth out of six bars and moved in two. A New Day Yesterday: nothing taken out; pick-ups and rolls written in triplets.
+
+**A New Day Yesterday, by section** (kick, snare): 97, 92; 100, 100; 96, 77; 97, 90; 100, 89; 96, 83; 95, 83. The misses are the soft strokes of the ruffs and the rolls; the backbeat is there nine times in ten.
+
+**Feel.** Straight in every song measured. Living in the Past, often called swinging, puts the off-beat at 11.8 to 12.4 of 24. Seconds a bar, song and record: Living in the Past, 5/4, 1.99 and 1.99;
+A New Day Yesterday, 6/8, 1.95 and 1.95; Cross-Eyed Mary 2.79 and 2.79, its 2/4 bars 1.40 and 1.38; Aqualung 1.96 and 1.96, then 1.33 and 1.33 to 1.36.
+
+**His own words.** The first Tull kit was a mixture; on the first American tour he bought "a double Ludwig" at Manny's, in Black Oyster. "If you played too technical it would just end up rubbish" in the big halls.
+Percussion and stadium rock in one set was "the joy of Tull" (Mike Dolbear, 2017). He left to marry (Dolbear; Sounds, 1974); the band's page adds that he felt the music was growing more complex than his roots. After Ginger Baker and
+Mitch Mitchell (jethrotull.com), Buddy Rich and Bobby Elliott (AllMusic, by way of Wikipedia).
+
+**Left out** (kick, snare): Sweet Dream, 93% and 78%, with some 45 seconds missing from the file. Bourée, 72% and 74% against the Stand Up take, a loose played-in part. Rainbow Blues, Thick as a Brick and
+Bungle in the Jungle are from after his time. The dataset has nothing from This Was or Benefit.
+
+**Not settled.** Hats, cymbals and toms rest on the files. Cross-Eyed Mary's choruses seem to have a snare on 2 that the file lacks in three bars. The files are short of their records: Living in the Past by four bars, Cross-Eyed Mary by
+its last minute.
+
+**Not read.** Modern Drummer, December 1990: the magazine's archive is behind a paywall, so a copy on a fan site was left alone. A drumforum.org thread on the 1970 kit refused automated access.
+
+Sources: Wikipedia (Clive Bunker, Stand Up, Aqualung (album and song), Living in the Past (song), Locomotive Breath, Cross-Eyed Mary); http://mikedolbear.com/british-drum-icons/drummer-clive-bunker/;
+http://jethrotull.com/the-attic/past-band-members-and-guests/clive-bunker/; http://www.tullpress.com/s9mar74.htm (Sounds, 9 March 1974); the Isle of Wight film, axEK3x5KIYc (1970).

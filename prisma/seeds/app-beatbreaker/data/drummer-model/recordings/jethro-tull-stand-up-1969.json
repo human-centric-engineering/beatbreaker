@@ -17,10 +17,13 @@
       "title": "A New Day Yesterday",
       "drummer_ids": ["drummer:clive-bunker"],
       "drums": {
-        "description": "A heavy, swaggering half-time blues groove, the tom fills answering each turn of the guitar riff.",
+        "description": "A slow, heavy blues in six, a kick on the riff, a ruff into the backbeat and rolls round the toms at the ends of phrases.",
         "evidence": {
           "confidence": "likely",
-          "source_ids": ["src:stand-up-jethro-tull-album-wikipedia"]
+          "source_ids": [
+            "src:stand-up-jethro-tull-album-wikipedia",
+            "src:clive-bunker-record-alignment"
+          ]
         }
       },
       "youtube": "https://www.youtube.com/watch?v=JajGBIfGWZM",
@@ -29,7 +32,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=10459"
         }
-      ]
+      ],
+      "style_key": "clivebunker",
+      "song_key": "a-new-day-yesterday"
     },
     {
       "title": "Nothing Is Easy",

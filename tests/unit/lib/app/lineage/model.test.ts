@@ -253,6 +253,7 @@ describe('the drummer model', () => {
       'drummer:cindy-blackman-santana',
       'drummer:clay-aeschliman',
       'drummer:clem-burke',
+      'drummer:clive-bunker',
       'drummer:clive-burr',
       'drummer:clyde-stubblefield',
       'drummer:cozy-powell',

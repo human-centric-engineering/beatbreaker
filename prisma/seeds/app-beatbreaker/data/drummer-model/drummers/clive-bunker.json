@@ -2,11 +2,18 @@
   "meta": {
     "id": "drummer:clive-bunker",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
-    "completeness": 0.15,
+    "record_status": "draft",
+    "completeness": 0.45,
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "open_questions": [
+      "Hats, ride, crashes and toms in every song rest on the sequences alone.",
+      "Which strokes of the runs in Locomotive Breath are snare and which tom: Ian Anderson speaks only of tom-toms and cymbals.",
+      "Whether the upload of Living in the Past has the 1969 mix or the 1972 one.",
+      "Which records have the mixed kit and which the Ludwig: he dates the Ludwig only to the first American tour.",
+      "His Modern Drummer interview of December 1990 was not read."
+    ]
   },
   "identity": {
     "name": "Clive Bunker",
@@ -16,14 +23,22 @@
       "evidence": {
         "confidence": "widely_reported",
         "source_ids": ["src:clive-bunker-wikipedia"]
-      }
+      },
+      "place": "Luton, Bedfordshire, England"
     },
     "nationality": ["British"],
     "active": {
       "from": 1965,
-      "ongoing": true
+      "ongoing": true,
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:clive-bunker-wikipedia", "src:clive-bunker-mike-dolbear"],
+        "note": "First bands in Luton in the mid-1960s, by his account 1963 or 1964."
+      }
     },
-    "summary": "Jethro Tull's original drummer, 1967-1971."
+    "summary": "Jethro Tull's original drummer, from 1967 to 1971.",
+    "primary_instruments": ["drum kit", "percussion"],
+    "roles": ["band_member", "session"]
   },
   "style_profile": {
     "genres": [
@@ -36,7 +51,11 @@
         "weight": 0.8,
         "authority": 0.4
       }
-    ]
+    ],
+    "versatility": 0.5,
+    "groove_vs_chops": 0.45,
+    "role_tendency": "hybrid",
+    "descriptors": ["earthy", "loose", "busy in the fills"]
   },
   "affiliations": [
     {
@@ -52,7 +71,11 @@
       }
     }
   ],
-  "key_recording_ids": ["rec:jethro-tull-stand-up-1969", "rec:jethro-tull-aqualung-1971"],
+  "key_recording_ids": [
+    "rec:jethro-tull-living-in-the-past-1969",
+    "rec:jethro-tull-stand-up-1969",
+    "rec:jethro-tull-aqualung-1971"
+  ],
   "legacy": {
     "contribution": {
       "description": "Played Jethro Tull's early albums, from blues-rock to Aqualung, with the essence of blues and rock 'n' roll rather than technique, after Ginger Baker, Mitch Mitchell and Bobby Elliott.",
@@ -63,10 +86,61 @@
     }
   },
   "beatbreaker": {
-    "group": "Progressive and math rock drummers",
-    "build_priority": 3
+    "style_key": "clivebunker",
+    "headline_pattern_ids": [
+      "pattern:clive-bunker-living-in-the-past",
+      "pattern:clive-bunker-cross-eyed-mary",
+      "pattern:clive-bunker-locomotive-breath"
+    ],
+    "default_kit_sound": "A 1960s Ludwig, ringing",
+    "generation_rules": [
+      "A backbeat with the kick on the riff.",
+      "Straight eighths on ride or hats.",
+      "Runs from the snare down the toms at the ends of phrases."
+    ],
+    "avoid": ["Shuffles", "Constant ghost notes"],
+    "tags": ["progressive rock", "blues rock", "odd meter"]
   },
   "relationships": [
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Buddy Rich",
+        "kind": "drummer",
+        "id": "drummer:buddy-rich"
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:clive-bunker-wikipedia"]
+      },
+      "scope": "individual"
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Mitch Mitchell",
+        "kind": "drummer",
+        "id": "drummer:mitch-mitchell"
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:clive-bunker-jethrotull-com", "src:clive-bunker-wikipedia"]
+      },
+      "scope": "individual"
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Ginger Baker",
+        "kind": "drummer",
+        "id": "drummer:ginger-baker"
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:clive-bunker-jethrotull-com", "src:clive-bunker-wikipedia"]
+      },
+      "scope": "individual"
+    },
     {
       "type": "influenced_by",
       "target": {
@@ -93,6 +167,385 @@
         "note": "In Jethro Tull, 1971."
       },
       "scope": "individual"
+    }
+  ],
+  "formation": {
+    "first_instrument": "drums",
+    "traditions": [
+      {
+        "tradition": "British blues",
+        "impact": "Asked to form \"another blues band\" with Ian Anderson, Glenn Cornick and Mick Abrahams, the first Jethro Tull.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:clive-bunker-mike-dolbear"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "year": 1969,
+        "event": "On the first American tour he bought a Ludwig with two bass drums at Manny's and learned to use it on stage.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:clive-bunker-mike-dolbear"],
+          "note": "He gives the years as 1968/9."
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:clive-bunker-jethro-tull",
+      "label": "Jethro Tull, 1967-1971",
+      "years": {
+        "from": 1967,
+        "to": 1971
+      },
+      "context": "From blues clubs to American arenas. In big halls, he says, \"if you played too technical it would just end up rubbish.\"",
+      "defining_traits": [
+        "blues feel",
+        "rolls round the toms",
+        "long solos",
+        "soft percussion beside heavy rock"
+      ],
+      "kit_setup_id": "kit:clive-bunker-ludwig",
+      "key_recording_ids": [
+        "rec:jethro-tull-living-in-the-past-1969",
+        "rec:jethro-tull-stand-up-1969",
+        "rec:jethro-tull-aqualung-1971"
+      ],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:clive-bunker-mike-dolbear", "src:clive-bunker-wikipedia"]
+      }
+    }
+  ],
+  "feel_profile": {
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "ratio_by_tempo": [
+        {
+          "bpm": 92,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 124,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 150,
+          "ratio": 0.5
+        }
+      ],
+      "notes": "Measured from the cymbals on the records. Living in the Past, often called swinging, puts the off-beat at 11.8 to 12.4 of 24; A New Day Yesterday and Locomotive Breath are straight too. The pick-ups in A New Day Yesterday fall on the last third of an eighth.",
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:clive-bunker-record-alignment"]
+      }
+    },
+    "dynamics": {
+      "range": 0.8,
+      "default_level": "f",
+      "balance": "From soft percussion to stadium volume inside one set, which he calls \"the joy of Tull\".",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:clive-bunker-mike-dolbear"]
+      }
+    },
+    "density": {
+      "groove_notes_per_bar": [10, 22],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.4,
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:clive-bunker-record-alignment"]
+      }
+    },
+    "descriptors": ["earthy", "driving"],
+    "timekeeping_context": ["free"]
+  },
+  "technique_profile": {
+    "coordination": {
+      "independence": 0.4,
+      "linear_playing": 0.0,
+      "ostinato_usage": 0.4,
+      "polyrhythm_usage": 0.1,
+      "odd_meter_fluency": 0.5,
+      "double_bass": 0.4,
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:clive-bunker-mike-dolbear", "src:clive-bunker-record-alignment"],
+        "note": "The 5/4 of Living in the Past; a kit with two bass drums from the first American tour. None of the five songs shows both feet on the kick."
+      },
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "Mike Dolbear interview (2017)",
+          "jethrotull.com",
+          "Sounds, 9 March 1974",
+          "Wikipedia: Clive Bunker and the four songs"
+        ],
+        "note": "None found: no source read describes or notates a device of his."
+      }
+    },
+    "voice_language": {
+      "snare": "A ruff into the backbeat in A New Day Yesterday.",
+      "toms": "Runs from the snare down the toms every other bar in Locomotive Breath.",
+      "cymbals": "The ride in eighths through most of Living in the Past.",
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:clive-bunker-record-alignment"]
+      }
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["live", "roomy"],
+    "by_era": [
+      {
+        "era_id": "era:clive-bunker-jethro-tull",
+        "description": "Most of Stand Up was recorded live with the whole band; Locomotive Breath was built up part by part.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": [
+            "src:stand-up-jethro-tull-album-wikipedia",
+            "src:locomotive-breath-wikipedia"
+          ]
+        }
+      }
+    ],
+    "sample_hints": {
+      "70s": "An open Ludwig kit, the toms loud and ringing."
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:clive-bunker-five",
+      "label": "A five that does not sound like one",
+      "category": "groove",
+      "description": "Living in the Past: the snare on 1, the \"and\" of 2, 4 and 5 and the kick between, over eighths on the ride or hats.",
+      "audibility": "obvious",
+      "frequency": "occasional",
+      "heard_on": [
+        {
+          "recording_id": "rec:jethro-tull-living-in-the-past-1969"
+        }
+      ],
+      "pattern_ids": ["pattern:clive-bunker-living-in-the-past"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:living-in-the-past-song-wikipedia",
+          "src:lakh-midi-clean",
+          "src:clive-bunker-record-alignment"
+        ]
+      }
+    },
+    {
+      "id": "trait:clive-bunker-tom-runs",
+      "label": "Runs down the toms",
+      "category": "fill",
+      "description": "Every other bar of Locomotive Breath he goes from the snare down the toms over a steady kick that Ian Anderson had recorded.",
+      "audibility": "obvious",
+      "frequency": "frequent",
+      "heard_on": [
+        {
+          "recording_id": "rec:jethro-tull-aqualung-1971"
+        }
+      ],
+      "pattern_ids": ["pattern:clive-bunker-locomotive-breath"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:locomotive-breath-wikipedia",
+          "src:lakh-midi-clean",
+          "src:clive-bunker-record-alignment"
+        ]
+      }
+    },
+    {
+      "id": "trait:clive-bunker-riff-kick",
+      "label": "The kick on the riff",
+      "category": "groove",
+      "description": "In Cross-Eyed Mary the kick follows the riff, a sixteenth ahead of beats 2 and 3.",
+      "audibility": "noticeable_to_drummers",
+      "frequency": "frequent",
+      "heard_on": [
+        {
+          "recording_id": "rec:jethro-tull-aqualung-1971"
+        }
+      ],
+      "pattern_ids": ["pattern:clive-bunker-cross-eyed-mary"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:clive-bunker-record-alignment"]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:clive-bunker-living-in-the-past",
+        "name": "Living in the Past: the groove",
+        "type": "groove",
+        "function": "5/4 over eighths on the ride.",
+        "style_ids": ["style:progressive-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "time_signature": {
+          "numerator": 5,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 150,
+          "playable_range_bpm": [140, 158]
+        },
+        "lanes": {
+          "ride": "x.x.x.x.x.x.x.x.x.x.",
+          "snare": "x.....x.....x...x...",
+          "kick": "..x.....x.x...x....."
+        },
+        "source": {
+          "recording_id": "rec:jethro-tull-living-in-the-past-1969",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1969"],
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:clive-bunker-record-alignment"]
+        }
+      },
+      {
+        "id": "pattern:clive-bunker-cross-eyed-mary",
+        "name": "Cross-Eyed Mary: the riff",
+        "type": "groove",
+        "function": "The kick pushed a sixteenth ahead of beats 2 and 3.",
+        "style_ids": ["style:hard-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 86,
+          "playable_range_bpm": [76, 94]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x..x...xxx.x...x"
+        },
+        "source": {
+          "recording_id": "rec:jethro-tull-aqualung-1971",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1971"],
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:clive-bunker-record-alignment"]
+        }
+      },
+      {
+        "id": "pattern:clive-bunker-locomotive-breath",
+        "name": "Locomotive Breath: a run down the toms",
+        "type": "fill",
+        "function": "The run is his; the kick and hats are Ian Anderson's.",
+        "style_ids": ["style:hard-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 124,
+          "playable_range_bpm": [114, 132]
+        },
+        "lanes": {
+          "hihat": "....x.......x...",
+          "snare": "..x...x.x.......",
+          "tom_1": "........xxx.....",
+          "tom_2": "............x...",
+          "floor_tom_1": "..............x.",
+          "kick": "x...x...x...x..."
+        },
+        "source": {
+          "recording_id": "rec:jethro-tull-aqualung-1971",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1971"],
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:clive-bunker-record-alignment"]
+        }
+      }
+    ]
+  },
+  "equipment": [
+    {
+      "id": "kit:clive-bunker-ludwig",
+      "label": "The double Ludwig from Manny's",
+      "era_ids": ["era:clive-bunker-jethro-tull"],
+      "years": {
+        "from": 1969,
+        "to": 1971
+      },
+      "context": "both",
+      "drums": [
+        {
+          "instrument": "kick",
+          "brand": "Ludwig"
+        },
+        {
+          "instrument": "snare",
+          "brand": "Ludwig"
+        },
+        {
+          "instrument": "tom_1",
+          "brand": "Ludwig"
+        },
+        {
+          "instrument": "floor_tom_1",
+          "brand": "Ludwig"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "ride"
+        },
+        {
+          "instrument": "crash_1"
+        }
+      ],
+      "layout_notes": "Two bass drums, in Black Oyster, by his own account; the kit's finish looks dark on film at the Isle of Wight, 1970. Before it, a mixed kit: an Ajax bass drum, Carlton toms and a Premier snare. Whether the Ludwig was used on each record is not stated.",
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:clive-bunker-mike-dolbear",
+          "src:jethro-tull-nothing-is-easy-isle-of-wight-1970"
+        ]
+      }
     }
   ]
 }

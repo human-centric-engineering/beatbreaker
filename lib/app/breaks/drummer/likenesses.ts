@@ -4768,6 +4768,34 @@ const DAVID_SILVERIA: Persona = {
   kit: { shell: '#1d6b3c', finish: 'gloss', hardware: 'chrome', rug: '#3a2a22' },
 };
 
+/**
+ * Clive Bunker with Jethro Tull at the Isle of Wight, 30 August 1970, playing "Nothing Is Easy" (the
+ * concert film's own upload, Mercury Studios, YouTube axEK3x5KIYc, close up at 2:56 to 3:00 and standing at
+ * 5:56 to 6:00): twenty-three, light brown frizzy hair to the shoulder, a drooping moustache, a loose
+ * long-sleeved shirt patterned in yellow, orange and green. The kit is the Ludwig he bought at Manny's on the first
+ * American tour, in Black Oyster by his own account (Mike Dolbear, 2017), with chrome hardware. It had two bass drums; the
+ * model has one, and the shirt is drawn in one colour. His trousers and shoes are behind the kit, a guess, as is the rug.
+ */
+const CLIVE_BUNKER: Persona = {
+  id: 'clivebunker',
+  name: 'Clive Bunker',
+  figure: 'male',
+  build: 'average',
+  skin: '#e0ae8c',
+  hair: '#75583a',
+  hairStyle: 'frizz',
+  beard: 'droop',
+  beardColour: '#3a2a1e',
+  top: 'tunic',
+  shirt: '#c9983f',
+  trousers: '#5a3a26',
+  shoes: '#2a1f18',
+  footwear: 'boots',
+  accent: '#7c8a4a',
+  headphones: false,
+  kit: { shell: '#3a3d42', finish: 'oyster', hardware: 'chrome', rug: '#3a2a22', streaks: true },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4917,6 +4945,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   bobbyelliott: BOBBY_ELLIOTT,
   jrrobinson: JR_ROBINSON,
   davidsilveria: DAVID_SILVERIA,
+  clivebunker: CLIVE_BUNKER,
 };
 
 /**
