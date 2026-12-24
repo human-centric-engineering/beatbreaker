@@ -143,6 +143,7 @@ describe('drummerSection', () => {
       'headon',
       'barker',
       'tommyramone',
+      'trecool',
       'earlhudson',
       'stephenmorris',
       'budgie',

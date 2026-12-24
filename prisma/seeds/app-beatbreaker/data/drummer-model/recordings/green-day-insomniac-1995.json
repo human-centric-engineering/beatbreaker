@@ -1,0 +1,57 @@
+{
+  "id": "rec:green-day-insomniac-1995",
+  "title": "Insomniac",
+  "artist": "Green Day",
+  "year": 1995,
+  "type": "album",
+  "style_ids": ["style:pop-punk"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:insomniac-green-day-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:tre-cool",
+      "name": "Tré Cool",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Geek Stink Breath",
+      "drummer_ids": ["drummer:tre-cool"],
+      "drums": {
+        "description": "Mid-tempo and heavy, the kick in pairs under an open hat.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:tre-cool-record-alignment",
+            "src:insomniac-green-day-wikipedia"
+          ]
+        }
+      },
+      "style_key": "trecool",
+      "song_key": "geek-stink-breath",
+      "youtube": "https://www.youtube.com/watch?v=vlmhpGywG0g"
+    },
+    {
+      "title": "Walking Contradiction",
+      "drummer_ids": ["drummer:tre-cool"],
+      "drums": {
+        "description": "A bouncing kick under quarter notes on the hat, the ride bell for the chorus.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:tre-cool-record-alignment",
+            "src:insomniac-green-day-wikipedia"
+          ]
+        }
+      },
+      "style_key": "trecool",
+      "song_key": "walking-contradiction",
+      "youtube": "https://www.youtube.com/watch?v=Q3tRypF_3DE"
+    }
+  ]
+}

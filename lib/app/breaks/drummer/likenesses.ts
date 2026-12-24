@@ -4411,6 +4411,33 @@ const MANU_KATCHE: Persona = {
   kit: { shell: '#3f8fc4', finish: 'gloss', hardware: 'chrome', rug: '#26262c' },
 };
 
+/**
+ * Tré Cool in Green Day's "Basket Case" video, 1994 (the band's own upload, YouTube NUTGr5t3MoY,
+ * at the kit at 0:26, 1:25 and 1:41): twenty-one, a tousled crop of bleached blond hair, clean-shaven, a bright
+ * yellow T-shirt, grey shorts. The kit in a dark blue oyster wrap with chrome hardware, on a
+ * turquoise floor. The film was shot in black and white and coloured afterwards, so the colours are the
+ * video's, not the room's. The wheelchair he plays from is not drawn, and his shoes are a guess.
+ */
+const TRE_COOL: Persona = {
+  id: 'trecool',
+  name: 'Tré Cool',
+  figure: 'male',
+  build: 'average',
+  skin: '#e6b48c',
+  hair: '#dcb055',
+  hairStyle: 'tousled',
+  beard: 'none',
+  top: 'tee',
+  shirt: '#f5d423',
+  trousers: '#4b5260',
+  legs: 'shorts',
+  shoes: '#2a2a30',
+  footwear: 'trainers',
+  accent: '#19b4c2',
+  headphones: false,
+  kit: { shell: '#3a5f74', finish: 'oyster', hardware: 'chrome', rug: '#17a3b0' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4547,6 +4574,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   jimgordon: JIM_GORDON,
   rickallen: RICK_ALLEN,
   manukatche: MANU_KATCHE,
+  trecool: TRE_COOL,
 };
 
 /**

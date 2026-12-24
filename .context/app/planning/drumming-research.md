@@ -24879,3 +24879,94 @@ back, a light blue kit.
 - The records, on the artists' channels: OBdYYVF0Mk4, kU8OJAOMbPg, _HATOKmdaKc,
   Ng4P6FWVdcE, KYps5LfOaGg, KORlks3EJdM, 4LdUme7QZLY, MxtYzo0OLXs and PjCo_gmZJ5E
   (YouTube), lined up; the film, W9oYSawDEkA
+
+## EO. Tré Cool (2026-12-24)
+
+The `trecool` style plays **songs** the way `manukatche` does: each New picks one of
+his records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/tre-cool.json`) was a candidate and is now a draft at schema
+1.6.0, with `sources/tre-cool.json` and two new recordings, _Insomniac_ and _Nimrod_.
+He joins the Punk drummers.
+
+**Who he is.** Frank Edwin Wright III, born on 9 December 1972 in Frankfurt
+(Wikipedia). He grew up in Mendocino County and was in the Lookouts at 12. He played
+big band and orchestral percussion at Mendocino College, and reggae with friends (DRUM!). He
+took over from John Kiffmeyer in Green Day in 1990.
+
+**What he does.** "When I started, I had too many drums. I was a little reggae-happy
+and into fancier beats than was needed. It took me awhile to get it: Play the song,
+don't play the instrument" (Rolling Stone, 2009). He hits "as hard as I possibly can"
+(DRUM!). On _Dookie_ the producers let him play his wild fills, then cut the best into
+the steadier takes; the engineer heard Keith Moon's attitude in him (Sound on Sound).
+
+**Which records are his.** From Wikipedia's personnel for each album. _Kerplunk_: he
+drums on the album, Billie Joe Armstrong on track 6; John Kiffmeyer's drums are on
+tracks 13 to 16, an earlier EP added to the CD. So 2000 Light Years Away (track 1) and
+Christie Road (track 4) are Tré Cool's. _Dookie_, _Insomniac_ and _Nimrod_: the only
+drummer.
+
+**The songs.**
+
+| Song                  | Year | Tempo (record) | Bars from (Lakh)                                                | On the record (by chance)          |
+| --------------------- | ---- | -------------- | --------------------------------------------------------------- | ---------------------------------- |
+| 2000 Light Years Away | 1991 | 186            | "2,000 Light Years Away.mid", ea897b73cfe5be47201cbb5e817149fe  | kicks 95% (33%), snares 93% (38%)  |
+| Burnout               | 1994 | 182            | "Burn Out.mid", 285e7ba568196cc406696d541871b9fd                | kicks 97% (39%), snares 93% (39%)  |
+| Longview              | 1994 | 141            | "Long View.mid", 79eefd18c9d493bb0f8747312b29656c, on triplets  | kicks 95% (45%), snares 89% (38%)  |
+| Basket Case           | 1994 | 177            | "Basket Case.1.mid", 0a4725923006c995ed5174f10c8d663a           | kicks 93% (44%), snares 97% (35%)  |
+| She                   | 1994 | 183            | "She.1.mid", 0e243d941130adf97f886c2cf90f2447                   | kicks 92% (40%), snares 89% (25%)  |
+| Geek Stink Breath     | 1995 | 131            | "Geek Stink Breath.1.mid", 5451ee88ead48ff381053fe9674fb50d     | kicks 100% (42%), snares 99% (31%) |
+| Walking Contradiction | 1995 | 155            | "Walking Contradiction.2.mid", 38bf35fd13dccd7943aa3cd88e51cdea | kicks 95% (43%), snares 97% (38%)  |
+| The Grouch            | 1997 | 170            | "The Grouch.mid", 44dc10ac8547537616e7c1659e38321d              | kicks 94% (47%), snares 96% (41%)  |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI
+Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the record. A
+note counts as on the record when an onset in its band falls within 45 ms. Hats, ride,
+toms and cymbals cannot be checked this way and rest on the sequence. The scores are
+for the whole file, before the cuts below. The names of the parts are read from the bars.
+
+**What was changed.** Longview was played in by hand and shuffles, so its notes are
+put on the triplets they fall near and it is written in 12/8; as the file has it the
+match is 89% and 85%. Its choruses have a high tom on every beat under a snare and a
+china, three hands on 4: the tom is read as the crash, because MusicRadar hears
+"ear-splitting crashes" there. That is a reading, not a finding. Four bars of Basket
+Case go to the nearest sixteenth. The pedal-hat eighths of 2000 Light Years Away are read as a closed
+hat. Chinas and splashes in the files are read as crashes: a china is on an undated list
+of his cymbals, but nothing places one on these records.
+
+**Bars cut or missing.** 2000 Light Years Away loses its free ending (bars 109 and
+110). Walking Contradiction starts at bar 5, where the kick begins to fit. Longview's file
+is about seven chorus bars shorter than the record; they are not added. In She, the
+fills at bars 52, 68, 76 and 84 are loose and rest on the file.
+
+**Left out, and why.** Welcome to Paradise: two takes, _Kerplunk_ (3:30) and _Dookie_
+(3:44). One file fits neither well: 73% and 77% on _Dookie_'s, 69% and 77% on
+_Kerplunk_'s, so neither is scored. Hitchin' a Ride (snares 83%), Chump (snares 64%), Stuck with Me (kicks 70%),
+Prosthetic Head (83% and 76%) and Minority (kicks 86% against 60%): too loose. Christie Road (89%
+and 94%), 86 (95% and 89%), King for a Day (89% and 90%) and Platypus (90% and 94%, against
+64% and 48% by chance) fit less well than the eight chosen. The other Green Day titles in the
+dataset were not lined up.
+
+**The style.** A rock kit in a room, for _Dookie_'s, where the whole studio floor was
+used for the drums; no ghost notes; weight 0.8; figures and fills from the songs. The likeness
+is the Basket Case video of 1994: a yellow T-shirt, bleached hair, a dark oyster kit. The
+film was shot in monochrome and coloured afterwards.
+
+### Sources (EO)
+
+- Wikipedia: Tré Cool; John Kiffmeyer; Kerplunk; Dookie; Insomniac; Nimrod; Warning;
+  Basket Case
+- "From the archive: Tre Cool, King of Punk Rools" (DRUM! Magazine):
+  https://www.drummagazine.com/features/post/from-the-archive-tre-cool-king-of-punk-rools/
+- "Tre Cool on Growing Up Punk and Finding Green Day's Groove" (Rolling Stone, 2009):
+  https://www.rollingstone.com/music/music-news/tre-cool-on-growing-up-punk-and-finding-green-days-groove-79514/
+- "Classic Tracks: Green Day 'Basket Case'" (Sound on Sound):
+  https://www.soundonsound.com/techniques/classic-tracks-green-day-basket-case
+- "Career in Beats: Tre Cool" (MusicRadar):
+  https://www.musicradar.com/rhythm/career-in-beats-tre-cool-255589
+- BehindTheDrums, equipment list (archived 2010):
+  https://web.archive.org/web/20100724131159/http://www.behindthedrums.com/TreCool.htm
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records, on Green Day's channel: Yhea380bYp0, Kxj1OcYfAgg, uB_EwbbBkZQ,
+  AJDiYxKSAqQ, kRhAy_tiCi4, vlmhpGywG0g, Q3tRypF_3DE and p-LWwzbUXBc (YouTube), lined
+  up; the film, NUTGr5t3MoY

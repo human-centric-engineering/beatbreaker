@@ -1,0 +1,39 @@
+{
+  "id": "rec:green-day-nimrod-1997",
+  "title": "Nimrod",
+  "artist": "Green Day",
+  "year": 1997,
+  "type": "album",
+  "style_ids": ["style:pop-punk"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:nimrod-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:tre-cool",
+      "name": "Tré Cool",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "The Grouch",
+      "drummer_ids": ["drummer:tre-cool"],
+      "drums": {
+        "description": "The kick pushes the off-beats; a floor tom fill and two-beat bars lead out of the chorus.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:tre-cool-record-alignment",
+            "src:nimrod-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "trecool",
+      "song_key": "the-grouch",
+      "youtube": "https://www.youtube.com/watch?v=p-LWwzbUXBc"
+    }
+  ]
+}
