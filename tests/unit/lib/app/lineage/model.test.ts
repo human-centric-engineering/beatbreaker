@@ -285,6 +285,7 @@ describe('the drummer model', () => {
       'drummer:jeff-porcaro',
       'drummer:jerry-allison',
       'drummer:jim-gordon',
+      'drummer:jimmy-chamberlin',
       'drummer:jimmy-cobb',
       'drummer:jizmak-da-gusha',
       'drummer:joe-morello',

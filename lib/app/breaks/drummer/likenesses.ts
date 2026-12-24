@@ -4493,6 +4493,35 @@ const BILL_BERRY: Persona = {
   kit: { shell: '#c9ccd0', finish: 'satin', hardware: 'chrome', rug: '#3a2f2b' },
 };
 
+/**
+ * Jimmy Chamberlin in the video of "Bullet with Butterfly Wings", 1995 (the band's own upload,
+ * YouTube 8-r-V0uK4u0, at the kit at 1:06 to 1:08 and 1:54 to 1:56): thirty-one, slim, dark
+ * brown hair loose over the brow, sideburns, clean-shaven, a pale silver-blue suit jacket over a
+ * shiny lilac crew-neck. The kit is dark, near black, with chrome hardware.
+ * The film is tinted blue, so its colours are read a little warmer here. The shirt's sequins
+ * are not drawn, and his trousers and shoes are behind the kit, a guess.
+ */
+const JIMMY_CHAMBERLIN: Persona = {
+  id: 'jimmychamberlin',
+  name: 'Jimmy Chamberlin',
+  figure: 'male',
+  build: 'slim',
+  skin: '#e6bda2',
+  hair: '#1f1713',
+  hairStyle: 'tousled',
+  beard: 'none',
+  top: 'jacket',
+  shirt: '#9aa6b8',
+  under: '#a99bbd',
+  neckwear: 'tee',
+  trousers: '#7d8797',
+  shoes: '#1d1c20',
+  footwear: 'boots',
+  accent: '#c9cfda',
+  headphones: false,
+  kit: { shell: '#14161f', finish: 'gloss', hardware: 'chrome', rug: '#4a4540' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4632,6 +4661,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   trecool: TRE_COOL,
   johndensmore: JOHN_DENSMORE,
   billberry: BILL_BERRY,
+  jimmychamberlin: JIMMY_CHAMBERLIN,
 };
 
 /**

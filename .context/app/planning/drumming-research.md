@@ -25137,3 +25137,74 @@ pearl kit. His trousers and shoes are hidden there and are a guess.
   https://colinraffel.com/projects/lmd/
 - The records, on R.E.M.'s channel: njoIPDlA7gs, KjjxH9O_PjA, rWH9bPLX1RM, wPfzuFVuFMk, japBNRP47-8, HEeucik5Zr4,
   SNqxWkQ9MP4 and EVwbhCtpHqU (YouTube), lined up; the Letterman show, dW62Q0TTgS0
+
+## ER. Jimmy Chamberlin (2026-12-24)
+
+The `jimmychamberlin` style plays **songs** the way `billberry` does: each New picks one of his
+records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/jimmy-chamberlin.json`) was a candidate and is now a draft at schema
+1.6.0, with `sources/jimmy-chamberlin.json`. He joins the Alternative rock drummers.
+
+**Who he is.** James Joseph Chamberlin, born on 10 June 1964 in Joliet, Illinois. The Smashing Pumpkins'
+drummer from 1988 to July 1996, again from 1998, out from 2009, back for good since 2018; Zwan from 2001 to 2003, and the
+Jimmy Chamberlin Complex (Wikipedia). So _Adore_ (1998) is not his.
+
+**What he does.** Lessons from nine with Charlie Adams, then with a pupil of his "really into the big-band
+thing", then with a timpanist. "Snare drumming is probably my strongest suit." "I'll use things like ghost notes
+and left-handed ruffs, which are representative of a lot of jazz I listen to." He hates clicks. Matched grip,
+traditional only in drum and bugle corps. He crashes with his left hand and keeps only the ride and one China on
+his right (all Modern Drummer, 1994).
+
+**His kits.** Some fifteen snare drums at the _Siamese Dream_ sessions. Today's loud parts have a Pearl
+chrome Free-Floating snare and its verse a 1939 Radio King, edited together over a click (1994). On _Mellon Collie_ the
+big Yamaha kit played the fast rock songs, a four-piece jazz kit the straighter ones; his rack toms ran 14, 10,
+13 inches (1996).
+
+**Which records are his.** He is the only drummer in Wikipedia's personnel for _Siamese Dream_ and _Mellon
+Collie_, and is named on the pages of Cherub Rock and Today. Not all of _Mellon Collie_ is plain
+drumming: 1979 is "a drum loop with me playing over the top of it", and he played Love's pattern on
+pads (Modern Drummer, 1996). Neither is scored.
+
+**The songs.** The scores are for the bars kept.
+
+| Song        | Year | Tempo (record) | Bars from (Lakh)                                    | On the record (by chance)         |
+| ----------- | ---- | -------------- | --------------------------------------------------- | --------------------------------- |
+| Cherub Rock | 1993 | 84 to 89       | "Cherub Rock.mid", 3bbc0d92f236c7cba6448caaffa12e2f | kicks 91% (57%), snares 97% (37%) |
+| Today       | 1993 | 82             | "Today.1.mid", c53b6fe2bdba41dfe717e36fd9e71208     | kicks 98% (52%), snares 92% (31%) |
+| Zero        | 1995 | 127 to 131     | "Zero.mid", 4499bdea7230cde5a4450122fb9fc7c6        | kicks 97% (54%), snares 95% (35%) |
+| To Forgive  | 1995 | 63             | "To Forgive.mid", c4684f2256fbabacbfcc4edb5b8c1287  | kicks 93% (56%), snares 98% (20%) |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI Dataset's `clean_midi` files
+(Colin Raffel, CC BY 4.0), each laid over the record. A note counts as on the record when an onset in its
+band falls within 45 ms. Hats, ride, bell, toms, cross-sticks and crashes cannot be checked this way and rest on
+the sequence.
+
+**What is missing.** He is known for ghost notes; none of the four files has one. They are left out, not guessed.
+
+**The weak places.** Zero's fill, bars 35 to 39: 65% of 23 snares. Cherub Rock's kick in the choruses: 83% to 86%, against
+53% to 61% by chance.
+
+**Bars cut or missing.** Cherub Rock loses its free ending, and a tom wherever a crash and the snare already take both
+hands. To Forgive lacks one bar of the record. Nothing was added.
+
+**Left out, and why.** Tonight, Tonight: kicks 95%, snares 72% (55% and 41% by chance). The snare is the song, and its long
+rolls score 54% to 60%, against 40% to 47%. By his own account the hi-hat plays a clave there, after Alex Acuña; the file has
+plain quarters. Bullet with Butterfly Wings: kicks 96%, snares 79% (64% and 29%). The verses are right to the note, but the
+misses run through every chorus: 67%, 83%, 72% and 78% of the snares. Bodies (87% and 88%, but 63% and 49% by chance), Jellybelly, Drown, Silverfuck and Thru the Eyes of
+Ruby: too loose. Quiet: no kick in the file. Cherry: on no grid. Mayonaise: no official upload of the album take to test
+against. Clones (We're All): 89% and 94%, but a cover from a box set whose drummer is credited only for the set. Disarm and Thirty-Three: no kit in
+the file. Perfect and Ava Adore: made without him. The set has nothing from _Gish_, Zwan or his later records.
+
+**The likeness.** The band's own upload of the Bullet with Butterfly Wings video (1995), at 1:06 to 1:08 and 1:54 to 1:56: slim, dark loose
+hair, sideburns, a pale jacket over a lilac crew-neck, a near-black kit.
+
+### Sources (ER)
+
+- [Jimmy Chamberlin (Wikipedia)](https://en.wikipedia.org/wiki/Jimmy_Chamberlin)
+- [Siamese Dream (Wikipedia)](https://en.wikipedia.org/wiki/Siamese_Dream)
+- [Mellon Collie and the Infinite Sadness (Wikipedia)](https://en.wikipedia.org/wiki/Mellon_Collie_and_the_Infinite_Sadness)
+- [Modern Drummer, January 1994, transcript](https://www.starla.org/articles/md94.htm)
+- [Modern Drummer, May 1996, transcript](https://www.starla.org/articles/md1.htm)
+- [6 of the best: Jimmy Chamberlin (MusicRadar)](https://www.musicradar.com/news/six-of-the-best-jimmy-chamberlin-on-pumpkins-classics-and-jazz-explorations)
+- [Bullet with Butterfly Wings, the video (YouTube)](https://www.youtube.com/watch?v=8-r-V0uK4u0)
+- [Lakh MIDI Dataset](https://colinraffel.com/projects/lmd/)

@@ -162,6 +162,7 @@ describe('drummerSection', () => {
       'taylorhawkins',
       'joshfreese',
       'billberry',
+      'jimmychamberlin',
       'mattcameron',
       'crover',
       'billward',
