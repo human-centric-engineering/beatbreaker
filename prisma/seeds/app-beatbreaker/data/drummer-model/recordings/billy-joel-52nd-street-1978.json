@@ -28,6 +28,24 @@
           "url": "https://www.songsterr.com/a/wa/song?id=414533"
         }
       ]
+    },
+    {
+      "title": "My Life",
+      "drummer_ids": ["drummer:liberty-devitto"],
+      "drums": {
+        "description": "The kick on every beat, then a push on the \"and\" of 4, under a plain backbeat.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:liberty-devitto-record-alignment",
+            "src:52nd-street-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "libertydevitto",
+      "song_key": "my-life",
+      "youtube": "https://www.youtube.com/watch?v=HVX80UpMPDI"
     }
   ]
 }

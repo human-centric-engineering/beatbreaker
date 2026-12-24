@@ -1,0 +1,40 @@
+{
+  "id": "rec:billy-joel-the-bridge-1986",
+  "title": "The Bridge",
+  "artist": "Billy Joel",
+  "year": 1986,
+  "type": "album",
+  "style_ids": ["style:pop-rock-session", "style:rock"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:the-bridge-billy-joel-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:liberty-devitto",
+      "name": "Liberty DeVitto",
+      "drummer_role": "co_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Big Man on Mulberry Street",
+      "drummer_ids": ["drummer:liberty-devitto"],
+      "drums": {
+        "description": "A big-band 12/8: the ride with the snare on 4, then triplets on the hat.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:liberty-devitto-record-alignment",
+            "src:the-bridge-billy-joel-album-wikipedia",
+            "src:big-man-on-mulberry-street-wikipedia"
+          ]
+        }
+      },
+      "style_key": "libertydevitto",
+      "song_key": "big-man-on-mulberry-street",
+      "youtube": "https://www.youtube.com/watch?v=6u8GnHTiuJk"
+    }
+  ]
+}

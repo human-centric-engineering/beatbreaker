@@ -1,0 +1,109 @@
+[
+  {
+    "id": "src:liberty-devitto-songfacts",
+    "type": "interview",
+    "title": "Liberty DeVitto (Songfacts, interview by Greg Prato)",
+    "url": "https://www.songfacts.com/blog/writing/liberty-devitto",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Phil Ramone in the studio, two and four, the bossa of Just the Way You Are."
+  },
+  {
+    "id": "src:liberty-devitto-vwmusic",
+    "type": "interview",
+    "title": "An interview with Liberty DeVitto (VWMusic)",
+    "url": "https://vwmusicrocks.com/an-interview-with-liberty-devitto/",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Krupa, Ringo Starr, Danelli, Appice and Capaldi; the New York-style drummer Joel wanted; leaving in 2003."
+  },
+  {
+    "id": "src:liberty-devitto-classicrockhistory",
+    "type": "interview",
+    "title": "Liberty DeVitto: the ClassicRockHistory.com interview",
+    "url": "https://www.classicrockhistory.com/liberty-devitto-the-classicrockhistory-com-interview/",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Turnstiles cut by three players, each album in a line, his equipment now."
+  },
+  {
+    "id": "src:liberty-devitto-cymbal-wiki",
+    "type": "encyclopedia",
+    "title": "Liberty DeVitto (cymbal.wiki)",
+    "url": "https://cymbal.wiki/wiki/Liberty_DeVitto",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "His Zildjian set-up of 1980 and his Sabian one of 1990."
+  },
+  {
+    "id": "src:billy-joel-prelude-houston-1979",
+    "type": "recording",
+    "title": "Billy Joel, Prelude/Angry Young Man, live at The Summit, Houston, 25 November 1979 (official film)",
+    "url": "https://www.youtube.com/watch?v=kjZhuA6v99s",
+    "reliability": 0.95,
+    "accessed": "2026-12-24",
+    "notes": "On Billy Joel's channel. He is close up at the kit about 4:12. Used for the likeness and the kit."
+  },
+  {
+    "id": "src:turnstiles-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Turnstiles (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Turnstiles_(album)",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Liberty DeVitto, drums; Mingo Lewis, percussion. An earlier version with Nigel Olsson was scrapped."
+  },
+  {
+    "id": "src:the-nylon-curtain-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "The Nylon Curtain (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/The_Nylon_Curtain",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Liberty DeVitto, drums and percussion."
+  },
+  {
+    "id": "src:the-bridge-billy-joel-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "The Bridge (Billy Joel album) (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/The_Bridge_(Billy_Joel_album)",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Liberty DeVitto, drums on tracks 1 to 4 and 6 to 9; Vinnie Colaiuta on Baby Grand. Big Man on Mulberry Street is track 6."
+  },
+  {
+    "id": "src:prelude-angry-young-man-wikipedia",
+    "type": "encyclopedia",
+    "title": "Prelude/Angry Young Man (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Prelude/Angry_Young_Man",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "The Prelude's piano is modelled on the drums of Wipe Out."
+  },
+  {
+    "id": "src:big-man-on-mulberry-street-wikipedia",
+    "type": "encyclopedia",
+    "title": "Big Man on Mulberry Street (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Big_Man_on_Mulberry_Street",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Liberty DeVitto on drums."
+  },
+  {
+    "id": "src:scenes-from-an-italian-restaurant-wikipedia",
+    "type": "encyclopedia",
+    "title": "Scenes from an Italian Restaurant (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Scenes_from_an_Italian_Restaurant",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Liberty DeVitto on drums; how Phil Ramone mixed it."
+  },
+  {
+    "id": "src:liberty-devitto-record-alignment",
+    "type": "analysis",
+    "title": "Liberty DeVitto's records laid against their sequences (dynamic programming over drum-band onsets, 2026-12-24)",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Share of the kept bars' kicks and snares with an onset on the record within 45 ms (by chance): Prelude/Angry Young Man 93% and 95% (38%, 41%) for the first file; The Stranger 96% and 99% (35%, 28%); Scenes from an Italian Restaurant 90% and 96% (40%, 39%); My Life 97% and 97% (28%, 29%); You May Be Right 98% and 97% (29%, 36%); It's Still Rock and Roll to Me 99% and 95% (29%, 45%); Allentown 99% and 100% (28%, 35%); Big Man on Mulberry Street 95% and 99% (32%, 31%), its horn breaks left out. Off-beat, in 24ths of the beat: It's Still Rock and Roll to Me 15 to 15.5; The Stranger's slow passages 15.8; Scenes 11.5 to 12."
+  }
+]

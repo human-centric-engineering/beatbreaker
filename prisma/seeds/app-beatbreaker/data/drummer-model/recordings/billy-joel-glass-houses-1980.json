@@ -24,16 +24,18 @@
         "description": "An energetic, straight-ahead rock beat that opens with breaking glass.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:glass-houses-album-wikipedia"]
+          "source_ids": ["src:glass-houses-album-wikipedia", "src:liberty-devitto-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=Jo9t5XK0FhA",
+      "youtube": "https://www.youtube.com/watch?v=ilsv0C1-aBw",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=414530"
         }
-      ]
+      ],
+      "style_key": "libertydevitto",
+      "song_key": "you-may-be-right"
     },
     {
       "title": "It's Still Rock and Roll to Me",
@@ -42,16 +44,18 @@
         "description": "A tight, shuffling new-wave beat with handclaps.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:glass-houses-album-wikipedia"]
+          "source_ids": ["src:glass-houses-album-wikipedia", "src:liberty-devitto-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=5eAQa4MOGkE",
+      "youtube": "https://www.youtube.com/watch?v=XEm3Kx7bAxo",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=286248"
         }
-      ]
+      ],
+      "style_key": "libertydevitto",
+      "song_key": "its-still-rock-and-roll-to-me"
     }
   ]
 }

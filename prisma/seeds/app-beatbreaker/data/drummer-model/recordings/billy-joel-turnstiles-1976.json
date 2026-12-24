@@ -1,0 +1,40 @@
+{
+  "id": "rec:billy-joel-turnstiles-1976",
+  "title": "Turnstiles",
+  "artist": "Billy Joel",
+  "year": 1976,
+  "type": "album",
+  "style_ids": ["style:pop-rock-session", "style:rock"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:turnstiles-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:liberty-devitto",
+      "name": "Liberty DeVitto",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Prelude/Angry Young Man",
+      "drummer_ids": ["drummer:liberty-devitto"],
+      "drums": {
+        "description": "Sixteenths on the hat with the piano, band stops on toms and crashes, then a rock verse at half the speed.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:liberty-devitto-record-alignment",
+            "src:turnstiles-album-wikipedia",
+            "src:prelude-angry-young-man-wikipedia"
+          ]
+        }
+      },
+      "style_key": "libertydevitto",
+      "song_key": "prelude-angry-young-man",
+      "youtube": "https://www.youtube.com/watch?v=M2iNLt_hUZg"
+    }
+  ]
+}

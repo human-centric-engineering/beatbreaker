@@ -4575,6 +4575,33 @@ const DANNY_SERAPHINE: Persona = {
   kit: { shell: '#45211a', finish: 'satin', hardware: 'chrome', rug: '#1f1d22' },
 };
 
+/**
+ * Liberty DeVitto with Billy Joel at The Summit, Houston, 25 November 1979, playing and singing on
+ * "Prelude/Angry Young Man" (Joel's own upload of the concert film, YouTube kjZhuA6v99s, close up
+ * at the kit about 4:12): twenty-nine, dark wavy hair to the shoulders off a high forehead, thin wire
+ * glasses, clean-shaven, an orange-red short-sleeved shirt open at the neck. The kit has bright brushed-metal
+ * shells and chrome hardware: a rank of toms, two crashes high at either side. The white stripes over his
+ * shoulders are not drawn, the sleeves are drawn longer than his, and his trousers and shoes are behind the kit, a guess.
+ */
+const LIBERTY_DEVITTO: Persona = {
+  id: 'libertydevitto',
+  name: 'Liberty DeVitto',
+  figure: 'male',
+  build: 'average',
+  skin: '#e0ae8c',
+  hair: '#2a1c15',
+  hairStyle: 'swept',
+  beard: 'none',
+  top: 'guayabera',
+  shirt: '#cf4a22',
+  trousers: '#2b3550',
+  shoes: '#e8e4da',
+  accent: '#f1ece0',
+  glasses: { shape: 'aviator', frame: '#8a7a5c' },
+  headphones: false,
+  kit: { shell: '#b9bcc0', finish: 'metal', hardware: 'chrome', rug: '#1d1b1c' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4717,6 +4744,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   jimmychamberlin: JIMMY_CHAMBERLIN,
   seankinney: SEAN_KINNEY,
   dannyseraphine: DANNY_SERAPHINE,
+  libertydevitto: LIBERTY_DEVITTO,
 };
 
 /**

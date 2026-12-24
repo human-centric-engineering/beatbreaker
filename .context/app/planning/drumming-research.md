@@ -25364,3 +25364,47 @@ brown wavy hair, a drooping moustache, a purple tunic with pale embroidery, a da
 - Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0): https://colinraffel.com/projects/lmd/
 - The records, on Chicago's channel: 9FzCWLOHUes, F9MyD-wJEwY, cWkXmx-0phc, 2AqprU5H2Tk, DljvkWj_siY, Zv0OwvsP0ek
   and WR1g8upudrw (YouTube), lined up; the film, DPZUgfOqAdg
+
+## EU. Liberty DeVitto (2026-12-24)
+
+The `libertydevitto` style plays **songs** the way `trecool` does: each New picks one of his records, and its tempo and grooves come with it. His record (`drummer-model/drummers/liberty-devitto.json`) was a candidate and is now a draft at schema 1.6.0, with `sources/liberty-devitto.json` and three new recordings, _Turnstiles_, _The Nylon Curtain_ and _The Bridge_. He joins the Pop and session drummers.
+
+**Who he is.** Born in New York on 8 August 1950 (Wikipedia). Snare drum at school, then a kit; Gene Krupa was the first drummer he listened to, and Ringo Starr made him serious, followed by Dino Danelli, Carmine Appice and Jim Capaldi (VWMusic). He joined Billy Joel for _Turnstiles_ (1976), whose basic tracks were three people: him, Doug Stegmeyer and Joel (ClassicRockHistory). He says he left in 2003; Wikipedia has 2006. It is an open question in his record.
+
+**What he does.** Joel wanted "a New York-style drummer, which meant an aggressive hard hitter" (VWMusic). Phil Ramone "taught us how to play in the studio", and that "people want to hear just 'two and four'" (Songfacts). The bars show it: a plain backbeat nearly everywhere, a new kick pattern for each section, more snare for a chorus. His grip is not recorded: no source found names it, and the 1979 film does not show his left hand at work.
+
+**Which records are his.** Wikipedia's personnel, album by album: he is the only drummer on _Turnstiles_, _The Stranger_, _52nd Street_, _Glass Houses_, _The Nylon Curtain_, _An Innocent Man_ and _Storm Front_. On _The Bridge_ Vinnie Colaiuta plays Baby Grand. On _River of Dreams_ he has one track, Shades of Grey, so nothing from it is scored. _Piano Man_ and _Streetlife Serenade_ are other drummers'.
+
+**The songs.** The scores are for the bars kept.
+
+| Song                              | Year | Tempo (record)  | Bars from (Lakh)                                                                                                  | On the record (by chance)                                                              |
+| --------------------------------- | ---- | --------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Prelude/Angry Young Man           | 1976 | 180 to 189      | "Prelude Angry Young Man.2.mid", f54eb7b186d39e89d008ffca218f9ac6, and ".1.mid", 17cd2fc7abdaaab11388eeb1f1ee7f24 | first: kicks 93% (38%), snares 95% (41%); second, by section: 93% to 100%, 83% to 100% |
+| The Stranger                      | 1977 | 76, 92, 72      | "The Stranger.mid", 13ad37b8fc7c44edfd24db0be856bc45                                                              | kicks 96% (35%), snares 99% (28%)                                                      |
+| Scenes from an Italian Restaurant | 1977 | 66, 95, 99, 70  | "Scenes from an Italian Restaurant.mid", a9f3a19b6530a3da4112f177e2398fbf                                         | kicks 90% (40%), snares 96% (39%)                                                      |
+| My Life                           | 1978 | 131             | "My Life.3.mid", c9a5bc48bde7721c83c6c67dafc8618d                                                                 | kicks 97% (28%), snares 97% (29%)                                                      |
+| You May Be Right                  | 1980 | 150             | "You May Be Right.mid", 5938ef499f9f8da50adc06f469b5cf6c                                                          | kicks 98% (29%), snares 97% (36%)                                                      |
+| It's Still Rock and Roll to Me    | 1980 | 141 to the beat | "It's Still Rock and Roll to Me.mid", 354e9f7008c06423aeabbd2c347cea70                                            | kicks 99% (29%), snares 95% (45%)                                                      |
+| Allentown                         | 1982 | 114             | "Allentown.mid", 838c0238810adfa7963c6dff68d4a50e                                                                 | kicks 99% (28%), snares 100% (35%)                                                     |
+| Big Man on Mulberry Street        | 1986 | 113 to the beat | "Big Man on Mulberry Street.mid", c41c79a8830d0e371cc4beb172e4c035                                                | kicks 95% (32%), snares 99% (31%)                                                      |
+
+Prelude/Angry Young Man is put together from two files. The second writes the hits between the verses off the grid; the first's bars 83 to 89 line up at all eight places where the record has them, and are used there. Some 14 seconds after the last verse fit neither file and are left out. Big Man on Mulberry Street is without its horn breaks. The two songs in 12/8 count quarters, so their bpm is one and a half times the beat. In Scenes, 394 soft strokes of the file's cymbal swells are left out: with the ride and the backbeat they want a third hand.
+
+Hats, ride, foot hat, toms, crashes and cross-sticks rest on the files alone.
+
+**Left out on the match.** Big Shot (77%, 77%), Only the Good Die Young (78%, 70%), Zanzibar (94%, 86%), Stiletto (88%, 85%), Don't Ask Me Why (61%, 78%), Close to the Borderline (71%, 88%), I Go to Extremes (98%, 88%), This Is the Time (74%, 97%) and The Downeaster "Alexa" (68%, 87%). The Movin' Out file has no drums. We Didn't Start the Fire fits (98%, 96%) but has electronic percussion by Sammy Merendino.
+
+**Good matches held back.** Eight songs were enough. Tell Her About It (98%, 97%), Uptown Girl (97%, 97%), Honesty (99%, 100%), A Matter of Trust (98%, 95%), Pressure (95%, 93%), and Miami 2017 in the live version on _Songs in the Attic_ (97%, 93%) could be added.
+
+**The kit.** `studioRock`, sampled, tight and dry. The likeness is from the Houston film of 25 November 1979 on Joel's own channel: an orange-red shirt, wire glasses, dark hair to the shoulders and a kit with brushed-metal shells. No make can be read.
+
+### Sources (EU)
+
+- [Liberty DeVitto](https://en.wikipedia.org/wiki/Liberty_DeVitto), and the album pages for [Turnstiles](<https://en.wikipedia.org/wiki/Turnstiles_(album)>), [The Stranger](<https://en.wikipedia.org/wiki/The_Stranger_(album)>), [52nd Street](<https://en.wikipedia.org/wiki/52nd_Street_(album)>), [Glass Houses](<https://en.wikipedia.org/wiki/Glass_Houses_(album)>), [The Nylon Curtain](https://en.wikipedia.org/wiki/The_Nylon_Curtain), [The Bridge](<https://en.wikipedia.org/wiki/The_Bridge_(Billy_Joel_album)>) and [River of Dreams](https://en.wikipedia.org/wiki/River_of_Dreams) (Wikipedia)
+- [Prelude/Angry Young Man](https://en.wikipedia.org/wiki/Prelude/Angry_Young_Man), [Scenes from an Italian Restaurant](https://en.wikipedia.org/wiki/Scenes_from_an_Italian_Restaurant) and [Big Man on Mulberry Street](https://en.wikipedia.org/wiki/Big_Man_on_Mulberry_Street) (Wikipedia)
+- [Songfacts interview](https://www.songfacts.com/blog/writing/liberty-devitto)
+- [VWMusic interview](https://vwmusicrocks.com/an-interview-with-liberty-devitto/)
+- [ClassicRockHistory.com interview](https://www.classicrockhistory.com/liberty-devitto-the-classicrockhistory-com-interview/)
+- [cymbal.wiki](https://cymbal.wiki/wiki/Liberty_DeVitto)
+- [Prelude/Angry Young Man, Houston, 1979](https://www.youtube.com/watch?v=kjZhuA6v99s) (official film)
+- The Lakh MIDI Dataset, clean_midi subset. Not read: Modern Drummer, November 1982 (behind a paywall); classicrockrevisited.com (refuses automated access).
