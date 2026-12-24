@@ -15,10 +15,10 @@
       "title": "No Excuses",
       "drummer_ids": ["drummer:sean-kinney"],
       "drums": {
-        "description": "A light, rolling groove with a constant snare pattern, unusual for the band.",
+        "description": "A light groove on a broken hi-hat, with small hand drums set over it and a plain snare on 2 and 4.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:jar-of-flies-wikipedia"]
+          "source_ids": ["src:jar-of-flies-wikipedia", "src:sean-kinney-record-alignment"]
         }
       },
       "youtube": "https://www.youtube.com/watch?v=r80HF68KM8g",
@@ -27,7 +27,27 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=25046"
         }
-      ]
+      ],
+      "style_key": "seankinney",
+      "song_key": "no-excuses"
+    },
+    {
+      "title": "Nutshell",
+      "drummer_ids": ["drummer:sean-kinney"],
+      "drums": {
+        "description": "Slow and even under the acoustic guitar: a plain snare on 2 and 4, the kick leaning into 3.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:jar-of-flies-wikipedia",
+            "src:lakh-midi-clean",
+            "src:sean-kinney-record-alignment"
+          ]
+        }
+      },
+      "style_key": "seankinney",
+      "song_key": "nutshell",
+      "youtube": "https://www.youtube.com/watch?v=G23iLGhh9lo"
     }
   ]
 }

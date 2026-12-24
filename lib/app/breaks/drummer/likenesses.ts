@@ -4522,6 +4522,33 @@ const JIMMY_CHAMBERLIN: Persona = {
   kit: { shell: '#14161f', finish: 'gloss', hardware: 'chrome', rug: '#4a4540' },
 };
 
+/**
+ * Sean Kinney in the video of "Them Bones", 1992 (Alice in Chains' own channel, YouTube
+ * zTuD8k3JvxQ, at the kit at 0:46 and 2:19): twenty-six, broad-shouldered, dark brown wavy
+ * hair well past the shoulders, clean-shaven, a plain grey T-shirt under cord necklaces. The
+ * kit is black with chrome hardware and a DW front head. The film is tinted red and dark, so
+ * its colours are read a little warmer here. The necklaces are not drawn, and his trousers and
+ * shoes are behind the kit, a guess.
+ */
+const SEAN_KINNEY: Persona = {
+  id: 'seankinney',
+  name: 'Sean Kinney',
+  figure: 'male',
+  build: 'average',
+  skin: '#e0b596',
+  hair: '#2e211a',
+  hairStyle: 'flowing',
+  beard: 'none',
+  top: 'tee',
+  shirt: '#85838a',
+  trousers: '#23262e',
+  shoes: '#1b1a1c',
+  footwear: 'boots',
+  accent: '#b9a98e',
+  headphones: false,
+  kit: { shell: '#121214', finish: 'gloss', hardware: 'chrome', rug: '#5a3a33' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4662,6 +4689,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   johndensmore: JOHN_DENSMORE,
   billberry: BILL_BERRY,
   jimmychamberlin: JIMMY_CHAMBERLIN,
+  seankinney: SEAN_KINNEY,
 };
 
 /**

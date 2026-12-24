@@ -1,0 +1,40 @@
+{
+  "id": "rec:alice-in-chains-what-the-hell-have-i-1993",
+  "title": "What the Hell Have I",
+  "artist": "Alice in Chains",
+  "year": 1993,
+  "type": "studio_track",
+  "style_ids": ["style:grunge", "style:metal"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:what-the-hell-have-i-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:sean-kinney",
+      "name": "Sean Kinney",
+      "drummer_role": "sole_drummer",
+      "significance": 0.5
+    }
+  ],
+  "tracks": [
+    {
+      "title": "What the Hell Have I",
+      "drummer_ids": ["drummer:sean-kinney"],
+      "drums": {
+        "description": "Broken sixteenths on the hat with the bell of the ride between the beats, over a plain backbeat; toms down into each change.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:what-the-hell-have-i-wikipedia",
+            "src:lakh-midi-clean",
+            "src:sean-kinney-record-alignment"
+          ]
+        }
+      },
+      "style_key": "seankinney",
+      "song_key": "what-the-hell-have-i",
+      "youtube": "https://www.youtube.com/watch?v=qKXIk45pL0o"
+    }
+  ]
+}

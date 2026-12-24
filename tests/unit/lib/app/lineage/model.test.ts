@@ -335,6 +335,7 @@ describe('the drummer model', () => {
       'drummer:roger-taylor-duran-duran',
       'drummer:roy-haynes',
       'drummer:santa-davis',
+      'drummer:sean-kinney',
       'drummer:sheila-e',
       'drummer:simon-phillips',
       'drummer:sly-dunbar',

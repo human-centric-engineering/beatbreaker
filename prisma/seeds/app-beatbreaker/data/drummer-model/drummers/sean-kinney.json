@@ -2,11 +2,19 @@
   "meta": {
     "id": "drummer:sean-kinney",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
-    "completeness": 0.15,
+    "record_status": "draft",
+    "completeness": 0.5,
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "open_questions": [
+      "Hats, ride, bell, toms, crashes and hand drums in every song rest on the sequences alone.",
+      "Would? and Rooster are not scored: the kick in every sequence found differs from the record's.",
+      "Nothing from Alice in Chains (1995) or later is scored: the files for the 1995 songs do not match, and none was found for the albums since 2009.",
+      "The No Excuses groove was made with side-stick, by the producer's account; which notes are cross-sticks is not known, nor whether its small hand drums were overdubbed.",
+      "His grip and which hand leads were not found in a source.",
+      "Modern Drummer interviewed him in April 1993 and September 2015; neither could be read in full."
+    ]
   },
   "identity": {
     "name": "Sean Kinney",
@@ -23,16 +31,100 @@
     "home_scenes": ["Seattle, late 1980s"],
     "active": {
       "from": 1987,
-      "ongoing": true
+      "ongoing": true,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:sean-kinney-wikipedia"],
+        "note": "From Alice in Chains in 1987; he had played in his grandfather's band as a boy."
+      }
     },
-    "summary": "Alice in Chains' drummer and co-founder."
+    "summary": "Alice in Chains' drummer and co-founder: heavy, unhurried time locked to the riff, in seven and six as well as four.",
+    "primary_instruments": ["drum kit"],
+    "roles": ["band_member"]
   },
+  "formation": {
+    "first_instrument": "drums",
+    "formative_events": [
+      {
+        "year": 1971,
+        "event": "Got his first drum kit when he was five.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:sean-kinney-wikipedia"],
+          "note": "The year is reckoned from his age."
+        }
+      },
+      {
+        "year": 1975,
+        "event": "By nine he was the drummer in his grandfather's band, the Cross Cats, playing small venues round the Northwest.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:sean-kinney-wikipedia"],
+          "note": "The year is reckoned from his age."
+        }
+      },
+      {
+        "year": 1987,
+        "event": "Co-founded Alice in Chains with Jerry Cantrell, Mike Starr and Layne Staley.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:sean-kinney-wikipedia"]
+        }
+      },
+      {
+        "year": 1990,
+        "event": "Broke his hand before Facelift. Greg Gilmore of Mother Love Bone rehearsed in his place; Kinney cut his cast off in the studio and played with his hand iced between takes.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:sean-kinney-wikipedia", "src:facelift-album-wikipedia"],
+          "note": "His own account, quoted from the book Grunge Is Dead."
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:sean-kinney-facelift-dirt",
+      "label": "Facelift and Dirt, 1990-1993",
+      "years": {
+        "from": 1990,
+        "to": 1993
+      },
+      "context": "Facelift (1990) and Dirt (1992), both with Dave Jerden, then What the Hell Have I for the film Last Action Hero (1993).",
+      "defining_traits": [
+        "a slow, heavy backbeat",
+        "the kick tied to the riff",
+        "riffs in 7/8 and 6/4 played as plain time"
+      ],
+      "kit_setup_id": "kit:sean-kinney-dirt-1992",
+      "key_recording_ids": [
+        "rec:alice-in-chains-facelift-1990",
+        "rec:alice-in-chains-dirt-1992",
+        "rec:alice-in-chains-what-the-hell-have-i-1993"
+      ]
+    },
+    {
+      "id": "era:sean-kinney-jar-of-flies",
+      "label": "Jar of Flies, 1993-1996",
+      "years": {
+        "from": 1993,
+        "to": 1996
+      },
+      "context": "Jar of Flies, written and recorded in a week in September 1993 with Toby Wright, then the self-titled album (1995) and MTV Unplugged (1996).",
+      "defining_traits": [
+        "a lighter touch, sometimes with brushes",
+        "small hand drums over the hi-hat",
+        "broken hat patterns"
+      ],
+      "key_recording_ids": ["rec:alice-in-chains-jar-of-flies-1994"]
+    }
+  ],
   "style_profile": {
     "genres": [
       {
         "style_id": "style:grunge",
         "weight": 1.0,
-        "authority": 0.6
+        "authority": 0.7
       },
       {
         "style_id": "style:metal",
@@ -42,8 +134,391 @@
         "style_id": "style:hard-rock",
         "weight": 0.5
       }
+    ],
+    "versatility": 0.6,
+    "groove_vs_chops": 0.25,
+    "role_tendency": "accompanist",
+    "descriptors": ["heavy", "unhurried", "song-first"]
+  },
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "centre",
+      "evidence": {
+        "confidence": "inferred",
+        "source_ids": ["src:sean-kinney-record-alignment"],
+        "note": "No source measures his placement."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "notes": "The seven songs scored here are straight."
+    },
+    "dynamics": {
+      "range": 0.6,
+      "default_level": "f",
+      "balance": "Full force on Facelift and Dirt; on Jar of Flies he sometimes used brushes for a softer feel."
+    },
+    "density": {
+      "groove_notes_per_bar": [8, 20],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.5
+    },
+    "consistency": 0.85,
+    "tempo_comfort_bpm": [67, 126],
+    "interaction": "He builds the part from the riff: \"I had to figure out what kind of groove to put on it\" (of Them Bones).",
+    "descriptors": ["weighty", "patient"],
+    "timekeeping_context": ["free"]
+  },
+  "technique_profile": {
+    "hand_techniques": [
+      {
+        "name": "Side-stick grooves",
+        "description": "The opening beat of No Excuses came out of him trying side-stick patterns in the studio.",
+        "weight": 0.5,
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:jar-of-flies-wikipedia"],
+          "note": "The producer Toby Wright's account; the sequence does not mark a cross-stick."
+        }
+      }
+    ],
+    "coordination": {
+      "independence": 0.6,
+      "linear_playing": 0.3,
+      "ostinato_usage": 0.4,
+      "polyrhythm_usage": 0.2,
+      "odd_meter_fluency": 0.7,
+      "double_bass": 0.0,
+      "devices": [
+        {
+          "kind": "cross-rhythm",
+          "ratio": "2:7",
+          "where": ["groove"],
+          "description": "In the 7/8 of Them Bones the snare falls on the fifth and the twelfth sixteenth of fourteen: seven apart, so it cuts each bar of seven eighths into two equal halves while the cymbal keeps the eighths.",
+          "examples": ["Them Bones"],
+          "evidence": {
+            "confidence": "likely",
+            "source_ids": [
+              "src:lakh-midi-clean",
+              "src:sean-kinney-record-alignment",
+              "src:sean-kinney-beatit-them-bones"
+            ],
+            "note": "The snares are on the record, 97% of them. He calls the song's grooves \"disjointed, timing-wise\"."
+          }
+        }
+      ]
+    },
+    "voice_language": {
+      "snare": "2 and 4, loud, with a few sixteenths into the next bar.",
+      "kick": "With the riff; in the chorus of Man in the Box it leaves 1 empty for three bars in four.",
+      "hihat": "Open in quarters under the riffs; broken sixteenths on No Excuses and What the Hell Have I."
+    },
+    "implements": {
+      "sticks": 1.0,
+      "brushes": 0.1,
+      "notes": "Brushes at times on Jar of Flies."
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["deep", "loud", "dark"],
+    "by_era": [
+      {
+        "era_id": "era:sean-kinney-facelift-dirt",
+        "description": "Deep DW toms and a 24-inch kick."
+      },
+      {
+        "era_id": "era:sean-kinney-jar-of-flies",
+        "description": "A natural, close kit on tape, with bongos and small drums over the hi-hat."
+      }
+    ],
+    "sample_hints": {
+      "90s": "A deep rock kit with a 24-inch kick, played hard."
+    },
+    "evidence": {
+      "confidence": "verified",
+      "source_ids": ["src:sean-kinney-beatit-them-bones", "src:jar-of-flies-wikipedia"]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:sean-kinney-odd-as-plain",
+      "label": "Odd meters played as plain time",
+      "category": "groove",
+      "description": "A riff in seven eighths (Them Bones) or six beats (Dam That River) gets an ordinary-sounding backbeat, then two bars of four.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:alice-in-chains-dirt-1992"
+        }
+      ],
+      "pattern_ids": [
+        "pattern:sean-kinney-them-bones-riff",
+        "pattern:sean-kinney-dam-that-river-riff"
+      ],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:sean-kinney-record-alignment",
+          "src:lakh-midi-clean",
+          "src:sean-kinney-beatit-them-bones"
+        ]
+      }
+    },
+    {
+      "id": "trait:sean-kinney-kick-off-the-one",
+      "label": "The chorus kick that leaves 1 empty",
+      "category": "groove",
+      "description": "In the chorus of Man in the Box the kick lands on the \"and\" of 1, with 1 itself played only every fourth bar.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:alice-in-chains-facelift-1990"
+        }
+      ],
+      "pattern_ids": ["pattern:sean-kinney-man-in-the-box-chorus"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:sean-kinney-record-alignment"],
+        "note": "Read from the record; the sequence has a kick on every 1."
+      }
+    },
+    {
+      "id": "trait:sean-kinney-broken-hat",
+      "label": "A broken hi-hat with hand drums",
+      "category": "groove",
+      "description": "The beat of No Excuses: hat sixteenths with holes in them, triplets into the backbeat and small drums set over the hi-hat.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:alice-in-chains-jar-of-flies-1994"
+        }
+      ],
+      "pattern_ids": ["pattern:sean-kinney-no-excuses-beat"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:jar-of-flies-wikipedia",
+          "src:sean-kinney-record-alignment",
+          "src:lakh-midi-clean"
+        ]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:sean-kinney-them-bones-riff",
+        "name": "Them Bones: the riff",
+        "type": "groove",
+        "function": "Seven eighths with a snare every seven sixteenths.",
+        "style_ids": ["style:grunge"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:sean-kinney-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 7,
+          "denominator": 8
+        },
+        "steps_per_beat": 2,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 82,
+          "playable_range_bpm": [70, 90]
+        },
+        "lanes": {
+          "ride": "x.x.x.x.x.x.x.",
+          "snare": "....x......x..",
+          "kick": "x.x.....xxx..."
+        },
+        "source": {
+          "recording_id": "rec:alice-in-chains-dirt-1992",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1992"]
+      },
+      {
+        "id": "pattern:sean-kinney-dam-that-river-riff",
+        "name": "Dam That River: the riff",
+        "type": "groove",
+        "function": "Six beats: the ride in quarters, the snare on 2, 4 and 6.",
+        "style_ids": ["style:grunge"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:sean-kinney-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 6,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 124,
+          "playable_range_bpm": [110, 132]
+        },
+        "lanes": {
+          "ride": "x...x...x...x...x...x...",
+          "snare": "....x.......x.......x...",
+          "kick": "x.x...x...x...x.x.x....."
+        },
+        "source": {
+          "recording_id": "rec:alice-in-chains-dirt-1992",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1992"]
+      },
+      {
+        "id": "pattern:sean-kinney-man-in-the-box-chorus",
+        "name": "Man in the Box: the chorus",
+        "type": "groove",
+        "function": "No kick on 1; a crash on the \"and\" of 4.",
+        "style_ids": ["style:grunge"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:sean-kinney-record-alignment"],
+          "note": "From a fan-made MIDI sequence, its kick corrected from the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 110,
+          "playable_range_bpm": [96, 118]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x...",
+          "crash_1": "..............x.",
+          "snare": "....x.......x...",
+          "kick": "..x.....x.x...x."
+        },
+        "source": {
+          "recording_id": "rec:alice-in-chains-facelift-1990",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1990"]
+      },
+      {
+        "id": "pattern:sean-kinney-no-excuses-beat",
+        "name": "No Excuses: the beat",
+        "type": "groove",
+        "function": "A broken hat over a plain kick and snare.",
+        "style_ids": ["style:grunge"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:sean-kinney-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 116,
+          "playable_range_bpm": [104, 124]
+        },
+        "lanes": {
+          "hihat": "..xx.xx...x...xx",
+          "snare": "....x.......x...",
+          "kick": "x.......x......."
+        },
+        "source": {
+          "recording_id": "rec:alice-in-chains-jar-of-flies-1994",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1994"]
+      }
     ]
   },
+  "equipment": [
+    {
+      "id": "kit:sean-kinney-dirt-1992",
+      "label": "Dirt's DW kit, 1992",
+      "era_ids": ["era:sean-kinney-facelift-dirt"],
+      "years": {
+        "from": 1992,
+        "to": 1993
+      },
+      "context": "studio",
+      "drums": [
+        {
+          "instrument": "kick",
+          "brand": "DW",
+          "size": "24 in"
+        },
+        {
+          "instrument": "snare"
+        },
+        {
+          "instrument": "tom_1",
+          "brand": "DW",
+          "size": "14 in",
+          "notes": "\"Probably\"."
+        },
+        {
+          "instrument": "floor_tom_1",
+          "brand": "DW",
+          "size": "16 in"
+        },
+        {
+          "instrument": "floor_tom_2",
+          "brand": "DW",
+          "size": "18 in"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "ride"
+        },
+        {
+          "instrument": "crash_1"
+        }
+      ],
+      "layout_notes": "\"I've used DW kits on all of the albums. That one I still have. It had deeper toms... It's a purple sparkle kit.\" The kit in the video of Them Bones is black.",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:sean-kinney-beatit-them-bones"],
+        "note": "His own account of the Them Bones kit, some twenty-five years on."
+      }
+    }
+  ],
   "affiliations": [
     {
       "name": "Alice in Chains",
@@ -52,8 +527,49 @@
         "from": 1987
       },
       "evidence": {
-        "confidence": "likely",
+        "confidence": "widely_reported",
         "source_ids": ["src:sean-kinney-wikipedia"]
+      }
+    },
+    {
+      "name": "Jerry Cantrell",
+      "type": "session_regular",
+      "years": {
+        "from": 1996,
+        "to": 1998
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:sean-kinney-wikipedia"],
+        "note": "Leave Me Alone (1996) and the album Boggy Depot (1998)."
+      }
+    },
+    {
+      "name": "Spys4Darwin",
+      "type": "band_member",
+      "years": {
+        "from": 1999,
+        "to": 2001
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:sean-kinney-wikipedia"]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "admired",
+      "target": {
+        "name": "Ringo Starr",
+        "kind": "drummer",
+        "id": "drummer:ringo-starr"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:sean-kinney-musicradar-greatest-beat"],
+        "note": "Asked by Rhythm in 2013 for the greatest drum beat, he spoke \"in praise of Ringo\"; the video of the answer was not seen."
       }
     }
   ],
@@ -61,14 +577,31 @@
     "contribution": {
       "description": "Co-founder and the only drummer of Alice in Chains, from Facelift (recorded with his cast cut off) through Dirt.",
       "evidence": {
-        "confidence": "likely",
-        "source_ids": ["src:sean-kinney-wikipedia"]
+        "confidence": "widely_reported",
+        "source_ids": ["src:sean-kinney-wikipedia", "src:facelift-album-wikipedia"]
       }
     }
   },
   "beatbreaker": {
-    "group": "Grunge drummers",
-    "build_priority": 2
+    "style_key": "seankinney",
+    "headline_pattern_ids": [
+      "pattern:sean-kinney-them-bones-riff",
+      "pattern:sean-kinney-man-in-the-box-chorus",
+      "pattern:sean-kinney-no-excuses-beat",
+      "pattern:sean-kinney-dam-that-river-riff"
+    ],
+    "default_kit_sound": "A deep rock kit with a 24-inch kick",
+    "generation_rules": [
+      "A loud, plain backbeat on 2 and 4.",
+      "Tie the kick to the riff, often on the \"and\" of 1 and of 3.",
+      "Hats open in quarters, or broken into sixteenths with gaps."
+    ],
+    "avoid": ["Double kick", "Busy fills"],
+    "tags": ["grunge", "alice in chains", "1990s", "seattle", "usa"]
   },
-  "key_recording_ids": ["rec:alice-in-chains-facelift-1990", "rec:alice-in-chains-dirt-1992"]
+  "key_recording_ids": [
+    "rec:alice-in-chains-facelift-1990",
+    "rec:alice-in-chains-dirt-1992",
+    "rec:alice-in-chains-jar-of-flies-1994"
+  ]
 }

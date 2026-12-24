@@ -25208,3 +25208,79 @@ hair, sideburns, a pale jacket over a lilac crew-neck, a near-black kit.
 - [6 of the best: Jimmy Chamberlin (MusicRadar)](https://www.musicradar.com/news/six-of-the-best-jimmy-chamberlin-on-pumpkins-classics-and-jazz-explorations)
 - [Bullet with Butterfly Wings, the video (YouTube)](https://www.youtube.com/watch?v=8-r-V0uK4u0)
 - [Lakh MIDI Dataset](https://colinraffel.com/projects/lmd/)
+
+## ES. Sean Kinney (2026-12-24)
+
+The `seankinney` style plays **songs** the way `jimmychamberlin` does: each New picks one of his
+records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/sean-kinney.json`) was a candidate and is now a draft at schema
+1.6.0, with `sources/sean-kinney.json`. He joins the Grunge drummers.
+
+**Who he is.** Sean Howard Kinney, born on 27 May 1966 in Renton, Washington. A kit at five, his grandfather's
+band at nine, Alice in Chains from its start in 1987; also on Jerry Cantrell's _Boggy Depot_ (1998) and with
+Spys4Darwin (Wikipedia).
+
+**What he does.** Heavy, unhurried time tied to the riff, and odd bars that do not sound odd. Of Them Bones: "it was a pretty
+straightforward sort of metal-edged tune. I remember working on it but not wanting it to be straightforward... The
+grooves were disjointed, timing-wise" (MusicRadar, quoted by BeatIt). On _Jar of Flies_ he sometimes used brushes. The
+opening of No Excuses came from him trying side-stick patterns; the producer, Toby Wright, says they "eventually wound up with some
+bongos and some smaller drums set up over the hi-hat that we incorporated into that groove" (Wikipedia).
+
+**His kits.** "I've used DW kits on all of the albums." For Them Bones a 24-inch kick, a rack tom of "probably" 14, floor toms of
+16 and 18, in purple sparkle (BeatIt).
+
+**Which records are his.** He is the only drummer in Wikipedia's personnel for _Facelift_, _Dirt_ and _Jar of Flies_ and
+on the page of What the Hell Have I. Before _Facelift_ he broke his hand, and Greg Gilmore of Mother Love Bone rehearsed in his place;
+Kinney cut the cast off and played the record himself. No guest and no programmed drums were found.
+
+**The songs.** The scores are for the bars kept.
+
+| Song                 | Year | Tempo (record) | Meter    | Bars from (Lakh)                                             | On the record (by chance)           |
+| -------------------- | ---- | -------------- | -------- | ------------------------------------------------------------ | ----------------------------------- |
+| We Die Young         | 1990 | 126            | 4/4      | "We Die Young.mid", b31aa911330d4ff788fd357f0b2e684d         | kicks 98% (42%), snares 99% (43%)   |
+| Man in the Box       | 1990 | 105 to 111     | 4/4      | "Man in a Box (live).mid", eb951820f4cce44b6f82858917efa015  | kicks 85% (35%), snares 95% (35%)   |
+| Them Bones           | 1992 | 82, 85 in 4/4  | 7/8, 4/4 | "Them Bones.mid", ae70ae6e69ac0b5c5d59bd47c5787e0e           | kicks 96% (53%), snares 97% (44%)   |
+| Dam That River       | 1992 | 124            | 6/4, 4/4 | "Dam That River.mid", 34d5c45560b34492d2a3ac211c608875       | kicks 100% (46%), snares 100% (40%) |
+| What the Hell Have I | 1993 | 100 to 102     | 4/4      | "What the Hell Have I.mid", e866ffea15be656914de2dedeae19fad | kicks 94% (52%), snares 92% (33%)   |
+| No Excuses           | 1994 | 115 to 119     | 4/4      | "No Excuses.2.mid", 9c8e53f526358a62d454dd35c3d1a1e2         | kicks 96% (42%), snares 97% (29%)   |
+| Nutshell             | 1994 | 67 to 69       | 4/4      | "Nutshell.mid", 0df17c6f56e4396014217b60f5a7d7ef             | kicks 97% (58%), snares 99% (34%)   |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI Dataset's `clean_midi` files
+(Colin Raffel, CC BY 4.0), each laid over the record. A note counts as on the record when an onset in its
+band falls within 45 ms. Hats, ride, bell, toms, hand drums and crashes cannot be checked this way and rest on
+the sequence.
+
+**What was changed from the record.** Man in the Box: its file is named for a live take, and its kick
+differs from the record's in three passages, each time it comes round. In the chorus the record leaves 1 empty for three bars in
+four and puts the kick on the "and" of 1; the lead into the chorus has a two-bar figure of its own; the verse has no kick on the "and" of 4.
+Before the change 85% of its kicks were on the record. Nutshell and Them Bones lose hat and ride sixteenths that have no onset on the
+record.
+
+**Bars added.** Them Bones is shorter in the file than on the record. The first four bars of the riff, two bars of 4/4 and eight
+of 7/8 in the middle, and the closing 4/4 twice more are repeats of the file's own bars, put where the record has them. Which
+cymbal plays the eight is not known.
+
+**Bars cut.** We Die Young's first four, a hat and a floor-tom roll that the record does not show; Dam That River's pickup; the drumless
+openings of Nutshell and What the Hell Have I.
+
+**Left out, and why.** Would? (tested against the _Singles_ soundtrack release of 1992, where it came out before _Dirt_): snares 96%, kicks 80% (26%
+and 54% by chance). The file has seven kicks to the bar, the beater sounds on three, and the rest go with the bass. Rooster:
+100% and 83% (26% and 39%); every bar has a kick under 2 that the record lacks. Heaven Beside You: 94% and 78%, the kick wrong in
+verse, chorus and bridge. Over Now: 91% and 89%, against 30% and 54%, too close to chance to trust the kick, and 39 seconds short at the front. Don't Follow: 100% and 92%, but
+two bars repeated for 20. I Stay Away (87% and 72%), Angry Chair (79% and 73%), Sludge Factory, Brother and Killer Is Me:
+too loose. So nothing from _Alice in Chains_ (1995) is here. No file was found of Rain When I Die, nor of the albums since 2009.
+
+**The likeness.** The band's own upload of the Them Bones video (1992), at 0:46 and 2:19: dark wavy hair well past the
+shoulders, clean-shaven, a grey T-shirt, a black DW kit.
+
+### Sources (ES)
+
+- [Sean Kinney (Wikipedia)](https://en.wikipedia.org/wiki/Sean_Kinney)
+- [Facelift (Wikipedia)](<https://en.wikipedia.org/wiki/Facelift_(album)>)
+- [Dirt (Wikipedia)](<https://en.wikipedia.org/wiki/Dirt_(Alice_in_Chains_album)>)
+- [Jar of Flies (Wikipedia)](https://en.wikipedia.org/wiki/Jar_of_Flies)
+- [What the Hell Have I (Wikipedia)](https://en.wikipedia.org/wiki/What_the_Hell_Have_I)
+- [Sean Kinney on "Them Bones" (BeatIt)](https://en.beatit.tv/?p=10303)
+- [Sean Kinney's greatest drum beat of all time (MusicRadar)](https://www.musicradar.com/news/drums/sean-kinneys-greatest-drum-beat-of-all-time-586177)
+- [Them Bones, the video (YouTube)](https://www.youtube.com/watch?v=zTuD8k3JvxQ)
+- [Lakh MIDI Dataset](https://colinraffel.com/projects/lmd/)
