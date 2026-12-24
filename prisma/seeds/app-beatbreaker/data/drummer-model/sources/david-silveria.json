@@ -1,0 +1,74 @@
+[
+  {
+    "id": "src:david-silveria-modern-drummer-1997",
+    "type": "magazine",
+    "title": "Up & Coming: David Silveria of Korn, by Matt Peiken (Modern Drummer, April 1997, pages 16 to 20)",
+    "url": "https://web.archive.org/web/20220415085242/https://www.moderndrummer.com/wp-content/uploads/2017/07/md209cs.pdf",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "Self-taught, a 20-inch kick and a 3.5-inch piccolo snare, the hard side of the beaters, an 808 pad on a Roland TD-7, Life Is Peachy tracked in five days, Good God and Twist begun from his beats."
+  },
+  {
+    "id": "src:david-silveria-loudwire-2013",
+    "type": "magazine",
+    "title": "Former Korn drummer David Silveria on the band, 2013 (Loudwire)",
+    "url": "https://loudwire.com/former-korn-drummer-david-silveria-band-bashing-past-mistakes/",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Quotes his Facebook post: \"I am a funky groove drummer\"; parts purposely sped up and slowed down on the first three records; Issues made in Pro Tools to a click."
+  },
+  {
+    "id": "src:korn-debut-rolling-stone-2014",
+    "type": "magazine",
+    "title": "Korn's 1994 debut LP: the oral history (Rolling Stone, 2014)",
+    "url": "https://www.rollingstone.com/music/music-news/korns-1994-debut-lp-the-oral-history-of-the-most-important-metal-record-of-the-last-20-years-44821/3/",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Ross Robinson: his timing was based on listening to the lead vocal. Helmet in the Bush was put together by others, with a drum machine."
+  },
+  {
+    "id": "src:korn-debut-louder-2015",
+    "type": "magazine",
+    "title": "Korn's debut album, track by track (Louder, 2015)",
+    "url": "https://www.loudersound.com/bands-artists/the-stories-behind-every-song-on-korn-debut-album",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Munky: Helmet in the Bush was written \"on a little drum machine\", mainly by Jonathan Davis, Head and Ross Robinson."
+  },
+  {
+    "id": "src:korn-debut-musicradar-2015",
+    "type": "magazine",
+    "title": "Korn's debut album, track by track (MusicRadar, 2015)",
+    "url": "https://www.musicradar.com/news/guitars/james-munky-shaffer-talks-korns-debut-album-track-by-track-it-blew-people-away-629737",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Helmet in the Bush \"was actually written with a drum machine\"."
+  },
+  {
+    "id": "src:david-silveria-drummerszone",
+    "type": "biography",
+    "title": "David Silveria (Drummerszone)",
+    "url": "https://drummerszone.com/artists/david-silveria/3140/profile/",
+    "reliability": 0.4,
+    "accessed": "2026-12-24",
+    "notes": "A fan database: Tama, Paiste, Remo, Vic Firth and Vater, without dates."
+  },
+  {
+    "id": "src:korn-blind-film-1994",
+    "type": "recording",
+    "title": "Korn, Blind, the official film (the band's own upload)",
+    "url": "https://www.youtube.com/watch?v=SGK00Q7xx-s",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "Silveria at the kit at 0:37, 2:28 to 2:42 and 3:40: green shells, Paiste cymbals, a small high cymbal over the toms. Used for the likeness."
+  },
+  {
+    "id": "src:david-silveria-record-alignment",
+    "type": "analysis",
+    "title": "Seven Korn drum sequences lined up with the records, 24 December 2026",
+    "url": "https://colinraffel.com/projects/lmd/",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "BeatBreaker's own check of the Lakh files against the band's own uploads: the share of kicks and snares within 45 ms, the tempo and where the off-beat falls."
+  }
+]

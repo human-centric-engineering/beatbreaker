@@ -2,25 +2,109 @@
   "meta": {
     "id": "drummer:david-silveria",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
+    "record_status": "draft",
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "completeness": 0.5,
+    "open_questions": [
+      "Hats, ride, crashes, splashes and toms in every song rest on the sequences alone.",
+      "Which songs on Follow the Leader have Justin Walden's \"additional drums, programming\", and which on Issues have the credited drum programming.",
+      "Whether he plays on Infinika's album: Riz Story later said he does not.",
+      "Who plays the drums on Helmet in the Bush, written on a drum machine.",
+      "A published credit for Proud by itself.",
+      "His three later albums with Korn (2002, 2003, 2005): no sequence of any song from them was found, so none is here."
+    ]
   },
   "identity": {
     "name": "David Silveria",
     "full_name": "David Randall Silveria",
     "born": {
-      "date": "1972-09-21"
+      "date": "1972-09-21",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:david-silveria-wikipedia"]
+      },
+      "place": "San Leandro, California, US"
     },
     "nationality": ["American"],
     "home_scenes": ["Bakersfield"],
     "active": {
-      "from": 1993,
-      "to": 2015
+      "from": 1989,
+      "to": 2022,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:david-silveria-wikipedia"],
+        "note": "1989 to 2006, then 2012 to 2022."
+      }
     },
-    "summary": "Korn's founding drummer, on every record from the 1994 debut to 2005."
+    "summary": "Korn's founding drummer, on every record from the 1994 debut to 2005.",
+    "primary_instruments": ["drum kit"],
+    "roles": ["band_member"]
   },
+  "formation": {
+    "first_instrument": "drums",
+    "traditions": [
+      {
+        "tradition": "Self-taught",
+        "impact": "\"I never took any lessons or studied from a book.\" He played in school bands and in bands writing their own songs.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:david-silveria-modern-drummer-1997"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "event": "Began at about nine by keeping beats to records, and had no kit of his own until thirteen.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:david-silveria-modern-drummer-1997"]
+        }
+      },
+      {
+        "year": 1991,
+        "event": "An album with L.A.P.D., after a 1990 EP: \"a heavy, up-tempo punk, not at all what we're doing now.\"",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:david-silveria-modern-drummer-1997"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:david-silveria-korn-ross-robinson",
+      "label": "Korn with Ross Robinson, 1993-1997",
+      "years": {
+        "from": 1993,
+        "to": 1997
+      },
+      "context": "Korn and Life Is Peachy. He had every part of the first record worked out; for the second he reckoned \"60% knowing what I was going to play and 40% just playing whatever came to mind\".",
+      "defining_traits": [
+        "tempo that moves with the voice",
+        "odd breaks of silence",
+        "toms and kick as one beat"
+      ],
+      "kit_setup_id": "kit:david-silveria-1997",
+      "key_recording_ids": [
+        "rec:korn-korn-1994",
+        "rec:korn-life-is-peachy-1996",
+        "rec:korn-proud-1997"
+      ]
+    },
+    {
+      "id": "era:david-silveria-korn-1998",
+      "label": "Follow the Leader to See You on the Other Side, 1998-2006",
+      "years": {
+        "from": 1998,
+        "to": 2006
+      },
+      "context": "Bigger productions. He says Issues was recorded to a click, which he opposed.",
+      "defining_traits": ["steadier tempo", "simpler parts", "programming beside the kit"],
+      "key_recording_ids": ["rec:korn-follow-the-leader-1998", "rec:korn-issues-1999"]
+    }
+  ],
   "style_profile": {
     "genres": [
       {
@@ -32,15 +116,397 @@
         "style_id": "style:alternative-metal",
         "weight": 0.4
       }
+    ],
+    "versatility": 0.4,
+    "groove_vs_chops": 0.2,
+    "role_tendency": "driver",
+    "descriptors": ["bouncing", "syncopated", "punchy", "hard-hitting"]
+  },
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "variable",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:korn-debut-rolling-stone-2014", "src:david-silveria-loudwire-2013"],
+        "note": "Ross Robinson says his timing followed the lead vocal; not measured against the band."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "ratio_by_tempo": [
+        {
+          "bpm": 101,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 110,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 124,
+          "ratio": 0.5
+        }
+      ],
+      "notes": "Measured from the cymbals on the records: straight."
+    },
+    "dynamics": {
+      "range": 0.4,
+      "default_level": "f",
+      "balance": "Kick and snare lead; the soft strokes of Freak on a Leash are the exception."
+    },
+    "density": {
+      "groove_notes_per_bar": [8, 18],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.6
+    },
+    "consistency": 0.7,
+    "tempo_comfort_bpm": [84, 124],
+    "interaction": "Locks the kick to the slapped bass and lets the tempo follow the voice.",
+    "descriptors": ["pushing and pulling", "heavy"],
+    "timekeeping_context": ["free", "click"]
+  },
+  "technique_profile": {
+    "hand_techniques": [
+      {
+        "name": "Beats across the kit",
+        "description": "\"I started mixing up the hi-hat, snare, and toms a lot and fooling around with different combinations.\"",
+        "weight": 0.6,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:david-silveria-modern-drummer-1997"]
+        }
+      }
+    ],
+    "coordination": {
+      "independence": 0.45,
+      "linear_playing": 0.2,
+      "ostinato_usage": 0.4,
+      "polyrhythm_usage": 0.1,
+      "odd_meter_fluency": 0.2,
+      "double_bass": 0.0,
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "Modern Drummer, April 1997, read as page images",
+          "His 2013 posts, in Loudwire, Noisecreep and ThePRP",
+          "Rolling Stone oral history of Korn, 2014",
+          "Louder and MusicRadar on Korn, 2015",
+          "Drummerszone",
+          "Wikipedia: David Silveria, Korn, the four albums and Blind"
+        ],
+        "note": "None found beyond his remark on combinations of hats, snare and toms. No source notates a device. Korn fandom.com refused automated access and was not read."
+      }
+    },
+    "voice_language": {
+      "hihat": "Open eighths under the riffs, closed in the verses; open off the beat in Got the Life.",
+      "snare": "A backbeat on a high piccolo, with soft strokes in the hip-hop passages.",
+      "cymbals": "A ride alone for the first minute of Blind; crashes in quarters or eighths in the choruses."
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["tight", "dry", "bright"],
+    "by_era": [
+      {
+        "era_id": "era:david-silveria-korn-ross-robinson",
+        "description": "\"I use a 20\" kick drum and a 3 1/2\" piccolo snare. They're small drums, but I get a lot of volume out of them.\""
+      }
+    ],
+    "sample_hints": {
+      "90s": "A clicking kick with a short low end, a high, ringing snare and small bright cymbals."
+    },
+    "evidence": {
+      "confidence": "verified",
+      "source_ids": ["src:david-silveria-modern-drummer-1997"]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:david-silveria-kick-bass",
+      "label": "The kick with the slapped bass",
+      "category": "groove",
+      "description": "Kicks in broken sixteenths, close to the bass and hard to tell from it on the record.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:korn-korn-1994"
+        },
+        {
+          "recording_id": "rec:korn-proud-1997"
+        }
+      ],
+      "pattern_ids": ["pattern:david-silveria-blind-riff", "pattern:david-silveria-blind-verse"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:david-silveria-record-alignment"]
+      }
+    },
+    {
+      "id": "trait:david-silveria-tempo",
+      "label": "Tempo that moves",
+      "category": "feel",
+      "description": "\"We would purposely speed up and slow down parts.\" Blind drops from about 92 in the riff to 86 in the verse and climbs again to 99.",
+      "audibility": "obvious",
+      "frequency": "frequent",
+      "heard_on": [
+        {
+          "recording_id": "rec:korn-korn-1994"
+        },
+        {
+          "recording_id": "rec:korn-life-is-peachy-1996"
+        }
+      ],
+      "pattern_ids": ["pattern:david-silveria-blind-verse"],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:david-silveria-loudwire-2013", "src:david-silveria-record-alignment"]
+      }
+    },
+    {
+      "id": "trait:david-silveria-hip-hop",
+      "label": "Soft strokes in a heavy band",
+      "category": "groove",
+      "description": "A soft stroke before beat 3 in the riff of Freak on a Leash, under a broken kick.",
+      "audibility": "subtle",
+      "frequency": "occasional",
+      "heard_on": [
+        {
+          "recording_id": "rec:korn-follow-the-leader-1998"
+        }
+      ],
+      "pattern_ids": ["pattern:david-silveria-freak-on-a-leash"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:david-silveria-record-alignment"],
+        "note": "On the record about half the time in the verses."
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:david-silveria-blind-riff",
+        "name": "Blind: the riff",
+        "type": "groove",
+        "function": "Open hats in eighths over a kick in pairs.",
+        "style_ids": ["style:nu-metal"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:david-silveria-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 92,
+          "playable_range_bpm": [84, 100]
+        },
+        "lanes": {
+          "hihat": "o.o.o.o.o.o.o.o.",
+          "snare": "....x.......x..x",
+          "kick": "xx.x..xx.xx....."
+        },
+        "source": {
+          "recording_id": "rec:korn-korn-1994",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1994"]
+      },
+      {
+        "id": "pattern:david-silveria-blind-verse",
+        "name": "Blind: the verse",
+        "type": "groove",
+        "function": "The kick falls after the backbeat and again before the bar line.",
+        "style_ids": ["style:nu-metal"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:david-silveria-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 86,
+          "playable_range_bpm": [80, 96]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x......x.xx....x"
+        },
+        "source": {
+          "recording_id": "rec:korn-korn-1994",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1994"]
+      },
+      {
+        "id": "pattern:david-silveria-freak-on-a-leash",
+        "name": "Freak on a Leash: the riff",
+        "type": "groove",
+        "function": "A hip-hop beat with a soft stroke before 3.",
+        "style_ids": ["style:nu-metal"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:david-silveria-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 101,
+          "playable_range_bpm": [92, 108]
+        },
+        "lanes": {
+          "hihat": "x.x...x.x.x.x.o.",
+          "snare": "....x..g....x...",
+          "kick": "x..x....x..x...."
+        },
+        "source": {
+          "recording_id": "rec:korn-follow-the-leader-1998",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1998"]
+      },
+      {
+        "id": "pattern:david-silveria-got-the-life",
+        "name": "Got the Life: the intro",
+        "type": "groove",
+        "function": "Four on the floor with the hats open off the beat.",
+        "style_ids": ["style:nu-metal"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:david-silveria-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 124,
+          "playable_range_bpm": [114, 130]
+        },
+        "lanes": {
+          "hihat": "..o...o...o...o.",
+          "snare": "....x.......x...",
+          "kick": "x...x...x...x..."
+        },
+        "source": {
+          "recording_id": "rec:korn-follow-the-leader-1998",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1998"]
+      }
     ]
   },
+  "equipment": [
+    {
+      "id": "kit:david-silveria-1997",
+      "label": "The small kit, 1994 to 1997",
+      "era_ids": ["era:david-silveria-korn-ross-robinson"],
+      "context": "both",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "snare"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "tom_2"
+        },
+        {
+          "instrument": "floor_tom_1"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "ride"
+        },
+        {
+          "instrument": "crash_1"
+        },
+        {
+          "instrument": "crash_2"
+        },
+        {
+          "instrument": "splash"
+        }
+      ],
+      "layout_notes": "A 20-inch kick, a 3.5-inch piccolo snare, a hard Danmar pad, DW beaters turned to the hard side, and an 808 sample on a pad through a Roland TD-7 (1997). The smaller drums date from the first record. The film for Blind shows green shells and Paiste cymbals, a small one high over the toms. Drummerszone gives Tama, without a date. No source shows a china.",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:david-silveria-modern-drummer-1997", "src:korn-blind-film-1994"]
+      }
+    }
+  ],
   "affiliations": [
+    {
+      "name": "L.A.P.D.",
+      "type": "band_member",
+      "years": {
+        "from": 1989
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:david-silveria-wikipedia"]
+      }
+    },
     {
       "name": "Korn",
       "type": "band_member",
       "years": {
         "from": 1993,
         "to": 2006
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:david-silveria-wikipedia", "src:korn-wikipedia"]
       }
     },
     {
@@ -49,10 +515,38 @@
       "years": {
         "from": 2012,
         "to": 2015
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:david-silveria-wikipedia"],
+        "note": "Riz Story later said he does not play on the album."
+      }
+    },
+    {
+      "name": "Core 10",
+      "type": "band_member",
+      "years": {
+        "from": 2017,
+        "to": 2018
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:david-silveria-wikipedia"]
+      }
+    },
+    {
+      "name": "Breaking in a Sequence",
+      "type": "band_member",
+      "years": {
+        "from": 2018
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:david-silveria-wikipedia"]
       }
     }
   ],
-  "key_recording_ids": ["rec:korn-korn-1994", "rec:korn-follow-the-leader-1998"],
+  "relationships": [],
   "legacy": {
     "contribution": {
       "description": "A founding member of Korn, the band credited with pioneering nu metal, and the drummer on the records that defined the genre's sound.",
@@ -63,7 +557,31 @@
     }
   },
   "beatbreaker": {
-    "group": "Groove, nu and industrial metal drummers",
-    "build_priority": 2
-  }
+    "style_key": "davidsilveria",
+    "headline_pattern_ids": [
+      "pattern:david-silveria-blind-riff",
+      "pattern:david-silveria-blind-verse",
+      "pattern:david-silveria-freak-on-a-leash",
+      "pattern:david-silveria-got-the-life"
+    ],
+    "default_kit_sound": "A small, high-tuned kit: a clicking kick, a cracking piccolo snare and bright cymbals",
+    "generation_rules": [
+      "A backbeat; the kick in broken sixteenths round it.",
+      "Open eighths on the hats in the loud parts, closed in the verses.",
+      "Tempo may drop for a verse."
+    ],
+    "avoid": ["Double kick", "Swing", "A china"],
+    "lineage_display": {
+      "primary_ancestors": [],
+      "primary_descendants": [],
+      "lineage_blurb": "Brought a hip-hop bounce and a small, high-tuned kit into heavy guitar music. He says he patterned himself on nobody."
+    },
+    "tags": ["nu metal", "90s", "korn", "bakersfield"]
+  },
+  "key_recording_ids": [
+    "rec:korn-korn-1994",
+    "rec:korn-life-is-peachy-1996",
+    "rec:korn-follow-the-leader-1998",
+    "rec:korn-issues-1999"
+  ]
 }

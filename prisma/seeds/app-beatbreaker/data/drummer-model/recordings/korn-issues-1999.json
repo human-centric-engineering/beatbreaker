@@ -28,6 +28,24 @@
           "url": "https://www.songsterr.com/a/wa/song?id=23341"
         }
       ]
+    },
+    {
+      "title": "Make Me Bad",
+      "drummer_ids": ["drummer:david-silveria"],
+      "drums": {
+        "description": "A plain backbeat with one kick to the bar in the verse and a run down the toms in the chorus.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:david-silveria-record-alignment",
+            "src:issues-korn-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "davidsilveria",
+      "song_key": "make-me-bad",
+      "youtube": "https://www.youtube.com/watch?v=OAsU3cRuhWI"
     }
   ]
 }

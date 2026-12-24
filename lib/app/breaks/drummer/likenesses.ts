@@ -4740,6 +4740,34 @@ const JR_ROBINSON: Persona = {
   kit: { shell: '#efeeea', finish: 'gloss', hardware: 'chrome', rug: '#5b5661' },
 };
 
+/**
+ * David Silveria in the film for "Blind" (the band's channel, YouTube SGK00Q7xx-s, at the kit at 0:37,
+ * 2:28 to 2:42 and 3:40, the KoRn backdrop behind him): in his early twenties, broad in the shoulder and
+ * strong in the arm, dark hair cropped close, clean-shaven, a white ribbed vest and long loose dark
+ * trousers. A small kit in green lacquer with chrome hardware and a lot of Paiste cymbals, "korn"
+ * scrawled on the front head, which is not drawn. The film is lit blue, so the greens, the skin and the
+ * trousers' colour are a reading; the shoes are hardly in shot, and dark trainers are a guess. By 1997 the
+ * hair was bleached and spiked (Modern Drummer, April 1997).
+ */
+const DAVID_SILVERIA: Persona = {
+  id: 'davidsilveria',
+  name: 'David Silveria',
+  figure: 'male',
+  build: 'muscular',
+  skin: '#deb193',
+  hair: '#2b1e17',
+  hairStyle: 'crop',
+  beard: 'none',
+  top: 'vest',
+  shirt: '#eceae4',
+  trousers: '#262a3a',
+  shoes: '#1b1b1e',
+  footwear: 'trainers',
+  accent: '#1f7a45',
+  headphones: false,
+  kit: { shell: '#1d6b3c', finish: 'gloss', hardware: 'chrome', rug: '#3a2a22' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4888,6 +4916,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   chrisfrantz: CHRIS_FRANTZ,
   bobbyelliott: BOBBY_ELLIOTT,
   jrrobinson: JR_ROBINSON,
+  davidsilveria: DAVID_SILVERIA,
 };
 
 /**

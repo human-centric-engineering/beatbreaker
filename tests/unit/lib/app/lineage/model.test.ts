@@ -264,6 +264,7 @@ describe('the drummer model', () => {
       'drummer:dave-lombardo',
       'drummer:dave-rowntree',
       'drummer:david-garibaldi',
+      'drummer:david-silveria',
       'drummer:dennis-davis',
       'drummer:dj-fontana',
       'drummer:dj-johnson',

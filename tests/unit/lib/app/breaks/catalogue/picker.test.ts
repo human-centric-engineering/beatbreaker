@@ -179,6 +179,7 @@ describe('drummerSection', () => {
       'lombardo',
       'jizmak',
       'vinniepaul',
+      'davidsilveria',
       'haake',
       'jordison',
       'skinny',

@@ -25646,3 +25646,60 @@ says the parts on Off the Wall were his. He recorded Give Me the Night in a day 
 Sources: Wikipedia (John Robinson, the songs and their albums); http://slapklatz.com/endorsers/john-jr-robinson/stories-behind-the-biggest-hits/;
 https://www.youtube.com/watch?v=avAu_mlzGkA; https://www.moderndrummer.com/2011/02/john-jr-robinson/; https://web.archive.org/web/20200717035749/http://dmme.net/interview-with-john-jr-robinson.html;
 the 1985 photograph, https://commons.wikimedia.org/wiki/File:John_JR_Robinson_in_mid-80s.jpg.
+
+## FA. David Silveria (2026-12-24)
+
+Korn's drummer in the studio from 1993 to 2006. Seven songs from 1994 to 1999, read from the Lakh MIDI Dataset's clean_midi files and lined up with the takes on the band's own channel. Hit is the share of the kept
+notes with an onset of the record within 45 ms, after the corrections below; chance is the same with the notes moved at random; "as filed" is the kept bars before any correction.
+
+| Song             | Take                    | File (MD5)                       | Kick, chance | Snare, chance | As filed |
+| ---------------- | ----------------------- | -------------------------------- | ------------ | ------------- | -------- |
+| Blind            | Korn, 1994              | 97245eb49b1c88b2c196b588e103442f | 96%, 51%     | 92%, 27%      | 96%, 89% |
+| Twist            | Life Is Peachy, 1996    | d405d50b248897e8b861833568de207e | 94%, 59%     | 97%, 37%      | same     |
+| No Place to Hide | Life Is Peachy, 1996    | bbef153d752c18470766a6b99f4d2e88 | 94%, 54%     | 94%, 30%      | 88%, 94% |
+| Proud            | soundtrack, 1997        | 363a47546020a249f29f13925ddaa484 | 93%, 57%     | 94%, 39%      | 89%, 94% |
+| Got the Life     | Follow the Leader, 1998 | 3f10803e7b0f271b2f7123b31742781b | 93%, 65%     | 98%, 40%      | same     |
+| Freak on a Leash | Follow the Leader, 1998 | 938ea1ff59b4cb8fbf56471cd1355851 | 92%, 53%     | 92%, 34%      | 92%, 84% |
+| Make Me Bad      | Issues, 1999            | 7762c2c21404c87ba1f3e83c95b570ee | 92%, 56%     | 98%, 25%      | 89%, 95% |
+
+The corrected figures flatter a little: a note taken out because the record is silent there can no longer miss.
+
+**Kick or bass.** Fieldy's bass is slapped and clicks, so a kick's chance rate is 51 to 65%, twice a snare's. Got the Life is the closest, 28 points over chance. In Blind, Proud, Make Me Bad and No Place to Hide the
+band of the beater's click (2.5 to 7 kHz) was read step by step as well as the low band: the kept kicks stand above the steps round them, and the ones taken out do not. A slapped bass clicks there too, so this does not
+settle every note.
+
+**What was changed.** Blind: the bar lines redrawn (3/16 at bar 25, 2/4 at 46 and 59); one soft snare out in eight bars. No Place to Hide: the file's note 41 read as the kick; bar 64 made 3/4; kicks out in
+bars 7 to 13, 48, 52 to 55, 65 to 73 and 76; two ride notes under a 32nd roll in bars 49 and 74. Proud: a kick a sixteenth earlier in 29 bars; one kick out of bars 12, 29 and 67; a tom out of bar 66. Freak on a Leash: the second of a pair of 32nds
+on the snare out of 35 bars; two 32nds a bar on the ride out of six bars; one tom out of 16 bars, where three hands would be needed; bars 13 to 16 played twice, since the first verse is four bars longer on
+the record. Make Me Bad: one kick out of 32 bars, soft snares out of four. Twist and Got the Life: nothing. No other note is added.
+
+**Weakest passages** (kick). Twist, bars 11 to 14, 76%. No Place to Hide, bars 73 to 76 and 85 to 92, 82%. Proud, bars 63 to 66, 81%. Got the Life, bars 74 to 81, 82%. Freak on a Leash, second chorus, 86%, and last chorus, 87%. Make Me Bad, bars 74 to
+81, 82%. Snare: Freak on a Leash, second verse, 76%, all in the soft strokes; its loud snares are at 97%.
+
+**Tempo.** Blind runs at about 92 to 94 in the riffs, 87 in the verses and 99 at the end of them. Twist 80 to 85, No Place to Hide 100 to 110, Proud 116 to 121, Got the Life 123 to 124, Freak on a Leash 99 to 109, Make Me Bad 110. The
+steadiest are the two latest-sounding productions, Got the Life and Make Me Bad. Straight where it could be measured.
+
+**Credits.** Wikipedia's personnel lists, from the sleeves, name Silveria on drums on all four albums. Follow the Leader adds Justin Walden, "additional drums, programming", without songs. Issues has drum programming by Jonathan Davis,
+Fieldy and Jeffy Lube, and extra drums by Davis on Dead, Trash, 4U, It's Gonna Go Away, Wish You Could Be Me and Dirty, not on Make Me Bad. Proud was a fifteenth song from the Life Is Peachy sessions, later on the
+I Know What You Did Last Summer soundtrack; no credit for the track by itself was read. Mike Bordin only finished a tour in 2000.
+
+**His own words.** He started at about nine, had a kit at thirteen and never took a lesson. Good God and Twist grew from beats of his. Life Is Peachy was three songs a day for five days, no more than three takes each
+(Modern Drummer, April 1997). "I am a funky groove drummer." On the first three records "we would purposely speed up and slow down parts"; Issues was made in Pro Tools to a click (2013). Ross Robinson says his timing followed the
+lead vocal (Rolling Stone, 2014). Blind's introduction is a faster version of Primus's Too Many Puppies (Wikipedia, on the song).
+
+**Kit.** A 20-inch kick and a 3.5-inch piccolo snare: "They're small drums, but I get a lot of volume out of them." The hard side of DW beaters on a Danmar pad; an 808 sample on a pad (1997). Paiste cymbals and green shells in the film for Blind.
+No source shows a china.
+
+**Left out** (kick, snare). Helmet in the Bush 96%, 99%: written on a drum machine by others (Louder, MusicRadar, Rolling Stone). Trash 90%, 24 over chance, with extra drums by Davis. Clown 91%, 85%, and no upload of the album take by the band.
+Predictable 86%, 82%; Divine 83%, 83%; Ass Itch 82%, 97%; Kill You 79%, 97%; Good God 76%, 79%; Falling Away from Me 75%, 84%; Lowrider 86%, 74%; Porno Creep 64%, 66%. Not lined up: Sean Olson (no official upload found) and
+Kick the P.A. (with the Dust Brothers). Blind's outro, from 3:54, matches about half its snares. The dataset has nothing from the 2002, 2003 or 2005 albums.
+
+**Not settled.** Hats, cymbals and toms rest on the files, and so does how loud each soft stroke is.
+
+Sources: Wikipedia (David Silveria, Korn (album), Life Is Peachy, Follow the Leader, Issues, Blind);
+https://web.archive.org/web/20220415085242/https://www.moderndrummer.com/wp-content/uploads/2017/07/md209cs.pdf;
+https://loudwire.com/former-korn-drummer-david-silveria-band-bashing-past-mistakes/;
+https://www.rollingstone.com/music/music-news/korns-1994-debut-lp-the-oral-history-of-the-most-important-metal-record-of-the-last-20-years-44821/3/;
+https://www.loudersound.com/bands-artists/the-stories-behind-every-song-on-korn-debut-album;
+https://www.musicradar.com/news/guitars/james-munky-shaffer-talks-korns-debut-album-track-by-track-it-blew-people-away-629737;
+https://drummerszone.com/artists/david-silveria/3140/profile/; the band's own film SGK00Q7xx-s.
