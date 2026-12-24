@@ -437,92 +437,94 @@ What came of it (built 2026-11-01):
 
 ## Batches 3 to 5: twenty drummers (claimed 2026-12-24)
 
-The owner asked for twenty in one run, a drummer at a time. These are the top
-21 of the re-ranked long list (`rank.py`, 2026-12-24), less Paul Motian, who
-has one song with a tab out of ten. All are 15-a candidates: keep the record
-ids. The family rule is set aside for this run, since it takes the head of the
-list whole. Built in this order, each merged before the next one starts.
+The owner asked for twenty in one run, a drummer at a time, each merged before
+the next one starts. Songsterr refused automated access that day (403
+`ERR_ACCESS_POLICY`, which asks tools not to retry or work around it), so its
+tabs are no longer a source. The twenty are therefore the candidates best
+covered by the Lakh MIDI Dataset (CC BY 4.0, Colin Raffel), not the head of the
+ranking, and the family rule is set aside. Keep the record ids.
 
-| Drummer         | Record                    | Style key        | Likeness          | Research | Drummers-tab group                               | Copy from                   |
-| --------------- | ------------------------- | ---------------- | ----------------- | -------- | ------------------------------------------------ | --------------------------- |
-| Mark Guiliana   | `drummer:mark-guiliana`   | `markguiliana`   | `MARK_GUILIANA`   | EJ       | Live electronic and drum and bass drummers (new) | `yussefdayes`, `brianblade` |
-| Carmine Appice  | `drummer:carmine-appice`  | `carmineappice`  | `CARMINE_APPICE`  | EK       | Hard rock drummers                               | `bonham`, `cozypowell`      |
-| Glenn Kotche    | `drummer:glenn-kotche`    | `glennkotche`    | `GLENN_KOTCHE`    | EL       | Indie rock drummers                              | `selway`, `mikejoyce`       |
-| Bill Stevenson  | `drummer:bill-stevenson`  | `billstevenson`  | `BILL_STEVENSON`  | EM       | Hardcore punk drummers                           | `earlhudson`, `barker`      |
-| Keith Carlock   | `drummer:keith-carlock`   | `keithcarlock`   | `KEITH_CARLOCK`   | EN       | Fusion drummers                                  | `gadd`, `stevesmith`        |
-| Meg White       | `drummer:meg-white`       | `megwhite`       | `MEG_WHITE`       | EO       | Garage rock and proto-punk drummers (new)        | `tommyramone`, `ringo`      |
-| Dennis Chambers | `drummer:dennis-chambers` | `dennischambers` | `DENNIS_CHAMBERS` | EP       | Fusion drummers                                  | `cobham`, `garibaldi`       |
-| Stephen Perkins | `drummer:stephen-perkins` | `stephenperkins` | `STEPHEN_PERKINS` | EQ       | Alternative rock drummers                        | `chadsmith`, `mattcameron`  |
-| Janet Weiss     | `drummer:janet-weiss`     | `janetweiss`     | `JANET_WEISS`     | ER       | Indie rock drummers                              | `moon`, `helders`           |
-| Chris Adler     | `drummer:chris-adler`     | `chrisadler`     | `CHRIS_ADLER`     | ES       | Groove, nu and industrial metal drummers (new)   | `haake`, `jordison`         |
-| Jim Gordon      | `drummer:jim-gordon`      | `jimgordon`      | `JIM_GORDON`      | ET       | Pop and session drummers                         | `halblaine`, `porcaro`      |
-| Steven Adler    | `drummer:steven-adler`    | `stevenadler`    | `STEVEN_ADLER`    | EU       | Hard rock drummers                               | `rudd`, `rogertaylor`       |
-| Sean Reinert    | `drummer:sean-reinert`    | `seanreinert`    | `SEAN_REINERT`    | EV       | Progressive metal drummers (new)                 | `portnoy`, `lombardo`       |
-| Vinnie Paul     | `drummer:vinnie-paul`     | `vinniepaul`     | `VINNIE_PAUL`     | EW       | Groove, nu and industrial metal drummers         | `jordison`, `chrisadler`    |
-| Dave Weckl      | `drummer:dave-weckl`      | `daveweckl`      | `DAVE_WECKL`      | EX       | Fusion drummers                                  | `colaiuta`, `stevesmith`    |
-| Manu Katché     | `drummer:manu-katche`     | `manukatche`     | `MANU_KATCHE`     | EY       | Pop and session drummers                         | `porcaro`, `copeland`       |
-| Rick Allen      | `drummer:rick-allen`      | `rickallen`      | `RICK_ALLEN`      | EZ       | Hard rock drummers                               | `rudd`, `stevenadler`       |
-| Mike Mangini    | `drummer:mike-mangini`    | `mikemangini`    | `MIKE_MANGINI`    | FA       | Progressive metal drummers                       | `portnoy`, `colaiuta`       |
-| Jerome Brailey  | `drummer:jerome-brailey`  | `jeromebrailey`  | `JEROME_BRAILEY`  | FB       | Funk drummers                                    | `garibaldi`, `errico`       |
-| Michael Giles   | `drummer:michael-giles`   | `michaelgiles`   | `MICHAEL_GILES`   | FC       | Progressive and math rock drummers               | `bruford`, `carlpalmer`     |
+| Drummer            | Record                     | Style key         | Likeness           | Research | Drummers-tab group                       |
+| ------------------ | -------------------------- | ----------------- | ------------------ | -------- | ---------------------------------------- |
+| Steven Adler       | `drummer:steven-adler`     | `stevenadler`     | `STEVEN_ADLER`     | EJ       | Hard rock drummers                       |
+| Vinnie Paul        | `drummer:vinnie-paul`      | `vinniepaul`      | `VINNIE_PAUL`      | EK       | Groove, nu and industrial metal drummers |
+| Jim Gordon         | `drummer:jim-gordon`       | `jimgordon`       | `JIM_GORDON`       | EL       | Pop and session drummers                 |
+| Rick Allen         | `drummer:rick-allen`       | `rickallen`       | `RICK_ALLEN`       | EM       | Hard rock drummers                       |
+| Manu Katché        | `drummer:manu-katche`      | `manukatche`      | `MANU_KATCHE`      | EN       | Pop and session drummers                 |
+| Tré Cool           | `drummer:tre-cool`         | `trecool`         | `TRE_COOL`         | EO       | Punk drummers                            |
+| John Densmore      | `drummer:john-densmore`    | `johndensmore`    | `JOHN_DENSMORE`    | EP       | Blues and psychedelic rock drummers      |
+| Bill Berry         | `drummer:bill-berry`       | `billberry`       | `BILL_BERRY`       | EQ       | Alternative rock drummers                |
+| Jimmy Chamberlin   | `drummer:jimmy-chamberlin` | `jimmychamberlin` | `JIMMY_CHAMBERLIN` | ER       | Alternative rock drummers                |
+| Sean Kinney        | `drummer:sean-kinney`      | `seankinney`      | `SEAN_KINNEY`      | ES       | Grunge drummers                          |
+| Danny Seraphine    | `drummer:danny-seraphine`  | `dannyseraphine`  | `DANNY_SERAPHINE`  | ET       | Jazz rock drummers                       |
+| Liberty DeVitto    | `drummer:liberty-devitto`  | `libertydevitto`  | `LIBERTY_DEVITTO`  | EU       | Pop and session drummers                 |
+| Peter Criss        | `drummer:peter-criss`      | `petercriss`      | `PETER_CRISS`      | EV       | Hard rock drummers                       |
+| Simon Kirke        | `drummer:simon-kirke`      | `simonkirke`      | `SIMON_KIRKE`      | EW       | Hard rock drummers                       |
+| Chris Frantz       | `drummer:chris-frantz`     | `chrisfrantz`     | `CHRIS_FRANTZ`     | EX       | New wave drummers                        |
+| Bobby Elliott      | `drummer:bobby-elliott`    | `bobbyelliott`    | `BOBBY_ELLIOTT`    | EY       | British Invasion drummers                |
+| John 'JR' Robinson | `drummer:jr-robinson`      | `jrrobinson`      | `JR_ROBINSON`      | EZ       | Pop and session drummers                 |
+| David Silveria     | `drummer:david-silveria`   | `davidsilveria`   | `DAVID_SILVERIA`   | FA       | Groove, nu and industrial metal drummers |
+| Clive Bunker       | `drummer:clive-bunker`     | `clivebunker`     | `CLIVE_BUNKER`     | FB       | Progressive and math rock drummers       |
+| George Brown       | `drummer:george-brown`     | `georgebrown`     | `GEORGE_BROWN`     | FC       | Funk drummers                            |
 
 **What each fork should watch for** (leads to check, not facts):
 
-1. **Mark Guiliana.** Beat Music and Mehliana, and David Bowie's _Blackstar_
-   (2015-16). Acoustic drums made to sound programmed: check which songs layer
-   a machine under him.
-2. **Carmine Appice.** Vanilla Fudge, Cactus, Beck, Bogert & Appice, Rod
-   Stewart (1977-81). On Stewart's records check each credit.
-3. **Glenn Kotche.** Wilco from _Yankee Hotel Foxtrot_ on. Ken Coomer drummed
-   before him, and is on some of that album's sessions.
-4. **Bill Stevenson.** Descendents, Black Flag (1983-85) and ALL. _Damaged_ is
-   Robo's. Tempos from the record.
-5. **Keith Carlock.** Steely Dan's _Everything Must Go_ (2003), Wayne Krantz,
-   Toto's _XIV_. Live Steely Dan clips of older songs are not the records he
-   made.
-6. **Meg White.** The White Stripes, 1999-2007. Score the space as she played
-   it; add nothing the record does not have.
-7. **Dennis Chambers.** John Scofield's _Blue Matter_ and _Loud Jazz_, P-Funk
-   from 1978, Santana. Few human tabs: few songs is fine.
-8. **Stephen Perkins.** Jane's Addiction, 1987-90, and Porno for Pyros. Hand
-   percussion and tom grooves; say what is overdubbed.
-9. **Janet Weiss.** Sleater-Kinney from _Dig Me Out_ (1997) to 2019, and Quasi.
-   _Call the Doctor_ and before are not hers.
-10. **Chris Adler.** Lamb of God, 2000-17, and Megadeth's _Dystopia_. Later
-    Lamb of God records are Art Cruz's.
-11. **Jim Gordon.** _Layla_, _Apache_ (Incredible Bongo Band), _Rikki Don't
-    Lose That Number_, _You're So Vain_. Some credits are shared or disputed
-    (King Errisson's percussion, Jim Keltner): settle each. His record states
-    his later crime and illness plainly and once, if at all; the style's hint
-    keeps to the drumming.
-12. **Steven Adler.** _Appetite for Destruction_ (1987) and _G N' R Lies_; on
-    _Use Your Illusion_ only "Civil War" is his. The rest is Matt Sorum's.
-13. **Sean Reinert.** Death's _Human_ (1991) and Cynic's _Focus_ (1993), then
-    _Traced in Air_. Other Death albums are other drummers.
-14. **Vinnie Paul.** Pantera, 1990-2000. Kick patterns that follow the guitar;
-    the triggered kick is an acoustic kit's, so a sampled kit.
-15. **Dave Weckl.** Chick Corea Elektric Band, 1986-91, and his own _Master
-    Plan_ (1990). Where he played electronic pads on a record, say so.
-16. **Manu Katché.** Peter Gabriel's _So_ and _Us_, Sting's _The Soul Cages_,
-    Robbie Robertson. Several drummers share those albums: check track by
-    track.
-17. **Rick Allen.** Def Leppard. From _Hysteria_ (1987) he plays an electronic
-    kit with his feet taking the left arm's part, so those songs may use an
-    electronic kit, and no bar may need a second hand. _Pyromania_'s (1983)
-    drums are largely programmed: check what is his.
-18. **Mike Mangini.** Dream Theater, 2011-21, Annihilator, Extreme's _Waiting
-    for the Punchline_. Long songs in many meters: a section to each.
-19. **Jerome Brailey.** Parliament and Funkadelic, 1975-78, and Mutiny. "Flash
-    Light" and other P-Funk credits are often given to the wrong drummer: check
-    each.
-20. **Michael Giles.** _In the Court of the Crimson King_ (1969) and _In the
-    Wake of Poseidon_ (1970). Written fills and free passages: leave out what
-    the grid cannot hold.
+1. **Steven Adler.** _Appetite for Destruction_ (1987) and _G N' R Lies_. On
+   _Use Your Illusion_ only "Civil War" is his; the rest is Matt Sorum's.
+2. **Vinnie Paul.** Pantera, 1990-2000. The triggered kick is an acoustic
+   kit's, so a sampled kit.
+3. **Jim Gordon.** _Layla_, Traffic, Steely Dan. Some credits are shared or
+   disputed: settle each. The style's hint keeps to the drumming.
+4. **Rick Allen.** Def Leppard. From _Hysteria_ (1987) his feet take the left
+   arm's part on an electronic kit, so those songs may use one, and no bar may
+   need a second hand. _Pyromania_ (1983) is largely programmed: check what is
+   his.
+5. **Manu Katché.** Sting and Peter Gabriel. Several drummers share those
+   albums: check track by track.
+6. **Tré Cool.** Green Day from _Kerplunk_ (1991) on. _39/Smooth_ and the early
+   EPs are John Kiffmeyer's.
+7. **John Densmore.** The Doors, 1967-71: bossa, swing and blues feels. Score
+   each feel as it swings.
+8. **Bill Berry.** R.E.M. to 1997. "The One I Love" and later: check what is a
+   drum machine.
+9. **Jimmy Chamberlin.** The Smashing Pumpkins, 1991-2000 and from 2005.
+   _Adore_ (1998) is not his.
+10. **Sean Kinney.** Alice in Chains. "Would?" and the odd-meter songs: a
+    section to a meter.
+11. **Danny Seraphine.** Chicago to 1990. By the eighties machines and other
+    players share the records.
+12. **Liberty DeVitto.** Billy Joel from _Turnstiles_ (1976). "Piano Man" is
+    Ronnie Tutt's.
+13. **Peter Criss.** Kiss to 1979. _Dynasty_ is mostly Anton Fig's; check the
+    studio take against the _Alive!_ one.
+14. **Simon Kirke.** Free and Bad Company. "All Right Now" has a single edit
+    and an album take.
+15. **Chris Frantz.** Talking Heads. On _Remain in Light_ say what is a loop or
+    percussion.
+16. **Bobby Elliott.** The Hollies from 1963.
+17. **John 'JR' Robinson.** Rufus, Michael Jackson's _Off the Wall_, Steve
+    Winwood's "Higher Love", which layers machines: say what is his.
+18. **David Silveria.** Korn, 1994-2005.
+19. **Clive Bunker.** Jethro Tull, 1968-71. "Living in the Past" is in 5/4.
+    _Thick as a Brick_ is Barriemore Barlow's.
+20. **George Brown.** Kool & the Gang, the early funk and the later disco.
+    Check for machines on the 1980s records.
 
 ## The brief each fork gets
 
 Paste this to each fork, with its row from the batch table and `S`, the
 scratchpad the batch runs from.
+
+**Sources of bars, from 2026-12-24.** Never fetch from Songsterr, its API or
+its file server: it refuses automated tools. Where the brief says "tab", read a
+drum part from a source that allows this use: the Lakh MIDI Dataset's
+`clean_midi` files (CC BY 4.0), or files the owner supplies. A Lakh file is a
+fan-made sequence by an unknown hand, not a transcription with an author:
+compare the versions of a song, line the best one up with the record, name the
+file and its MD5 in the song's comment, and say what it is in the hint and the
+research. It goes in the comment, not under the track's `transcriptions`. Leave
+the song out if its drums do not match the record. Check the terms of any other
+source before fetching from it.
 
 > You are building one drummer in a batch. Build that drummer completely, in your own folder
 > `<OUT>` = `$S/drummers/<key>/`. The parent merges your files into the repo
@@ -608,8 +610,7 @@ scratchpad the batch runs from.
 > strings, with fills. Comment each song and figure as the newest styles do
 > (record, tab id, revision and `aiGenerated`, tempo evidence, which bars).
 > Prefer human tabs; use a machine tab only where nothing human exists,
-> checked against the record, and say so. Search Songsterr again for
-> transcriptions 15-b missed. Where a song is a reconstruction, say so in
+> checked against the record, and say so. See "Sources of bars" above. Where a song is a reconstruction, say so in
 > its comment, the hint and the research.
 >
 > **Validate** with your `work/check.ts` (schema parse, then every song over
