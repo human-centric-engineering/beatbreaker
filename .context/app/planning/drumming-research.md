@@ -24822,7 +24822,7 @@ the only drummer.
 | ------------------------- | ---- | -------------- | ----------------------------------------------------------------------- | ---------------------------------- |
 | Sledgehammer              | 1986 | 96             | "Sledgehammer.mid", 0c3ba923489886ec496195d6e4bd4209                    | kicks 97% (36%), snares 94% (29%)  |
 | In Your Eyes              | 1986 | 89             | "In Your Eyes.mid", 9f215cbbfda79653ebba2b3ee64b780c                    | kicks 98% (46%), snares 93% (29%)  |
-| Englishman in New York    | 1987 | 102            | "English Man In New York.3.mid", 6ed7f01079ba0eeecff68f8104e51d84       | kicks 89% (33%), snares 85% (33%)  |
+| Englishman in New York    | 1987 | 102            | "English Man In New York.3.mid", 6ed7f01079ba0eeecff68f8104e51d84       | kicks 98% (34%), snares 85% (34%)  |
 | Be Still My Beating Heart | 1987 | 101            | "Be Still My Beating Heart.mid", a16b9842d972d194243ee68192215f4c       | kicks 91% (45%), snares 97% (29%)  |
 | We'll Be Together         | 1987 | 116            | "We'll Be Together.2.mid", 5c9b82a4ea28ba4aae9d76eb66958751             | kicks 96% (43%), snares 98% (36%)  |
 | They Dance Alone          | 1987 | 66             | "They Dance Alone (Gueca Solo).1.mid", 81b1ff859335f7ead85f55a567156670 | kicks 94% (32%), snares 88% (23%)  |

@@ -512,6 +512,26 @@ ranking, and the family rule is set aside. Keep the record ids.
 20. **George Brown.** Kool & the Gang, the early funk and the later disco.
     Check for machines on the 1980s records.
 
+**What came of it.** All twenty are built, with 129 songs, in one run on
+2026-12-24. Every song is a Lakh file lined up with the record; its comment gives
+the file, its MD5 and how much of the kick and snare is on the record, next to
+what chance would give. Hats, cymbals and toms mostly rest on the files.
+
+- **The bar for a song** was about 90% of kicks and of snares, 25 points over
+  chance. A few sit at 84 to 89% on one of them, with the misses explained in the
+  comment ("All Right Now", "A New Day Yesterday", "Englishman in New York").
+- **Left out for want of a good file**, and worth a transcription: "Would?",
+  "Rooster", "Beginnings", "Make Me Smile", "Detroit Rock City", "Psycho
+  Killer", "Bourée", "Hollywood Swinging", "Summer Madness".
+- **Notes taken out flatter a score.** They come out only for a mistake the file
+  repeats or a passage the record contradicts, and the comment gives the match
+  before and after.
+- **`bpm` counts quarters in every meter.** "Longview" first went in at 141 to the
+  dotted quarter, two thirds of its speed, and no test sees that: compare the
+  seconds a bar lasts with the record.
+- **Credits it corrected:** "Give Me the Night" is John Robinson's, not Carlos
+  Vega's; Ian Anderson plays the kick and hats of "Locomotive Breath".
+
 ## The brief each fork gets
 
 Paste this to each fork, with its row from the batch table and `S`, the

@@ -237002,8 +237002,9 @@ export const STYLES: Record<string, Style> = {
       },
       {
         /* Englishman in New York. "English Man In New York.3.mid", MD5 6ed7f01079ba0eeecff68f8104e51d84. Against the record
-   (_HATOKmdaKc, 4:28): 89% of the kicks and 85% of the snares are on it (33% and 33% by chance). The
-   first verses are the weakest (74%). The swing of bars 59 to 74 is written in triplets, as it is played
+   (_HATOKmdaKc, 4:28): 98% of the kicks and 85% of the snares in the bars used are on it (34% and 34% by chance).
+   Both main snare strokes, on the "and" of 2 and of 4, are there every time (157 of 157); the misses are the soft strokes between, most of all a
+   sixteenth after 3 and before the bar line, which the record may not have. The swing of bars 59 to 74 is written in triplets, as it is played
    (83% and 83%). Left out: bars 1 to 4, not on the record, and the hip-hop beat, bars 75 to 78 and 115 to 116, whose
    kicks do not fit (44% and 50%). The tambourine, triangle and other percussion are left out: Mino Cinélu is
    the album's percussionist. The cross-stick, hats, ride bell and splashes rest on the file alone.
