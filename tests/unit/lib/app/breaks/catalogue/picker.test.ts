@@ -122,6 +122,7 @@ describe('drummerSection', () => {
       'alexvanhalen',
       'cozypowell',
       'stevenadler',
+      'rickallen',
       'woodmansey',
       'dennisdavis',
       'bruford',

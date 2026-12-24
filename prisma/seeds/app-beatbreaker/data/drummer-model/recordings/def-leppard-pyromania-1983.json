@@ -17,10 +17,14 @@
       "title": "Photograph",
       "drummer_ids": ["drummer:rick-allen"],
       "drums": {
-        "description": "A tight, polished hard-rock backbeat with gated crash accents, played on a conventional kit before his accident.",
+        "description": "A tight, polished hard-rock backbeat: the drums are samples, the cymbals played.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:rick-allen-drummer-wikipedia", "src:pyromania-album-wikipedia"]
+          "source_ids": [
+            "src:rick-allen-drummer-wikipedia",
+            "src:pyromania-album-wikipedia",
+            "src:tapeop-mike-shipley-118"
+          ]
         }
       },
       "youtube": "https://www.youtube.com/watch?v=D4dHr8evt6k",
@@ -35,10 +39,14 @@
       "title": "Rock of Ages",
       "drummer_ids": ["drummer:rick-allen"],
       "drums": {
-        "description": "A huge, stripped stomp of kick and snare with an echoing, gated snare sound.",
+        "description": "A huge, stripped stomp of kick and snare with an echoing, gated snare sound; the album's drums are samples, its cymbals played.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:rick-allen-drummer-wikipedia", "src:pyromania-album-wikipedia"]
+          "source_ids": [
+            "src:rick-allen-drummer-wikipedia",
+            "src:pyromania-album-wikipedia",
+            "src:tapeop-mike-shipley-118"
+          ]
         }
       },
       "youtube": "https://www.youtube.com/watch?v=nhSdljm909Y",

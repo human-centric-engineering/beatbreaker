@@ -4349,6 +4349,38 @@ const JIM_GORDON: Persona = {
   kit: { shell: '#b9782f', finish: 'gloss', hardware: 'chrome', rug: '#3a2f2a' },
 };
 
+/**
+ * Rick Allen with Def Leppard in Germany, 18 December 1983, a year before the accident that cost
+ * him his left arm (Rockpop In Concert; the band's own channel, YouTube qSnxHmpfUkA, at the kit at
+ * 3:15, the kit from the front at 8:00): twenty, reddish-blond curls to the neck, clean-shaven,
+ * bare-chested, a pale glove, shorts in the red, white and blue of a Union Jack. A Ludwig kit with
+ * dark, shining shells, chrome hardware and cymbals all round. The figure here has two arms and
+ * cannot be drawn with one, so he is shown in a year when that was true. The stage light is orange
+ * and violet, so the colours are a reading; his curls hung lower at the back than the hair here;
+ * the flag on the shorts is one blue here, and his shoes are never in shot: white trainers are a
+ * guess.
+ */
+const RICK_ALLEN: Persona = {
+  id: 'rickallen',
+  name: 'Rick Allen',
+  figure: 'male',
+  build: 'average',
+  skin: '#e8b698',
+  hair: '#a8683c',
+  hairStyle: 'ringlets',
+  beard: 'none',
+  top: 'bare',
+  shirt: '#e8b698',
+  trousers: '#2c479c',
+  legs: 'shorts',
+  shoes: '#e8e8e8',
+  footwear: 'trainers',
+  accent: '#c22a35',
+  headphones: false,
+  gloves: '#cfc8b4',
+  kit: { shell: '#17181d', finish: 'gloss', hardware: 'chrome', rug: '#26262c' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4483,6 +4515,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   stevenadler: STEVEN_ADLER,
   vinniepaul: VINNIE_PAUL,
   jimgordon: JIM_GORDON,
+  rickallen: RICK_ALLEN,
 };
 
 /**

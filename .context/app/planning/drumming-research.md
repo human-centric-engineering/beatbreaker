@@ -24692,3 +24692,101 @@ white shirt, a natural wood kit.
 - The records, on the artists' channels: TngViNw2pOo, tQjxIvcGGdE, 5Y5olEjNjAw,
   BsImSBO-ya4, V7GmuV3Dog4, 4aMGK19UlmA and 1IBdZ645S-o (YouTube), lined up; the film,
   uZC9285n_Vc, a fan's upload used for the likeness only
+
+## EM. Rick Allen (2026-12-24)
+
+The `rickallen` style plays **songs** the way `jimgordon` does: each New picks
+one of his records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/rick-allen.json`) was a candidate and is now a draft at
+schema 1.6.0, with `sources/rick-allen.json` and one new recording, _Slang_. He
+joins the Hard rock drummers.
+
+**Who he is.** Richard John Cyril Allen, born in Dronfield, Derbyshire, on 1
+November 1963. He joined Def Leppard on his fifteenth birthday. A car crash on 31
+December 1984 cost him his left arm. He worked out a way of playing with his feet
+from his hospital bed, and was back on stage in August 1986 (Wikipedia; Modern
+Drummer).
+
+**How he plays.** Four pedals under his left foot trigger, from left to right, a
+closing hat, a bass drum, a snare and a tom (Wikipedia). His right hand keeps time
+and plays the cymbals.
+
+**How each record's drums were made.** This decides what is scored.
+
+- _High 'n' Dry_ (1981): real drums (Mike Shipley, Tape Op 118).
+- _Pyromania_ (1983): Shipley, the engineer, says the kick, snare and toms were
+  Fairlight samples: "There are no real drums. The cymbals are played."
+- _Hysteria_ (1987): samples sequenced on the Fairlight (Mix, 1999, cited by
+  Wikipedia). Allen says "we kept a lot of the drum machine parts and I went in and
+  overdubbed real kit and also overdubbed cymbals" (MusicRadar). Which hits are his
+  is not documented song by song. Animal is the one song he demoed on an acoustic
+  kit before the accident; the studio version was tracked to a drum machine
+  (Wikipedia).
+- _Slang_ (1996): his own playing. "Set up an acoustic kit, did some samples, put
+  some foot pedals down on the ground" (Ultimate Classic Rock).
+- _Adrenalize_ (1992) and the new song on _Vault_ (1995): no source found.
+
+So the two Slang songs are presented as his performance and carry most of the weight. The three from
+Hysteria are kept because he is documented as playing on that record, over the
+machine parts, and each says so in its comment and on the stage.
+
+**The songs.**
+
+| Song                     | Year | Tempo (record) | Bars from (Lakh)                                                 | On the record (by chance)           | Whose part                 |
+| ------------------------ | ---- | -------------- | ---------------------------------------------------------------- | ----------------------------------- | -------------------------- |
+| All I Want Is Everything | 1996 | 87             | "All I Want Is Everything.mid", 1b8611c230d070f9e6fbb1c956598133 | kicks 100% (36%), snares 100% (26%) | his                        |
+| Blood Runs Cold          | 1996 | 62             | "Blood Runs Cold.mid", 4da38c74f59c09c5452dc27e4b178193          | kicks 100% (42%), snares 98% (29%)  | his                        |
+| Hysteria                 | 1987 | 107            | "Hysteria.2.mid", 036f08ba348a01ce2b20d3a9c242b141               | kicks 99% (60%), snares 99% (33%)   | machine, with his overdubs |
+| Armageddon It            | 1987 | 120            | "Armageddon It.1.mid", 7dce3573fbd3f666398d69dee3908370          | kicks 100% (47%), snares 99% (34%)  | machine, with his overdubs |
+| Animal                   | 1987 | 119            | "Animal.mid", 94893b79a6774d1a123f2726c92b4788                   | kicks 88% (51%), snares 96% (36%)   | his demo, then a machine   |
+
+**What the bars are.** Fan-made MIDI sequences from the Lakh MIDI Dataset's
+`clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the record; the two
+Slang files are by Johan Treptow. A note counts as on the record when an onset in its
+band falls within 45 ms. Hats, ride, toms and cymbals cannot be checked this way and
+rest on the sequence. The names of the parts are read from the bars. No bars were added.
+
+**One arm.** Every step of the scored bars was read for how many things sound together
+beside the kick. None asks for more than his right hand and one left-foot pedal: it
+is nearly always the hat or a cymbal with the snare. The speed of his one hand was
+not tested. The app gives the second part to a second hand, on the stage and in its
+playability check, because it has no player with one arm. That is a limit of the app.
+
+**Readings.** Six bars had a step with a tom under two other things (Hysteria 26, 28
+and 30, which come round again; Armageddon It 6, 118 and 139). One tom is left out of
+each: neither two hands nor his hand and a pedal can play it. Hysteria leaves out
+bar 152, which is not on the record. Armageddon It stops at bar 152, before the fade.
+Animal leaves out bars 73 to 80, whose kick does not match (61%, 45% by chance). A tambourine and
+a shaker in All I Want Is Everything are left out as overdubs.
+
+**Left out, and why.** Photograph: its file matches (99% and 99%), but the engineer
+says a machine plays all but the cymbals. Women: 75% and 77%. Love Bites and Love and
+Affection: the timekeeping is on sounds that cannot be named, and Love Bites has 19% of
+the record's hits. Heaven Is and When Love and Hate Collide: nothing found on how the
+drums were made. Miss You in a Heartbeat and both files of Two Steps Behind: no drums
+in them.
+
+**The style.** Big Rusty for Slang and Big room for Hysteria, both sampled: Hysteria's
+sounds were samples of drums, and the app has no Simmons kit. Weight 0.8; figures and
+fills from the songs. The likeness is Germany, December 1983, a year before the
+accident, because the drawn player has two arms: reddish-blond curls, a bare chest, flag
+shorts, a dark Ludwig kit.
+
+### Sources (EM)
+
+- Wikipedia: Rick Allen (drummer); Pyromania; Hysteria (the album and the song); Animal;
+  Armageddon It; Slang
+- "Rick Allen recalls his Monsters of Rock drumming re-birth" (MusicRadar):
+  https://www.musicradar.com/news/drums/rick-allen-recalls-his-monsters-of-rock-drumming-re-birth-604568
+- "Story Behind The Song: Def Leppard's Rocket" (MusicRadar):
+  https://www.musicradar.com/news/drums/story-behind-the-song-def-leppards-rocket-604546
+- Mike Shipley (Tape Op 118): https://backup.tapeop.com/interviews/118/mike-shipley/index.html
+- Ultimate Classic Rock on Slang: https://ultimateclassicrock.com/rick-allen-def-leppard-slang/
+- Def Leppard History, 13 May 1996: https://www.deflepparduk.com/13thmay1996.html
+- "Perseverance" (Modern Drummer): https://www.moderndrummer.com/2011/12/def-leppards-rick-allen-perseverance/
+- Musictoday interview, about 2002 (oocities.org), for his influences
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records on YouTube: wgTUiH7R5-c, XJBrrOarTfs, 4O76L_x_zfA and hYnrtSLPUZQ, on the
+  band's channel, and hYQiMn8AukA, a fan's upload used only to line up All I Want Is
+  Everything; the film, qSnxHmpfUkA

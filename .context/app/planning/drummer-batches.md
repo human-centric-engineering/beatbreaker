@@ -479,7 +479,8 @@ ranking, and the family rule is set aside. Keep the record ids.
 4. **Rick Allen.** Def Leppard. From _Hysteria_ (1987) his feet take the left
    arm's part on an electronic kit, so those songs may use one, and no bar may
    need a second hand. _Pyromania_ (1983) is largely programmed: check what is
-   his.
+   his. (Found: _Hysteria_ is largely
+   sequenced too; the feet took the left arm's part on stage.)
 5. **Manu Katché.** Sting and Peter Gabriel. Several drummers share those
    albums: check track by track.
 6. **Tré Cool.** Green Day from _Kerplunk_ (1991) on. _39/Smooth_ and the early

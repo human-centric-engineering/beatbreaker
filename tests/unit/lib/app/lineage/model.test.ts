@@ -323,6 +323,7 @@ describe('the drummer model', () => {
       'drummer:reni',
       'drummer:richard-pistol-allen',
       'drummer:richie-hayward',
+      'drummer:rick-allen',
       'drummer:rick-buckler',
       'drummer:ringo-starr',
       'drummer:roger-hawkins',
