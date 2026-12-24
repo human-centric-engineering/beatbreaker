@@ -2,29 +2,127 @@
   "meta": {
     "id": "drummer:bobby-elliott",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
-    "completeness": 0.15,
+    "record_status": "draft",
+    "completeness": 0.5,
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "open_questions": [
+      "Hats, ride, crashes and toms rest on the sequences alone, but for the fills of He Ain't Heavy and the three beats in Long Cool Woman, which he describes.",
+      "Whether 2 and 4 in Stop Stop Stop are a cross-stick, as the sequence has them, or a tight snare.",
+      "Whether the kick just ahead of beat 3 in the verses of He Ain't Heavy is his or the bass guitar's.",
+      "Which kit is on the 1966 to 1968 records: he names Trixon, Premier and Ludwig, with few dates.",
+      "His book, It Ain't Heavy, It's My Story (2020), was not read. The Abbey Road, Zildjian and Parade pages refuse automated reading."
+    ]
   },
   "identity": {
     "name": "Bobby Elliott",
     "full_name": "Robert Hartley Elliott",
     "born": {
-      "date": "1941",
+      "date": "1941-12-08",
       "evidence": {
         "confidence": "widely_reported",
-        "source_ids": ["src:bobby-elliott-wikipedia"]
-      }
+        "source_ids": ["src:bobby-elliott-wikipedia", "src:bobby-elliott-band-profile"]
+      },
+      "place": "Burnley, Lancashire, England"
     },
     "nationality": ["British"],
     "active": {
-      "from": 1960,
-      "ongoing": true
+      "from": 1959,
+      "ongoing": true,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:bobby-elliott-wikipedia"],
+        "note": "Johnny Theakston and the Tremeloes, 1959. The Hollies gave up touring in 2026."
+      }
     },
-    "summary": "The Hollies' drummer since 1963, jazz-trained, called one of the finest drummers in pop and rock."
+    "summary": "The Hollies' drummer since 1963, jazz-trained, called one of the finest drummers in pop and rock.",
+    "home_scenes": ["Burnley and Nelson, Lancashire", "Manchester"],
+    "primary_instruments": ["drum kit"],
+    "roles": ["band_member"]
   },
+  "formation": {
+    "first_instrument": "drums",
+    "traditions": [
+      {
+        "tradition": "Jazz and swing",
+        "impact": "Jazz at ten or eleven: home-made copper brushes on a newspaper after Chico Hamilton, and paintbrush handles on tins to Benny Goodman and Gene Krupa.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:bobby-elliott-band-profile", "src:bobby-elliott-mike-dolbear"]
+        }
+      },
+      {
+        "tradition": "Lancashire jazz clubs",
+        "impact": "As a teenager he sat in with a dance band on Saturdays, then backed visiting soloists such as Ronnie Ross and Don Rendell in a local club.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:bobby-elliott-greatest-music-of-all-time"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "year": 1963,
+        "event": "Followed Tony Hicks into the Hollies after Don Rathbone. Stay, recorded in October, was the first single with him.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:bobby-elliott-mike-dolbear", "src:bobby-elliott-wikipedia"]
+        }
+      },
+      {
+        "year": 1967,
+        "event": "Appendicitis kept him from most of the Evolution sessions: Mitch Mitchell, Clem Cattini and Dougie Wright sat in.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:hollies-session-listing", "src:evolution-hollies-album-wikipedia"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:bobby-elliott-beat-group",
+      "label": "The beat group, 1963-1968",
+      "years": {
+        "from": 1963,
+        "to": 1968
+      },
+      "context": "Singles cut quickly at Abbey Road, at first with the whole band playing at once.",
+      "defining_traits": [
+        "eighths on the hats",
+        "a snare fill at the end of a line",
+        "the ride for the chorus"
+      ],
+      "key_recording_ids": [
+        "rec:the-hollies-bus-stop-1966",
+        "rec:the-hollies-stop-stop-stop-1966",
+        "rec:the-hollies-carrie-anne-1967",
+        "rec:the-hollies-jennifer-eccles-1968"
+      ]
+    },
+    {
+      "id": "era:bobby-elliott-ballads",
+      "label": "Dylan, ballads and Long Cool Woman, 1969-1974",
+      "years": {
+        "from": 1969,
+        "to": 1974
+      },
+      "context": "After Graham Nash left: a big band record, two slow singles with orchestra and one plain rocker.",
+      "defining_traits": [
+        "long tom fills in the slow songs",
+        "swing with the brass",
+        "a bare backbeat"
+      ],
+      "kit_setup_id": "kit:bobby-elliott-blue-ludwig-1969",
+      "key_recording_ids": [
+        "rec:the-hollies-hollies-sing-dylan-1969",
+        "rec:the-hollies-he-ain-t-heavy-he-s-my-brother-1969",
+        "rec:the-hollies-distant-light-1971",
+        "rec:the-hollies-hollies-1974"
+      ]
+    }
+  ],
   "style_profile": {
     "genres": [
       {
@@ -36,9 +134,441 @@
         "style_id": "style:pop-rock-session",
         "weight": 0.4
       }
+    ],
+    "versatility": 0.6,
+    "groove_vs_chops": 0.3,
+    "role_tendency": "driver",
+    "descriptors": ["crisp", "lively", "jazz-schooled", "arranger's ear"]
+  },
+  "feel_profile": {
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "ratio_by_tempo": [
+        {
+          "bpm": 75,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 117,
+          "ratio": 0.65
+        },
+        {
+          "bpm": 138,
+          "ratio": 0.51
+        }
+      ],
+      "notes": "Measured from the cymbals on the records. Blowin' in the Wind, at 117, puts the off-beat at 15.2 to 15.9 of 24, a triplet or just short of one; the other songs that could be measured are straight."
+    },
+    "dynamics": {
+      "range": 0.55,
+      "default_level": "mf",
+      "balance": "The snare leads."
+    },
+    "density": {
+      "groove_notes_per_bar": [4, 16],
+      "fill_frequency": "every_4_bars",
+      "space_usage": 0.45
+    },
+    "consistency": 0.85,
+    "tempo_comfort_bpm": [74, 208],
+    "interaction": "Fills lead the voices in, and mark the end of a line.",
+    "descriptors": ["crisp", "on top of the tune"],
+    "timekeeping_context": ["free"]
+  },
+  "technique_profile": {
+    "hand_techniques": [
+      {
+        "name": "Brushes",
+        "description": "He began on home-made brushes after Chico Hamilton, and says brush work was important to him. None are heard for certain on the songs here.",
+        "weight": 0.3,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": [
+            "src:bobby-elliott-band-profile",
+            "src:bobby-elliott-percussion-discussion"
+          ]
+        }
+      }
+    ],
+    "coordination": {
+      "independence": 0.4,
+      "linear_playing": 0.0,
+      "ostinato_usage": 0.3,
+      "polyrhythm_usage": 0.0,
+      "odd_meter_fluency": 0.0,
+      "double_bass": 0.0,
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "Percussion Discussion Podcast, episode 187, captions",
+          "Greatest Music Of All Time podcast, captions",
+          "Mike Dolbear interview",
+          "MusicRadar on 1960s British pop drummers",
+          "hollies.co.uk band profile and session listing",
+          "Wikipedia: Bobby Elliott and seven Hollies pages"
+        ],
+        "note": "None found. No source notates a device."
+      }
+    },
+    "voice_language": {
+      "hihat": "Straight eighths in the verses; quarters in Long Cool Woman.",
+      "snare": "A backbeat broken by short runs of eighths and sixteenths at the end of a line.",
+      "cymbals": "The ride takes over from the hats in the choruses."
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["live", "roomy"],
+    "by_era": [
+      {
+        "era_id": "era:bobby-elliott-beat-group",
+        "description": "On Stay (1963) a Trixon kit and a Ludwig Acrolite snare with calf batter heads, and an extra microphone on the bass drum that he bribed the engineer for with whisky macs. An 18-inch Paiste Formula 602 he had put rivets in is on \"quite a few early recordings\"."
+      },
+      {
+        "era_id": "era:bobby-elliott-ballads",
+        "description": "A blue sparkle Ludwig and a brass 400 snare on He Ain't Heavy; long echo on Long Cool Woman, engineered by John Punter."
+      }
+    ],
+    "sample_hints": {
+      "60s": "A small four-piece, a bright snare and a dry kick under one or two microphones.",
+      "70s": "A bigger, echoing snare."
+    },
+    "evidence": {
+      "confidence": "verified",
+      "source_ids": ["src:bobby-elliott-percussion-discussion", "src:bobby-elliott-musicradar-60s"]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:bobby-elliott-line-fills",
+      "label": "The fill at the end of the line",
+      "category": "fill",
+      "description": "Short snare runs that lead the voices back in: the file of Bus Stop has nine different ones.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:the-hollies-bus-stop-1966"
+        },
+        {
+          "recording_id": "rec:the-hollies-carrie-anne-1967"
+        }
+      ],
+      "pattern_ids": ["pattern:bobby-elliott-bus-stop", "pattern:bobby-elliott-bus-stop-fill"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:lakh-midi-clean",
+          "src:bobby-elliott-record-alignment",
+          "src:bobby-elliott-mike-dolbear"
+        ],
+        "note": "The strokes are from the sequences, checked against the records. Mike Dolbear's site says he marked the harmonies with snare and cymbals."
+      }
+    },
+    {
+      "id": "trait:bobby-elliott-composed-fills",
+      "label": "Fills as arrangement",
+      "category": "musical_approach",
+      "description": "He made up the fills in the middle eight of He Ain't Heavy on the take, \"my drumming way of doing my own arrangements\", and the strings were then written round them.",
+      "audibility": "obvious",
+      "frequency": "occasional",
+      "heard_on": [
+        {
+          "recording_id": "rec:the-hollies-he-ain-t-heavy-he-s-my-brother-1969"
+        }
+      ],
+      "pattern_ids": ["pattern:bobby-elliott-he-aint-heavy-fill"],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:bobby-elliott-percussion-discussion"]
+      }
+    },
+    {
+      "id": "trait:bobby-elliott-swing",
+      "label": "Swing behind a pop group",
+      "category": "feel",
+      "description": "Blowin' in the Wind is a big band swing, in triplets on the ride.",
+      "audibility": "obvious",
+      "frequency": "occasional",
+      "heard_on": [
+        {
+          "recording_id": "rec:the-hollies-hollies-sing-dylan-1969"
+        }
+      ],
+      "pattern_ids": ["pattern:bobby-elliott-blowin-in-the-wind"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:lakh-midi-clean",
+          "src:bobby-elliott-record-alignment",
+          "src:hollies-sing-dylan-wikipedia"
+        ]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:bobby-elliott-bus-stop",
+        "name": "Bus Stop: the beat",
+        "type": "groove",
+        "function": "Eighths on the hats, kick on 1 and 3.",
+        "style_ids": ["style:merseybeat"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:bobby-elliott-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 138,
+          "playable_range_bpm": [128, 146]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x.......x......."
+        },
+        "source": {
+          "recording_id": "rec:the-hollies-bus-stop-1966",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1966"]
+      },
+      {
+        "id": "pattern:bobby-elliott-bus-stop-fill",
+        "name": "Bus Stop: a fill at the end of a line",
+        "type": "fill",
+        "function": "The snare from beat 3, running on through 4.",
+        "style_ids": ["style:merseybeat"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:bobby-elliott-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 138,
+          "playable_range_bpm": [128, 146]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.......",
+          "snare": "....x...x.xxx.xx",
+          "kick": "x.......x......."
+        },
+        "source": {
+          "recording_id": "rec:the-hollies-bus-stop-1966",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1966"]
+      },
+      {
+        "id": "pattern:bobby-elliott-carrie-anne",
+        "name": "Carrie Anne: the verse",
+        "type": "groove",
+        "function": "An extra snare after 2, and pairs of kicks on 1 and 3.",
+        "style_ids": ["style:merseybeat"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:bobby-elliott-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 119,
+          "playable_range_bpm": [110, 128]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.x.....x...",
+          "kick": "x.x.....x.x....."
+        },
+        "source": {
+          "recording_id": "rec:the-hollies-carrie-anne-1967",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1967"]
+      },
+      {
+        "id": "pattern:bobby-elliott-he-aint-heavy-fill",
+        "name": "He Ain't Heavy: a fill in the middle eight",
+        "type": "fill",
+        "function": "The snare, then down the toms, after two stabs with the crash.",
+        "style_ids": ["style:merseybeat"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:bobby-elliott-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 76,
+          "playable_range_bpm": [68, 84]
+        },
+        "lanes": {
+          "hihat": "..x.x...x.x.x.x.",
+          "crash_1": "x.....x.........",
+          "snare": "...xx....xxx....",
+          "tom_1": "...........xxx..",
+          "floor_tom_1": ".............xx.",
+          "kick": "x.....x........."
+        },
+        "source": {
+          "recording_id": "rec:the-hollies-he-ain-t-heavy-he-s-my-brother-1969",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1969"]
+      },
+      {
+        "id": "pattern:bobby-elliott-blowin-in-the-wind",
+        "name": "Blowin' in the Wind: the ride",
+        "type": "groove",
+        "function": "Swing on the ride with a backbeat, in triplets.",
+        "style_ids": ["style:merseybeat"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:bobby-elliott-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 3,
+        "bars": 1,
+        "feel": "triplet",
+        "tempo": {
+          "original_bpm": 117,
+          "playable_range_bpm": [108, 126]
+        },
+        "lanes": {
+          "ride": "x..x.xx..x.x",
+          "snare": "...x.....x..",
+          "kick": "x.....x....."
+        },
+        "source": {
+          "recording_id": "rec:the-hollies-hollies-sing-dylan-1969",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1969"]
+      }
     ]
   },
+  "equipment": [
+    {
+      "id": "kit:bobby-elliott-blue-ludwig-1969",
+      "label": "The blue sparkle Ludwig of 1969",
+      "era_ids": ["era:bobby-elliott-ballads"],
+      "years": {
+        "from": 1969,
+        "to": 1969
+      },
+      "context": "both",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "floor_tom_1"
+        },
+        {
+          "instrument": "snare"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "ride"
+        },
+        {
+          "instrument": "crash_1"
+        }
+      ],
+      "layout_notes": "He says the kit on He Ain't Heavy was a blue sparkle Super Classic he got from the Ludwig factory in Chicago, with a brass 400 snare. The band's video shows a blue drum and one mounted tom; the floor tom is taken from the model of kit. Before it: Premier, a ruby pearl Trixon with an Acrolite snare, Premier again for three years. In the 2000s, DW.",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": [
+          "src:bobby-elliott-percussion-discussion",
+          "src:hollies-he-aint-heavy-video-2019",
+          "src:bobby-elliott-mike-dolbear"
+        ]
+      }
+    }
+  ],
   "affiliations": [
+    {
+      "name": "Shane Fenton and the Fentones",
+      "type": "band_member",
+      "years": {
+        "from": 1960,
+        "to": 1963
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:bobby-elliott-wikipedia"]
+      }
+    },
+    {
+      "name": "Ricky Shaw and the Dolphins",
+      "type": "band_member",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:bobby-elliott-mike-dolbear", "src:bobby-elliott-wikipedia"]
+      }
+    },
     {
       "name": "The Hollies",
       "type": "band_member",
@@ -47,26 +577,151 @@
       },
       "evidence": {
         "confidence": "widely_reported",
-        "source_ids": ["src:bobby-elliott-wikipedia"]
+        "source_ids": ["src:bobby-elliott-wikipedia", "src:bobby-elliott-mike-dolbear"]
       }
     }
   ],
-  "key_recording_ids": [
-    "rec:the-hollies-bus-stop-1966",
-    "rec:the-hollies-carrie-anne-1967",
-    "rec:the-hollies-he-ain-t-heavy-he-s-my-brother-1969"
+  "relationships": [
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Gene Krupa",
+        "kind": "drummer",
+        "id": "drummer:gene-krupa"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:bobby-elliott-band-profile", "src:bobby-elliott-mike-dolbear"],
+        "note": "He played along to Sing, Sing, Sing on biscuit tins."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Chico Hamilton",
+        "kind": "drummer",
+        "id": "drummer:chico-hamilton"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:bobby-elliott-band-profile", "src:bobby-elliott-percussion-discussion"],
+        "note": "The brushes, with Gerry Mulligan."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Mel Lewis",
+        "kind": "drummer",
+        "id": "drummer:mel-lewis"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:bobby-elliott-mike-dolbear", "src:bobby-elliott-percussion-discussion"],
+        "note": "\"Mel Lewis's playing was a big influence on me.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Earl Palmer",
+        "kind": "drummer",
+        "id": "drummer:earl-palmer"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": [
+          "src:bobby-elliott-mike-dolbear",
+          "src:bobby-elliott-band-profile",
+          "src:bobby-elliott-musicradar-60s"
+        ],
+        "note": "Named among his influences; hearing him turned him to rock and roll."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Ronnie Verrell",
+        "kind": "drummer",
+        "id": "drummer:ronnie-verrell"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:bobby-elliott-mike-dolbear", "src:bobby-elliott-band-profile"],
+        "note": "Named among his influences."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Joe Morello",
+        "kind": "drummer",
+        "id": "drummer:joe-morello"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:bobby-elliott-band-profile"],
+        "note": "In his list of the drummers in his life."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Sonny Payne",
+        "kind": "drummer",
+        "id": "drummer:sonny-payne"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:bobby-elliott-band-profile"],
+        "note": "In his list of the drummers in his life."
+      }
+    }
   ],
   "legacy": {
     "contribution": {
       "description": "A jazz drummer turned rock and roll player, described as \"one of the very finest drummers in all of pop/rock\"; Ian Paice, Cozy Powell, Gilson Lavis and Ric Lee name him as an influence.",
       "evidence": {
         "confidence": "widely_reported",
-        "source_ids": ["src:bobby-elliott-wikipedia", "src:ian-paice-wikipedia"]
+        "source_ids": [
+          "src:bobby-elliott-wikipedia",
+          "src:ian-paice-wikipedia",
+          "src:bobby-elliott-mike-dolbear"
+        ]
       }
     }
   },
   "beatbreaker": {
-    "group": "British Invasion drummers",
-    "build_priority": 2
-  }
+    "style_key": "bobbyelliott",
+    "headline_pattern_ids": [
+      "pattern:bobby-elliott-bus-stop",
+      "pattern:bobby-elliott-carrie-anne",
+      "pattern:bobby-elliott-blowin-in-the-wind"
+    ],
+    "default_kit_sound": "A 1960s Ludwig four-piece, ringing",
+    "generation_rules": [
+      "Eighths on the hats in the verse, the ride in the chorus.",
+      "A short snare fill at the end of a line.",
+      "Kick on 1 and 3, sometimes doubled."
+    ],
+    "avoid": ["Double kick", "Constant ghost notes", "Long solos"],
+    "tags": ["british invasion", "beat group", "the hollies", "1960s", "1970s", "uk"]
+  },
+  "key_recording_ids": [
+    "rec:the-hollies-bus-stop-1966",
+    "rec:the-hollies-stop-stop-stop-1966",
+    "rec:the-hollies-carrie-anne-1967",
+    "rec:the-hollies-jennifer-eccles-1968",
+    "rec:the-hollies-hollies-sing-dylan-1969",
+    "rec:the-hollies-he-ain-t-heavy-he-s-my-brother-1969",
+    "rec:the-hollies-distant-light-1971",
+    "rec:the-hollies-hollies-1974"
+  ]
 }

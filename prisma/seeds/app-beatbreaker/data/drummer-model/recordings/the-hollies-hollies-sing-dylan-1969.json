@@ -1,0 +1,36 @@
+{
+  "id": "rec:the-hollies-hollies-sing-dylan-1969",
+  "title": "Hollies Sing Dylan",
+  "artist": "The Hollies",
+  "year": 1969,
+  "type": "album",
+  "style_ids": ["style:merseybeat", "style:pop-rock-session"],
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:bobby-elliott",
+      "name": "Bobby Elliott",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Blowin' in the Wind",
+      "drummer_ids": ["drummer:bobby-elliott"],
+      "drums": {
+        "description": "A big band swing in triplets on the ride, with fills set against the brass.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:bobby-elliott-record-alignment",
+            "src:hollies-sing-dylan-wikipedia",
+            "src:hollies-session-listing"
+          ]
+        }
+      },
+      "style_key": "bobbyelliott",
+      "song_key": "blowin-in-the-wind",
+      "youtube": "https://www.youtube.com/watch?v=hW2vfLkG2yY"
+    }
+  ]
+}

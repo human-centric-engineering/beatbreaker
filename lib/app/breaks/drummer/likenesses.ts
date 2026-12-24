@@ -4684,6 +4684,35 @@ const CHRIS_FRANTZ: Persona = {
   kit: { shell: '#15161a', finish: 'gloss', hardware: 'chrome', rug: '#1c1d20' },
 };
 
+/**
+ * Bobby Elliott with the Hollies in a studio film of "He Ain't Heavy, He's My Brother", in the band's own 2019 video for the 1969
+ * single (YouTube eUWZqbumaZo, in colour behind Allan Clarke at 3:56 to 3:59, at the kit at 1:21): about twenty-seven, average
+ * build, fair hair cut round in a fringe over the ears, clean-shaven, a black suit jacket over an orange shirt and a dark tie. A
+ * drum in front of him is blue, and he says his kit then was a blue sparkle Ludwig Super Classic. The film is
+ * undated, and shows one mounted tom where the model draws two. The orange handkerchief in his breast pocket is not drawn, and his trousers and shoes are a guess.
+ */
+const BOBBY_ELLIOTT: Persona = {
+  id: 'bobbyelliott',
+  name: 'Bobby Elliott',
+  figure: 'male',
+  build: 'average',
+  skin: '#ecc3a6',
+  hair: '#b08d55',
+  hairStyle: 'mop',
+  beard: 'none',
+  top: 'jacket',
+  shirt: '#17161c',
+  under: '#e8923a',
+  neckwear: 'long',
+  tie: '#1a1720',
+  trousers: '#17161c',
+  shoes: '#111111',
+  footwear: 'shoes',
+  accent: '#f07a28',
+  headphones: false,
+  kit: { shell: '#2a56a8', finish: 'sparkle', hardware: 'chrome', rug: '#3a3640' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4830,6 +4859,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   petercriss: PETER_CRISS,
   simonkirke: SIMON_KIRKE,
   chrisfrantz: CHRIS_FRANTZ,
+  bobbyelliott: BOBBY_ELLIOTT,
 };
 
 /**

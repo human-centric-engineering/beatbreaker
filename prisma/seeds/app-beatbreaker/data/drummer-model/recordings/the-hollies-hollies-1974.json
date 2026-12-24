@@ -21,7 +21,9 @@
           "source_ids": ["src:the-air-that-i-breathe-wikipedia"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=S27uehI9FBo"
+      "youtube": "https://www.youtube.com/watch?v=S27uehI9FBo",
+      "style_key": "bobbyelliott",
+      "song_key": "the-air-that-i-breathe"
     }
   ]
 }

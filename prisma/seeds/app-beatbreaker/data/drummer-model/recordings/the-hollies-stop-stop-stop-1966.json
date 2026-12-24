@@ -18,16 +18,23 @@
         "description": "A driving, building beat behind Tony Hicks's banjo.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:stop-stop-stop-wikipedia", "src:bobby-elliott-wikipedia"]
+          "source_ids": [
+            "src:stop-stop-stop-wikipedia",
+            "src:bobby-elliott-wikipedia",
+            "src:bobby-elliott-record-alignment",
+            "src:hollies-session-listing"
+          ]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=2_9NfHGr-8k",
+      "youtube": "https://www.youtube.com/watch?v=8QzUK8Utb0E",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=197627"
         }
-      ]
+      ],
+      "style_key": "bobbyelliott",
+      "song_key": "stop-stop-stop"
     }
   ]
 }

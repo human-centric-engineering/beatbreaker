@@ -1,0 +1,110 @@
+[
+  {
+    "id": "src:bobby-elliott-percussion-discussion",
+    "type": "podcast",
+    "title": "Bobby Elliott, Percussion Discussion Podcast, episode 187",
+    "url": "https://www.youtube.com/watch?v=v-Gntx2Xp0o",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Read from the automatic captions. The backing track and fills of He Ain't Heavy, the blue sparkle Ludwig, Long Cool Woman, the riveted cymbal, and what he listened to."
+  },
+  {
+    "id": "src:bobby-elliott-greatest-music-of-all-time",
+    "type": "podcast",
+    "title": "Bobby Elliott, Interview, Greatest Music Of All Time (the Hollies' own upload)",
+    "url": "https://www.youtube.com/watch?v=un7ZrJWNZPk",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Read from the automatic captions. Jazz clubs, Elton John at the He Ain't Heavy session, the gap left for the steel drum in Carrie Anne."
+  },
+  {
+    "id": "src:bobby-elliott-mike-dolbear",
+    "type": "interview",
+    "title": "Bobby Elliott, British Drum Icons (Mike Dolbear, by Mark Forster)",
+    "url": "http://mikedolbear.com/british-drum-icons/drummer-bobby-elliot/",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Krupa, biscuit tins, the first kits, Stay as his first single with the band, and his influences."
+  },
+  {
+    "id": "src:bobby-elliott-band-profile",
+    "type": "biography",
+    "title": "Band profile: Bobby Elliott (hollies.co.uk, archived 2011)",
+    "url": "https://web.archive.org/web/20110727162049/http://www.hollies.co.uk/bandprofilebobelliott.html",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "In his own words: home-made brushes, Chico Hamilton and Krupa, a list of the drummers in his life, and his kit in the 2000s."
+  },
+  {
+    "id": "src:bobby-elliott-musicradar-60s",
+    "type": "magazine",
+    "title": "The drummers of '60s British pop (MusicRadar, from Rhythm)",
+    "url": "https://www.musicradar.com/news/drums/the-drummers-of-60s-british-pop-620800",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "The Trixon kit and Ludwig Acrolite snare on Stay, and the extra microphone on the bass drum."
+  },
+  {
+    "id": "src:hollies-session-listing",
+    "type": "liner_notes",
+    "title": "The Hollies: session listing (hollies.co.uk, archived)",
+    "url": "https://web.archive.org/web/20180925220015/http://www.hollies.co.uk/music-archive/session-listing.html",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Dates, studios and guests. Names Mitch Mitchell, Clem Cattini and Dougie Wright on drums in February and March 1967, \"due to illness of Bobby Elliott\", and nobody else in his place in 1966 to 1973."
+  },
+  {
+    "id": "src:evolution-hollies-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Evolution (Hollies album) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Evolution_(Hollies_album)",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "He plays on three songs of the album, having had appendicitis."
+  },
+  {
+    "id": "src:carrie-anne-wikipedia",
+    "type": "encyclopedia",
+    "title": "Carrie Anne - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Carrie_Anne",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Recorded in two takes on 1 May 1967."
+  },
+  {
+    "id": "src:hollies-sing-dylan-wikipedia",
+    "type": "encyclopedia",
+    "title": "Hollies Sing Dylan - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hollies_Sing_Dylan",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Bobby Elliott, drums and percussion."
+  },
+  {
+    "id": "src:hollies-he-aint-heavy-video-2019",
+    "type": "recording",
+    "title": "The Hollies: He Ain't Heavy, He's My Brother (2019 Remaster Video)",
+    "url": "https://www.youtube.com/watch?v=eUWZqbumaZo",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "The band's own upload, cut from undated television film. Elliott at the kit at 1:21, and in colour at 3:56. Used for the likeness."
+  },
+  {
+    "id": "src:hollies-abbey-road-film-1967",
+    "type": "recording",
+    "title": "The Hollies drummer Bobby Elliott rehearsing at Abbey Road, 1967",
+    "url": "https://www.youtube.com/watch?v=Y_zw5JElVc0",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "A minute of black-and-white film, posted by a fan channel. Close views of his hands, and of a ring of jingles fixed over the hats."
+  },
+  {
+    "id": "src:bobby-elliott-record-alignment",
+    "type": "analysis",
+    "title": "Eight Hollies drum sequences lined up with the records, 24 December 2026",
+    "url": "https://colinraffel.com/projects/lmd/",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "BeatBreaker's own check of the Lakh files against the band's own uploads: the share of kicks and snares within 45 ms, the tempo and where the off-beat falls."
+  }
+]

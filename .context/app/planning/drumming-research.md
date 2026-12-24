@@ -25548,3 +25548,57 @@ https://www.musicradar.com/news/drums/interview-chris-frantz-on-tom-tom-club-tal
 https://www.musicradar.com/tuition/drums/chris-frantzs-top-5-tips-for-drummers-621451; MusicRadar on Once in a Lifetime;
 https://www.songfacts.com/blog/interviews/chris-frantz-of-talking-heads; https://www.songfacts.com/blog/playingmysong/chris-frantz-genius-of-love;
 https://www.thelineofbestfit.com/features/interviews/talking-heads-chris-frantz-nine-favourite-songs; A24's clip from the film, 3Z2LhwMprLQ.
+
+## EY. Bobby Elliott (2026-12-24)
+
+The Hollies' drummer from 1963, after Don Rathbone; Stay, that October, was his first single with them. Eight songs from 1966 to 1974, read from the Lakh MIDI Dataset's clean_midi files and lined up
+with uploads on the band's own channel. Hit is the share of the kept notes with an onset of the record within 45 ms; chance is the same with the notes moved at random.
+
+| Song                            | Take                     | File (MD5)                       | Kick, chance | Snare, chance |
+| ------------------------------- | ------------------------ | -------------------------------- | ------------ | ------------- |
+| Bus Stop                        | single, 1966             | 27248f0488cf5a18f78c25f4afaa929c | 95%, 69%     | 94%, 38%      |
+| Stop Stop Stop                  | single, 1966             | 4def36d3bf6d2cd805ff4dd5b0d42c3c | 100%, 40%    | 99%, 43%      |
+| Carrie Anne                     | single, 1967             | 4a4e9e200d24281925869237c8bed8e9 | 97%, 49%     | 94%, 38%      |
+| Jennifer Eccles                 | single, 1968             | 1949703821d0db96bac84c37243e09c8 | 92%, 57%     | 96%, 34%      |
+| Blowin' in the Wind             | Hollies Sing Dylan, 1969 | c3a1415b4822fe521c3e32c146cfd9b1 | 96%, 57%     | 94%, 31%      |
+| He Ain't Heavy, He's My Brother | single, 1969             | f1d70316edc46c828a95d6f3f441b57c | 98%, 36%     | 96%, 28%      |
+| Long Cool Woman                 | Distant Light, 1971      | 12e2c5f685147587afb0fe5a5a44b0f6 | 99%, 28%     | 99%, 33%      |
+| The Air That I Breathe          | single and Hollies, 1974 | eb7a0d43132e3e59d45d04a6c1d0d012 | 98%, 36%     | 93%, 24%      |
+
+**Which recordings.** All are the original takes, in the remasters the band's label issued in 2003 (The Air That I Breathe is an undated upload of the band's own). No later remake was used. Whether each is
+the mono or the stereo mix was not settled. Bus Stop's kick is the closest to chance, because the bass runs through the same band; on another upload of the same take (040XXYx6_5E) it is 99% against 67%.
+Jennifer Eccles is on the channel at four lengths, 2:44 to 2:56, with more or less of the break: the 2:44 is scored, without seven bars the file has.
+
+**What was changed.** Only The Air That I Breathe: a run of soft snare strokes in bars 71 and 84, where the record is silent, is taken out (86% of the snares as filed), and its choruses lose the hats, as the file
+asks for hats, ride and snare at once. Nothing is added to any song. Tambourine, handclaps, cowbell, shakers and hand drums are left out throughout.
+
+**Weakest passages** (kick, snare): Carrie Anne's first verse 91%, 86%; Jennifer Eccles on the ride 86 to 89% of the kicks; He Ain't Heavy bars 60 to 63, 82% of each, one fill; The Air That I Breathe's first choruses, 85% of the snares;
+Blowin' in the Wind's last choruses, 86% of the snares, in the fills.
+
+**Feel.** Blowin' in the Wind swings, the off-beat at 15.2 to 15.9 of 24, and is scored in triplets. Bus Stop (12.0 to 12.8), Carrie Anne (11.5 to 12.0), Jennifer Eccles, He Ain't Heavy and The Air That I Breathe (12.0) are straight. Stop Stop
+Stop and Long Cool Woman gave too few strokes between the beats to measure.
+
+**Credits.** The band's session listing (hollies.co.uk, archived) dates every session. It names stand-ins in February and March 1967, "due to illness of Bobby Elliott": Mitch Mitchell, Clem Cattini and Dougie Wright. It names none for the eight songs here.
+Carrie Anne needs the most care: it was cut on 1 May 1967, inside the months when Wikipedia's list of members has others filling in for him on stage. The listing has no stand-in that day, and Sony's upload
+of the album version credits "Drums: Bobby Elliott". Wikipedia's personnel lists name him on Hollies Sing Dylan, Hollies (1974) and Long Cool Woman.
+
+**His own words.** He Ain't Heavy was a first or second take with Elton John at a piano too big to move, so he dragged his drums to it; the fills were made up as he went, "my drumming way of doing my own arrangements",
+and John Scott wrote the strings round them. Long Cool Woman was the last song needed for the album: he had it slowed down and the bass kept on the beat, and for the fill after the guitar, "I just went ba ba ba". The file has those three
+beats, bar 60. In Carrie Anne they left a gap for the solo, and the steel drum was added later.
+
+**Where it comes from.** Chico Hamilton's brushes, Krupa and Goodman on biscuit tins, then a jazz club, backing Ronnie Ross and Don Rendell. He names Mel Lewis, Larry Bunker, Kenny Clare, Ronnie Verrell and Earl Palmer.
+
+**Kits.** Trixon with an Acrolite snare on Stay (1963); Premier for three years; by 1969 a blue sparkle Ludwig Super Classic with a brass 400 snare. An 18-inch Paiste with rivets is on several early records.
+
+**Left out** (kick, snare): Dear Eloise 92%, 82%, its crashing middle section 91%, 72%; King Midas in Reverse 86% (65% by chance), 97%; Pay You Back With Interest 83%, 90%; On a Carousel 80%, 84%; Mighty Quinn, whose file is in another order from the record.
+I'm Alive has no drums in its file. The dataset has none of the singles before 1965.
+
+**Not settled.** Hats, cymbals and toms rest on the files, but for a top band that agrees with the quarters of Long Cool Woman. Stop Stop Stop's 2 and 4 are a side stick in the file, and the record's strokes have no body below 300 Hz,
+which agrees but does not prove it. He Ain't Heavy may have a kick just ahead of beat 3 in the verses. His book (2020) was not read; Abbey Road's, Zildjian's and Parade's pages refuse automated reading.
+
+Sources: Wikipedia (Bobby Elliott, Carrie Anne, Evolution, Hollies Sing Dylan, Hollies, Long Cool Woman, list of members);
+https://web.archive.org/web/20180925220015/http://www.hollies.co.uk/music-archive/session-listing.html;
+https://web.archive.org/web/20110727162049/http://www.hollies.co.uk/bandprofilebobelliott.html;
+http://mikedolbear.com/british-drum-icons/drummer-bobby-elliot/; https://www.musicradar.com/news/drums/the-drummers-of-60s-british-pop-620800;
+https://www.youtube.com/watch?v=v-Gntx2Xp0o (Percussion Discussion Podcast); https://www.youtube.com/watch?v=un7ZrJWNZPk (the band's upload of a podcast);
+https://www.youtube.com/watch?v=Mk0XFhL26YE (Sony's credits for Carrie Anne); https://www.youtube.com/watch?v=eUWZqbumaZo and Y_zw5JElVc0 (film).

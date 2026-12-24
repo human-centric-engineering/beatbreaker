@@ -106,6 +106,7 @@ describe('drummerSection', () => {
       'libertydevitto',
       'ringo',
       'watts',
+      'bobbyelliott',
       'moon',
       'kenneyjones',
       'buckler',

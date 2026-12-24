@@ -239,6 +239,7 @@ describe('the drummer model', () => {
       'drummer:bill-bruford',
       'drummer:bill-ward',
       'drummer:billy-cobham',
+      'drummer:bobby-elliott',
       'drummer:brian-blade',
       'drummer:brian-downey',
       'drummer:buddy-rich',
