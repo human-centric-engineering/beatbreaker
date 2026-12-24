@@ -1,0 +1,40 @@
+{
+  "id": "rec:chicago-chicago-16-1982",
+  "title": "Chicago 16",
+  "artist": "Chicago",
+  "year": 1982,
+  "type": "album",
+  "style_ids": ["style:rock"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:chicago-16-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:danny-seraphine",
+      "name": "Danny Seraphine",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Hard to Say I'm Sorry / Get Away",
+      "drummer_ids": ["drummer:danny-seraphine"],
+      "drums": {
+        "description": "A plain ballad backbeat, a tom build, then the snare on every beat at nearly twice the speed.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:danny-seraphine-record-alignment",
+            "src:chicago-16-album-wikipedia",
+            "src:danny-seraphine-jefitoblog-1994"
+          ]
+        }
+      },
+      "style_key": "dannyseraphine",
+      "song_key": "hard-to-say-im-sorry-get-away",
+      "youtube": "https://www.youtube.com/watch?v=WR1g8upudrw"
+    }
+  ]
+}

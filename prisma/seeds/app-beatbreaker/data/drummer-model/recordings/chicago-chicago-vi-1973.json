@@ -1,0 +1,39 @@
+{
+  "id": "rec:chicago-chicago-vi-1973",
+  "title": "Chicago VI",
+  "artist": "Chicago",
+  "year": 1973,
+  "type": "album",
+  "style_ids": ["style:jazz-fusion", "style:rock"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:chicago-vi-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:danny-seraphine",
+      "name": "Danny Seraphine",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Feelin' Stronger Every Day",
+      "drummer_ids": ["drummer:danny-seraphine"],
+      "drums": {
+        "description": "The snare on 3 in the verse, then on every beat, then a quick backbeat to the end.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:danny-seraphine-record-alignment",
+            "src:chicago-vi-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "dannyseraphine",
+      "song_key": "feelin-stronger-every-day",
+      "youtube": "https://www.youtube.com/watch?v=DljvkWj_siY"
+    }
+  ]
+}

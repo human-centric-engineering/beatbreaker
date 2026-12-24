@@ -1,7 +1,7 @@
 /**
  * The style table — seed data.
  *
- * 64 grooves and 139 famous drummers, each a set of tendencies or a handful of
+ * 64 grooves and 140 famous drummers, each a set of tendencies or a handful of
  * written-out bars, so the generator can write a different break in the same
  * idiom every time. A drummer is a style marked `drummer: true`, which the
  * picker files under Drummers.
@@ -253943,6 +253943,2524 @@ export const STYLES: Record<string, Style> = {
       },
     ],
   },
+  dannyseraphine: {
+    label: 'Danny Seraphine',
+    drummer: true,
+    bands: ['Chicago', 'California Transit Authority'],
+    hint: "Chicago's first drummer, 1967 to 1990: a Krupa and Buddy Rich man who studied with Jo Jones and kicks the horns like a big band in a rock group. Each New plays one of the records: the shuffle of Does Anybody Really Know What Time It Is? (1969), 25 or 6 to 4 and the 12/8 of Colour My World (1970), Saturday in the Park (1972), Feelin' Stronger Every Day (1973), Wishing You Were Here (1974) and Hard to Say I'm Sorry / Get Away (1982). 25 or 6 to 4 is its groove without the famous fills, and Beginnings and Make Me Smile are missing: no sequence found gets their snare right. The stage names the song and the band. The bars are fan-made MIDI sequences by unknown hands (Lakh MIDI Dataset, CC BY 4.0), each laid against its record. Approximations, not the records.",
+    toms: true,
+    /* No samples of his own kits are free to use. A 1960s kit, for the wood-finished one he played in 1970 */
+    kit: 'sixties',
+    hats: 8,
+    // fast and full with the horns, plain and light in the ballads
+    weight: 0.55,
+    bpm: [68, 162],
+    swing: 0,
+    // the sequences write few soft notes
+    ghostBias: 0,
+    ghostWeights: {},
+    opens: 0,
+    backbeats: [4, 12],
+    targetDensity: 11,
+    hatDepth: 0.4,
+    forceKick: [0],
+    phraseMark: { crash: 0.4 },
+    fillChance: 0.45,
+    midFills: 0.2,
+    kick1: [
+      ['1000', 3],
+      ['1010', 2],
+    ],
+    kick: [
+      ['1010', 2],
+      ['0010', 1.5],
+      ['1000', 1],
+      ['0000', 0.5],
+    ],
+    /* His bars, from the songs below. */
+    figures: [
+      // 25 or 6 to 4 bar 9
+      [{ h: '1.1.1.1.1.1.1.1.', s: '....2.......2...', k: '1.1...1.1.1...1.' }, 2],
+      // Saturday in the Park bar 15: the verse
+      [{ h: '1...1...1...1...', s: '....2.......2...', k: '1.....1.1.1...1.' }, 2],
+      // Saturday in the Park bar 29: the snare on every beat
+      [{ h: '1...1...1...1...', s: '2...2...2...2...', k: '..1...11..1...1.' }, 1.2],
+      // Get Away bar 74
+      [{ h: '1.1.1.1.1.1.1.1.', s: '2...2...2...2...', k: '1.1.....1.1.....' }, 1],
+      // Wishing You Were Here bar 12
+      [{ h: '1.1.1.1.1.1.1.1.', s: '....2.......2...', k: '1.......1.......' }, 1],
+    ],
+    fills: [
+      // Saturday in the Park bar 13: the snare round the backbeat, answered on the tom
+      [{ s: '.....1222.2.....', t2: '....1.......1.1.' }, 1.2],
+      // Saturday in the Park bar 23
+      [{ s: '.2122.2.2.......', t1: '.........1.1....', t2: '............1...' }, 0.8],
+      // Wishing You Were Here bar 11: down to the tom
+      [{ t1: '1.11111.' }, 0.8],
+      // 25 or 6 to 4 bar 22: the snare in eighths over the floor tom
+      [{ s: '2.2.2.2.', t3: '1.1.1.1.' }, 1],
+    ],
+    /* Danny Seraphine on drums: the only drummer in the personnel of Chicago Transit Authority (1969), Chicago (1970), Chicago V (1972), VI
+   (1973) and 16 (1982) on Wikipedia, and of Chicago VII (1974) but for one track, Skinny Boy, which is Ross Salomone's. The bars are read from
+   the Lakh MIDI Dataset's clean_midi files, fan-made sequences by unknown hands, each lined up with the record bar by bar
+   (tools/align.py); a hit is a note of the file with an onset of the record in its band within 45 ms. Left out: Beginnings (three
+   files: kicks 92% but snares 71% in the first 83 bars of the best, its busy strokes not the record's), Make Me Smile (93% and 71%: three of
+   the six snares of its verse, 24 bars of it, are not on the record), If You Leave Me Now (94% and 77%), No Tell Lover (75% and 76%). On
+   Chicago 17 drums are partly programmed and three tracks have other drummers; Hard Habit to Break (84% of the kicks), You're the
+   Inspiration and the later ballads are left out. See planning/drumming-research.md, section ET. */
+    songs: [
+      {
+        /* Does Anybody Really Know What Time It Is? "Does Anybody Really Know What Time It Is?.2.mid", MD5 08f3e83fcc3f538265636f28271b7d6f, one
+   of four files compared. Scored on the album take without its 1:15 piano prelude, as Chicago's channel has it
+   (9FzCWLOHUes, 3:20): 93% of the kicks and 93% of the snares are on the record (44% and 33% by chance), no bar out of
+   place. The fanfare in changing meters (4/4, 7/8, 9/8, then 5/8 and 6/8 by Wikipedia) is the first 26 seconds, and no
+   file writes its drums, so it is not here: every bar below is 4/4. The kick is looser in bars 15 to 18 and the same bars at 35 and 55
+   (75% to 80%). The off-beat, measured on the record, moves between 15 and 18 of 24, so it is written in
+   triplets. Left out: bars 83 to 85, the free fill at the end. Bar 14's last strokes fall between the sixteenths and the
+   triplets and are written as ninths. In bars 81 and 82 the crash comes a hair after the ride and is put with it.
+   Ride, foot hat, toms and crashes rest on the file alone. */
+        key: 'does-anybody-really-know',
+        title: 'Does Anybody Really Know What Time It Is?',
+        feel: 'Chicago, 1969: a shuffle in triplets, on the ride for the trumpet tune, the foot hat on every beat between (record 118)',
+        weight: 1.4,
+        params: {
+          bpm: [116, 120],
+          midFills: 0,
+          fillChance: 0,
+          anticipate: 0,
+          cymbalAccent: false,
+          phraseMark: { crash: false, kick: false },
+        },
+        sections: [
+          {
+            letter: 'A',
+            label: 'the trumpet tune, on the ride, bars 1-10',
+            written: [
+              // bar 1
+              {
+                k: '1...............',
+                s: '............2...',
+                r: '............1...',
+                c: '1...............',
+              },
+              // bar 2
+              { k: '1...............', r: '1...............' },
+              // bar 3
+              {
+                k: '1...............',
+                s: '............2...',
+                r: '............1...',
+                c: '1...............',
+              },
+              // bar 4
+              { k: '1...............', s: '............2...', r: '1...........1...' },
+              // bar 5
+              {
+                k: '1...............',
+                s: '............2...',
+                r: '............1...',
+                c: '1...............',
+              },
+              // bar 6
+              { k: '1...............', r: '1...............' },
+              // bar 7
+              {
+                k: '1...............',
+                s: '............2...',
+                r: '............1...',
+                c: '1...............',
+              },
+              // bar 8
+              { k: '1...............', s: '............2...', r: '1...........1...' },
+              // bar 9
+              { k: '1.......1.......', s: '2.......2.......', r: '1.......1.......' },
+              // bar 10
+              { again: 1, times: 1 },
+            ],
+            tuplets: [
+              {
+                bar: 0,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 0, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 1,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 1,
+                start: 8,
+                span: 4,
+                n: 6,
+                notes: { k: '1...1.', s: '....22', r: '1.....' },
+                grid: true,
+              },
+              {
+                bar: 1,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 2,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 2, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 3,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 3,
+                start: 8,
+                span: 4,
+                n: 6,
+                notes: { k: '1...1.', s: '....22', r: '1.....' },
+                grid: true,
+              },
+              {
+                bar: 4,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 4, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 5,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 5,
+                start: 8,
+                span: 4,
+                n: 6,
+                notes: { k: '1...1.', s: '....22', r: '1.....' },
+                grid: true,
+              },
+              {
+                bar: 5,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 6,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 6, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 7,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 7, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 8,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '1.1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 8,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '1.1', s: '2..', r: '1..' },
+                grid: true,
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'B',
+            label: 'the foot hat alone, bars 11-14',
+            written: [
+              // bar 11
+              { s: '............2...', hf: '............1...' },
+              // bar 12
+              { again: 1, times: 1 },
+              // bar 13
+              { s: '............2...', h: '............3...' },
+              // bar 14
+              { k: '................' },
+            ],
+            tuplets: [
+              { bar: 0, start: 0, span: 4, n: 3, notes: { k: '1.1', hf: '1..' }, grid: true },
+              {
+                bar: 0,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', hf: '1..' },
+                grid: true,
+              },
+              { bar: 0, start: 8, span: 4, n: 3, notes: { k: '..1', hf: '1..' }, grid: true },
+              { bar: 1, start: 0, span: 4, n: 3, notes: { k: '1.1', hf: '1..' }, grid: true },
+              {
+                bar: 1,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', hf: '1..' },
+                grid: true,
+              },
+              { bar: 1, start: 8, span: 4, n: 3, notes: { k: '..1', hf: '1..' }, grid: true },
+              { bar: 2, start: 0, span: 4, n: 6, notes: { s: '22....', hf: '1.....' }, grid: true },
+              {
+                bar: 2,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', hf: '1..' },
+                grid: true,
+              },
+              {
+                bar: 2,
+                start: 8,
+                span: 4,
+                n: 9,
+                notes: { s: '2....2.2.', hf: '1........' },
+                grid: true,
+              },
+              {
+                bar: 2,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', c: '..1', hf: '1..' },
+                grid: true,
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'C',
+            label: 'toms and crashes over the foot hat, bars 15-18',
+            written: [
+              // bar 15
+              { k: '................' },
+              // bars 16-17
+              { again: 1, times: 2 },
+              // bar 18
+              { k: '................' },
+            ],
+            tuplets: [
+              { bar: 0, start: 0, span: 4, n: 3, notes: { k: '..1', hf: '1..' }, grid: true },
+              {
+                bar: 0,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', hf: '1..' },
+                grid: true,
+              },
+              {
+                bar: 0,
+                start: 8,
+                span: 4,
+                n: 6,
+                notes: { k: '1...1.', t2: '....11', hf: '1.....' },
+                grid: true,
+              },
+              {
+                bar: 0,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', c: '..1', t3: '1..', hf: '1..' },
+                grid: true,
+              },
+              { bar: 1, start: 0, span: 4, n: 3, notes: { k: '..1', hf: '1..' }, grid: true },
+              {
+                bar: 1,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', hf: '1..' },
+                grid: true,
+              },
+              { bar: 1, start: 8, span: 4, n: 3, notes: { k: '1.1', hf: '1..' }, grid: true },
+              {
+                bar: 1,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', hf: '1..' },
+                grid: true,
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'D',
+            label: 'bars 19-22',
+            written: [
+              // bar 19
+              { s: '............2...', hf: '............1...' },
+              // bar 20
+              { s: '............2...', hf: '............1...' },
+              // bar 21
+              { k: '1.......1.......', s: '2.......2.......', r: '1.......1.......' },
+              // bar 22
+              { again: 1, times: 1 },
+            ],
+            tuplets: [
+              {
+                bar: 0,
+                start: 0,
+                span: 4,
+                n: 3,
+                notes: { k: '1.1', c: '1..', hf: '1..' },
+                grid: true,
+              },
+              {
+                bar: 0,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', hf: '1..' },
+                grid: true,
+              },
+              { bar: 0, start: 8, span: 4, n: 3, notes: { k: '..1', hf: '1..' }, grid: true },
+              { bar: 1, start: 0, span: 4, n: 3, notes: { k: '1.1', hf: '1..' }, grid: true },
+              {
+                bar: 1,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', hf: '1..' },
+                grid: true,
+              },
+              { bar: 1, start: 8, span: 4, n: 3, notes: { k: '..1', hf: '1..' }, grid: true },
+              {
+                bar: 2,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '1.1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 2,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '1.1', s: '2..', r: '1..' },
+                grid: true,
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'E',
+            label: 'on the ride, bars 23-30',
+            written: [
+              // bar 23
+              {
+                k: '1...............',
+                s: '............2...',
+                r: '............1...',
+                c: '1...............',
+              },
+              // bar 24
+              { k: '1...............', r: '1...............' },
+              // bar 25
+              {
+                k: '1...............',
+                s: '............2...',
+                r: '............1...',
+                c: '1...............',
+              },
+              // bar 26
+              { k: '1...............', s: '............2...', r: '1...........1...' },
+              // bar 27
+              {
+                k: '1...............',
+                s: '............2...',
+                r: '............1...',
+                c: '1...............',
+              },
+              // bar 28
+              { k: '1...............', r: '1...............' },
+              // bar 29
+              {
+                k: '1...............',
+                s: '............2...',
+                r: '............1...',
+                c: '1...............',
+              },
+              // bar 30
+              { k: '1...............', s: '............2...', r: '1...........1...' },
+            ],
+            tuplets: [
+              {
+                bar: 0,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 0, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 1,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 1,
+                start: 8,
+                span: 4,
+                n: 6,
+                notes: { k: '1...1.', s: '....22', r: '1.....' },
+                grid: true,
+              },
+              {
+                bar: 1,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 2,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 2, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 3,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 3,
+                start: 8,
+                span: 4,
+                n: 6,
+                notes: { k: '1...1.', s: '....22', r: '1.....' },
+                grid: true,
+              },
+              {
+                bar: 4,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 4, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 5,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 5,
+                start: 8,
+                span: 4,
+                n: 6,
+                notes: { k: '1...1.', s: '....22', r: '1.....' },
+                grid: true,
+              },
+              {
+                bar: 5,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 6,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 6, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 7,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 7, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+            ],
+            params: {},
+          },
+          {
+            letter: 'F',
+            label: 'on the ride to the end, bars 73-82',
+            written: [
+              // bar 73
+              {
+                k: '1...............',
+                s: '............2...',
+                r: '............1...',
+                c: '1...............',
+              },
+              // bar 74
+              { k: '1...............', r: '1...............' },
+              // bar 75
+              {
+                k: '1...............',
+                s: '............2...',
+                r: '............1...',
+                c: '1...............',
+              },
+              // bar 76
+              { k: '1...............', s: '............2...', r: '1...........1...' },
+              // bar 77
+              {
+                k: '1...............',
+                s: '............2...',
+                r: '............1...',
+                c: '1...............',
+              },
+              // bar 78
+              { k: '1...............', r: '1...............' },
+              // bar 79
+              {
+                k: '1...............',
+                s: '............2...',
+                r: '............1...',
+                c: '1...............',
+              },
+              // bar 80
+              { k: '1...............', s: '............2...', r: '1...........1...' },
+              // bar 81
+              { k: '11......11......', r: '........1.......', c: '1.......1.......' },
+              // bar 82
+              {
+                k: '11......11......',
+                s: '............2...',
+                r: '1...........1...',
+                c: '1.......1.......',
+              },
+            ],
+            tuplets: [
+              {
+                bar: 0,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 0, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 1,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 1,
+                start: 8,
+                span: 4,
+                n: 6,
+                notes: { k: '1...1.', s: '....22', r: '1.....' },
+                grid: true,
+              },
+              {
+                bar: 1,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 2,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 2, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 3,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 3,
+                start: 8,
+                span: 4,
+                n: 6,
+                notes: { k: '1...1.', s: '....22', r: '1.....' },
+                grid: true,
+              },
+              {
+                bar: 4,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 4, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 5,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 5,
+                start: 8,
+                span: 4,
+                n: 6,
+                notes: { k: '1...1.', s: '....22', r: '1.....' },
+                grid: true,
+              },
+              {
+                bar: 5,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 6,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 6, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 7,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              { bar: 7, start: 8, span: 4, n: 3, notes: { k: '1.1', r: '1..' }, grid: true },
+              {
+                bar: 8,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 8,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+              {
+                bar: 9,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', r: '1..' },
+                grid: true,
+              },
+            ],
+            params: {},
+          },
+        ],
+        arrangement: ['A', 'B', 'C', 'D', 'E', 'B', 'C', 'D', 'E', 'B', 'C', 'D', 'A', 'F'],
+      },
+      {
+        /* 25 or 6 to 4. "25 or 6 to 4.1.mid", MD5 40b1b81e29a78fc7567e0924f560d0e6, the same part as two more files. Laid
+   against the album take (F9MyD-wJEwY, 4:50; the single is an edit of it). Whole, the file has 95% of the kicks and 88% of
+   the snares (60% and 45% by chance), and the misses are all of one kind: snare sixteenths in its fills that the record
+   does not have. So every bar with a snare sixteenth between the eighths is left out (29 of them; bar 112 stays, its one soft sixteenth is there), and the drumless riff of
+   bars 1 to 6. For the bars kept: 97% and 98% (60% and 44%). THE FILLS HE IS KNOWN FOR ARE THEREFORE
+   NOT HERE; this is the groove between them. The bass plays the same eighths as the kick, so the kick is less sure
+   than its figure. The record is some 85 seconds longer, at file bars 28, 48, 84, 98 and 105; nothing was added. The
+   last bars' soft velocities are the file's fade and are written at full strength. The tambourine is left out. Hats, toms and crashes rest on
+   the file alone. */
+        key: '25-or-6-to-4',
+        title: '25 or 6 to 4',
+        feel: 'Chicago, 1970: a driving groove, the snare on 2 and 4, the kick in eighths between (record 148)',
+        weight: 1.2,
+        params: {
+          bpm: [146, 150],
+          midFills: 0,
+          fillChance: 0,
+          anticipate: 0,
+          cymbalAccent: false,
+          phraseMark: { crash: false, kick: false },
+        },
+        sections: [
+          {
+            letter: 'A',
+            label: 'the groove in, from bars 7-38',
+            written: [
+              // bar 7
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 8
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.13' },
+              // bar 9
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 11
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bars 12-15
+              { again: 2, times: 1 },
+              // bar 16
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 19
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..111.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 20
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 21
+              { k: '1.1...1...1...1.', s: '....2...2...2...', h: '1.1.3...........' },
+              // bar 22
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.2.2.2.2.2.',
+                h: '1.1.............',
+                t3: '....1.1.1.1.1.1.',
+              },
+              // bar 23
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 24
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bars 27-32
+              { again: 2, times: 2 },
+              // bar 35
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..111.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 37
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 38
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.2.2.2.2.2.',
+                h: '1.1.............',
+                t3: '....1.1.1.1.1.1.',
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'B',
+            label: 'the groove on, from bars 39-77',
+            written: [
+              // bar 39
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bars 41-43
+              { again: 1, times: 2 },
+              // bar 44
+              { k: '1.1...1.1.1...11', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 45
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 47
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 48
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bars 49-52
+              { again: 3, times: 1 },
+              // bar 53
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.3.1.1.1.1.' },
+              // bars 55-57
+              { again: 3, times: 1 },
+              // bar 58
+              { k: '1.1...1...1...1.', s: '....2...2...2...', h: '1.1.3...........' },
+              // bar 59
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 60
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.13' },
+              // bar 61
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.3.1.1.1.1.' },
+              // bar 63
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 64
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 65
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.13' },
+              // bar 66
+              { k: '1.1...1...1...1.', s: '....2...2...2...', h: '1.1.3...........' },
+              // bar 67
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 68
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.13' },
+              // bar 69
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 71
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 72
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 73
+              { again: 1, times: 1 },
+              // bar 75
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..111.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 76
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 77
+              { k: '1.1...1...1...1.', s: '....2...2...2...', h: '1.1.3...........' },
+            ],
+            params: {},
+          },
+          {
+            letter: 'C',
+            label: 'the groove back, from bars 78-101',
+            written: [
+              // bar 78
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.2.2.2.2.2.',
+                h: '1.1.............',
+                t3: '....1.1.1.1.1.1.',
+              },
+              // bar 79
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 80
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bars 83-88
+              { again: 2, times: 2 },
+              // bar 91
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..111.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 93
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 94
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.2.2.2.2.2.',
+                h: '1.1.............',
+                t3: '....1.1.1.1.1.1.',
+              },
+              // bar 95
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bars 97-99
+              { again: 3, times: 1 },
+              // bar 100
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 101
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.13' },
+            ],
+            params: {},
+          },
+          {
+            letter: 'D',
+            label: 'the groove to the fade, from bars 102-114',
+            written: [
+              // bar 102
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.3.1.1.1.1.' },
+              // bar 103
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 104
+              { again: 1, times: 1 },
+              // bar 105
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.13' },
+              // bar 106
+              { again: 1, times: 1 },
+              // bar 107
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 109
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '..111.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 110
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.13' },
+              // bar 111
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 112
+              { k: '1.1...1.1.1...11', s: '....2..2....2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 113
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.13' },
+              // bar 114
+              { k: '1.1...1.1.1...1.', s: '....2.......2...', h: '1.1.1.3.1.1.1.1.' },
+            ],
+            params: {},
+          },
+        ],
+      },
+      {
+        /* Colour My World, from the Ballet for a Girl in Buchannon. "Colour My World.mid", MD5 79a702d53870687a6eace1c2c3cf0d8d.
+   The file is played free of its own bar lines: read at 2.4 of its beats to the dotted quarter it falls on the grid to
+   a hundredth of a beat. Against the album take (cWkXmx-0phc, 3:01): 100% of the kicks and 96% of the snares are on the
+   record (31% and 20% by chance), no bar out of place. The meter is the file's own cross-sticks and eighths. A second file has the same cross-stick but a
+   kick at chance. Left out: bar 1, one soft stroke. Whether each backbeat is a cross-stick, and the
+   hat and the ride, rest on the file alone. */
+        key: 'colour-my-world',
+        title: 'Colour My World',
+        feel: 'Chicago, 1970: a slow 12/8, the cross-stick on 2 and 4 (record 52 to the dotted quarter)',
+        weight: 0.9,
+        params: {
+          bpm: [77, 80],
+          midFills: 0,
+          fillChance: 0,
+          anticipate: 0,
+          cymbalAccent: false,
+          phraseMark: { crash: false, kick: false },
+          meter: '12/8',
+          backbeats: [6, 18],
+        },
+        sections: [
+          {
+            letter: 'A',
+            label: 'the cross-stick and the hat, bars 2-13',
+            written: [
+              // bar 2
+              {
+                k: '1.......................',
+                s: '......4...........4.....',
+                h: '1.1.1.1.1.1.1.1.1.1.1.1.',
+              },
+              // bar 3
+              { s: '......4...........4.....', h: '1.1.1.1.1.1.1.1.1.1.1.1.' },
+              // bars 4-12
+              { again: 1, times: 9 },
+              // bar 13
+              { s: '......4.......4.2.4.4.4.', h: '1.1.1.1.1.1.1.1.1.1.1.1.' },
+            ],
+            params: {},
+          },
+          {
+            letter: 'B',
+            label: 'the kick in, bars 14-25',
+            written: [
+              // bar 14
+              {
+                k: '1..........11...........',
+                s: '......4...........4.....',
+                h: '1.1.1.1.1.1.1.1.1.1.1.1.',
+              },
+              // bars 15-16
+              { again: 1, times: 2 },
+              // bar 17
+              {
+                k: '1...........1...........',
+                s: '......4...........4.....',
+                h: '1.1.1.1.1.1.1.1.1.1.1.1.',
+              },
+              // bar 18
+              {
+                k: '1..........11...........',
+                s: '......4...........4.....',
+                h: '1.1.1.1.1.1.1.1.1.1.1.1.',
+              },
+              // bars 19-23
+              { again: 1, times: 5 },
+              // bar 24
+              {
+                k: '1...........1...........',
+                s: '......4...........4.....',
+                h: '1.1.1.1.1.1.1.1.1.1.1.1.',
+              },
+              // bar 25
+              {
+                k: '1...........1.....1.....',
+                s: '......4.......4.4...4.4.',
+                h: '..1.1.1.1.1.1.1.1.1.1.1.',
+                r: '1.......................',
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'C',
+            label: 'on the ride, bars 26-37',
+            written: [
+              // bar 26
+              {
+                k: '1..........11...........',
+                s: '......4...........4.....',
+                r: '1.1.1.1.1.1.1.1.1.1.1.1.',
+              },
+              // bars 27-34
+              { again: 1, times: 8 },
+              // bar 35
+              {
+                k: '1..........11..........1',
+                s: '......4...........4.....',
+                r: '1.1.1.1.1.1.1.1.1.1.1.1.',
+              },
+              // bar 36
+              {
+                k: '1..........11...........',
+                s: '......4...........4.....',
+                r: '1.1.1.1.1.1.1.1.1.1.1.1.',
+              },
+              // bar 37
+              {
+                k: '1...........1.....1.....',
+                s: '......4.......4.4...4.4.',
+                r: '1.1.1.1.1.1.1.1.1.1.1.1.',
+              },
+            ],
+            params: {},
+          },
+        ],
+      },
+      {
+        /* Saturday in the Park. "Saturday In The Park.4.mid", MD5 b91bdb7ac3eb0163f184f615c4b30215, the best of five
+   files. Against the album take (2AqprU5H2Tk, 3:56): 94% of the kicks and 95% of the snares are on the record (38% and
+   36% by chance), no bar out of place. The off-beat, measured, is halfway in the verse and at 16 of 24 in the
+   shuffle, bars 62 to 72, written in triplets. Left out: bars 90 and 91, a break where the file fits little better than half,
+   and bars 102 and 103, where the file's snares are not on the record. A china in the file is read as the second crash.
+   Hats, toms, crashes and splashes rest on the file alone. */
+        key: 'saturday-in-the-park',
+        title: 'Saturday in the Park',
+        feel: 'Chicago, 1972: a bright straight groove, drum breaks, and a shuffle in the middle (record 114)',
+        weight: 1.4,
+        params: {
+          bpm: [112, 116],
+          midFills: 0,
+          fillChance: 0,
+          anticipate: 0,
+          cymbalAccent: false,
+          phraseMark: { crash: false, kick: false },
+        },
+        sections: [
+          {
+            letter: 'A',
+            label: 'the introduction, the foot hat on 2 and 4, bars 5-13',
+            written: [
+              // bar 5
+              { t2: '........1.111...' },
+              // bar 6
+              { k: '1.1....11.1...1.', s: '....2.......2...', hf: '....1.......1...' },
+              // bar 7
+              { k: '.......11.1...1.', s: '....2.......2...', hf: '....1.......1...' },
+              // bar 8
+              { k: '..1....11.1...1.', s: '....2.......2...', hf: '....1.......1...' },
+              // bar 9
+              { k: '.......11.1.1.1.', s: '....2.......2...', hf: '....1.......1...' },
+              // bar 10
+              { k: '1.1....11.1...1.', s: '....2.......2...', hf: '....1.......1...' },
+              // bar 11
+              { k: '.......11.1.1.1.', s: '....2.......2...', hf: '....1.......1...' },
+              // bar 12
+              {
+                k: '........1.1.....',
+                s: '....2.......2.2.',
+                c: '..............4.',
+                hf: '....1.......1...',
+              },
+              // bar 13
+              {
+                k: '1.1.........1...',
+                s: '.....1222.2.....',
+                t2: '....1.......1.1.',
+                hf: '1...............',
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'B',
+            label: 'the verse, the hat in quarters, bars 14-21',
+            written: [
+              // bar 14
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '....1...1...1...',
+                c: '1...............',
+              },
+              // bar 15
+              { k: '1.....1.1.1...1.', s: '....2.......2...', h: '1...1...1...1...' },
+              // bar 16
+              { again: 1, times: 1 },
+              // bar 17
+              { k: '....1.1.....1...', s: '....2.......2.2.', h: '1...1...1...1...' },
+              // bar 18
+              {
+                k: '......1.1.1.....',
+                s: '....2.......2...',
+                h: '....1...1...1...',
+                c: '4...............',
+              },
+              // bar 19
+              { k: '....1.1.....1.1.', s: '....2.......2...', h: '1...1...1...1...' },
+              // bar 20
+              { k: '......1.1.1.....', s: '....2.......2...', h: '1...1...1...1...' },
+              // bar 21
+              { k: '..1.....1.1.1.1.', s: '....2.......2...', h: '1...1...1...1...' },
+            ],
+            params: {},
+          },
+          {
+            letter: 'C',
+            label: 'the snare breaks, bars 22-23',
+            written: [
+              // bar 22
+              {
+                k: '1.....1.......1.',
+                s: '.1222.....2.2...',
+                t2: '1...............',
+                hf: '........1.......',
+              },
+              // bar 23
+              {
+                k: '1.............1.',
+                s: '.2122.2.2.......',
+                t1: '.........1.1....',
+                t2: '............1...',
+                hf: '........1.......',
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'D',
+            label: 'the hat and the toms, bars 24-27',
+            written: [
+              // bar 24
+              { k: '1...............', h: '.1111.3.11111.3.', r: '2...............' },
+              // bar 25
+              { h: '11111.3.11111.1.' },
+              // bar 26
+              {
+                s: '............2.22',
+                t2: '1.1...1.........',
+                t3: '..........1.....',
+                hf: '....1.......1...',
+              },
+              // bar 27
+              {
+                k: '..........1...1.',
+                s: '2...............',
+                t2: '..1.111.........',
+                t3: '........1..11...',
+                hf: '....1.......1...',
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'E',
+            label: 'the snare on every beat, bars 28-31',
+            written: [
+              // bar 28
+              {
+                k: '..1...11..1...1.',
+                s: '2...2...2...2...',
+                h: '....1...1...1...',
+                c: '2...............',
+              },
+              // bar 29
+              { k: '..1...11..1...1.', s: '2...2...2...2...', h: '1...1...1...1...' },
+              // bar 30
+              {
+                k: '..1...11....1.1.',
+                s: '2...2...2.2.....',
+                h: '1...1...1.3...1.',
+                hf: '............1...',
+              },
+              // bar 31
+              {
+                k: '..1...11......1.',
+                s: '2...2...2.2.....',
+                h: '1...1...1.......',
+                t1: '..........1.1...',
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'F',
+            label: 'the open hat, bars 32-39',
+            written: [
+              // bar 32
+              { k: '1...............', h: '.1111.3.11111.3.', r: '1...............' },
+              // bar 33
+              { h: '11111.3.11111.3.' },
+              // bar 34
+              {
+                k: '1...............',
+                h: '.1111.3.11111...',
+                r: '1...............',
+                t1: '..............1.',
+              },
+              // bar 35
+              {
+                k: '..............1.',
+                s: '...2.2..2212....',
+                t1: '1.1.............',
+                t2: '......1.....1...',
+              },
+              // bar 36
+              {
+                k: '1.1....11.1.1.1.',
+                s: '....2.......2...',
+                h: '....3.......3...',
+                c: '2...............',
+                hf: '..1...1.........',
+              },
+              // bar 37
+              { k: '1.1....11.1.1.1.', s: '....2.......2...', h: '....1.......1...' },
+              // bar 38
+              { k: '1.1.1.1.1.......', s: '....2.....2.2.2.', h: '....3...3.......' },
+              // bar 39
+              {
+                k: '............1.1.',
+                t1: '1.1.............',
+                t2: '....1.1.1.1.....',
+                hf: '1...1...1...1...',
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'G',
+            label: 'the snare on every beat, bars 54-61',
+            written: [
+              // bar 54
+              {
+                k: '..1...11..1...1.',
+                s: '2...2...2...2...',
+                h: '....1...1...1...',
+                c: '2...............',
+              },
+              // bar 55
+              { k: '..1...11..1...1.', s: '2...2...2...2...', h: '1...1...1...1...' },
+              // bar 56
+              {
+                k: '..1...11....1.1.',
+                s: '2...2...2.2.....',
+                h: '1...1...1.3...1.',
+                hf: '............1...',
+              },
+              // bar 57
+              {
+                k: '..1...11......1.',
+                s: '2...2...2.2.....',
+                h: '1...1...1.......',
+                t1: '..........1.1...',
+              },
+              // bar 58
+              { k: '1...............', h: '.1111.3.11111.3.', r: '1...............' },
+              // bar 59
+              { h: '11111.3.11111.3.' },
+              // bar 60
+              { k: '1...............', h: '11111.3.3.......', hf: '.........1......' },
+              // bar 61
+              { k: '................' },
+            ],
+            tuplets: [
+              { bar: 6, start: 8, span: 4, n: 8, notes: { s: '....2222' } },
+              { bar: 6, start: 12, span: 4, n: 3, notes: { s: '2..', t1: '..1' }, grid: true },
+              { bar: 7, start: 0, span: 4, n: 3, notes: { s: '..2', hf: '1..' }, grid: true },
+              { bar: 7, start: 4, span: 4, n: 3, notes: { t1: '1.1' }, grid: true },
+              { bar: 7, start: 8, span: 4, n: 3, notes: { s: '2..', t1: '.11' }, grid: true },
+              {
+                bar: 7,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '21.', hf: '1..' },
+                grid: true,
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'H',
+            label: 'the shuffle, bars 62-73',
+            written: [
+              // bar 62
+              { k: '................' },
+              // bar 63
+              { k: '................' },
+              // bar 64
+              { k: '................' },
+              // bar 65
+              { k: '................' },
+              // bar 66
+              { k: '................' },
+              // bar 67
+              { k: '................' },
+              // bar 68
+              { k: '................' },
+              // bar 69
+              { k: '................' },
+              // bar 70
+              { k: '................' },
+              // bar 71
+              { k: '................' },
+              // bar 72
+              { k: '................' },
+              // bar 73
+              {
+                k: '......1.1.......',
+                s: '....2.....222...',
+                h: '........3.1.....',
+                c: '....4...........',
+                t2: '.............11.',
+              },
+            ],
+            tuplets: [
+              {
+                bar: 0,
+                start: 0,
+                span: 4,
+                n: 3,
+                notes: { k: '1.1', h: '..1', c: '2..' },
+                grid: true,
+              },
+              {
+                bar: 0,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 0, start: 8, span: 4, n: 3, notes: { k: '..1', h: '1.1' }, grid: true },
+              {
+                bar: 0,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 1, start: 0, span: 4, n: 3, notes: { k: '1..', h: '1.1' }, grid: true },
+              {
+                bar: 1,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 1, start: 8, span: 4, n: 3, notes: { k: '..1', h: '1.1' }, grid: true },
+              {
+                bar: 1,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 2, start: 0, span: 4, n: 3, notes: { k: '1..', h: '1.1' }, grid: true },
+              { bar: 2, start: 4, span: 4, n: 3, notes: { s: '2..', h: '1.1' }, grid: true },
+              { bar: 2, start: 8, span: 4, n: 3, notes: { k: '1.1', h: '1.1' }, grid: true },
+              {
+                bar: 2,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 3, start: 0, span: 4, n: 3, notes: { k: '1..', h: '1.1' }, grid: true },
+              {
+                bar: 3,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 3, start: 8, span: 4, n: 3, notes: { k: '.1.', h: '1.1' }, grid: true },
+              { bar: 3, start: 12, span: 4, n: 3, notes: { s: '2.2', h: '1.1' }, grid: true },
+              {
+                bar: 4,
+                start: 0,
+                span: 4,
+                n: 3,
+                notes: { k: '1.1', h: '..1', c: '2..' },
+                grid: true,
+              },
+              {
+                bar: 4,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 4, start: 8, span: 4, n: 3, notes: { k: '..1', h: '1.1' }, grid: true },
+              {
+                bar: 4,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 5, start: 0, span: 4, n: 3, notes: { k: '1..', h: '1.1' }, grid: true },
+              {
+                bar: 5,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 5, start: 8, span: 4, n: 3, notes: { k: '..1', h: '1.1' }, grid: true },
+              {
+                bar: 5,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 6, start: 0, span: 4, n: 3, notes: { k: '1..', h: '1.1' }, grid: true },
+              { bar: 6, start: 4, span: 4, n: 3, notes: { s: '2..', h: '1.1' }, grid: true },
+              { bar: 6, start: 8, span: 4, n: 3, notes: { k: '1.1', h: '1.1' }, grid: true },
+              {
+                bar: 6,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              {
+                bar: 7,
+                start: 0,
+                span: 4,
+                n: 3,
+                notes: { k: '1..', t1: '1..', t2: '.11', t3: '.11', hf: '1..' },
+                grid: true,
+              },
+              {
+                bar: 7,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { t2: '111', t3: '111', hf: '1..' },
+                grid: true,
+              },
+              {
+                bar: 7,
+                start: 8,
+                span: 4,
+                n: 3,
+                notes: { t2: '111', t3: '111', hf: '1..' },
+                grid: true,
+              },
+              {
+                bar: 7,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { t2: '111', t3: '111', hf: '1..' },
+                grid: true,
+              },
+              {
+                bar: 8,
+                start: 0,
+                span: 4,
+                n: 3,
+                notes: { k: '1.1', h: '..1', c: '1..' },
+                grid: true,
+              },
+              {
+                bar: 8,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 8, start: 8, span: 4, n: 3, notes: { k: '..1', h: '1.1' }, grid: true },
+              {
+                bar: 8,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 9, start: 0, span: 4, n: 3, notes: { k: '1..', h: '1.1' }, grid: true },
+              {
+                bar: 9,
+                start: 4,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 9, start: 8, span: 4, n: 3, notes: { k: '..1', h: '1.1' }, grid: true },
+              {
+                bar: 9,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '..1', s: '2..', h: '1.1' },
+                grid: true,
+              },
+              { bar: 10, start: 0, span: 4, n: 3, notes: { k: '1..', h: '1.1' }, grid: true },
+              { bar: 10, start: 4, span: 4, n: 3, notes: { s: '2..', h: '1.1' }, grid: true },
+              { bar: 10, start: 8, span: 4, n: 3, notes: { k: '1.1', h: '1.1' }, grid: true },
+              { bar: 10, start: 12, span: 4, n: 3, notes: { s: '2.2', h: '1.1' }, grid: true },
+              { bar: 11, start: 0, span: 4, n: 3, notes: { k: '1.1', h: '1..' }, grid: true },
+            ],
+            params: {},
+          },
+          {
+            letter: 'I',
+            label: 'the introduction again, bars 74-81',
+            written: [
+              // bar 74
+              { k: '1.1....11.1...1.', s: '....2.......2...', hf: '....1.......1...' },
+              // bar 75
+              { k: '.......11.1...1.', s: '....2.......2...', hf: '....1.......1...' },
+              // bar 76
+              { k: '..1....11.1...1.', s: '....2.......2...', hf: '....1.......1...' },
+              // bar 77
+              { k: '.......11.1.1.1.', s: '....2.......2...', hf: '....1.......1...' },
+              // bar 78
+              { k: '1.1....11.1...1.', s: '....2.......2...', hf: '....1.......1...' },
+              // bar 79
+              { k: '.......11.1.1.1.', s: '....2.......2...', hf: '....1.......1...' },
+              // bar 80
+              {
+                k: '........1.1.....',
+                s: '....2.......2.2.',
+                c: '..............4.',
+                hf: '....1.......1...',
+              },
+              // bar 81
+              {
+                k: '1.1.........1...',
+                s: '.....1222.2.....',
+                t2: '....1.......1.1.',
+                hf: '1...............',
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'J',
+            label: 'the verse, bars 82-89',
+            written: [
+              // bar 82
+              {
+                k: '1.1...1.1.1...1.',
+                s: '....2.......2...',
+                h: '....1...1...1...',
+                c: '2...............',
+              },
+              // bar 83
+              { k: '1.....1.1.1...1.', s: '....2.......2...', h: '1...1...1...1...' },
+              // bar 84
+              { again: 1, times: 1 },
+              // bar 85
+              { k: '....1.1.....1.1.', s: '....2.......2...', h: '1...1...1...1...' },
+              // bar 86
+              { k: '......1.1.1.....', s: '....2.......2...', h: '1...1...1...1...' },
+              // bars 87-88
+              { again: 2, times: 1 },
+              // bar 89
+              { k: '..1.....1.1.1.1.', s: '....2.......2...', h: '1...1...1...1...' },
+            ],
+            params: {},
+          },
+          {
+            letter: 'K',
+            label: 'the hat and the toms, bars 92-95',
+            written: [
+              // bar 92
+              { k: '1...............', h: '.1111.3.11111.3.', r: '2...............' },
+              // bar 93
+              { h: '11111.3.1.....1.', t2: '..........1.1...' },
+              // bar 94
+              {
+                k: '..............1.',
+                s: '2.2.............',
+                c: '..............2.',
+                t2: '......1...1.....',
+                hf: '....1.......1...',
+              },
+              // bar 95
+              {
+                k: '..........1...1.',
+                t2: '..1...1.........',
+                t3: '........1..11...',
+                hf: '....1.......1...',
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'L',
+            label: 'the snare on every beat, bars 96-99',
+            written: [
+              // bar 96
+              {
+                k: '..1...11..1...1.',
+                s: '2...2...2...2...',
+                h: '....1...1...1...',
+                c: '1...............',
+              },
+              // bar 97
+              { k: '..1...11..1...1.', s: '2...2...2...2...', h: '1...1...1...1...' },
+              // bar 98
+              { again: 1, times: 1 },
+              // bar 99
+              {
+                k: '..1...........1.',
+                s: '2...2...........',
+                h: '1...1...........',
+                t1: '......11....1...',
+                t2: '.........11.....',
+                hf: '........1.......',
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'M',
+            label: 'the end, bars 100-101 and 104-108',
+            written: [
+              // bar 100
+              { k: '1...............', h: '.1111.3.11111.3.', c: '2...............' },
+              // bar 101
+              { h: '11111.3.11111.3.' },
+              // bar 104
+              {
+                k: '1.1...1...1...1.',
+                s: '....2.......2...',
+                h: '....1...1...1...',
+                c: '1...............',
+              },
+              // bar 105
+              { k: '......1...1...1.', s: '..2.........2...', h: '1...1...1...1.3.' },
+              // bar 106
+              { k: '......1.......1.', s: '..2.......2.2...', h: '1...1...1...1.3.' },
+              // bar 107
+              { k: '..1.......1.....', s: '......2.......2.', h: '1...1...1...1.3.' },
+              // bar 108
+              {
+                k: '..1.....1.1...1.',
+                s: '....2.2.....2...',
+                h: '1...1...1.......',
+                c: '..............1.',
+              },
+            ],
+            params: {},
+          },
+        ],
+        arrangement: [
+          'A',
+          'B',
+          'C',
+          'D',
+          'E',
+          'F',
+          'B',
+          'C',
+          'D',
+          'G',
+          'H',
+          'I',
+          'J',
+          'K',
+          'L',
+          'M',
+        ],
+      },
+      {
+        /* Feelin' Stronger Every Day. "Feelin' Stronger Every Day.mid", MD5 d1fd86e92da5587bef06959dc399a501, the only file. Against the
+   album take (DljvkWj_siY, 4:15): for the bars kept, 94% of the kicks and 94% of the snares are on the record (40% and 30%
+   by chance); the verses alone have 87% to 91% of the kicks. Left out: the introduction, the choruses (bars 1 to 19, 43 to
+   47 and 67 to 79), whose kicks are at 53% to 68%; the change to the second half, bars 80 to 95; the sixteenth-note
+   snare rolls (107, 108, 128, 140, 164), which the record does not show; and all after 168, where eleven bars are not on the
+   record. The sections' ratios follow the record, 156 to 163. The second snare push of bar 112's
+   pattern is on the record in a third of its bars only. The hats, in quarters throughout, and the crashes rest on the file alone. */
+        key: 'feelin-stronger-every-day',
+        title: "Feelin' Stronger Every Day",
+        feel: 'Chicago, 1973: the snare on 3 in the verse, then on every beat, then a quick backbeat to the end (record 156 to 163)',
+        weight: 1,
+        params: {
+          bpm: [158, 162],
+          midFills: 0,
+          fillChance: 0,
+          anticipate: 0,
+          cymbalAccent: false,
+          phraseMark: { crash: false, kick: false },
+        },
+        sections: [
+          {
+            letter: 'A',
+            label: 'the verse, the snare on 3, bars 20-42',
+            tempoRatio: 0.975,
+            written: [
+              // bar 20
+              { k: '1...1...........', s: '........2.......', h: '1...1...1...1...' },
+              // bars 21-23
+              { again: 1, times: 3 },
+              // bar 24
+              {
+                k: '1...1...........',
+                s: '2...2.......2...',
+                h: '1...1...1.......',
+                c: '............1...',
+              },
+              // bar 25
+              { k: '1...1...........', s: '....2...2.2.2...', h: '1...1...1...1...' },
+              // bars 26-27
+              { again: 2, times: 1 },
+              // bars 28-35
+              { again: 8, times: 1 },
+              // bar 36
+              { k: '1...1...........', s: '........2.......', h: '1...1...1...1...' },
+              // bars 37-41
+              { again: 1, times: 5 },
+              // bar 42
+              { k: '1.....1...1.....', h: '..............1.', c: '1.....1...1.....' },
+            ],
+            params: { backbeats: [8] },
+          },
+          {
+            letter: 'B',
+            label: 'the verse again, bars 48-66',
+            written: [
+              // bar 48
+              { k: '1...1...........', s: '........2.......', h: '1...1...1...1...' },
+              // bar 49
+              {
+                k: '1...1...........',
+                s: '2...2.......2...',
+                h: '1...1...1.......',
+                c: '............1...',
+              },
+              // bar 50
+              { k: '1...1...........', s: '....2...2.2.2...', h: '1...1...1...1...' },
+              // bars 51-52
+              { again: 2, times: 1 },
+              // bar 53
+              { k: '1...1...........', s: '........2.......', h: '1...1...1...1...' },
+              // bars 54-56
+              { again: 1, times: 3 },
+              // bars 57-64
+              { again: 8, times: 1 },
+              // bars 65-66
+              { again: 1, times: 2 },
+            ],
+            params: { backbeats: [8] },
+          },
+          {
+            letter: 'C',
+            label: 'the snare on every beat, bars 96-106',
+            tempoRatio: 0.99,
+            written: [
+              // bar 96
+              { k: '1...1...1...1...', s: '2...2...2...2...', h: '1...1...1...1...' },
+              // bars 97-106
+              { again: 1, times: 10 },
+            ],
+            params: {},
+          },
+          {
+            letter: 'D',
+            label: 'the end, the kick on 1 and 3, bars 109-127',
+            written: [
+              // bar 109
+              { k: '1.......1.......', s: '....2.......2...', h: '1...1...1...1...' },
+              // bars 110-111
+              { again: 1, times: 2 },
+              // bar 112
+              { k: '1.......1...1...', s: '....2.....2.2...', h: '1...1...1...1...' },
+              // bars 113-124
+              { again: 4, times: 3 },
+              // bar 125
+              { k: '1.......1.......', s: '....2.......2...', h: '1...1...1...1...' },
+              // bars 126-127
+              { again: 1, times: 2 },
+            ],
+            params: {},
+          },
+          {
+            letter: 'E',
+            label: 'the end, bars 129-139',
+            tempoRatio: 1.012,
+            written: [
+              // bar 129
+              { k: '1.......1.......', s: '....2.......2...', h: '1...1...1...1...' },
+              // bars 130-131
+              { again: 1, times: 2 },
+              // bar 132
+              { k: '1.......1...1...', s: '....2.....2.2...', h: '1...1...1...1...' },
+              // bars 133-136
+              { again: 4, times: 1 },
+              // bar 137
+              { k: '1.......1.......', s: '....2.......2...', h: '1...1...1...1...' },
+              // bars 138-139
+              { again: 1, times: 2 },
+            ],
+            params: {},
+          },
+          {
+            letter: 'F',
+            label: 'the end, bars 141-163',
+            tempoRatio: 1.008,
+            written: [
+              // bar 141
+              { k: '1.......1.......', s: '....2.......2...', h: '1...1...1...1...' },
+              // bars 142-143
+              { again: 1, times: 2 },
+              // bar 144
+              { k: '1.......1...1...', s: '....2.....2.2...', h: '1...1...1...1...' },
+              // bars 145-160
+              { again: 4, times: 4 },
+              // bar 161
+              { k: '1.......1.......', s: '....2.......2...', h: '1...1...1...1...' },
+              // bars 162-163
+              { again: 1, times: 2 },
+            ],
+            params: {},
+          },
+          {
+            letter: 'G',
+            label: 'the end, bars 165-168',
+            tempoRatio: 1.008,
+            written: [
+              // bar 165
+              { k: '1.......1.......', s: '....2.......2...', h: '1...1...1...1...' },
+              // bars 166-167
+              { again: 1, times: 2 },
+              // bar 168
+              { k: '1.......1...1...', s: '....2.....2.2...', h: '1...1...1...1...' },
+            ],
+            params: {},
+          },
+        ],
+      },
+      {
+        /* Wishing You Were Here. "Wishing You Were Here.mid", MD5 7bda07f7b19461d26d845d0ffbc0f552, the only file. Against the album
+   take (Zv0OwvsP0ek, 4:36): 96% of the kicks and 95% of the snares are on the record (38% and 28% by chance), no bar out
+   of place. Left out: bars 1 to 10, silent, and the last, a stop after the fade. Bar 35's snare is not on the record;
+   the same bar fits at 19, 67 and 69. Other members' percussion is on the record, so the sixteenths on the ride and the toms, which rest
+   on the file alone, may not all be the kit's. */
+        key: 'wishing-you-were-here',
+        title: 'Wishing You Were Here',
+        feel: 'Chicago, 1974: a slow groove, then the ride in sixteenths over a busy kick, with no snare (record 68)',
+        weight: 1,
+        params: {
+          bpm: [67, 70],
+          midFills: 0,
+          fillChance: 0,
+          anticipate: 0,
+          cymbalAccent: false,
+          phraseMark: { crash: false, kick: false },
+        },
+        sections: [
+          {
+            letter: 'A',
+            label: 'the tom and the verse, bars 11-18',
+            written: [
+              // bar 11
+              { k: '...............1', t1: '........1.11111.' },
+              // bar 12
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 13
+              {
+                k: '1.......1.......',
+                s: '....2.......2...',
+                h: '1.1.1.1111111...',
+                t3: '..............1.',
+              },
+              // bar 14
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 15
+              { k: '1...............', s: '....2...2...2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 16
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 17
+              {
+                k: '1.......1.......',
+                s: '....2.......2...',
+                h: '1.1.1.1111111...',
+                t3: '..............1.',
+              },
+              // bar 18
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+            ],
+            params: {},
+          },
+          {
+            letter: 'B',
+            label: 'the tom fill, bar 19',
+            written: [
+              // bar 19
+              {
+                k: '1...............',
+                s: '..2.............',
+                h: '1...............',
+                t1: '...111......1...',
+                t2: '......11........',
+              },
+            ],
+            tuplets: [
+              { bar: 0, start: 8, span: 4, n: 8, notes: { t1: '1.1.1.11' } },
+              { bar: 0, start: 12, span: 4, n: 8, notes: { t2: '.11.1.1.' } },
+            ],
+            params: {},
+          },
+          {
+            letter: 'C',
+            label: 'the ride in sixteenths, bars 20-27',
+            written: [
+              // bar 20
+              { k: '1....1.11....1.1', r: '1111111111111111' },
+              // bars 21-22
+              { again: 1, times: 2 },
+              // bar 23
+              { k: '1....1.11....1.1', r: '1111111111111111', t1: '1...1...1...1...' },
+              // bar 24
+              { k: '1....1.11....1.1', r: '1111111111111111' },
+              // bars 25-26
+              { again: 1, times: 2 },
+              // bar 27
+              { k: '1....1.11....1.1', r: '1111111111111111', t1: '........1.11111.' },
+            ],
+            params: {},
+          },
+          {
+            letter: 'D',
+            label: 'the verse, bars 28-34',
+            written: [
+              // bar 28
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 29
+              {
+                k: '1.......1.......',
+                s: '....2.......2...',
+                h: '1.1.1.1111111...',
+                t3: '..............1.',
+              },
+              // bar 30
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 31
+              { k: '1...............', s: '....2...2...2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 32
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 33
+              {
+                k: '1.......1.......',
+                s: '....2.......2...',
+                h: '1.1.1.1111111...',
+                t3: '..............1.',
+              },
+              // bar 34
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+            ],
+            params: {},
+          },
+          {
+            letter: 'E',
+            label: 'the ride in sixteenths, bars 36-43',
+            written: [
+              // bar 36
+              { k: '1....1.11....1.1', r: '1111111111111111' },
+              // bars 37-38
+              { again: 1, times: 2 },
+              // bar 39
+              { k: '1....1.11....1.1', r: '1111111111111111', t1: '1...1...11..1...' },
+              // bar 40
+              { k: '1....1.11....1.1', r: '1111111111111111' },
+              // bars 41-42
+              { again: 1, times: 2 },
+              // bar 43
+              { k: '1....1.11....1.1', r: '111111111.......', t1: '........1.11111.' },
+            ],
+            params: {},
+          },
+          {
+            letter: 'F',
+            label: 'the snare on every beat, bars 44-50',
+            written: [
+              // bar 44
+              { k: '1..1...11.......', s: '2...2...2...2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 45
+              { k: '1.......1.......', s: '2...2...2...2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 46
+              { k: '1.......11......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 47
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 48
+              { k: '1..1...11.......', s: '2...2...2...2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 49
+              { k: '1.......1.......', s: '2...2...2...2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 50
+              {
+                k: '1...............',
+                s: '....2...........',
+                h: '1.1.1.1.........',
+                t2: '............1111',
+              },
+            ],
+            tuplets: [{ bar: 6, start: 8, span: 4, n: 8, notes: { t2: '11111111' } }],
+            params: {},
+          },
+          {
+            letter: 'G',
+            label: 'the verse, bars 59-66',
+            written: [
+              // bar 59
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 60
+              {
+                k: '1.......1.......',
+                s: '....2.......2...',
+                h: '1.1.1.1111111...',
+                t3: '..............1.',
+              },
+              // bar 61
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 62
+              { k: '1...............', s: '....2...2...2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 63
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 64
+              {
+                k: '1.......1.......',
+                s: '....2.......2...',
+                h: '1.1.1.1111111...',
+                t3: '..............1.',
+              },
+              // bar 65
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 66
+              {
+                k: '1...............',
+                s: '..2.............',
+                h: '1...............',
+                t1: '...111......1...',
+                t2: '......11........',
+              },
+            ],
+            tuplets: [
+              { bar: 7, start: 8, span: 4, n: 8, notes: { t1: '1.1.1.11' } },
+              { bar: 7, start: 12, span: 4, n: 8, notes: { t2: '.11.1.1.' } },
+            ],
+            params: {},
+          },
+          {
+            letter: 'H',
+            label: 'the tom fills, bars 67-70',
+            written: [
+              // bar 67
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 68
+              {
+                k: '1...............',
+                s: '..2.............',
+                h: '1...............',
+                t1: '...111......1...',
+                t2: '......11........',
+              },
+              // bar 69
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 70
+              { k: '1....1.11....1.1', r: '1111111111111111' },
+            ],
+            tuplets: [
+              { bar: 1, start: 8, span: 4, n: 8, notes: { t1: '1.1.1.11' } },
+              { bar: 1, start: 12, span: 4, n: 8, notes: { t2: '.11.1.1.' } },
+            ],
+            params: {},
+          },
+          {
+            letter: 'I',
+            label: 'the ride in sixteenths to the fade, bars 71-76',
+            written: [
+              // bar 71
+              { k: '1....1.11....1.1', r: '1111111111111111' },
+              // bar 72
+              { again: 1, times: 1 },
+              // bar 73
+              { k: '1....1.11....1.1', r: '1111111111111111', t1: '11..111.111.111.' },
+              // bar 74
+              { k: '1....1.11....1.1', r: '1111111111111111' },
+              // bars 75-76
+              { again: 1, times: 2 },
+            ],
+            params: {},
+          },
+        ],
+        arrangement: ['A', 'B', 'C', 'D', 'B', 'E', 'F', 'E', 'G', 'H', 'I'],
+      },
+      {
+        /* Hard to Say I'm Sorry / Get Away. "Hard to Say I'm Sorry   Get Away.1.mid", MD5 06731e2e16ed4b6bf256dd7b24c445ce. Scored
+   on the album take (WR1g8upudrw, 5:05); the single stops before Get Away. 100% of the kicks and 99% of the snares are on the
+   record (38% and 31% by chance), no bar out of place. He says of Chicago 16 that "16 was all live drums" (interview, 1994).
+   The record goes from 72 to about 65 for the toms, then to 131: the sections' ratios. Left out: bars 1 to 27,
+   before the drums. The soft velocities are the file's fade and are written at full strength. Hats, toms and crashes rest on the file alone. */
+        key: 'hard-to-say-im-sorry-get-away',
+        title: "Hard to Say I'm Sorry / Get Away",
+        feel: 'Chicago, 1982: a plain ballad backbeat, toms, then the snare on every beat at speed (record 72, then 131)',
+        weight: 1.1,
+        params: {
+          bpm: [71, 73],
+          midFills: 0,
+          fillChance: 0,
+          anticipate: 0,
+          cymbalAccent: false,
+          phraseMark: { crash: false, kick: false },
+        },
+        sections: [
+          {
+            letter: 'A',
+            label: 'the ballad, bars 28-35',
+            written: [
+              // bar 28
+              { k: '1......11.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 29
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 30
+              { k: '1.......1.....1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 31
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bars 32-33
+              { again: 1, times: 2 },
+              // bar 34
+              { k: '1.......1...1.1.', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 35
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+            ],
+            params: {},
+          },
+          {
+            letter: 'B',
+            label: 'bars 36-54',
+            written: [
+              // bar 36
+              {
+                k: '1.......1.......',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 37
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bars 38-51
+              { again: 1, times: 14 },
+              // bar 52
+              {
+                k: '1.......1.......',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 53
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 54
+              { again: 1, times: 1 },
+            ],
+            params: {},
+          },
+          {
+            letter: 'C',
+            label: 'bars 55-62',
+            written: [
+              // bar 55
+              {
+                k: '1.......1..1..1.',
+                s: '....2...........',
+                h: '1.1.1.1.........',
+                c: '........1..1..11',
+              },
+              // bar 56
+              { k: '1.......1.......', s: '....2.......2...', h: '..1.1.1.1.1.1.1.' },
+              // bar 57
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 58
+              { again: 1, times: 1 },
+              // bar 59
+              {
+                k: '1.......1..1..1.',
+                s: '....2...........',
+                h: '1.1.1.1.........',
+                c: '........1..1....',
+              },
+              // bar 60
+              {
+                k: '1.......1.......',
+                s: '....2.......2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+              },
+              // bar 61
+              { k: '1.......1.......', s: '....2.......2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 62
+              { k: '1...1...........' },
+            ],
+            tuplets: [{ bar: 3, start: 12, span: 4, n: 8, notes: { c: '...1....' } }],
+            params: {},
+          },
+          {
+            letter: 'D',
+            label: 'a crash alone, bars 63-67',
+            tempoRatio: 0.915,
+            written: [
+              // bar 63
+              { k: '................' },
+              // bar 64
+              { again: 1, times: 1 },
+              // bar 65
+              { c: '1...............' },
+              // bar 66
+              { k: '................' },
+              // bar 67
+              { again: 1, times: 1 },
+            ],
+            params: {},
+          },
+          {
+            letter: 'E',
+            label: 'the toms into Get Away, bars 68-72',
+            tempoRatio: 0.893,
+            written: [
+              // bar 68
+              { c: '........1.......', t1: '........11......', t2: '.........111....' },
+              // bar 69
+              {
+                k: '1...1...1...1...',
+                c: '1.......1...1...',
+                t1: '...1.11.......1.',
+                t2: '.......1........',
+                t3: '1.......1...1...',
+              },
+              // bar 70
+              {
+                k: '1...............',
+                c: '1...............',
+                t1: '.1..............',
+                t2: '...11...........',
+                t3: '1.....1.........',
+              },
+              // bar 71
+              { k: '1.......1...1...', c: '1.......1...1...', t2: '....1.1.11.1..1.' },
+              // bar 72
+              {
+                k: '1...1.1.11111111',
+                c: '1.......1.......',
+                t2: '..111111.1111111',
+                t3: '..111111.1111111',
+              },
+            ],
+            tuplets: [
+              {
+                bar: 0,
+                start: 12,
+                span: 4,
+                n: 6,
+                notes: { t2: '111...', t3: '...1.1' },
+                grid: true,
+              },
+              {
+                bar: 2,
+                start: 8,
+                span: 4,
+                n: 6,
+                notes: { k: '1.....', c: '1.....', t1: '..111.', t3: '1.....' },
+                grid: true,
+              },
+              {
+                bar: 2,
+                start: 12,
+                span: 4,
+                n: 3,
+                notes: { k: '1..', c: '1..', t2: '.11' },
+                grid: true,
+              },
+            ],
+            params: {},
+          },
+          {
+            letter: 'F',
+            label: 'Get Away: the snare on every beat, bars 73-80',
+            tempoRatio: 1.818,
+            written: [
+              // bar 73
+              {
+                k: '1...1...1...1...',
+                s: '....2...2...2...',
+                h: '..1.1.1.1.1.1.1.',
+                c: '1...............',
+                t3: '1...............',
+              },
+              // bar 74
+              { k: '1.1.....1.1.....', s: '2...2...2...2...', h: '1.1.1.1.1.1.1.1.' },
+              // bars 75-78
+              { again: 1, times: 4 },
+              // bar 79
+              { k: '1.1...1.1...1...', s: '2...2...2...2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 80
+              { k: '1.1.....1.1...1.', s: '2...2...2...2...', h: '1.1.1.1.1.1.1...' },
+            ],
+            params: {},
+          },
+          {
+            letter: 'G',
+            label: 'Get Away, bars 81-88',
+            tempoRatio: 1.818,
+            written: [
+              // bar 81
+              { k: '1...1...1...1...', s: '2...2...2...2...', h: '..1.1.1.1.1.1.1.' },
+              // bar 82
+              { k: '1.1.....1.1.....', s: '2...2...2...2...', h: '1.1.1.1.1.1.1.1.' },
+              // bars 83-86
+              { again: 1, times: 4 },
+              // bar 87
+              { k: '1.1...1.1...1...', s: '2...2...2...2...', h: '1.1.1.1.1.1.1.1.' },
+              // bar 88
+              { k: '1.1.....1.1...1.', s: '2...2...2...2...', h: '1.1.1.1.1.1.1...' },
+            ],
+            params: {},
+          },
+        ],
+        arrangement: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'G', 'G'],
+      },
+    ],
+  },
 };
 
 /**
@@ -254073,6 +256591,7 @@ export const STYLE_GROUPS: Array<[string, string[]]> = [
   ['Cool jazz drummers', ['morello']],
   ['Modal and post-bop drummers', ['elvinjones', 'tonywilliams', 'dejohnette']],
   ['Modern jazz drummers', ['brianblade', 'hoenig', 'sanchez', 'yussefdayes']],
+  ['Jazz rock drummers', ['dannyseraphine']],
   [
     'Fusion drummers',
     ['cobham', 'lennywhite', 'gadd', 'hakim', 'colaiuta', 'simonphillips', 'erskine', 'stevesmith'],

@@ -25284,3 +25284,83 @@ shoulders, clean-shaven, a grey T-shirt, a black DW kit.
 - [Sean Kinney's greatest drum beat of all time (MusicRadar)](https://www.musicradar.com/news/drums/sean-kinneys-greatest-drum-beat-of-all-time-586177)
 - [Them Bones, the video (YouTube)](https://www.youtube.com/watch?v=zTuD8k3JvxQ)
 - [Lakh MIDI Dataset](https://colinraffel.com/projects/lmd/)
+
+## ET. Danny Seraphine (2026-12-24)
+
+The `dannyseraphine` style plays **songs** the way `johndensmore` does: each New picks one of his
+records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/danny-seraphine.json`) was a candidate and is now a draft at schema
+1.6.0, with `sources/danny-seraphine.json` and three new recordings, _Chicago VI_, _Chicago VII_ and
+_Chicago 16_. He is the first of a new group, the Jazz rock drummers.
+
+**Who he is.** Daniel Peter Seraphine, born on 28 August 1948 in Chicago (Wikipedia). Drums from
+nine; private lessons with Bob Tilles at DePaul University, then Chuck Flores, then two years with Jo
+Jones in the mid-1970s. In 1967 he, Walter Parazaider and Terry Kath left a cover band to
+start one with horns. He was let go in May 1990, stopped playing for about fifteen years, and came
+back in 2006 with California Transit Authority.
+
+**What he does.** "There's Buddy and a lot of Gene Krupa" (Modern Drummer, 2011). He plays off the horns: "I'm
+kicking it like I'm thinking how would Buddy kick". His fills are "a trademark of mine": on Beginnings the
+producer signalled him from the booth to keep playing through the vamp. "The triplet is the base of
+swing", and the foot hat is his timekeeper, on the quarter note (all Drumeo).
+
+**His hands and feet.** Both grips, traditional for double strokes, ghost notes and shuffles. "I got a heavy foot."
+A second bass drum from the late 1970s. The sequences show no grip.
+
+**Which records are his.** Wikipedia's personnel has him as the only drummer on _Chicago Transit Authority_,
+_Chicago_, _V_, _VI_ and _16_, and on all of _VII_ but "Skinny Boy" (Ross Salomone). Of _Chicago 16_ he says "none was
+done on 16, 16 was all live drums" (1994). _Chicago 17_ was programmed in part, and Jeff Porcaro, Carlos Vega
+and John Robinson have a track each; he programmed most of _18_ himself.
+
+**The songs.** The scores are for the bars kept.
+
+| Song                                      | Year | Tempo (record)   | Bars from (Lakh)                                                                    | On the record (by chance)               |
+| ----------------------------------------- | ---- | ---------------- | ----------------------------------------------------------------------------------- | --------------------------------------- |
+| Does Anybody Really Know What Time It Is? | 1969 | 118, a shuffle   | "Does Anybody Really Know What Time It Is?.2.mid", 08f3e83fcc3f538265636f28271b7d6f | kicks 93% (44%), snares 93% (33%)       |
+| 25 or 6 to 4                              | 1970 | 148              | "25 or 6 to 4.1.mid", 40b1b81e29a78fc7567e0924f560d0e6                              | without its fills: 97% (60%), 98% (44%) |
+| Colour My World                           | 1970 | 52, in 12/8      | "Colour My World.mid", 79a702d53870687a6eace1c2c3cf0d8d                             | kicks 100% (31%), snares 96% (20%)      |
+| Saturday in the Park                      | 1972 | 114              | "Saturday In The Park.4.mid", b91bdb7ac3eb0163f184f615c4b30215                      | kicks 94% (38%), snares 95% (36%)       |
+| Feelin' Stronger Every Day                | 1973 | 156 to 163       | "Feelin' Stronger Every Day.mid", d1fd86e92da5587bef06959dc399a501                  | kicks 94% (40%), snares 94% (30%)       |
+| Wishing You Were Here                     | 1974 | 68               | "Wishing You Were Here.mid", 7bda07f7b19461d26d845d0ffbc0f552                       | kicks 96% (38%), snares 95% (28%)       |
+| Hard to Say I'm Sorry / Get Away          | 1982 | 72, 65, then 131 | "Hard to Say I'm Sorry Get Away.1.mid", 06731e2e16ed4b6bf256dd7b24c445ce            | kicks 100% (38%), snares 99% (31%)      |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI
+Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the album take. A
+note counts as on the record when an onset in its band falls within 45 ms. Hats, ride, foot hat, cross-sticks,
+toms and cymbals cannot be checked this way and rest on the sequence.
+
+**Swing, measured.** The record's off-beat in Does Anybody moves between 15 and 18 of 24, a shuffle, written in triplets.
+Saturday in the Park is straight, but its middle, bars 62 to 72, puts it at 16 and is written in triplets.
+
+**Meters.** The fanfare of Does Anybody goes through 4/4, 7/8, 9/8, 5/8 and 6/8 (Wikipedia). No file writes
+its drums, so it is not scored, and neither is the free piano prelude: the scored part is all 4/4. Of the Ballet for a Girl in
+Buchannon only Colour My World is here, in 12/8.
+
+**Bars cut.** 25 or 6 to 4 misses on one thing: snare sixteenths in the file's fills, which the record does not have.
+Every bar with one is out, 29 of them (bar 112's one soft stroke is there, so it stays), and so are the opening riff's: what is left is the groove, not the fills he is known
+for, and the record is some 85 seconds longer. Feelin' Stronger loses its introduction and choruses (kicks 53% to 68%), the change
+to the second half and five snare rolls. Saturday in the Park loses two short breaks.
+
+**Left out, and why.** Beginnings: three files; the best has 92% of the kicks but 71% of the snares over its first 83 bars. Make Me
+Smile: 93% and 71%; three of the six snare strokes of its verse, 24 bars, are not on the record.
+If You Leave Me Now: 94% and 77%. No Tell Lover: 75% and 76%. Hard Habit to Break: 84% of the kicks, and
+from the partly programmed _Chicago 17_, like You're the Inspiration, whose file has no snare. Look Away and What Kind of Man Would I Be?, from the
+late 1980s, were not lined up: six programmers are listed on _19_. After the Love Has Gone is a live
+file from 2004. I'm a Man and Questions 67 and 68 are not in Lakh.
+
+**The style.** A sampled 1960s kit; weight 0.55; figures and fills from the songs. The likeness is Tanglewood, 1970:
+brown wavy hair, a drooping moustache, a purple tunic with pale embroidery, a dark wood kit.
+
+### Sources (ET)
+
+- Wikipedia: Danny Seraphine; Chicago Transit Authority (album); Chicago (album); Chicago V; Chicago VI; Chicago VII; Chicago 16;
+  Chicago 17; Does Anybody Really Know What Time It Is?; 25 or 6 to 4
+- "Danny Seraphine update" (Modern Drummer, May 2011): https://www.moderndrummer.com/2011/05/danny-seraphine-update/
+- "The Art Of Jazz Rock Drumming" (Drumeo, read from its captions): https://www.youtube.com/watch?v=45Ue586twWA
+- "Old Interview: Danny Seraphine, October 21, 1994" (Jefitoblog):
+  https://www.jefitoblog.com/old-interview-danny-seraphine-october-21-1994/
+- Email interview (perplexio76, November 2005):
+  https://perplexio76.blogspot.com/2005/11/email-interview-with-danny-seraphine.html
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0): https://colinraffel.com/projects/lmd/
+- The records, on Chicago's channel: 9FzCWLOHUes, F9MyD-wJEwY, cWkXmx-0phc, 2AqprU5H2Tk, DljvkWj_siY, Zv0OwvsP0ek
+  and WR1g8upudrw (YouTube), lined up; the film, DPZUgfOqAdg

@@ -4549,6 +4549,32 @@ const SEAN_KINNEY: Persona = {
   kit: { shell: '#121214', finish: 'gloss', hardware: 'chrome', rug: '#5a3a33' },
 };
 
+/**
+ * Danny Seraphine with Chicago at Tanglewood in 1970, playing "I'm a Man" (the concert film,
+ * YouTube DPZUgfOqAdg, close up at the kit at 3:30 to 3:40 and 4:35 to 4:45): brown
+ * wavy hair to the collar, a dark moustache turning down at the ends, a purple tunic with a wide panel
+ * of pale embroidery at the neck, pale trousers. The kit is dark red-brown wood with chrome hardware.
+ * The band's name on the bass drum's head is not drawn; his shoes are behind the kit, a guess.
+ */
+const DANNY_SERAPHINE: Persona = {
+  id: 'dannyseraphine',
+  name: 'Danny Seraphine',
+  figure: 'male',
+  build: 'slim',
+  skin: '#e0b192',
+  hair: '#3a2820',
+  hairStyle: 'swept',
+  beard: 'droop',
+  top: 'kaftan',
+  shirt: '#5a3a94',
+  trousers: '#d8d4cc',
+  shoes: '#e6e2da',
+  footwear: 'boots',
+  accent: '#c9bfd2',
+  headphones: false,
+  kit: { shell: '#45211a', finish: 'satin', hardware: 'chrome', rug: '#1f1d22' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4690,6 +4716,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   billberry: BILL_BERRY,
   jimmychamberlin: JIMMY_CHAMBERLIN,
   seankinney: SEAN_KINNEY,
+  dannyseraphine: DANNY_SERAPHINE,
 };
 
 /**

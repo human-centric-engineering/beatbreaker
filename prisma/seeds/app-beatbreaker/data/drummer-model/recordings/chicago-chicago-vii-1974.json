@@ -1,0 +1,39 @@
+{
+  "id": "rec:chicago-chicago-vii-1974",
+  "title": "Chicago VII",
+  "artist": "Chicago",
+  "year": 1974,
+  "type": "album",
+  "style_ids": ["style:jazz-fusion", "style:rock"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:chicago-vii-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:danny-seraphine",
+      "name": "Danny Seraphine",
+      "drummer_role": "co_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Wishing You Were Here",
+      "drummer_ids": ["drummer:danny-seraphine"],
+      "drums": {
+        "description": "A slow backbeat, then the ride in sixteenths over a busy kick, with no snare.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:danny-seraphine-record-alignment",
+            "src:chicago-vii-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "dannyseraphine",
+      "song_key": "wishing-you-were-here",
+      "youtube": "https://www.youtube.com/watch?v=Zv0OwvsP0ek"
+    }
+  ]
+}

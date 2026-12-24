@@ -1,0 +1,109 @@
+[
+  {
+    "id": "src:danny-seraphine-moderndrummer-2011",
+    "type": "magazine",
+    "title": "Danny Seraphine update (Modern Drummer, May 2011)",
+    "url": "https://www.moderndrummer.com/2011/05/danny-seraphine-update/",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Interview: Buddy Rich and Gene Krupa, the rock drummers he learned from, foot technique with Chuck Flores, his setups over the years."
+  },
+  {
+    "id": "src:danny-seraphine-drumeo",
+    "type": "video_lesson",
+    "title": "The Art Of Jazz Rock Drumming, Danny Seraphine (Drumeo)",
+    "url": "https://www.youtube.com/watch?v=45Ue586twWA",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "Read from the machine captions: both grips, the foot hat as timekeeper, triplets, a heavy foot, the horns, the fills of Beginnings and Make Me Smile, a second bass drum in the late 1970s."
+  },
+  {
+    "id": "src:danny-seraphine-jefitoblog-1994",
+    "type": "interview",
+    "title": "Old interview: Danny Seraphine, October 21, 1994 (Jefitoblog)",
+    "url": "https://www.jefitoblog.com/old-interview-danny-seraphine-october-21-1994/",
+    "reliability": 0.75,
+    "accessed": "2026-12-24",
+    "notes": "\"None was done on 16, 16 was all live drums\": what was programmed on Chicago 17, 18 and 19."
+  },
+  {
+    "id": "src:danny-seraphine-perplexio-2005",
+    "type": "interview",
+    "title": "Email interview with Danny Seraphine (perplexio76, November 2005)",
+    "url": "https://perplexio76.blogspot.com/2005/11/email-interview-with-danny-seraphine.html",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Influences, brushes with Jo Jones, the turn to shorter songs about the fifth album, drum machines."
+  },
+  {
+    "id": "src:danny-seraphine-tanglewood-1970",
+    "type": "recording",
+    "title": "Chicago, I'm a Man, live at Tanglewood, 1970 (film, on YouTube)",
+    "url": "https://www.youtube.com/watch?v=DPZUgfOqAdg",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "He is close up at the kit at 3:30 to 3:40 and 4:35 to 4:45. Used for the likeness and the kit only; not an official upload."
+  },
+  {
+    "id": "src:chicago-vi-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Chicago VI (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Chicago_VI",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Danny Seraphine, drums and percussion, the only drummer."
+  },
+  {
+    "id": "src:chicago-vii-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Chicago VII (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Chicago_VII",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Danny Seraphine on drums; Ross Salomone on Skinny Boy only; Seraphine and Laudir de Oliveira both have percussion on Wishing You Were Here."
+  },
+  {
+    "id": "src:chicago-16-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Chicago 16 (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Chicago_16",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Danny Seraphine, drums and rhythm arrangements, the only drummer. Members of Toto on synthesizers and guitar."
+  },
+  {
+    "id": "src:chicago-17-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Chicago 17 (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Chicago_17",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Seraphine on drums except tracks 1, 7 and 8, which are Jeff Porcaro, Carlos Vega and John Robinson."
+  },
+  {
+    "id": "src:does-anybody-really-know-wikipedia",
+    "type": "encyclopedia",
+    "title": "Does Anybody Really Know What Time It Is? (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Does_Anybody_Really_Know_What_Time_It_Is%3F",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "The meters of the fanfare, the versions and their lengths, Seraphine on drums."
+  },
+  {
+    "id": "src:25-or-6-to-4-wikipedia",
+    "type": "encyclopedia",
+    "title": "25 or 6 to 4 (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/25_or_6_to_4",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Seraphine on drums; the single leaves out the second verse and most of the guitar solo."
+  },
+  {
+    "id": "src:danny-seraphine-record-alignment",
+    "type": "analysis",
+    "title": "Danny Seraphine's records laid against their sequences (dynamic programming over drum-band onsets, 2026-12-24)",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Share of the kept bars' kicks and snares with an onset on the record within 45 ms (by chance): Does Anybody Really Know What Time It Is? 93% and 93% (44%, 33%); 25 or 6 to 4 97% and 98% (60%, 44%), its fill bars left out; Colour My World 100% and 96% (31%, 20%); Saturday in the Park 94% and 95% (38%, 36%); Feelin' Stronger Every Day 94% and 94% (40%, 30%); Wishing You Were Here 96% and 95% (38%, 28%); Hard to Say I'm Sorry / Get Away 100% and 99% (38%, 31%). Off-beat, in 24ths of the beat: Does Anybody 15 to 18; Saturday in the Park 12, its shuffle 16."
+  }
+]

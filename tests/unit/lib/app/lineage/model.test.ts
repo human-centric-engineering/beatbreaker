@@ -257,6 +257,7 @@ describe('the drummer model', () => {
       'drummer:dafnis-prieto',
       'drummer:dale-crover',
       'drummer:danny-carey',
+      'drummer:danny-seraphine',
       'drummer:dave-grohl',
       'drummer:dave-lombardo',
       'drummer:dave-rowntree',
