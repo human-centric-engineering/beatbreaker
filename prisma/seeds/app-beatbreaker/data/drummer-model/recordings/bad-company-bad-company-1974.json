@@ -17,19 +17,25 @@
       "title": "Can't Get Enough",
       "drummer_ids": ["drummer:simon-kirke"],
       "drums": {
-        "description": "A straight, laid-back rock backbeat with a big quarter-note crash; feel over flash.",
+        "description": "A laid-back shuffle carried by the kick, with a backbeat, two hat strokes to the bar and crashes on 2 and 4 late in the song.",
         "evidence": {
           "confidence": "verified",
-          "source_ids": ["src:simon-kirke-wikipedia", "src:bad-company-album-wikipedia"]
+          "source_ids": [
+            "src:simon-kirke-wikipedia",
+            "src:bad-company-album-wikipedia",
+            "src:simon-kirke-record-alignment"
+          ]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=Iq1l8jy4hIU",
+      "youtube": "https://www.youtube.com/watch?v=bKzKCYyoNWY",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=26189"
         }
-      ]
+      ],
+      "style_key": "simonkirke",
+      "song_key": "cant-get-enough"
     },
     {
       "title": "Bad Company",
@@ -48,6 +54,42 @@
           "url": "https://www.songsterr.com/a/wa/song?id=2229"
         }
       ]
+    },
+    {
+      "title": "Rock Steady",
+      "drummer_ids": ["drummer:simon-kirke"],
+      "drums": {
+        "description": "A two-bar riff groove: a backbeat, then the snare on 2, 3 and 4.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:simon-kirke-record-alignment",
+            "src:bad-company-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "simonkirke",
+      "song_key": "rock-steady-bad-company",
+      "youtube": "https://www.youtube.com/watch?v=WTxfXUhKub0"
+    },
+    {
+      "title": "Ready for Love",
+      "drummer_ids": ["drummer:simon-kirke"],
+      "drums": {
+        "description": "Slow sixteenths on the hats under a backbeat, with the kick a sixteenth ahead of the beat.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:simon-kirke-record-alignment",
+            "src:bad-company-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "simonkirke",
+      "song_key": "ready-for-love",
+      "youtube": "https://www.youtube.com/watch?v=KwFtsnX3g24"
     }
   ],
   "evidence": {

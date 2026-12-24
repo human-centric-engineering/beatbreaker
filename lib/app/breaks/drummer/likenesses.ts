@@ -4634,6 +4634,31 @@ const PETER_CRISS: Persona = {
   kit: { shell: '#121214', finish: 'gloss', hardware: 'chrome', rug: '#3a2a4a' },
 };
 
+/**
+ * Simon Kirke with Free on Granada's Doing Their Thing, 1970, playing "All Right Now" (the band's own
+ * upload, YouTube vqdCZ0yHNa4, close up at 0:38 and 3:44): twenty or twenty-one, strongly built, long straight
+ * fair hair with a fringe, past the shoulder, clean-shaven, a tight orange short-sleeved T-shirt open at the neck, a kit
+ * in a gold finish with chrome hardware and one mounted tom. He plays right-handed. His trousers and shoes are hardly seen behind the
+ * kit: brown and dark, a guess, as is the rug. The model draws two mounted toms and a round neck.
+ */
+const SIMON_KIRKE: Persona = {
+  id: 'simonkirke',
+  name: 'Simon Kirke',
+  figure: 'male',
+  build: 'average',
+  skin: '#e2b08e',
+  hair: '#8a6536',
+  hairStyle: 'long',
+  beard: 'none',
+  top: 'tee',
+  shirt: '#d9762b',
+  trousers: '#4a3a2c',
+  shoes: '#26201c',
+  accent: '#d8b24a',
+  headphones: false,
+  kit: { shell: '#a8803a', finish: 'gloss', hardware: 'chrome', rug: '#4a3a2c' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4778,6 +4803,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   dannyseraphine: DANNY_SERAPHINE,
   libertydevitto: LIBERTY_DEVITTO,
   petercriss: PETER_CRISS,
+  simonkirke: SIMON_KIRKE,
 };
 
 /**

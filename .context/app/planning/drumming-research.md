@@ -25449,3 +25449,54 @@ Sources: Wikipedia (Peter Criss and the six albums); https://beat.com.au/?p=5756
 https://www.musicradar.com/news/drums/6-career-defining-records-of-peter-criss-215270; https://thatmusicmag.com/krupa-and-the-catman/;
 https://www.moderndrummer.com/article/peter-criss/; https://ultimateclassicrock.com/kiss-alive/; the band's own videos Ff9efKdyz84 (1975) and
 6v0SLja6TrM (1995).
+
+## EW. Simon Kirke (2026-12-24)
+
+The drummer of Free (1968 to 1973) and Bad Company (from 1973). Six songs from 1970 to 1975, read from the Lakh MIDI Dataset's clean_midi files and lined up
+with the takes on the bands' own channels. Hit is the share of the kept notes with an onset of the record within 45 ms, after the corrections below; chance is the same with the notes moved at
+random; "as filed" is the kept bars before any correction.
+
+| Song                  | Take                   | File (MD5)                       | Kick, chance | Snare, chance | As filed |
+| --------------------- | ---------------------- | -------------------------------- | ------------ | ------------- | -------- |
+| All Right Now         | Fire and Water, 1970   | 94cf9dfd2c49ae8f057cb3dbcd320c31 | 98%, 28%     | 84%, 36%      | 96%, 81% |
+| Can't Get Enough      | Bad Company, 1974      | 314d8cbebf622861f8302e61cc2551c6 | 97%, 39%     | 92%, 31%      | same     |
+| Rock Steady           | Bad Company, 1974      | 9b6daa1bd54bb76bb396274ef6d467fa | 95%, 33%     | 98%, 29%      | 84%, 97% |
+| Ready for Love        | Bad Company, 1974      | 197d6f27003b8567579ef909c269820f | 91%, 30%     | 95%, 22%      | 86%, 85% |
+| Feel Like Makin' Love | Straight Shooter, 1975 | f0936418e528eeb7a4f33e114fa8d941 | 95%, 30%     | 93%, 18%      | 94%, 93% |
+| Shooting Star         | Straight Shooter, 1975 | 1ef00353ca4390046bfabbd0ee1d9e77 | 90%, 36%     | 93%, 21%      | 89%, 93% |
+
+The corrected figures flatter a little: a note taken out because the record is silent there can no longer miss. That matters most for Rock Steady and Ready for Love.
+
+**Which All Right Now.** The album take, 5:34 (7cQ4jNDRTOo). The single edit (3:48) is the same performance cut; Bob Clearmountain's remix is from 1991. The
+snare misses are nearly all in the soft roll of the break, bars 62 to 72 (57%); without it, 93%. Averaged over bars 64 to 70, each soft sixteenth rises above the 32nds round it.
+By section, snare: 94, 100, 100, 84, 57 (the break), 100, 89, 97, 91.
+
+**What was changed.** All Right Now: no kick on beat 1 in bars 94 to 105; no 32nds in bar 71; no hats under two fills. Rock Steady: 25 bars lose kicks on the "and" of 2 and of 4,
+and the chorus bars one on the "and" of 2. Ready for Love: soft snare runs in bars 23 and 31, one kick in six bars, kick runs in 44 and 45. Feel Like
+Makin' Love: one kick a sixteenth earlier in five bars. Shooting Star: the push a sixteenth later in twelve bars. Nothing is added that the files do not have.
+
+**Shooting Star, by section** (kick, snare): 100, 100; 92, 100; first chorus 82, 84; 85, 100; second chorus 85, 89; solo 90, 91; 95, 92; 89, 93; fade 93, 94. The misses are
+spread over the chorus figures.
+
+**Feel.** Can't Get Enough is a shuffle, the off-beat at 14.8 to 15.5 of 24. The rest are straight (12.0 in Feel Like Makin' Love and Shooting Star). Ready for Love gave too few beats to measure. He says he does not record with a click
+and tends to play behind the beat, "like Charlie Watts" (Scott K. Fish, 1983).
+
+**Credits.** Wikipedia's personnel lists name Kirke as the only drummer on Fire and Water, on Bad Company ("all but 8", Seagull) and on Straight Shooter, from the sleeves.
+
+**His own words.** Quarters on the hats in All Right Now came at the session, after Zigaboo Modeliste; take six, he thinks; Paul Rodgers' claves and his own maracas
+were dubbed; Honky Tonk Women was in his ear; the count on Can't Get Enough is his, from the basement of Headley Grange (TrackTalk, 2021). Al Jackson is his first
+influence (VWMusic); with Russ Kunkel's Fire and Rain it settled his style: "It was what you didn't play, leaving those gaps for others to fill" (MusicRadar).
+
+**Kits.** A Hayman in Free and a Ludwig Super Classic, "always a four-piece" (MusicRadar). A 1970 film shows a gold four-piece.
+
+**Left out** (kick, snare): Run With the Pack 82%, 86%, its kick wrong in all three verses; If You Needed Somebody (Holy Water, 1990) 78%, 99%, four different bars in all. A file named Feel Like Makin'
+Love is Ready for Love, mislabelled. The dataset has no other Free or Bad Company title, and none of his sessions were found.
+
+**Not settled.** Hats, cymbals and toms rest on the files. Rock Steady's low end hints at two kicks the file lacks. Modern Drummer's two pieces are behind a paywall.
+
+Sources: Wikipedia (Simon Kirke, All Right Now and the three albums); https://www.youtube.com/watch?v=p18VnwS8M8o;
+https://www.musicradar.com/news/drums/drum-heroes-week-simon-kirke-on-frees-wishing-well-600515;
+https://www.musicradar.com/news/drums/classic-albums-featuring-simon-kirke-626513; MusicRadar on Feel Like Makin' Love (2026);
+https://vwmusicrocks.com/an-interview-with-simon-kirke-of-bad-company-free/; https://dmme.net/?p=269;
+https://blues.gr/profiles/blogs/q-a-with-drummer-simon-kirke-kept-the-beat-for-two-of-the-most-po;
+https://scottkfish.com/2019/02/10/simon-kirke-drum-practice-routines-1983/; the band's own film vqdCZ0yHNa4 (1970).

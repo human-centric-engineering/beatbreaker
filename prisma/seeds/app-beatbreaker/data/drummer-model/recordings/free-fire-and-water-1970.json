@@ -20,16 +20,22 @@
         "description": "Sparse, spacious hard rock: Kirke leaves gaps around the guitar riff and lands a heavy backbeat, a lesson in restraint.",
         "evidence": {
           "confidence": "verified",
-          "source_ids": ["src:simon-kirke-wikipedia", "src:fire-and-water-free-album-wikipedia"]
+          "source_ids": [
+            "src:simon-kirke-wikipedia",
+            "src:fire-and-water-free-album-wikipedia",
+            "src:simon-kirke-record-alignment"
+          ]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=5wiF6b4rxno",
+      "youtube": "https://www.youtube.com/watch?v=7cQ4jNDRTOo",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=7743"
         }
-      ]
+      ],
+      "style_key": "simonkirke",
+      "song_key": "all-right-now"
     },
     {
       "title": "Fire and Water",

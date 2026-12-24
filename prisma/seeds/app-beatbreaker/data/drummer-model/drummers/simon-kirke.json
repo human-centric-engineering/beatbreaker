@@ -2,29 +2,112 @@
   "meta": {
     "id": "drummer:simon-kirke",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
-    "completeness": 0.15,
+    "record_status": "draft",
+    "completeness": 0.5,
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "open_questions": [
+      "Hats, ride, crashes and toms in every song rest on the sequences alone, but for the quarters on the hats in All Right Now, which he describes.",
+      "Which kit is on which record: he names a Hayman in Free and a Ludwig Super Classic, without dates.",
+      "Cymbal makes and drum sizes in the 1970s: only a fan's blog gives any.",
+      "The kicks on beat 3 and the last sixteenth hinted at under Rock Steady: his or the bass guitar's.",
+      "His Modern Drummer interviews (1983 and 2017) are behind a paywall and were not read."
+    ]
   },
   "identity": {
     "name": "Simon Kirke",
     "full_name": "Simon Frederick St George Kirke",
     "born": {
-      "date": "1949",
+      "date": "1949-07-28",
       "evidence": {
         "confidence": "widely_reported",
         "source_ids": ["src:simon-kirke-wikipedia"]
-      }
+      },
+      "place": "Lambeth, London, England"
     },
     "nationality": ["British"],
     "active": {
-      "from": 1967,
-      "ongoing": true
+      "from": 1968,
+      "ongoing": true,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:simon-kirke-wikipedia"],
+        "note": "From Black Cat Bones and Free, 1968."
+      }
     },
-    "summary": "Co-founder and drummer of Free and Bad Company."
+    "summary": "Co-founder and drummer of Free and Bad Company.",
+    "home_scenes": ["London"],
+    "primary_instruments": ["drum kit", "voice"],
+    "roles": ["band_member", "composer"]
   },
+  "formation": {
+    "first_instrument": "drums",
+    "traditions": [
+      {
+        "tradition": "British blues",
+        "impact": "He looked for work on the London blues scene for 22 months before joining Paul Kossoff in Black Cat Bones.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:simon-kirke-wikipedia"]
+        }
+      },
+      {
+        "tradition": "Southern soul",
+        "impact": "Of Al Jackson: \"who is still my No. 1 influence.\"",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:simon-kirke-vwmusic"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "year": 1963,
+        "event": "Heard She Loves You at fourteen: \"I'd never heard drumming like that before.\"",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:simon-kirke-vwmusic"]
+        }
+      },
+      {
+        "year": 1970,
+        "event": "Listening to Al Jackson, and to Russ Kunkel on Fire and Rain, while making Fire and Water: \"something clicked\".",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:simon-kirke-musicradar-classic-albums", "src:simon-kirke-vwmusic"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:simon-kirke-free",
+      "label": "Free, 1968-1973",
+      "years": {
+        "from": 1968,
+        "to": 1973
+      },
+      "context": "A blues band of teenagers. He says his style was still forming until Fire and Water.",
+      "defining_traits": ["quarters on the hats", "gaps round the riff", "a loud kick in the mix"],
+      "kit_setup_id": "kit:simon-kirke-free-1970",
+      "key_recording_ids": ["rec:free-fire-and-water-1970"]
+    },
+    {
+      "id": "era:simon-kirke-bad-company",
+      "label": "Bad Company, 1973-1982",
+      "years": {
+        "from": 1973,
+        "to": 1982
+      },
+      "context": "With Paul Rodgers again. He says he set out not to overplay, \"because I wanted Paul to feel that he had a bedrock that he could sing from.\"",
+      "defining_traits": ["plain backbeat", "crashes on 2 and 4 in the big sections", "few fills"],
+      "key_recording_ids": [
+        "rec:bad-company-bad-company-1974",
+        "rec:bad-company-straight-shooter-1975"
+      ]
+    }
+  ],
   "style_profile": {
     "genres": [
       {
@@ -36,12 +119,392 @@
         "style_id": "style:blues-rock",
         "weight": 0.7
       }
+    ],
+    "versatility": 0.35,
+    "groove_vs_chops": 0.1,
+    "role_tendency": "accompanist",
+    "descriptors": ["spacious", "solid", "plain", "heavy-handed"]
+  },
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "laid_back",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:simon-kirke-scott-k-fish-1983"],
+        "note": "His own account in 1983, from a written summary. Not measured."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "ratio_by_tempo": [
+        {
+          "bpm": 85,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 120,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 126,
+          "ratio": 0.63
+        }
+      ],
+      "notes": "Measured from the cymbals on the records. Can't Get Enough, at 126, puts the off-beat at 14.8 to 15.5 of 24, a shuffle just short of a triplet's; the other songs measured are straight."
+    },
+    "dynamics": {
+      "range": 0.4,
+      "default_level": "f",
+      "balance": "Kick and snare lead, and the hats sit back. The soft roll of All Right Now is the exception."
+    },
+    "density": {
+      "groove_notes_per_bar": [6, 14],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.85
+    },
+    "consistency": 0.8,
+    "tempo_comfort_bpm": [64, 127],
+    "interaction": "Answers the riff with the kick and leaves the gaps to the voice and guitar.",
+    "descriptors": ["laid-back", "spacious"],
+    "timekeeping_context": ["free"]
+  },
+  "technique_profile": {
+    "hand_techniques": [
+      {
+        "name": "Hiccup strokes",
+        "description": "With only quarters on the hats in All Right Now, he could add what he calls \"little hiccup strokes\" with the left hand on the snare.",
+        "weight": 0.5,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:simon-kirke-tracktalk-2021"]
+        }
+      }
+    ],
+    "coordination": {
+      "independence": 0.25,
+      "linear_playing": 0.0,
+      "ostinato_usage": 0.3,
+      "polyrhythm_usage": 0.0,
+      "odd_meter_fluency": 0.0,
+      "double_bass": 0.0,
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "TrackTalk, Live From My Drum Room (2021), captions",
+          "MusicRadar: Wishing Well, classic albums, five reasons, Feel Like Makin' Love",
+          "VWMusic interview",
+          "DMME.net interview",
+          "Blues.Gr interview",
+          "Scott K. Fish, 1983 excerpt, written summary",
+          "Wikipedia: Simon Kirke and the three albums"
+        ],
+        "note": "None found beyond the hiccup strokes in All Right Now. No source notates a device."
+      }
+    },
+    "voice_language": {
+      "hihat": "Quarters in All Right Now, after Zigaboo Modeliste; two strokes to the bar in Can't Get Enough.",
+      "snare": "A plain backbeat, now and then on every beat.",
+      "cymbals": "Crashes on 2 and 4 when a section has to get bigger."
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["live", "roomy", "dry"],
+    "by_era": [
+      {
+        "era_id": "era:simon-kirke-free",
+        "description": "He sat in on the mix of Fire and Water and made sure \"you could hear the kick drum\", and thinks he kept the front head on with a small hole for the microphone."
+      },
+      {
+        "era_id": "era:simon-kirke-bad-company",
+        "description": "The first Bad Company album was cut at Headley Grange with the drums alone in the basement."
+      }
+    ],
+    "sample_hints": {
+      "70s": "A four-piece with an audible, slightly boomy kick and a plain, loud snare."
+    },
+    "evidence": {
+      "confidence": "verified",
+      "source_ids": ["src:simon-kirke-tracktalk-2021", "src:simon-kirke-vwmusic"]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:simon-kirke-quarters",
+      "label": "Quarters on the hats",
+      "category": "groove",
+      "description": "All Right Now has four hat strokes to the bar. He played eighths until the session, then tried what he had heard Zigaboo Modeliste do.",
+      "audibility": "obvious",
+      "frequency": "occasional",
+      "heard_on": [
+        {
+          "recording_id": "rec:free-fire-and-water-1970"
+        }
+      ],
+      "pattern_ids": ["pattern:simon-kirke-all-right-now"],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:simon-kirke-tracktalk-2021"]
+      }
+    },
+    {
+      "id": "trait:simon-kirke-space",
+      "label": "What he leaves out",
+      "category": "groove",
+      "description": "\"It was what you didn't play, leaving those gaps for others to fill.\"",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:free-fire-and-water-1970"
+        },
+        {
+          "recording_id": "rec:bad-company-bad-company-1974"
+        }
+      ],
+      "pattern_ids": ["pattern:simon-kirke-all-right-now", "pattern:simon-kirke-rock-steady"],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:simon-kirke-musicradar-classic-albums"]
+      }
+    },
+    {
+      "id": "trait:simon-kirke-crash-backbeat",
+      "label": "The crash with the backbeat",
+      "category": "orchestration",
+      "description": "A crash on 2 and 4 with the snare in the choruses of Feel Like Makin' Love, and late in Can't Get Enough.",
+      "audibility": "obvious",
+      "frequency": "occasional",
+      "heard_on": [
+        {
+          "recording_id": "rec:bad-company-straight-shooter-1975"
+        },
+        {
+          "recording_id": "rec:bad-company-bad-company-1974"
+        }
+      ],
+      "pattern_ids": ["pattern:simon-kirke-feel-like-makin-love"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:simon-kirke-record-alignment"],
+        "note": "The crashes are from the sequences."
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:simon-kirke-all-right-now",
+        "name": "All Right Now: the riff",
+        "type": "groove",
+        "function": "Quarters on the hats, the kick on 1, 3 and its \"and\".",
+        "style_ids": ["style:hard-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:simon-kirke-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 120,
+          "playable_range_bpm": [110, 126]
+        },
+        "lanes": {
+          "hihat": "x...x...x...x...",
+          "snare": "....x.......x...",
+          "kick": "x.......x.x....."
+        },
+        "source": {
+          "recording_id": "rec:free-fire-and-water-1970",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1970"]
+      },
+      {
+        "id": "pattern:simon-kirke-rock-steady",
+        "name": "Rock Steady: the riff's second bar",
+        "type": "groove",
+        "function": "The snare on 2, 3 and 4 with a gap in the hats. Two kicks of the sequence that the record lacks are taken out.",
+        "style_ids": ["style:hard-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:simon-kirke-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 99,
+          "playable_range_bpm": [92, 106]
+        },
+        "lanes": {
+          "hihat": "x...x.......x...",
+          "snare": "....x...x...x...",
+          "kick": "x.x.......x....."
+        },
+        "source": {
+          "recording_id": "rec:bad-company-bad-company-1974",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1974"]
+      },
+      {
+        "id": "pattern:simon-kirke-feel-like-makin-love",
+        "name": "Feel Like Makin' Love: the chorus",
+        "type": "groove",
+        "function": "Pairs of kicks on 1 and 3, a crash with each backbeat.",
+        "style_ids": ["style:hard-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:simon-kirke-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 86,
+          "playable_range_bpm": [80, 92]
+        },
+        "lanes": {
+          "hihat": "x.x...x.x.x...x.",
+          "crash_1": "....x.......x...",
+          "snare": "....x.......x...",
+          "kick": "xx......xx......"
+        },
+        "source": {
+          "recording_id": "rec:bad-company-straight-shooter-1975",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1975"]
+      },
+      {
+        "id": "pattern:simon-kirke-shooting-star",
+        "name": "Shooting Star: the verse",
+        "type": "groove",
+        "function": "Straight eighths over a kick that starts early for the next bar.",
+        "style_ids": ["style:hard-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:simon-kirke-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 83,
+          "playable_range_bpm": [76, 90]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x.x.....x......x"
+        },
+        "source": {
+          "recording_id": "rec:bad-company-straight-shooter-1975",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1975"]
+      }
     ]
   },
+  "equipment": [
+    {
+      "id": "kit:simon-kirke-free-1970",
+      "label": "The gold four-piece of 1970",
+      "era_ids": ["era:simon-kirke-free"],
+      "years": {
+        "from": 1970,
+        "to": 1970
+      },
+      "context": "live",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "floor_tom_1"
+        },
+        {
+          "instrument": "snare"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "ride"
+        },
+        {
+          "instrument": "crash_1"
+        }
+      ],
+      "layout_notes": "Seen on Doing Their Thing, 1970: a gold finish, one mounted tom, a floor tom, hats and two large cymbals. He says he had a Hayman kit in Free, and that a Ludwig Super Classic was his kit in the days of Wishing Well: \"Always a four-piece.\" The badge is not legible on film.",
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:free-doing-their-thing-1970", "src:simon-kirke-musicradar-wishing-well"]
+      }
+    }
+  ],
   "affiliations": [
+    {
+      "name": "Black Cat Bones",
+      "type": "band_member",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:simon-kirke-wikipedia"]
+      }
+    },
     {
       "name": "Free",
       "type": "band_member",
+      "years": {
+        "from": 1968,
+        "to": 1973
+      },
       "evidence": {
         "confidence": "widely_reported",
         "source_ids": ["src:simon-kirke-wikipedia"]
@@ -55,11 +518,100 @@
       },
       "evidence": {
         "confidence": "widely_reported",
-        "source_ids": ["src:simon-kirke-wikipedia"]
+        "source_ids": ["src:simon-kirke-wikipedia"],
+        "note": "Disbanded in 1982 and re-formed in 1986, with him throughout."
+      }
+    },
+    {
+      "name": "Wildlife",
+      "type": "band_member",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:simon-kirke-wikipedia"],
+        "note": "One album, 1983."
+      }
+    },
+    {
+      "name": "Ringo Starr & His All-Starr Band",
+      "type": "band_member",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:simon-kirke-wikipedia", "src:simon-kirke-vwmusic"]
       }
     }
   ],
-  "key_recording_ids": ["rec:free-fire-and-water-1970", "rec:bad-company-bad-company-1974"],
+  "relationships": [
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Al Jackson Jr.",
+        "kind": "drummer",
+        "id": "drummer:al-jackson-jr"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:simon-kirke-vwmusic", "src:simon-kirke-musicradar-classic-albums"],
+        "note": "\"who is still my No. 1 influence, by the way.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Russ Kunkel",
+        "kind": "drummer",
+        "id": "drummer:russ-kunkel"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:simon-kirke-musicradar-classic-albums", "src:simon-kirke-vwmusic"],
+        "note": "The brushed tom fills of Fire and Rain."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Zigaboo Modeliste",
+        "kind": "drummer",
+        "id": "drummer:zigaboo-modeliste"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:simon-kirke-tracktalk-2021"],
+        "note": "The quarters on the hats in All Right Now."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Charlie Watts",
+        "kind": "drummer",
+        "id": "drummer:charlie-watts"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:simon-kirke-tracktalk-2021"],
+        "note": "Honky Tonk Women, he says, was somewhere behind All Right Now."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Levon Helm",
+        "kind": "drummer",
+        "id": "drummer:levon-helm"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:simon-kirke-blues-gr"],
+        "note": "Helm told him to \"just keep it simple\"."
+      }
+    }
+  ],
   "legacy": {
     "contribution": {
       "description": "Co-founder and drummer of Free (\"All Right Now\") and Bad Company, its only continuous member; Paul Cook of the Sex Pistols names him among the drummers he learned from.",
@@ -70,7 +622,25 @@
     }
   },
   "beatbreaker": {
-    "group": "Hard rock drummers",
-    "build_priority": 2
-  }
+    "style_key": "simonkirke",
+    "headline_pattern_ids": [
+      "pattern:simon-kirke-all-right-now",
+      "pattern:simon-kirke-rock-steady",
+      "pattern:simon-kirke-feel-like-makin-love",
+      "pattern:simon-kirke-shooting-star"
+    ],
+    "default_kit_sound": "A 1960s Ludwig four-piece, ringing",
+    "generation_rules": [
+      "A plain backbeat; the kick follows the riff.",
+      "Quarters or straight eighths on the hats.",
+      "A fill only at the end of a phrase."
+    ],
+    "avoid": ["Double kick", "Constant ghost notes", "Busy hats"],
+    "tags": ["hard rock", "blues rock", "free", "bad company", "1970s", "uk"]
+  },
+  "key_recording_ids": [
+    "rec:free-fire-and-water-1970",
+    "rec:bad-company-bad-company-1974",
+    "rec:bad-company-straight-shooter-1975"
+  ]
 }
