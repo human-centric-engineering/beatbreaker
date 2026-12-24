@@ -14,9 +14,16 @@ import { describe, expect, it } from 'vitest';
 import { CANDIDATES, critique, generateGood, playability } from '@/lib/app/breaks/critic';
 import { engrave } from '@/lib/app/breaks/engrave';
 import { deriveB, fitHands, generatePattern } from '@/lib/app/breaks/generate';
-import { LANES, LANE_VALUES, handLanes, handsAt } from '@/lib/app/breaks/lanes';
+import { LANES, LANE_VALUES, PERC_LANES, handLanes, handsAt } from '@/lib/app/breaks/lanes';
 import { METER_KEYS, meterOf, stepsOf } from '@/lib/app/breaks/meter';
-import { playWritten, songBpm, songPartOf, withSong } from '@/lib/app/breaks/songs';
+import {
+  partKey,
+  playWritten,
+  songBpm,
+  songPartOf,
+  songParts,
+  withSong,
+} from '@/lib/app/breaks/songs';
 import { TEST_STYLE_KEYS, testStyles } from '@/tests/helpers/catalogue';
 import type { Bar, Figure, Pattern, ResolvedStyle, Style } from '@/lib/app/breaks/types';
 import { styleParamsSchema } from '@/lib/app/breaks/catalogue/schemas';
@@ -29,6 +36,13 @@ import type { SvgNode } from '@/lib/app/breaks/engrave';
 const STYLES = testStyles();
 
 const COMBOS = TEST_STYLE_KEYS.flatMap((style) => METER_KEYS.map((meter) => ({ style, meter })));
+
+/** Every combination once, in four parts: a check of the whole catalogue then
+ * has its time limit for a quarter of the work, however many drummers join. */
+const COMBO_PARTS = [0, 1, 2, 3].map((part) => ({
+  part: part + 1,
+  combos: COMBOS.filter((_, i) => i % 4 === part),
+}));
 
 function gen(style: string, meter: string, seed = 12345, bars = 2): Pattern {
   return generatePattern({ style: STYLES[style], meter, seed, bars, density: 50, ghosts: 50 });
@@ -55,7 +69,7 @@ function hasNaN(nodes: SvgNode[]): boolean {
 }
 
 describe('the style table', () => {
-  it('is 64 styles and 129 drummers in 15 meters — the numbers the site copy quotes', () => {
+  it('is 64 styles and 149 drummers in 15 meters — the numbers the site copy quotes', () => {
     const drummers = TEST_STYLE_KEYS.filter((k) => STYLES[k].params.drummer);
     expect(TEST_STYLE_KEYS.length - drummers.length).toBe(64);
     expect([...drummers].sort()).toEqual([
@@ -68,8 +82,10 @@ describe('the style table', () => {
       'barker',
       'bennybenjamin',
       'bernardpurdie',
+      'billberry',
       'billward',
       'blakey',
+      'bobbyelliott',
       'bonham',
       'bozzio',
       'brianblade',
@@ -83,14 +99,18 @@ describe('the style table', () => {
       'carltonbarrett',
       'chadsmith',
       'changuito',
+      'chrisfrantz',
       'cindyblackman',
       'clemburke',
+      'clivebunker',
       'cobham',
       'colaiuta',
       'collins',
       'copeland',
       'cozypowell',
       'crover',
+      'dannyseraphine',
+      'davidsilveria',
       'davies',
       'dejohnette',
       'dennisdavis',
@@ -108,6 +128,7 @@ describe('the style table', () => {
       'gadd',
       'gadson',
       'garibaldi',
+      'georgebrown',
       'ghoul',
       'grohl',
       'haake',
@@ -122,10 +143,14 @@ describe('the style table', () => {
       'horaciohernandez',
       'jabostarks',
       'jerryallison',
+      'jimgordon',
+      'jimmychamberlin',
       'jimmycobb',
       'jizmak',
+      'johndensmore',
       'jordison',
       'joshfreese',
+      'jrrobinson',
       'kenneyjones',
       'kennyclarke',
       'klek',
@@ -133,8 +158,10 @@ describe('the style table', () => {
       'krupa',
       'lennywhite',
       'levonhelm',
+      'libertydevitto',
       'locust',
       'lombardo',
+      'manukatche',
       'mattcameron',
       'maxweinberg',
       'mcbrain',
@@ -149,6 +176,7 @@ describe('the style table', () => {
       'paice',
       'paulcook',
       'peart',
+      'petercriss',
       'phillyjoe',
       'pistolallen',
       'porcaro',
@@ -157,6 +185,7 @@ describe('the style table', () => {
       'puente',
       'questlove',
       'reni',
+      'rickallen',
       'ringo',
       'roach',
       'rogerhawkins',
@@ -166,15 +195,18 @@ describe('the style table', () => {
       'rudd',
       'sanchez',
       'santadavis',
+      'seankinney',
       'selway',
       'sheilae',
       'shrieve',
+      'simonkirke',
       'simonphillips',
       'skinny',
       'sleeptoken',
       'slydunbar',
       'stephenmorris',
       'stevejordan',
+      'stevenadler',
       'stevesmith',
       'stubblefield',
       'taylorhawkins',
@@ -182,8 +214,10 @@ describe('the style table', () => {
       'tonyallen',
       'tonythompson',
       'tonywilliams',
+      'trecool',
       'ulrich',
       'urieljones',
+      'vinniepaul',
       'watts',
       'woodmansey',
       'yussefdayes',
@@ -192,7 +226,8 @@ describe('the style table', () => {
     // 13 time signatures: 4/4 is there three times, in sixteenths, sextuplets and eighths
     expect(METER_KEYS).toHaveLength(15);
     expect(new Set(METER_KEYS.map((k) => k.split('-')[0])).size).toBe(13);
-    expect(COMBOS).toHaveLength(2895);
+    expect(COMBOS).toHaveLength(3195);
+    expect(COMBO_PARTS.flatMap(({ combos }) => combos)).toHaveLength(COMBOS.length);
   });
 });
 
@@ -277,19 +312,22 @@ describe('generateGood', () => {
     }
   });
 
-  it('keeps a findable backbeat in every style in every meter, where it makes the groove up', () => {
-    for (const { style, meter } of COMBOS) {
-      const { pattern } = generateGood(
-        { style: STYLES[style], meter, seed: 31, bars: 2, density: 50, ghosts: 50 },
-        100
-      );
-      // a song's part has the backbeat the record has, or none
-      if (pattern.song) continue;
-      const backbeat = playability(pattern, 100).checks[3];
-      expect(backbeat.label).toMatch(/backbeat|2 and 4/);
-      expect({ style, meter, ok: backbeat.ok }).toEqual({ style, meter, ok: true });
+  it.each(COMBO_PARTS)(
+    'keeps a findable backbeat in every style in every meter, where it makes the groove up (part $part of 4)',
+    ({ combos }) => {
+      for (const { style, meter } of combos) {
+        const { pattern } = generateGood(
+          { style: STYLES[style], meter, seed: 31, bars: 2, density: 50, ghosts: 50 },
+          100
+        );
+        // a song's part has the backbeat the record has, or none
+        if (pattern.song) continue;
+        const backbeat = playability(pattern, 100).checks[3];
+        expect(backbeat.label).toMatch(/backbeat|2 and 4/);
+        expect({ style, meter, ok: backbeat.ok }).toEqual({ style, meter, ok: true });
+      }
     }
-  });
+  );
 
   it('scores within 0–100', () => {
     for (const { style, meter } of COMBOS.filter((_, i) => i % 5 === 0)) {
@@ -327,27 +365,30 @@ describe('engrave', () => {
 describe('two hands', () => {
   const tom = (b: Pattern['bars'][number], j: number) => !!(b.t1[j] || b.t2[j] || b.t3[j]);
 
-  it('never writes a step that needs more than two hands on the kit, in any style or meter', () => {
-    for (const { style, meter } of COMBOS) {
-      for (const seed of [1, 2, 3]) {
-        const a = generatePattern({
-          style: STYLES[style],
-          seed,
-          bars: 4,
-          density: 80,
-          ghosts: 80,
-          meter,
-        });
-        for (const p of [a, deriveB(a, STYLES[style].params)]) {
-          const lanes = handLanes(p.perc);
-          p.bars.forEach((b) => {
-            for (let i = 0; i < b.k.length; i++)
-              expect(handsAt(b, i, lanes)).toBeLessThanOrEqual(2);
+  it.each(COMBO_PARTS)(
+    'never writes a step that needs more than two hands on the kit, in any style or meter (part $part of 4)',
+    ({ combos }) => {
+      for (const { style, meter } of combos) {
+        for (const seed of [1, 2, 3]) {
+          const a = generatePattern({
+            style: STYLES[style],
+            seed,
+            bars: 4,
+            density: 80,
+            ghosts: 80,
+            meter,
           });
+          for (const p of [a, deriveB(a, STYLES[style].params)]) {
+            const lanes = handLanes(p.perc);
+            p.bars.forEach((b) => {
+              for (let i = 0; i < b.k.length; i++)
+                expect(handsAt(b, i, lanes)).toBeLessThanOrEqual(2);
+            });
+          }
         }
       }
     }
-  });
+  );
 
   it('puts no cymbal accent of its own just before a step that takes both hands', () => {
     // Big Swing Face writes the ride and the snare together on the triplets, at 188
@@ -1125,5 +1166,42 @@ describe('anticipations, fills that grow, and a build', () => {
         expect(notes(pat.bars[half])).toBeGreaterThan(notes(pat.bars[0]));
       }
     }
+  });
+});
+
+describe('a written section plays every note it writes', () => {
+  /** Every written section in the catalogue, its repeats played out. */
+  const WRITTEN = TEST_STYLE_KEYS.flatMap((key) => {
+    const st = STYLES[key].params;
+    return songParts(st).flatMap(({ song, section }) => {
+      const played = section && playWritten(section);
+      if (!song || !section || !played) return [];
+      const perc = withSong(st, partKey(song, section)).perc;
+      return [{ where: `${key} ${song.key} ${section.letter}`, played, perc }];
+    });
+  });
+  const sounds = (row: string | undefined) => /[1-9]/.test(row ?? '');
+
+  it('leaves no note under a tuplet that would clear it', () => {
+    expect(WRITTEN.length).toBeGreaterThan(1000);
+    const lost = WRITTEN.flatMap(({ where, played }) =>
+      played.tuplets.flatMap((t) =>
+        LANES.filter((L) => t.grid || t.notes[L])
+          .filter((L) => sounds(played.bars[t.bar][L]?.slice(t.start, t.start + t.span)))
+          .map((L) => `${where}, bar ${t.bar + 1}: ${L} at step ${t.start}`)
+      )
+    );
+    expect(lost).toEqual([]);
+  });
+
+  it('says which instrument a percussion lane is, or it plays as a tambourine or a shaker', () => {
+    const unnamed = WRITTEN.flatMap(({ where, played, perc }) =>
+      PERC_LANES.filter(
+        (L, i) =>
+          !perc?.[i] &&
+          (played.bars.some((b) => sounds(b[L])) || played.tuplets.some((t) => sounds(t.notes[L])))
+      ).map((L) => `${where}: ${L}`)
+    );
+    expect(unnamed).toEqual([]);
   });
 });

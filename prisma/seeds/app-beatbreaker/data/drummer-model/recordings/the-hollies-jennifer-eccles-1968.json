@@ -1,0 +1,35 @@
+{
+  "id": "rec:the-hollies-jennifer-eccles-1968",
+  "title": "Jennifer Eccles",
+  "artist": "The Hollies",
+  "year": 1968,
+  "type": "studio_track",
+  "style_ids": ["style:merseybeat"],
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:bobby-elliott",
+      "name": "Bobby Elliott",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Jennifer Eccles",
+      "drummer_ids": ["drummer:bobby-elliott"],
+      "drums": {
+        "description": "Eighths on the hats, then the ride, with two kicks from beat 3 and short snare fills into the changes.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:bobby-elliott-record-alignment",
+            "src:hollies-session-listing"
+          ]
+        }
+      },
+      "style_key": "bobbyelliott",
+      "song_key": "jennifer-eccles",
+      "youtube": "https://www.youtube.com/watch?v=FwQpZJVshH0"
+    }
+  ]
+}

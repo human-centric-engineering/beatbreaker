@@ -17,12 +17,13 @@
       "title": "Pour Some Sugar on Me",
       "drummer_ids": ["drummer:rick-allen"],
       "drums": {
-        "description": "A sparse, heavy hip-hop-inflected beat played on his custom electronic kit after he lost his left arm, with the left foot taking the snare.",
+        "description": "A sparse, heavy hip-hop-inflected beat, largely programmed, with his overdubs over it.",
         "evidence": {
-          "confidence": "verified",
+          "confidence": "likely",
           "source_ids": [
             "src:rick-allen-drummer-wikipedia",
-            "src:hysteria-def-leppard-album-wikipedia"
+            "src:hysteria-def-leppard-album-wikipedia",
+            "src:musicradar-rick-allen-monsters-of-rock"
           ]
         }
       },
@@ -38,12 +39,13 @@
       "title": "Animal",
       "drummer_ids": ["drummer:rick-allen"],
       "drums": {
-        "description": "A steady, chiming pop-metal backbeat played one-armed on his Simmons-based kit.",
+        "description": "A steady pop-metal backbeat he had demoed on an acoustic kit, tracked to a drum machine.",
         "evidence": {
           "confidence": "widely_reported",
           "source_ids": [
             "src:rick-allen-drummer-wikipedia",
-            "src:hysteria-def-leppard-album-wikipedia"
+            "src:hysteria-def-leppard-album-wikipedia",
+            "src:animal-def-leppard-song-wikipedia"
           ]
         }
       },
@@ -53,7 +55,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=5546"
         }
-      ]
+      ],
+      "style_key": "rickallen",
+      "song_key": "animal"
     },
     {
       "title": "Armageddon It",
@@ -74,7 +78,28 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=6126"
         }
-      ]
+      ],
+      "style_key": "rickallen",
+      "song_key": "armageddon-it"
+    },
+    {
+      "title": "Hysteria",
+      "drummer_ids": ["drummer:rick-allen"],
+      "drums": {
+        "description": "A plain backbeat with a crash at each turn: sequenced samples with his kit and cymbals over them.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:rick-allen-record-alignment",
+            "src:hysteria-def-leppard-album-wikipedia",
+            "src:musicradar-rick-allen-monsters-of-rock"
+          ]
+        }
+      },
+      "style_key": "rickallen",
+      "song_key": "hysteria",
+      "youtube": "https://www.youtube.com/watch?v=XJBrrOarTfs"
     }
   ],
   "evidence": {

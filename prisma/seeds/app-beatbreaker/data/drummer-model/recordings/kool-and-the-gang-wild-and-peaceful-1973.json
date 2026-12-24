@@ -21,13 +21,32 @@
           "source_ids": ["src:wild-and-peaceful-wikipedia", "src:george-brown-wikipedia"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=YK-cvcw3ngM",
+      "youtube": "https://www.youtube.com/watch?v=Uxc9KSPLMxY",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=2001135"
         }
       ]
+    },
+    {
+      "title": "Funky Stuff",
+      "drummer_ids": ["drummer:george-brown"],
+      "drums": {
+        "description": "A two-bar groove with a busy kick: a backbeat in the first bar, the last backbeat left out of the second.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:george-brown-record-alignment",
+            "src:wild-and-peaceful-wikipedia",
+            "src:george-brown-rbma-2015"
+          ]
+        }
+      },
+      "style_key": "georgebrown",
+      "song_key": "funky-stuff",
+      "youtube": "https://www.youtube.com/watch?v=4kz0GIJbwIo"
     }
   ]
 }

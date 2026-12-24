@@ -28,6 +28,43 @@
           "url": "https://www.songsterr.com/a/wa/song?id=32797"
         }
       ]
+    },
+    {
+      "title": "Twist",
+      "drummer_ids": ["drummer:david-silveria"],
+      "drums": {
+        "description": "A beat across kick and toms, by his account one of his own that the song grew from.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:david-silveria-record-alignment",
+            "src:david-silveria-modern-drummer-1997",
+            "src:life-is-peachy-wikipedia"
+          ]
+        }
+      },
+      "style_key": "davidsilveria",
+      "song_key": "twist-korn",
+      "youtube": "https://www.youtube.com/watch?v=TcePkwagNFA"
+    },
+    {
+      "title": "No Place to Hide",
+      "drummer_ids": ["drummer:david-silveria"],
+      "drums": {
+        "description": "One kick to the bar under the riff, a syncopated chorus, and a breakdown for the feet.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:david-silveria-record-alignment",
+            "src:life-is-peachy-wikipedia"
+          ]
+        }
+      },
+      "style_key": "davidsilveria",
+      "song_key": "no-place-to-hide",
+      "youtube": "https://www.youtube.com/watch?v=qHQ9qmkRieg"
     }
   ]
 }

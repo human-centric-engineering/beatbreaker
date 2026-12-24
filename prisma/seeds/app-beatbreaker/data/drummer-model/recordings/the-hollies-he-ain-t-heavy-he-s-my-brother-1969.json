@@ -20,16 +20,22 @@
         "description": "Slow orchestral ballad where Elliott plays with restraint and lets the arrangement build.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:bobby-elliott-wikipedia"]
+          "source_ids": [
+            "src:bobby-elliott-wikipedia",
+            "src:bobby-elliott-record-alignment",
+            "src:bobby-elliott-percussion-discussion"
+          ]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=eUWZqbumaZo",
+      "youtube": "https://www.youtube.com/watch?v=Oj590aGwxbo",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=528869"
         }
-      ]
+      ],
+      "style_key": "bobbyelliott",
+      "song_key": "he-aint-heavy"
     }
   ],
   "evidence": {

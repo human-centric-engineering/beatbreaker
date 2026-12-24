@@ -4260,6 +4260,570 @@ const STEVE_SMITH: Persona = {
   kit: { shell: '#b3141c', finish: 'gloss', hardware: 'chrome', rug: '#2a2422' },
 };
 
+/**
+ * Steven Adler in the film for "Sweet Child o' Mine", at Mendiola's Ballroom, Huntington Park,
+ * directed by Nigel Dick (the band's channel, YouTube 1w7OgIMMRc4, at the kit at 1:10, 1:19,
+ * 2:04, 2:10, 2:37 and 4:28; the place and director from the song's Wikipedia article): in his
+ * early twenties, slim, a great teased mane of blond hair past the shoulders with a fringe over the
+ * brow, clean-shaven, a black T-shirt with the sleeves short and "TSOL" across the chest. The
+ * film is black and white: a dark kit with chrome hardware, drawn black, as the Pearl kit he
+ * cut the album on was (MusicRadar, 23 August 2019). The shirt's lettering is not drawn, and the hair
+ * stops nearer the shoulders than his did; his trousers and shoes are behind the kit, a guess, and
+ * the colours of skin and hair are read from a black and white film.
+ */
+const STEVEN_ADLER: Persona = {
+  id: 'stevenadler',
+  name: 'Steven Adler',
+  figure: 'male',
+  build: 'slim',
+  skin: '#ebc3a2',
+  hair: '#e6cf94',
+  hairStyle: 'frizz',
+  beard: 'none',
+  top: 'tee',
+  shirt: '#141416',
+  trousers: '#1b1c22',
+  shoes: '#e8e8e8',
+  footwear: 'trainers',
+  accent: '#e6cf94',
+  headphones: false,
+  kit: { shell: '#101012', finish: 'gloss', hardware: 'chrome', rug: '#2a2422' },
+};
+
+/**
+ * Vinnie Paul in the film for "Walk" (1992; the band's channel, YouTube AkFqg5wAuFk, at the kit at
+ * 0:17, 0:35, 0:44 to 0:48 and 0:58, the "Vulgar Display of Power" backdrop behind him): in his late
+ * twenties, big in the chest and arms, a dark cap on backwards over long dark curls that fall past the
+ * shoulders, a moustache and goatee, a black T-shirt with a pale skull printed on it, black shorts,
+ * pale gloves. A dark kit with chrome hardware and two bass drums. The film is lit red and violet, so
+ * the colours of the skin, the cap, the gloves and the shells are a reading. The shirt's print is not
+ * drawn, and his shoes are never in shot: white trainers are a guess.
+ */
+const VINNIE_PAUL: Persona = {
+  id: 'vinniepaul',
+  name: 'Vinnie Paul',
+  figure: 'male',
+  build: 'heavy',
+  skin: '#e3b496',
+  hair: '#2a1d17',
+  hairStyle: 'long',
+  beard: 'goatee',
+  top: 'tee',
+  shirt: '#141416',
+  trousers: '#17181c',
+  legs: 'shorts',
+  shoes: '#e8e8e8',
+  footwear: 'trainers',
+  accent: '#18181b',
+  hat: 'cap',
+  headphones: false,
+  gloves: '#e4e1da',
+  kit: { shell: '#16161a', finish: 'gloss', hardware: 'chrome', rug: '#1c1c22' },
+};
+
+/**
+ * Jim Gordon with Derek and the Dominos on The Johnny Cash Show, November 1970, playing "It's Too
+ * Late" (film on YouTube, uZC9285n_Vc, at the kit at 0:58 and 2:38 to 2:46): twenty-five, tall and
+ * broad, short curly auburn-brown hair, clean-shaven, a white short-sleeved shirt printed all over in
+ * pink, teal and yellow. The kit in natural golden wood with chrome hardware: two toms on the bass drum and
+ * a floor tom. His trousers and shoes are behind the kit, a guess, and the print is drawn as scattered
+ * motifs in two of its colours. His curls were looser and shorter than the hair here.
+ */
+const JIM_GORDON: Persona = {
+  id: 'jimgordon',
+  name: 'Jim Gordon',
+  figure: 'male',
+  build: 'muscular',
+  skin: '#e2b08e',
+  hair: '#6b4129',
+  hairStyle: 'curly',
+  beard: 'none',
+  top: 'tee',
+  shirt: '#e4e2da',
+  motifs: ['#c23a78', '#3f9f94'],
+  trousers: '#2b3a5c',
+  shoes: '#6a4a30',
+  footwear: 'shoes',
+  accent: '#c23a78',
+  headphones: false,
+  kit: { shell: '#b9782f', finish: 'gloss', hardware: 'chrome', rug: '#3a2f2a' },
+};
+
+/**
+ * Rick Allen with Def Leppard in Germany, 18 December 1983, a year before the accident that cost
+ * him his left arm (Rockpop In Concert; the band's own channel, YouTube qSnxHmpfUkA, at the kit at
+ * 3:15, the kit from the front at 8:00): twenty, reddish-blond curls to the neck, clean-shaven,
+ * bare-chested, a pale glove, shorts in the red, white and blue of a Union Jack. A Ludwig kit with
+ * dark, shining shells, chrome hardware and cymbals all round. The figure here has two arms and
+ * cannot be drawn with one, so he is shown in a year when that was true. The stage light is orange
+ * and violet, so the colours are a reading; his curls hung lower at the back than the hair here;
+ * the flag on the shorts is one blue here, and his shoes are never in shot: white trainers are a
+ * guess.
+ */
+const RICK_ALLEN: Persona = {
+  id: 'rickallen',
+  name: 'Rick Allen',
+  figure: 'male',
+  build: 'average',
+  skin: '#e8b698',
+  hair: '#a8683c',
+  hairStyle: 'ringlets',
+  beard: 'none',
+  top: 'bare',
+  shirt: '#e8b698',
+  trousers: '#2c479c',
+  legs: 'shorts',
+  shoes: '#e8e8e8',
+  footwear: 'trainers',
+  accent: '#c22a35',
+  headphones: false,
+  gloves: '#cfc8b4',
+  kit: { shell: '#17181d', finish: 'gloss', hardware: 'chrome', rug: '#26262c' },
+};
+
+/**
+ * Manu Katché with Peter Gabriel at the Lycabettus Theatre, Athens, 1987, playing "Sledgehammer"
+ * (Gabriel's own upload of the concert film, YouTube W9oYSawDEkA, at the kit at 0:44, 4:37 and
+ * 5:18): about twenty-eight, slim, short black hair brushed flat back from a high forehead, a thin
+ * moustache, a loose white short-sleeved shirt with a small collar buttoned to the neck, a singer's headset
+ * microphone. The kit in light blue with chrome hardware, small cymbals on many stands round
+ * it. The headset is not drawn, the moustache is left off (the ones in the wardrobe are far heavier), the
+ * sleeves are drawn long and rolled up, and his trousers and shoes are behind the kit, a guess.
+ */
+const MANU_KATCHE: Persona = {
+  id: 'manukatche',
+  name: 'Manu Katché',
+  figure: 'male',
+  build: 'slim',
+  skin: '#8a5a3c',
+  hair: '#14100e',
+  hairStyle: 'slick',
+  hairTexture: 'coily',
+  beard: 'none',
+  top: 'button-up',
+  shirt: '#eeebe4',
+  rolled: true,
+  trousers: '#23222a',
+  shoes: '#1c1a1a',
+  footwear: 'shoes',
+  accent: '#3f8fc4',
+  headphones: false,
+  kit: { shell: '#3f8fc4', finish: 'gloss', hardware: 'chrome', rug: '#26262c' },
+};
+
+/**
+ * Tré Cool in Green Day's "Basket Case" video, 1994 (the band's own upload, YouTube NUTGr5t3MoY,
+ * at the kit at 0:26, 1:25 and 1:41): twenty-one, a tousled crop of bleached blond hair, clean-shaven, a bright
+ * yellow T-shirt, grey shorts. The kit in a dark blue oyster wrap with chrome hardware, on a
+ * turquoise floor. The film was shot in black and white and coloured afterwards, so the colours are the
+ * video's, not the room's. The wheelchair he plays from is not drawn, and his shoes are a guess.
+ */
+const TRE_COOL: Persona = {
+  id: 'trecool',
+  name: 'Tré Cool',
+  figure: 'male',
+  build: 'average',
+  skin: '#e6b48c',
+  hair: '#dcb055',
+  hairStyle: 'tousled',
+  beard: 'none',
+  top: 'tee',
+  shirt: '#f5d423',
+  trousers: '#4b5260',
+  legs: 'shorts',
+  shoes: '#2a2a30',
+  footwear: 'trainers',
+  accent: '#19b4c2',
+  headphones: false,
+  kit: { shell: '#3a5f74', finish: 'oyster', hardware: 'chrome', rug: '#17a3b0' },
+};
+
+/**
+ * John Densmore with the Doors at the Hollywood Bowl, 5 July 1968, playing "Light My Fire" (the
+ * band's own upload of the concert film, YouTube edq9egDwPQI, at the kit at 9:15 to 9:20):
+ * twenty-three, slim, dark, wavy, shaggy hair over the ears, sideburns, clean-shaven, a dark red velvet jacket open over
+ * a patterned brown shirt and a white collar. The kit is the small Ludwig in Mod Orange with
+ * chrome hardware, on a black riser. The shirt's pattern and the white collar are not drawn, and his trousers
+ * and shoes are behind the kit, a guess.
+ */
+const JOHN_DENSMORE: Persona = {
+  id: 'johndensmore',
+  name: 'John Densmore',
+  figure: 'male',
+  build: 'slim',
+  skin: '#e3b596',
+  hair: '#2b1d17',
+  hairStyle: 'shaggy',
+  beard: 'none',
+  top: 'jacket',
+  shirt: '#5c0f18',
+  under: '#a5754c',
+  neckwear: 'open',
+  trousers: '#2a2528',
+  shoes: '#2a1c16',
+  footwear: 'boots',
+  accent: '#e2571f',
+  headphones: false,
+  kit: { shell: '#e2571f', finish: 'satin', hardware: 'chrome', rug: '#201e22' },
+};
+
+/**
+ * Bill Berry with R.E.M. on Late Night with David Letterman, 6 October 1983, playing "Radio Free
+ * Europe" (the show's own upload, YouTube dW62Q0TTgS0, seen best at 0:59 to 1:01, 1:27 and
+ * 3:58 to 4:15): twenty-five, slim, thick dark brown hair in a shaggy fringe over the ears,
+ * clean-shaven, a white sleeveless T-shirt. The kit is in a pale grey pearl with chrome
+ * hardware, drawn as pale satin, since the model's oyster wrap renders a light shell dark. The shirt's black letters ("BLUE") are not drawn, and his trousers and shoes are
+ * behind the kit, a guess.
+ */
+const BILL_BERRY: Persona = {
+  id: 'billberry',
+  name: 'Bill Berry',
+  figure: 'male',
+  build: 'slim',
+  skin: '#e2b08e',
+  hair: '#33231a',
+  hairStyle: 'shaggy',
+  beard: 'none',
+  top: 'vest',
+  shirt: '#efeeea',
+  trousers: '#23252e',
+  shoes: '#2a2a2c',
+  accent: '#c9ccd0',
+  headphones: false,
+  kit: { shell: '#c9ccd0', finish: 'satin', hardware: 'chrome', rug: '#3a2f2b' },
+};
+
+/**
+ * Jimmy Chamberlin in the video of "Bullet with Butterfly Wings", 1995 (the band's own upload,
+ * YouTube 8-r-V0uK4u0, at the kit at 1:06 to 1:08 and 1:54 to 1:56): thirty-one, slim, dark
+ * brown hair loose over the brow, sideburns, clean-shaven, a pale silver-blue suit jacket over a
+ * shiny lilac crew-neck. The kit is dark, near black, with chrome hardware.
+ * The film is tinted blue, so its colours are read a little warmer here. The shirt's sequins
+ * are not drawn, and his trousers and shoes are behind the kit, a guess.
+ */
+const JIMMY_CHAMBERLIN: Persona = {
+  id: 'jimmychamberlin',
+  name: 'Jimmy Chamberlin',
+  figure: 'male',
+  build: 'slim',
+  skin: '#e6bda2',
+  hair: '#1f1713',
+  hairStyle: 'tousled',
+  beard: 'none',
+  top: 'jacket',
+  shirt: '#9aa6b8',
+  under: '#a99bbd',
+  neckwear: 'tee',
+  trousers: '#7d8797',
+  shoes: '#1d1c20',
+  footwear: 'boots',
+  accent: '#c9cfda',
+  headphones: false,
+  kit: { shell: '#14161f', finish: 'gloss', hardware: 'chrome', rug: '#4a4540' },
+};
+
+/**
+ * Sean Kinney in the video of "Them Bones", 1992 (Alice in Chains' own channel, YouTube
+ * zTuD8k3JvxQ, at the kit at 0:46 and 2:19): twenty-six, broad-shouldered, dark brown wavy
+ * hair well past the shoulders, clean-shaven, a plain grey T-shirt under cord necklaces. The
+ * kit is black with chrome hardware and a DW front head. The film is tinted red and dark, so
+ * its colours are read a little warmer here. The necklaces are not drawn, and his trousers and
+ * shoes are behind the kit, a guess.
+ */
+const SEAN_KINNEY: Persona = {
+  id: 'seankinney',
+  name: 'Sean Kinney',
+  figure: 'male',
+  build: 'average',
+  skin: '#e0b596',
+  hair: '#2e211a',
+  hairStyle: 'flowing',
+  beard: 'none',
+  top: 'tee',
+  shirt: '#85838a',
+  trousers: '#23262e',
+  shoes: '#1b1a1c',
+  footwear: 'boots',
+  accent: '#b9a98e',
+  headphones: false,
+  kit: { shell: '#121214', finish: 'gloss', hardware: 'chrome', rug: '#5a3a33' },
+};
+
+/**
+ * Danny Seraphine with Chicago at Tanglewood in 1970, playing "I'm a Man" (the concert film,
+ * YouTube DPZUgfOqAdg, close up at the kit at 3:30 to 3:40 and 4:35 to 4:45): brown
+ * wavy hair to the collar, a dark moustache turning down at the ends, a purple tunic with a wide panel
+ * of pale embroidery at the neck, pale trousers. The kit is dark red-brown wood with chrome hardware.
+ * The band's name on the bass drum's head is not drawn; his shoes are behind the kit, a guess.
+ */
+const DANNY_SERAPHINE: Persona = {
+  id: 'dannyseraphine',
+  name: 'Danny Seraphine',
+  figure: 'male',
+  build: 'slim',
+  skin: '#e0b192',
+  hair: '#3a2820',
+  hairStyle: 'swept',
+  beard: 'droop',
+  top: 'kaftan',
+  shirt: '#5a3a94',
+  trousers: '#d8d4cc',
+  shoes: '#e6e2da',
+  footwear: 'boots',
+  accent: '#c9bfd2',
+  headphones: false,
+  kit: { shell: '#45211a', finish: 'satin', hardware: 'chrome', rug: '#1f1d22' },
+};
+
+/**
+ * Liberty DeVitto with Billy Joel at The Summit, Houston, 25 November 1979, playing and singing on
+ * "Prelude/Angry Young Man" (Joel's own upload of the concert film, YouTube kjZhuA6v99s, close up
+ * at the kit about 4:12): twenty-nine, dark wavy hair to the shoulders off a high forehead, thin wire
+ * glasses, clean-shaven, an orange-red short-sleeved shirt open at the neck. The kit has bright brushed-metal
+ * shells and chrome hardware: a rank of toms, two crashes high at either side. The white stripes over his
+ * shoulders are not drawn, the sleeves are drawn longer than his, and his trousers and shoes are behind the kit, a guess.
+ */
+const LIBERTY_DEVITTO: Persona = {
+  id: 'libertydevitto',
+  name: 'Liberty DeVitto',
+  figure: 'male',
+  build: 'average',
+  skin: '#e0ae8c',
+  hair: '#2a1c15',
+  hairStyle: 'swept',
+  beard: 'none',
+  top: 'guayabera',
+  shirt: '#cf4a22',
+  trousers: '#2b3550',
+  shoes: '#e8e4da',
+  accent: '#f1ece0',
+  glasses: { shape: 'aviator', frame: '#8a7a5c' },
+  headphones: false,
+  kit: { shell: '#b9bcc0', finish: 'metal', hardware: 'chrome', rug: '#1d1b1c' },
+};
+
+/**
+ * Peter Criss sitting in with Kiss for MTV Unplugged, 1995, on "Rock and Roll All Nite" (the band's
+ * own upload, YouTube 6v0SLja6TrM, close up at 1:33 to 1:38 and 3:22): forty-nine, slim,
+ * light brown hair with a fringe, longer at the collar than it is drawn, clean-shaven, round tinted glasses in thin gold frames,
+ * an earring, a loose navy and white check shirt open at the neck, a black kit with chrome hardware. He is drawn as
+ * he played that day, with no make-up: the Cat face paint of his Kiss years is a trademarked stage
+ * design, and it is not drawn or suggested here. His beads are drawn as one thin chain; his trousers and shoes
+ * are behind the kit, a guess.
+ */
+const PETER_CRISS: Persona = {
+  id: 'petercriss',
+  name: 'Peter Criss',
+  figure: 'male',
+  build: 'slim',
+  skin: '#dfae8c',
+  hair: '#8a6a48',
+  hairStyle: 'mop',
+  beard: 'none',
+  top: 'button-up',
+  shirt: '#c9cad6',
+  plaid: { band: '#3a3f5c', line: '#23273d' },
+  neckwear: 'open',
+  trousers: '#22232b',
+  shoes: '#17171a',
+  accent: '#d8b24a',
+  glasses: { shape: 'round', frame: '#c9a24a', tint: '#7a3a2c' },
+  earrings: true,
+  chain: { metal: '#c8c8cc' },
+  headphones: false,
+  kit: { shell: '#121214', finish: 'gloss', hardware: 'chrome', rug: '#3a2a4a' },
+};
+
+/**
+ * Simon Kirke with Free on Granada's Doing Their Thing, 1970, playing "All Right Now" (the band's own
+ * upload, YouTube vqdCZ0yHNa4, close up at 0:38 and 3:44): twenty or twenty-one, strongly built, long straight
+ * fair hair with a fringe, past the shoulder, clean-shaven, a tight orange short-sleeved T-shirt open at the neck, a kit
+ * in a gold finish with chrome hardware and one mounted tom. He plays right-handed. His trousers and shoes are hardly seen behind the
+ * kit: brown and dark, a guess, as is the rug. The model draws two mounted toms and a round neck.
+ */
+const SIMON_KIRKE: Persona = {
+  id: 'simonkirke',
+  name: 'Simon Kirke',
+  figure: 'male',
+  build: 'average',
+  skin: '#e2b08e',
+  hair: '#8a6536',
+  hairStyle: 'long',
+  beard: 'none',
+  top: 'tee',
+  shirt: '#d9762b',
+  trousers: '#4a3a2c',
+  shoes: '#26201c',
+  accent: '#d8b24a',
+  headphones: false,
+  kit: { shell: '#a8803a', finish: 'gloss', hardware: 'chrome', rug: '#4a3a2c' },
+};
+
+/**
+ * Chris Frantz with Talking Heads in Stop Making Sense, filmed in December 1983, playing "Burning Down the House"
+ * (A24's clip from the film, YouTube 3Z2LhwMprLQ, side on at 1:55 to 1:58, the kit from the front at 1:03): thirty-two, average build,
+ * thick curly light brown hair over the ears, clean-shaven, a turquoise short-sleeved polo shirt, pale trousers, a black kit with
+ * chrome hardware on a black riser. The rest of the band are in greys. The model draws a round neck for the
+ * collar. His shoes are hidden, a guess, and his curls are tighter than the model's. The microphone in front of his face is not drawn.
+ */
+const CHRIS_FRANTZ: Persona = {
+  id: 'chrisfrantz',
+  name: 'Chris Frantz',
+  figure: 'male',
+  build: 'average',
+  skin: '#e6b799',
+  hair: '#6e4c31',
+  hairStyle: 'shaggy',
+  beard: 'none',
+  top: 'tee',
+  shirt: '#1f9fae',
+  trousers: '#b9aea6',
+  shoes: '#d8d4cc',
+  accent: '#1f9fae',
+  headphones: false,
+  kit: { shell: '#15161a', finish: 'gloss', hardware: 'chrome', rug: '#1c1d20' },
+};
+
+/**
+ * Bobby Elliott with the Hollies in a studio film of "He Ain't Heavy, He's My Brother", in the band's own 2019 video for the 1969
+ * single (YouTube eUWZqbumaZo, in colour behind Allan Clarke at 3:56 to 3:59, at the kit at 1:21): about twenty-seven, average
+ * build, fair hair cut round in a fringe over the ears, clean-shaven, a black suit jacket over an orange shirt and a dark tie. A
+ * drum in front of him is blue, and he says his kit then was a blue sparkle Ludwig Super Classic. The film is
+ * undated, and shows one mounted tom where the model draws two. The orange handkerchief in his breast pocket is not drawn, and his trousers and shoes are a guess.
+ */
+const BOBBY_ELLIOTT: Persona = {
+  id: 'bobbyelliott',
+  name: 'Bobby Elliott',
+  figure: 'male',
+  build: 'average',
+  skin: '#ecc3a6',
+  hair: '#b08d55',
+  hairStyle: 'mop',
+  beard: 'none',
+  top: 'jacket',
+  shirt: '#17161c',
+  under: '#e8923a',
+  neckwear: 'long',
+  tie: '#1a1720',
+  trousers: '#17161c',
+  shoes: '#111111',
+  footwear: 'shoes',
+  accent: '#f07a28',
+  headphones: false,
+  kit: { shell: '#2a56a8', finish: 'sparkle', hardware: 'chrome', rug: '#3a3640' },
+};
+
+/**
+ * John "JR" Robinson in Yamaha's promotional photo of 1985 (Wikimedia Commons, "John JR Robinson in mid-80s"):
+ * about thirty, light brown hair brushed up short on top and long at the neck (the model's is short all round), a moustache, a dark blue denim jacket open over a white
+ * T-shirt, and jeans. White Yamaha drums with black hoops and black front heads, chrome stands. The photo has two bass
+ * drums and two mounted toms; the model draws one bass drum. His shoes are hidden behind the kit: white is a guess. The rug is not his:
+ * the studio floor in the photo is bare.
+ */
+const JR_ROBINSON: Persona = {
+  id: 'jrrobinson',
+  name: "John 'JR' Robinson",
+  figure: 'male',
+  build: 'average',
+  skin: '#dba685',
+  hair: '#80552f',
+  hairStyle: 'tousled',
+  beard: 'moustache',
+  top: 'jacket',
+  shirt: '#24375f',
+  under: '#f1f1ee',
+  neckwear: 'tee',
+  trousers: '#35507e',
+  shoes: '#e8e6e0',
+  accent: '#c9a24a',
+  headphones: false,
+  kit: { shell: '#efeeea', finish: 'gloss', hardware: 'chrome', rug: '#5b5661' },
+};
+
+/**
+ * David Silveria in the film for "Blind" (the band's channel, YouTube SGK00Q7xx-s, at the kit at 0:37,
+ * 2:28 to 2:42 and 3:40, the KoRn backdrop behind him): in his early twenties, broad in the shoulder and
+ * strong in the arm, dark hair cropped close, clean-shaven, a white ribbed vest and long loose dark
+ * trousers. A small kit in green lacquer with chrome hardware and a lot of Paiste cymbals, "korn"
+ * scrawled on the front head, which is not drawn. The film is lit blue, so the greens, the skin and the
+ * trousers' colour are a reading; the shoes are hardly in shot, and dark trainers are a guess. By 1997 the
+ * hair was bleached and spiked (Modern Drummer, April 1997).
+ */
+const DAVID_SILVERIA: Persona = {
+  id: 'davidsilveria',
+  name: 'David Silveria',
+  figure: 'male',
+  build: 'muscular',
+  skin: '#deb193',
+  hair: '#2b1e17',
+  hairStyle: 'crop',
+  beard: 'none',
+  top: 'vest',
+  shirt: '#eceae4',
+  trousers: '#262a3a',
+  shoes: '#1b1b1e',
+  footwear: 'trainers',
+  accent: '#1f7a45',
+  headphones: false,
+  kit: { shell: '#1d6b3c', finish: 'gloss', hardware: 'chrome', rug: '#3a2a22' },
+};
+
+/**
+ * Clive Bunker with Jethro Tull at the Isle of Wight, 30 August 1970, playing "Nothing Is Easy" (the
+ * concert film's own upload, Mercury Studios, YouTube axEK3x5KIYc, close up at 2:56 to 3:00 and standing at
+ * 5:56 to 6:00): twenty-three, light brown frizzy hair to the shoulder, a drooping moustache, a loose
+ * long-sleeved shirt patterned in yellow, orange and green. The kit is the Ludwig he bought at Manny's on the first
+ * American tour, in Black Oyster by his own account (Mike Dolbear, 2017), with chrome hardware. It had two bass drums; the
+ * model has one, and the shirt is drawn in one colour. His trousers and shoes are behind the kit, a guess, as is the rug.
+ */
+const CLIVE_BUNKER: Persona = {
+  id: 'clivebunker',
+  name: 'Clive Bunker',
+  figure: 'male',
+  build: 'average',
+  skin: '#e0ae8c',
+  hair: '#75583a',
+  hairStyle: 'frizz',
+  beard: 'droop',
+  beardColour: '#3a2a1e',
+  top: 'tunic',
+  shirt: '#c9983f',
+  trousers: '#5a3a26',
+  shoes: '#2a1f18',
+  footwear: 'boots',
+  accent: '#7c8a4a',
+  headphones: false,
+  kit: { shell: '#3a3d42', finish: 'oyster', hardware: 'chrome', rug: '#3a2a22', streaks: true },
+};
+
+/**
+ * George Brown with Kool & the Gang on stage in 1973, playing "Hollywood Swinging" (Reelin' In The Years' archive film, YouTube
+ * RJlFAnqfPJM, clearest at 3:20): twenty-four, solidly built, short natural hair, a short full beard, the band's suit, a blue-grey
+ * jacket worn open over an orange shirt with a long collar, black trousers with orange stripes down the side. White drums with chrome
+ * hardware, the kick with no front head. His shoes are not seen and are a guess. The model has no striped lapels, no stripes down the
+ * leg, and keeps the front head on.
+ */
+const GEORGE_BROWN: Persona = {
+  id: 'georgebrown',
+  name: 'George "Funky" Brown',
+  figure: 'male',
+  build: 'average',
+  skin: '#5a3826',
+  hair: '#15100d',
+  hairStyle: 'natural',
+  beard: 'short',
+  top: 'jacket',
+  shirt: '#66758f',
+  under: '#e0481c',
+  neckwear: 'open',
+  trousers: '#17141a',
+  shoes: '#17141a',
+  footwear: 'shoes',
+  accent: '#e8892b',
+  headphones: false,
+  kit: { shell: '#e6e8e6', finish: 'gloss', hardware: 'chrome', rug: '#8c1a1e' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4391,6 +4955,26 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   rogerhawkins: ROGER_HAWKINS,
   cozypowell: COZY_POWELL,
   stevesmith: STEVE_SMITH,
+  stevenadler: STEVEN_ADLER,
+  vinniepaul: VINNIE_PAUL,
+  jimgordon: JIM_GORDON,
+  rickallen: RICK_ALLEN,
+  manukatche: MANU_KATCHE,
+  trecool: TRE_COOL,
+  johndensmore: JOHN_DENSMORE,
+  billberry: BILL_BERRY,
+  jimmychamberlin: JIMMY_CHAMBERLIN,
+  seankinney: SEAN_KINNEY,
+  dannyseraphine: DANNY_SERAPHINE,
+  libertydevitto: LIBERTY_DEVITTO,
+  petercriss: PETER_CRISS,
+  simonkirke: SIMON_KIRKE,
+  chrisfrantz: CHRIS_FRANTZ,
+  bobbyelliott: BOBBY_ELLIOTT,
+  jrrobinson: JR_ROBINSON,
+  davidsilveria: DAVID_SILVERIA,
+  clivebunker: CLIVE_BUNKER,
+  georgebrown: GEORGE_BROWN,
 };
 
 /**

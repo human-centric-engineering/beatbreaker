@@ -29,7 +29,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=4958"
         }
-      ]
+      ],
+      "style_key": "dannyseraphine",
+      "song_key": "25-or-6-to-4"
     },
     {
       "title": "Make Me Smile",
@@ -48,6 +50,24 @@
           "url": "https://www.songsterr.com/a/wa/song?id=28199"
         }
       ]
+    },
+    {
+      "title": "Colour My World",
+      "drummer_ids": ["drummer:danny-seraphine"],
+      "drums": {
+        "description": "A slow 12/8, the cross-stick on 2 and 4, eighths on the hat and then the ride.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:danny-seraphine-record-alignment",
+            "src:chicago-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "dannyseraphine",
+      "song_key": "colour-my-world",
+      "youtube": "https://www.youtube.com/watch?v=cWkXmx-0phc"
     }
   ],
   "evidence": {

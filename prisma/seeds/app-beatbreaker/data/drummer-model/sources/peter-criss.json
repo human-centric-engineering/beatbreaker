@@ -1,0 +1,92 @@
+[
+  {
+    "id": "src:peter-criss-beat",
+    "type": "magazine",
+    "title": "We chat to Peter Criss, the original, sound-defining drummer of Kiss (Beat, Melbourne)",
+    "url": "https://beat.com.au/?p=57563",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Interview: jazz first and rock later, Gene Krupa, big bands, a cha-cha pattern for Deuce, Charlie Watts behind the fill that opens Strutter."
+  },
+  {
+    "id": "src:peter-criss-musicradar-2009",
+    "type": "magazine",
+    "title": "6 career defining records of Peter Criss (MusicRadar, 3 August 2009, from Rhythm magazine)",
+    "url": "https://www.musicradar.com/news/drums/6-career-defining-records-of-peter-criss-215270",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Criss on Destroyer, Love Gun and later records: God of Thunder in an elevator shaft, the fills of Shock Me, Mitch Mitchell."
+  },
+  {
+    "id": "src:peter-criss-krupa-catman-2015",
+    "type": "magazine",
+    "title": "Krupa and the Catman (That Music Magazine, 5 February 2015)",
+    "url": "https://thatmusicmag.com/krupa-and-the-catman/",
+    "reliability": 0.65,
+    "accessed": "2026-12-24",
+    "notes": "Quotes Criss, from Bruce Klauber's World of Gene Krupa, on some six months of lessons with Krupa."
+  },
+  {
+    "id": "src:peter-criss-moderndrummer-1999",
+    "type": "magazine",
+    "title": "Peter Criss (Modern Drummer, excerpt of the February 1999 cover story)",
+    "url": "https://www.moderndrummer.com/article/peter-criss/",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Only the opening is free to read: his affinity for jazz led him to seek out Gene Krupa as a youth."
+  },
+  {
+    "id": "src:hotter-than-hell-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Hotter than Hell (album) (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Hotter_than_Hell_(album)",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Peter Criss, drums and vocals, the only drummer."
+  },
+  {
+    "id": "src:kiss-alive-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Alive! (Kiss album) (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Alive!_(Kiss_album)",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Peter Criss, drums and vocals. Recorded at four concerts in 1975; only his drum tracks were left untouched."
+  },
+  {
+    "id": "src:kiss-alive-ultimate-classic-rock",
+    "type": "magazine",
+    "title": "50 Years Ago: Kiss Comes Alive! by Using Some Studio Magic (Ultimate Classic Rock)",
+    "url": "https://ultimateclassicrock.com/kiss-alive/",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Only his drum tracks were presented without additional overdubs."
+  },
+  {
+    "id": "src:kiss-rock-and-roll-all-nite-promo-1975",
+    "type": "recording",
+    "title": "Kiss, Rock And Roll All Nite, 1975 promo video (the band's own upload)",
+    "url": "https://www.youtube.com/watch?v=Ff9efKdyz84",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "The kit close up at 0:09: single-headed toms with Pearl badges, in a pale satin finish."
+  },
+  {
+    "id": "src:kiss-rock-and-roll-all-nite-unplugged-1995",
+    "type": "recording",
+    "title": "Kiss, Rock And Roll All Nite, MTV Unplugged, 1995 (the band's own upload)",
+    "url": "https://www.youtube.com/watch?v=6v0SLja6TrM",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "Criss at a black kit without make-up, close up at 1:33 to 1:38 and 3:22. Used for the likeness."
+  },
+  {
+    "id": "src:peter-criss-record-alignment",
+    "type": "analysis",
+    "title": "Eight Kiss drum sequences lined up with the records, 24 December 2026",
+    "url": "https://colinraffel.com/projects/lmd/",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "BeatBreaker's own check of the Lakh files against the album takes on the band's channel: the share of kicks and snares within 45 ms, the tempo and where the off-beat falls."
+  }
+]

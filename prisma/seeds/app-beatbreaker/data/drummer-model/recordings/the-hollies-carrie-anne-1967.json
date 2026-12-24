@@ -17,10 +17,15 @@
       "title": "Carrie Anne",
       "drummer_ids": ["drummer:bobby-elliott"],
       "drums": {
-        "description": "A bouncy, swinging pop beat under the steel-drum-flavoured arrangement.",
+        "description": "Straight eighths on the hats with a pushed snare in the verse, the ride in the chorus, and the kick alone at the end; the gap for the solo was filled later by a steel drum.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:bobby-elliott-wikipedia"]
+          "source_ids": [
+            "src:bobby-elliott-wikipedia",
+            "src:bobby-elliott-record-alignment",
+            "src:bobby-elliott-greatest-music-of-all-time",
+            "src:hollies-session-listing"
+          ]
         }
       },
       "youtube": "https://www.youtube.com/watch?v=Zwnr58FT7K8",
@@ -29,7 +34,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=2533081"
         }
-      ]
+      ],
+      "style_key": "bobbyelliott",
+      "song_key": "carrie-anne"
     }
   ],
   "evidence": {

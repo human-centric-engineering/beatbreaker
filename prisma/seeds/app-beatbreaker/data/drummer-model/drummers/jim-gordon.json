@@ -2,10 +2,20 @@
   "meta": {
     "id": "drummer:jim-gordon",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
+    "record_status": "draft",
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "completeness": 0.45,
+    "open_questions": [
+      "The Low Spark of High Heeled Boys: the one sequence found misses 171 seconds of the record and matches it loosely, so the song is not scored.",
+      "Layla's solo: the sequence has no snare there and the record does, so bars 55 to 91 are left out.",
+      "Hats, ride, cross-stick and cymbals in every song rest on the sequences alone.",
+      "Sundown's verses: Joel Selvin's book, as The Arts Fuse reports it, has him leave out a beat; the sequence has the snare on 2 and 4 throughout and matches the record 93%.",
+      "His kit: the 1970 film shows natural wood shells, and no source read names the maker. A drum collectors' forum says Camco.",
+      "Who wrote Layla's coda: he is credited; Bobby Whitlock and Graham Nash say the melody was Rita Coolidge's.",
+      "His handedness: no source read says."
+    ]
   },
   "identity": {
     "name": "Jim Gordon",
@@ -22,14 +32,28 @@
     },
     "died": {
       "date": "2023-03-13",
-      "place": "Vacaville, California"
+      "place": "Vacaville, California",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:jim-gordon-wikipedia"],
+        "note": "He had schizophrenia, not diagnosed until after his arrest. In June 1983 he killed his mother, Osa Marie Gordon; he was sentenced in 1984 to 16 years to life and died in prison."
+      }
     },
     "active": {
       "from": 1963,
-      "to": 1980
+      "to": 1980,
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:jim-gordon-wikipedia"],
+        "note": "From the Everly Brothers' tour of 1963. The end year is approximate: no source read dates his last session."
+      }
     },
     "primary_instruments": ["drum kit"],
-    "summary": "Los Angeles session drummer of the late 1960s and 1970s and the drummer of Derek and the Dominos."
+    "summary": "Los Angeles session drummer of the late 1960s and 1970s, Hal Blaine's protégé, and the drummer of Derek and the Dominos: a strong, even backbeat, a part settled quickly and then played the same take after take.",
+    "handedness": "unknown",
+    "kit_orientation": "right_handed",
+    "setup_type": "drum_kit",
+    "home_scenes": ["Los Angeles studios (from 1963)"]
   },
   "style_profile": {
     "genres": [
@@ -42,7 +66,11 @@
         "style_id": "style:blues-rock",
         "weight": 0.6
       }
-    ]
+    ],
+    "versatility": 0.8,
+    "groove_vs_chops": 0.2,
+    "role_tendency": "accompanist",
+    "descriptors": ["session", "strong backbeat", "consistent", "song first"]
   },
   "affiliations": [
     {
@@ -51,6 +79,10 @@
       "years": {
         "from": 1969,
         "to": 1970
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:jim-gordon-wikipedia"]
       }
     },
     {
@@ -59,6 +91,10 @@
       "years": {
         "from": 1970,
         "to": 1971
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:jim-gordon-wikipedia"]
       }
     },
     {
@@ -67,12 +103,21 @@
       "years": {
         "from": 1971,
         "to": 1971
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:jim-gordon-wikipedia"]
       }
     }
   ],
   "key_recording_ids": [
-    "rec:the-beach-boys-pet-sounds-1966",
     "rec:derek-and-the-dominos-layla-and-other-assorted-love-songs-1970",
+    "rec:george-harrison-all-things-must-pass-1970",
+    "rec:steely-dan-pretzel-logic-1974",
+    "rec:glen-campbell-wichita-lineman-1968",
+    "rec:carly-simon-no-secrets-1972",
+    "rec:gordon-lightfoot-sundown-1974",
+    "rec:the-beach-boys-pet-sounds-1966",
     "rec:incredible-bongo-band-apache-1973"
   ],
   "legacy": {
@@ -85,7 +130,445 @@
     }
   },
   "beatbreaker": {
-    "group": "Pop and session drummers",
-    "build_priority": 1
-  }
+    "style_key": "jimgordon",
+    "headline_pattern_ids": [
+      "pattern:jim-gordon-layla-coda",
+      "pattern:jim-gordon-rikki-chorus",
+      "pattern:jim-gordon-sundown"
+    ],
+    "default_kit_sound": "A warm 1960s kit: a round kick, a full snare, ringing toms",
+    "generation_rules": [
+      "The snare on 2 and 4, on the drum or the rim; the kick on 1 and 3 with one push.",
+      "The hat in eighths for a verse, the ride for a chorus or a coda.",
+      "A fill only where the section turns."
+    ],
+    "avoid": ["Ghost notes in the groove", "Fills inside a phrase"],
+    "lineage_display": {
+      "primary_ancestors": ["drummer:hal-blaine", "drummer:earl-palmer"],
+      "primary_descendants": ["drummer:jeff-porcaro", "drummer:andy-newmark"],
+      "lineage_blurb": "Hal Blaine's protégé, who took the studio backbeat into rock with Derek and the Dominos; Jeff Porcaro and Andy Newmark both say they learned from him."
+    },
+    "tags": ["session", "derek and the dominos", "1970s", "los angeles"]
+  },
+  "formation": {
+    "first_instrument": "drums",
+    "institutions": [],
+    "traditions": [
+      {
+        "tradition": "The Los Angeles studio drumming of Hal Blaine and Earl Palmer",
+        "impact": "He grew up listening to them and came to \"a more deliberate rock feel accented by a strong backbeat\" (The Arts Fuse, on Joel Selvin's book).",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:artsfuse-drums-and-demons-2024"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "year": 1963,
+        "event": "At 17, passed up a music scholarship to UCLA to back the Everly Brothers.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:jim-gordon-wikipedia"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:jim-gordon-sessions-60s",
+      "label": "Los Angeles sessions, 1963-1969",
+      "years": {
+        "from": 1963,
+        "to": 1969
+      },
+      "context": "The Everly Brothers, then sessions beside and after Hal Blaine: Pet Sounds (1966), Wichita Lineman (1968).",
+      "defining_traits": [
+        "reads and settles a part quickly",
+        "cross-stick and ride under a singer"
+      ],
+      "key_recording_ids": ["rec:glen-campbell-wichita-lineman-1968"]
+    },
+    {
+      "id": "era:jim-gordon-dominos",
+      "label": "Delaney & Bonnie and Derek and the Dominos, 1969-1971",
+      "years": {
+        "from": 1969,
+        "to": 1971
+      },
+      "context": "On tour with Delaney & Bonnie and with Joe Cocker's Mad Dogs & Englishmen; All Things Must Pass and Layla, both 1970.",
+      "defining_traits": ["a loud, plain rock backbeat", "fills at the turn of a section"],
+      "kit_setup_id": "kit:jim-gordon-dominos-1970",
+      "key_recording_ids": [
+        "rec:george-harrison-all-things-must-pass-1970",
+        "rec:derek-and-the-dominos-layla-and-other-assorted-love-songs-1970"
+      ]
+    },
+    {
+      "id": "era:jim-gordon-sessions-70s",
+      "label": "Traffic and sessions, 1971-1980",
+      "years": {
+        "from": 1971,
+        "to": 1980
+      },
+      "context": "Traffic in 1971, then records with Carly Simon, Steely Dan and Gordon Lightfoot, and the Souther-Hillman-Furay Band.",
+      "defining_traits": ["one groove held through a song", "few fills"],
+      "key_recording_ids": [
+        "rec:carly-simon-no-secrets-1972",
+        "rec:steely-dan-pretzel-logic-1974",
+        "rec:gordon-lightfoot-sundown-1974"
+      ]
+    }
+  ],
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "centre",
+      "evidence": {
+        "confidence": "inferred",
+        "source_ids": ["src:jim-gordon-record-alignment"],
+        "note": "No source measures his placement."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "notes": "The seven songs are written straight; Rikki has triplets in its fills. Joel Selvin hears \"a bounce, a lilt\" (The Arts Fuse)."
+    },
+    "dynamics": {
+      "range": 0.5,
+      "default_level": "mf",
+      "balance": "A firm backbeat; cross-stick where the singer needs room."
+    },
+    "density": {
+      "groove_notes_per_bar": [4, 16],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.6
+    },
+    "consistency": 0.95,
+    "tempo_comfort_bpm": [66, 132],
+    "timekeeping_context": ["free"],
+    "descriptors": ["strong", "steady", "exact"]
+  },
+  "technique_profile": {
+    "hand_techniques": [
+      {
+        "name": "Cross-stick",
+        "description": "The backbeat on the rim in Wichita Lineman and in the verses of What Is Life, as the sequences write it.",
+        "weight": 0.6,
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean"]
+        }
+      }
+    ],
+    "rudiments": [
+      {
+        "name": "Single-stroke roll",
+        "usage": ["fill"],
+        "weight": 0.4
+      }
+    ],
+    "coordination": {
+      "independence": 0.5,
+      "linear_playing": 0.1,
+      "ostinato_usage": 0.6,
+      "polyrhythm_usage": 0.0,
+      "odd_meter_fluency": 0.2,
+      "double_bass": 0.0,
+      "devices": [],
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "Lakh MIDI Dataset sequences read bar by bar: Layla, Bell Bottom Blues, What Is Life, Rikki Don't Lose That Number, Wichita Lineman, We Have No Secrets, Sundown",
+          "The Arts Fuse on Drums & Demons; Drummerworld; Sound on Sound on Layla",
+          "Wikipedia: Jim Gordon and each record's page"
+        ],
+        "note": "No source read names a cross-rhythm or a metric device. Bell Bottom Blues has the snare on 1 and 3 before it turns to 2 and 4, which depends on where the bar line is drawn."
+      }
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["warm", "full toms", "close-miked"],
+    "cymbal_character": "Hat in eighths, the ride for a chorus or a coda, a crash on the 1 of a part.",
+    "by_era": [
+      {
+        "era_id": "era:jim-gordon-dominos",
+        "description": "At Criteria, in a round drum booth: a Sony ECM51 on the hat, two Neumann U47s overhead, a KM84 on the snare, an Altec 633 on the bass drum and U87s on the toms (Sound on Sound)."
+      }
+    ],
+    "sample_hints": {
+      "70s": "A round kick, a full snare, ringing toms, a dark ride."
+    },
+    "evidence": {
+      "confidence": "widely_reported",
+      "source_ids": ["src:soundonsound-layla"]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:jim-gordon-same-every-take",
+      "label": "The same part, take after take",
+      "category": "musical_approach",
+      "description": "He organised a part quickly and could repeat it exactly. You're So Vain took 60 takes over five hours.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:carly-simon-no-secrets-1972"
+        },
+        {
+          "recording_id": "rec:gordon-lightfoot-sundown-1974"
+        }
+      ],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:artsfuse-drums-and-demons-2024"]
+      }
+    },
+    {
+      "id": "trait:jim-gordon-coda-ride",
+      "label": "The coda on the ride",
+      "category": "groove",
+      "description": "Layla's second half: eighths on the ride, the kick pushing into 3 and into the next bar, a crash every four bars.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:derek-and-the-dominos-layla-and-other-assorted-love-songs-1970"
+        }
+      ],
+      "pattern_ids": ["pattern:jim-gordon-layla-coda"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:jim-gordon-record-alignment"]
+      }
+    },
+    {
+      "id": "trait:jim-gordon-room-for-the-song",
+      "label": "Room left for the song",
+      "category": "musical_approach",
+      "description": "Whole bars of almost nothing in Wichita Lineman; the snare held back until the chorus in Rikki, in the sequence.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:glen-campbell-wichita-lineman-1968"
+        },
+        {
+          "recording_id": "rec:steely-dan-pretzel-logic-1974"
+        }
+      ],
+      "pattern_ids": ["pattern:jim-gordon-rikki-chorus"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:jim-gordon-record-alignment"]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:jim-gordon-layla-coda",
+        "name": "Layla: the coda",
+        "type": "groove",
+        "function": "The ride in eighths, the snare on 2 and 4, the kick on 1, the \"and\" of 2, 3 and the \"and\" of 4.",
+        "style_ids": ["style:blues-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:jim-gordon-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 116,
+          "playable_range_bpm": [112, 118]
+        },
+        "lanes": {
+          "ride": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x.....x.x.....x."
+        },
+        "source": {
+          "recording_id": "rec:derek-and-the-dominos-layla-and-other-assorted-love-songs-1970",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1970"]
+      },
+      {
+        "id": "pattern:jim-gordon-rikki-chorus",
+        "name": "Rikki Don't Lose That Number: the chorus",
+        "type": "groove",
+        "function": "The hat in eighths, the snare on 2 and 4, the kick on 1, the \"and\" of 2 and 3.",
+        "style_ids": ["style:pop-rock-session"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:jim-gordon-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 116,
+          "playable_range_bpm": [112, 120]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x.....x.x......."
+        },
+        "source": {
+          "recording_id": "rec:steely-dan-pretzel-logic-1974",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1974"]
+      },
+      {
+        "id": "pattern:jim-gordon-sundown",
+        "name": "Sundown: the groove",
+        "type": "groove",
+        "function": "The hat on the off-beats, the snare on 2 and 4, the kick on 1, the \"and\" of 2 and 3.",
+        "style_ids": ["style:pop-rock-session"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:jim-gordon-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 106,
+          "playable_range_bpm": [100, 110]
+        },
+        "lanes": {
+          "hihat": "..x...x...x...x.",
+          "snare": "....x.......x...",
+          "kick": "x.....x.x......."
+        },
+        "source": {
+          "recording_id": "rec:gordon-lightfoot-sundown-1974",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1974"]
+      }
+    ]
+  },
+  "equipment": [
+    {
+      "id": "kit:jim-gordon-dominos-1970",
+      "label": "The Dominos kit, 1970",
+      "era_ids": ["era:jim-gordon-dominos"],
+      "context": "live",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "snare"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "tom_2"
+        },
+        {
+          "instrument": "floor_tom_1"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "ride"
+        },
+        {
+          "instrument": "crash_1"
+        }
+      ],
+      "layout_notes": "Natural wood shells with chrome hardware, two toms on the bass drum and a floor tom, a large cymbal on either side, seen on The Johnny Cash Show. The maker is not named in any source read.",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:derek-dominos-johnny-cash-film-1970"]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "mentored_by",
+      "target": {
+        "name": "Hal Blaine",
+        "kind": "drummer",
+        "id": "drummer:hal-blaine"
+      },
+      "scope": "individual",
+      "strength": 0.7,
+      "aspects": ["studio drumming"],
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:jim-gordon-wikipedia", "src:artsfuse-drums-and-demons-2024"]
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Earl Palmer",
+        "kind": "drummer",
+        "id": "drummer:earl-palmer"
+      },
+      "scope": "individual",
+      "strength": 0.4,
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:artsfuse-drums-and-demons-2024"],
+        "note": "He \"grew up listening to these players\", Blaine and Palmer."
+      }
+    },
+    {
+      "type": "rhythm_section_partner",
+      "target": {
+        "name": "Carl Radle",
+        "kind": "musician"
+      },
+      "strength": 0.8,
+      "years": {
+        "from": 1969,
+        "to": 1971
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:jim-gordon-wikipedia", "src:drummerworld-jim-gordon"]
+      }
+    }
+  ]
 }

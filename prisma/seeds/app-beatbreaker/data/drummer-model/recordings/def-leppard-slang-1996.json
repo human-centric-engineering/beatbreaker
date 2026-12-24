@@ -1,0 +1,59 @@
+{
+  "id": "rec:def-leppard-slang-1996",
+  "title": "Slang",
+  "artist": "Def Leppard",
+  "year": 1996,
+  "type": "album",
+  "style_ids": ["style:hard-rock"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:slang-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:rick-allen",
+      "name": "Rick Allen",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "All I Want Is Everything",
+      "drummer_ids": ["drummer:rick-allen"],
+      "drums": {
+        "description": "A slow backbeat under gapped sixteenths on the hat, on acoustic drums with foot pedals.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:rick-allen-record-alignment",
+            "src:slang-album-wikipedia",
+            "src:ultimateclassicrock-rick-allen-slang"
+          ]
+        }
+      },
+      "style_key": "rickallen",
+      "song_key": "all-i-want-is-everything",
+      "youtube": "https://www.youtube.com/watch?v=1qF27dY5-Uk"
+    },
+    {
+      "title": "Blood Runs Cold",
+      "drummer_ids": ["drummer:rick-allen"],
+      "drums": {
+        "description": "A very slow beat with each beat in six, and a straight ride chorus, on acoustic drums with foot pedals.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:rick-allen-record-alignment",
+            "src:slang-album-wikipedia",
+            "src:ultimateclassicrock-rick-allen-slang"
+          ]
+        }
+      },
+      "style_key": "rickallen",
+      "song_key": "blood-runs-cold",
+      "youtube": "https://www.youtube.com/watch?v=wgTUiH7R5-c"
+    }
+  ]
+}

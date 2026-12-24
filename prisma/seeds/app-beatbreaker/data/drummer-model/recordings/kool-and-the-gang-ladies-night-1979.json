@@ -15,19 +15,25 @@
       "title": "Ladies' Night",
       "drummer_ids": ["drummer:george-brown"],
       "drums": {
-        "description": "A disco-funk four-on-the-floor with syncopated hi-hat.",
+        "description": "Four on the floor under a backbeat, the hats in eighths and opened off the beat in the bigger sections.",
         "evidence": {
           "confidence": "likely",
-          "source_ids": ["src:ladies-night-album-wikipedia", "src:george-brown-wikipedia"]
+          "source_ids": [
+            "src:ladies-night-album-wikipedia",
+            "src:george-brown-wikipedia",
+            "src:george-brown-record-alignment"
+          ]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=sxBZ6rNC_Q0",
+      "youtube": "https://www.youtube.com/watch?v=PVWqSWmzgYA",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=210271"
         }
-      ]
+      ],
+      "style_key": "georgebrown",
+      "song_key": "ladies-night"
     }
   ]
 }

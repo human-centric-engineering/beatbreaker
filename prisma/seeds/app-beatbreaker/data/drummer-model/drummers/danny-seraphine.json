@@ -2,11 +2,18 @@
   "meta": {
     "id": "drummer:danny-seraphine",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
-    "completeness": 0.15,
+    "record_status": "draft",
+    "completeness": 0.55,
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "open_questions": [
+      "Hats, ride, foot hat, toms, crashes and cross-sticks in every song rest on the sequences alone.",
+      "Beginnings and Make Me Smile are not scored: no sequence found gets their snare right.",
+      "25 or 6 to 4: his fills are not scored; the sequence's own do not fit the record.",
+      "The fanfare of Does Anybody Really Know What Time It Is? changes meter; no sequence writes its drums.",
+      "Which make the wood-finished kit of 1970 is: Wikipedia names both Rogers and Slingerland."
+    ]
   },
   "identity": {
     "name": "Danny Seraphine",
@@ -16,28 +23,482 @@
       "evidence": {
         "confidence": "widely_reported",
         "source_ids": ["src:danny-seraphine-wikipedia"]
-      }
+      },
+      "place": "Chicago, Illinois"
     },
     "nationality": ["American"],
+    "home_scenes": ["Chicago's northwest side"],
     "active": {
-      "from": 1967,
-      "ongoing": true
+      "from": 1965,
+      "ongoing": true,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:danny-seraphine-wikipedia"],
+        "note": "From Jimmy Ford and the Executives in December 1965; about fifteen years away from playing after 1990, back with California Transit Authority in 2006."
+      }
     },
-    "summary": "Founding drummer of Chicago, 1967-1990."
+    "summary": "Chicago's founding drummer, 1967 to 1990: big-band jazz in a rock group with horns.",
+    "primary_instruments": ["drum kit"],
+    "roles": ["band_member", "bandleader", "composer", "producer"]
   },
+  "formation": {
+    "first_instrument": "drums",
+    "institutions": [
+      {
+        "name": "DePaul University, Chicago",
+        "type": "college",
+        "notes": "Private lessons with the percussionist Bob Tilles.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:danny-seraphine-wikipedia"]
+        }
+      }
+    ],
+    "traditions": [
+      {
+        "tradition": "Big-band jazz",
+        "impact": "\"There's Buddy and a lot of Gene Krupa\": he learned to play by listening to the soundtrack of The Gene Krupa Story, at ten or eleven.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:danny-seraphine-moderndrummer-2011"]
+        }
+      },
+      {
+        "tradition": "Rock and soul",
+        "impact": "He names Hal Blaine, Mitch Mitchell, Ringo Starr and Dino Danelli as his rock foundation.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:danny-seraphine-moderndrummer-2011"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "year": 1967,
+        "event": "Left a cover band with Walter Parazaider and Terry Kath to start a group with a horn section, soon Chicago Transit Authority.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:danny-seraphine-wikipedia"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:danny-seraphine-jazz-rock",
+      "label": "The jazz-rock albums, 1969-1971",
+      "years": {
+        "from": 1969,
+        "to": 1971
+      },
+      "context": "Chicago Transit Authority and Chicago, double albums with long suites.",
+      "defining_traits": [
+        "kicking the horns like a big-band drummer",
+        "long fills and vamps",
+        "triplet shuffles"
+      ],
+      "kit_setup_id": "kit:danny-seraphine-1970",
+      "key_recording_ids": [
+        "rec:chicago-chicago-transit-authority-1969",
+        "rec:chicago-chicago-1970"
+      ]
+    },
+    {
+      "id": "era:danny-seraphine-hits",
+      "label": "Shorter songs, 1972-1981",
+      "years": {
+        "from": 1972,
+        "to": 1981
+      },
+      "context": "From about the fifth album, he says, the writers turned to \"less time changes, shorter solo's more basic grooves\".",
+      "defining_traits": ["plain grooves with written breaks", "slow ballads"],
+      "key_recording_ids": [
+        "rec:chicago-chicago-v-1972",
+        "rec:chicago-chicago-vi-1973",
+        "rec:chicago-chicago-vii-1974"
+      ]
+    },
+    {
+      "id": "era:danny-seraphine-foster",
+      "label": "The Foster years and after, 1982-1990",
+      "years": {
+        "from": 1982,
+        "to": 1990
+      },
+      "context": "Chicago 16 was all live drums; Chicago 17 was programmed in part and three of its tracks have other drummers; he then learned to program himself.",
+      "defining_traits": ["straight ballad backbeats", "his own programming"],
+      "key_recording_ids": ["rec:chicago-chicago-16-1982"]
+    }
+  ],
   "style_profile": {
     "genres": [
       {
         "style_id": "style:jazz-fusion",
-        "weight": 0.6,
-        "authority": 0.4
+        "weight": 0.7,
+        "authority": 0.5
       },
       {
         "style_id": "style:rock",
-        "weight": 0.8
+        "weight": 0.9
+      },
+      {
+        "style_id": "style:big-band-swing",
+        "weight": 0.3
+      }
+    ],
+    "versatility": 0.7,
+    "groove_vs_chops": 0.55,
+    "role_tendency": "driver",
+    "descriptors": ["busy", "horn-driven", "swinging", "big-band minded"]
+  },
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "centre",
+      "evidence": {
+        "confidence": "inferred",
+        "source_ids": ["src:danny-seraphine-record-alignment"],
+        "note": "No source measures his placement."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "ratio_by_tempo": [
+        {
+          "bpm": 114,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 118,
+          "ratio": 0.667
+        }
+      ],
+      "notes": "By song, not by tempo, measured on the records: Does Anybody Really Know What Time It Is? is a triplet shuffle whose off-beat moves between 15 and 18 of 24; Saturday in the Park is straight, with a shuffle in the middle."
+    },
+    "dynamics": {
+      "range": 0.7,
+      "default_level": "mf",
+      "balance": "\"I got a heavy foot and that's from playing funk and rock\" (Drumeo)."
+    },
+    "density": {
+      "groove_notes_per_bar": [10, 16],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.35
+    },
+    "consistency": 0.75,
+    "tempo_comfort_bpm": [68, 162],
+    "interaction": "He plays off the horns: \"I'm kicking it like I'm thinking how would Buddy kick\" (Introduction); on Saturday in the Park he keys off the piano and bass.",
+    "descriptors": ["driving", "swinging"],
+    "timekeeping_context": ["free"]
+  },
+  "technique_profile": {
+    "grip": ["traditional", "matched_american"],
+    "hand_techniques": [
+      {
+        "name": "Traditional grip, and matched as well",
+        "description": "\"I play both ways\"; double-stroke rolls and ghost notes are better in traditional, he says, and there is a culture of it in shuffles.",
+        "weight": 0.8,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:danny-seraphine-drumeo"],
+          "note": "Which matched grip it is, he does not say."
+        }
+      },
+      {
+        "name": "The Moeller stroke",
+        "description": "\"The Moeller technique is a wonderful technique\", with rudiments moved round the kit and a click.",
+        "weight": 0.5,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:danny-seraphine-drumeo"]
+        }
+      }
+    ],
+    "rudiments": [
+      {
+        "name": "Double Stroke Open Roll",
+        "usage": ["fill"],
+        "weight": 0.5
+      }
+    ],
+    "coordination": {
+      "independence": 0.7,
+      "linear_playing": 0.1,
+      "ostinato_usage": 0.4,
+      "polyrhythm_usage": 0.2,
+      "odd_meter_fluency": 0.5,
+      "double_bass": 0.2,
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "His Drumeo lesson on jazz rock drumming (captions): he mixes triplets and sixteenths in a fill over a shuffle, no device named",
+          "Modern Drummer, May 2011",
+          "The Lakh MIDI sequences of the seven songs, lined up with the records",
+          "Wikipedia (Danny Seraphine and the albums)"
+        ]
+      }
+    },
+    "voice_language": {
+      "hihat": "The foot hat keeps the quarter note: \"I use my hi-hat as my timekeeper.\"",
+      "snare": "The backbeat, and answers to the horns.",
+      "toms": "Long fills down the kit at the turns."
+    },
+    "implements": {
+      "sticks": 1.0,
+      "brushes": 0.1,
+      "notes": "He studied brushes with Jo Jones (interview, 2005)."
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["open", "live"],
+    "cymbal_character": "He used many colours of cymbal with Chicago, he says.",
+    "by_era": [
+      {
+        "era_id": "era:danny-seraphine-foster",
+        "description": "He bought a sampling drum machine and pads after Chicago 17 and programmed most of Chicago 18 himself."
+      }
+    ],
+    "sample_hints": {
+      "70s": "An open 1960s kit with a round bass drum and a bright snare."
+    },
+    "evidence": {
+      "confidence": "verified",
+      "source_ids": [
+        "src:danny-seraphine-moderndrummer-2011",
+        "src:danny-seraphine-jefitoblog-1994"
+      ]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:danny-seraphine-fills",
+      "label": "Fills as statements",
+      "category": "fill",
+      "description": "\"My fills are a trademark of mine\": on Beginnings the producer signalled him from the booth to keep playing through the vamp; the break in Make Me Smile is \"a combination of Gene Krupa, Buddy Rich and Danny Seraphine\".",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:chicago-chicago-transit-authority-1969"
+        },
+        {
+          "recording_id": "rec:chicago-chicago-1970"
+        }
+      ],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:danny-seraphine-drumeo"]
+      }
+    },
+    {
+      "id": "trait:danny-seraphine-kicks",
+      "label": "Kicking the horns",
+      "category": "musical_approach",
+      "description": "He sets up and catches the brass figures as a big-band drummer would.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:chicago-chicago-transit-authority-1969"
+        }
+      ],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:danny-seraphine-drumeo"]
+      }
+    },
+    {
+      "id": "trait:danny-seraphine-shuffle",
+      "label": "The jazz shuffle in a rock song",
+      "category": "groove",
+      "description": "A triplet shuffle on the ride, the foot hat on every beat.",
+      "audibility": "obvious",
+      "frequency": "frequent",
+      "heard_on": [
+        {
+          "recording_id": "rec:chicago-chicago-transit-authority-1969"
+        }
+      ],
+      "pattern_ids": ["pattern:danny-seraphine-anybody"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:lakh-midi-clean",
+          "src:danny-seraphine-record-alignment",
+          "src:danny-seraphine-drumeo"
+        ]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:danny-seraphine-anybody",
+        "name": "Does Anybody Really Know What Time It Is?: the shuffle",
+        "type": "groove",
+        "function": "The snare on 2 and 4, the kick pushing each next beat.",
+        "style_ids": ["style:jazz-fusion"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:danny-seraphine-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 12,
+          "denominator": 8
+        },
+        "steps_per_beat": 1,
+        "bars": 1,
+        "feel": "shuffle",
+        "tempo": {
+          "original_bpm": 118,
+          "playable_range_bpm": [108, 126]
+        },
+        "lanes": {
+          "hihat_pedal": "x..x..x..x..",
+          "snare": "...x.....x..",
+          "kick": "x.x..x..x..."
+        },
+        "source": {
+          "recording_id": "rec:chicago-chicago-transit-authority-1969",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1969"]
+      },
+      {
+        "id": "pattern:danny-seraphine-25-or-6",
+        "name": "25 or 6 to 4: the groove",
+        "type": "groove",
+        "function": "Eighths on the hat and a kick between the backbeats.",
+        "style_ids": ["style:rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:danny-seraphine-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 148,
+          "playable_range_bpm": [136, 152]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x.x...x.x.x...x."
+        },
+        "source": {
+          "recording_id": "rec:chicago-chicago-1970",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1970"]
+      },
+      {
+        "id": "pattern:danny-seraphine-saturday",
+        "name": "Saturday in the Park: the verse",
+        "type": "groove",
+        "function": "The hat in quarters over a kick that pushes 3 and 1.",
+        "style_ids": ["style:rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:danny-seraphine-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 114,
+          "playable_range_bpm": [106, 120]
+        },
+        "lanes": {
+          "hihat": "x...x...x...x...",
+          "snare": "....x.......x...",
+          "kick": "x.....x.x.x...x."
+        },
+        "source": {
+          "recording_id": "rec:chicago-chicago-v-1972",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1972"]
       }
     ]
   },
+  "equipment": [
+    {
+      "id": "kit:danny-seraphine-1970",
+      "label": "The wood-finished kit at Tanglewood, 1970",
+      "era_ids": ["era:danny-seraphine-jazz-rock"],
+      "years": {
+        "from": 1970,
+        "to": 1970
+      },
+      "context": "live",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "tom_2"
+        },
+        {
+          "instrument": "floor_tom_1"
+        },
+        {
+          "instrument": "floor_tom_2"
+        },
+        {
+          "instrument": "snare"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "ride"
+        },
+        {
+          "instrument": "crash_1"
+        }
+      ],
+      "layout_notes": "Read from the film: two mounted toms, two floor toms, dark red-brown shells and chrome stands, the band's name and his own on the bass drum. No make can be read. Wikipedia has him on Rogers and Slingerland with Chicago, Yamaha from about 1984 and DW from 1988; he says he added a second bass drum in the late 1970s.",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": [
+          "src:danny-seraphine-tanglewood-1970",
+          "src:danny-seraphine-wikipedia",
+          "src:danny-seraphine-drumeo"
+        ]
+      }
+    }
+  ],
   "affiliations": [
     {
       "name": "Chicago",
@@ -63,20 +524,6 @@
       }
     }
   ],
-  "key_recording_ids": ["rec:chicago-chicago-transit-authority-1969", "rec:chicago-chicago-1970"],
-  "legacy": {
-    "contribution": {
-      "description": "Brought jazz drumming (he studied with Papa Jo Jones and Chuck Flores) into Chicago's horn rock, which he later taught as 'the art of jazz rock drumming'; ranked by Rolling Stone among its top 100 drummers.",
-      "evidence": {
-        "confidence": "likely",
-        "source_ids": ["src:danny-seraphine-wikipedia"]
-      }
-    }
-  },
-  "beatbreaker": {
-    "group": "Jazz rock drummers",
-    "build_priority": 2
-  },
   "relationships": [
     {
       "type": "studied_with",
@@ -91,6 +538,136 @@
         "note": "Two years, mid-1970s."
       },
       "scope": "individual"
+    },
+    {
+      "type": "studied_with",
+      "target": {
+        "name": "Chuck Flores",
+        "kind": "drummer"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:danny-seraphine-wikipedia", "src:danny-seraphine-moderndrummer-2011"],
+        "note": "Independence and foot technique."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Gene Krupa",
+        "kind": "drummer",
+        "id": "drummer:gene-krupa"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:danny-seraphine-moderndrummer-2011"],
+        "note": "\"The single biggest influence when I first started playing\" (2005)."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Buddy Rich",
+        "kind": "drummer",
+        "id": "drummer:buddy-rich"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:danny-seraphine-moderndrummer-2011"],
+        "note": "\"There's Buddy and a lot of Gene Krupa.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Tony Williams",
+        "kind": "drummer",
+        "id": "drummer:tony-williams"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:danny-seraphine-perplexio-2005"],
+        "note": "Named with Elvin Jones, Max Roach and Grady Tate."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Elvin Jones",
+        "kind": "drummer",
+        "id": "drummer:elvin-jones"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:danny-seraphine-perplexio-2005"],
+        "note": "Named with Tony Williams, Max Roach and Grady Tate."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Mitch Mitchell",
+        "kind": "drummer",
+        "id": "drummer:mitch-mitchell"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:danny-seraphine-moderndrummer-2011"],
+        "note": "Named among his rock foundation."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Hal Blaine",
+        "kind": "drummer",
+        "id": "drummer:hal-blaine"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:danny-seraphine-moderndrummer-2011"],
+        "note": "Named among his rock foundation."
+      }
     }
+  ],
+  "legacy": {
+    "contribution": {
+      "description": "Brought jazz drumming (he studied with Papa Jo Jones and Chuck Flores) into Chicago's horn rock, which he later taught as 'the art of jazz rock drumming'; ranked by Rolling Stone among its top 100 drummers.",
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:danny-seraphine-wikipedia"]
+      }
+    }
+  },
+  "beatbreaker": {
+    "style_key": "dannyseraphine",
+    "headline_pattern_ids": [
+      "pattern:danny-seraphine-anybody",
+      "pattern:danny-seraphine-25-or-6",
+      "pattern:danny-seraphine-saturday"
+    ],
+    "default_kit_sound": "A 1960s kit, open and round",
+    "generation_rules": [
+      "A driving kick in eighths under a plain backbeat.",
+      "The foot hat on every beat for a shuffle.",
+      "Fills on the snare and down the toms at the turns."
+    ],
+    "avoid": ["Drum-machine sounds", "Constant double kick"],
+    "tags": ["jazz rock", "chicago", "1960s", "1970s", "1980s", "usa"]
+  },
+  "key_recording_ids": [
+    "rec:chicago-chicago-transit-authority-1969",
+    "rec:chicago-chicago-1970",
+    "rec:chicago-chicago-v-1972",
+    "rec:chicago-chicago-vi-1973",
+    "rec:chicago-chicago-vii-1974",
+    "rec:chicago-chicago-16-1982"
   ]
 }

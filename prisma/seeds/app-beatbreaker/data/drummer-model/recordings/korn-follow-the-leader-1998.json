@@ -19,16 +19,21 @@
         "description": "A heavy, syncopated groove with hip-hop ghosting and a breakdown.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:follow-the-leader-korn-album-wikipedia"]
+          "source_ids": [
+            "src:follow-the-leader-korn-album-wikipedia",
+            "src:david-silveria-record-alignment"
+          ]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=jRGrNDV2mKc",
+      "youtube": "https://www.youtube.com/watch?v=Yed3-mayC6U",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=16220"
         }
-      ]
+      ],
+      "style_key": "davidsilveria",
+      "song_key": "freak-on-a-leash"
     },
     {
       "title": "Got the Life",
@@ -37,16 +42,21 @@
         "description": "A disco-influenced four-on-the-floor kick under heavy guitars.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:follow-the-leader-korn-album-wikipedia"]
+          "source_ids": [
+            "src:follow-the-leader-korn-album-wikipedia",
+            "src:david-silveria-record-alignment"
+          ]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=VAWjsVoDpm0",
+      "youtube": "https://www.youtube.com/watch?v=4JBZxdom5Oo",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=347"
         }
-      ]
+      ],
+      "style_key": "davidsilveria",
+      "song_key": "got-the-life"
     }
   ]
 }

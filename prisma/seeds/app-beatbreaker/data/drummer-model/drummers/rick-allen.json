@@ -2,17 +2,25 @@
   "meta": {
     "id": "drummer:rick-allen",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
-    "completeness": 0.15,
+    "record_status": "draft",
+    "completeness": 0.45,
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "open_questions": [
+      "Hysteria (1987): which hits on the finished tracks are his overdubs and which are the sequencer's is not documented song by song.",
+      "Adrenalize (1992) and Vault (1995): no source read says how the drums were made, so Heaven Is and When Love and Hate Collide are not scored.",
+      "Which part each pedal played on the Slang songs is not documented; that the left foot takes the snare under the hat is read from his usual set-up.",
+      "Hats, ride and cymbals in every song rest on the sequences alone.",
+      "His handedness: no source read says."
+    ]
   },
   "identity": {
     "name": "Rick Allen",
     "full_name": "Richard John Cyril Allen",
     "born": {
-      "date": "1963",
+      "date": "1963-11-01",
+      "place": "Dronfield, Derbyshire, England",
       "evidence": {
         "confidence": "widely_reported",
         "source_ids": ["src:rick-allen-drummer-wikipedia"]
@@ -21,9 +29,19 @@
     "nationality": ["British"],
     "active": {
       "from": 1978,
-      "ongoing": true
+      "ongoing": true,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:rick-allen-drummer-wikipedia"],
+        "note": "He joined Def Leppard on 1 November 1978, his fifteenth birthday."
+      }
     },
-    "summary": "Def Leppard's drummer since 1978, who kept playing after losing his left arm in 1985."
+    "summary": "Def Leppard's drummer since 1978. After losing his left arm he rebuilt his playing on four left-foot pedals: a plain, heavy backbeat, first over the machine parts of Hysteria, then on acoustic drums again for Slang.",
+    "handedness": "unknown",
+    "kit_orientation": "right_handed",
+    "setup_type": "drum_kit",
+    "primary_instruments": ["drum kit", "electronic drums"],
+    "home_scenes": ["Sheffield"]
   },
   "style_profile": {
     "genres": [
@@ -32,7 +50,11 @@
         "weight": 1.0,
         "authority": 0.5
       }
-    ]
+    ],
+    "versatility": 0.4,
+    "groove_vs_chops": 0.15,
+    "role_tendency": "accompanist",
+    "descriptors": ["plain backbeat", "heavy", "song first", "one arm and two feet"]
   },
   "affiliations": [
     {
@@ -47,7 +69,11 @@
       }
     }
   ],
-  "key_recording_ids": ["rec:def-leppard-pyromania-1983", "rec:def-leppard-hysteria-1987"],
+  "key_recording_ids": [
+    "rec:def-leppard-slang-1996",
+    "rec:def-leppard-hysteria-1987",
+    "rec:def-leppard-pyromania-1983"
+  ],
   "legacy": {
     "contribution": {
       "description": "After losing his left arm in 1985 he rebuilt his playing on a custom electronic kit, with four left-foot pedals for hi-hat, bass drum, snare and tom, and drove Def Leppard through Hysteria, its most successful period.",
@@ -58,7 +84,470 @@
     }
   },
   "beatbreaker": {
-    "group": "Hard rock drummers",
-    "build_priority": 1
-  }
+    "style_key": "rickallen",
+    "headline_pattern_ids": ["pattern:rick-allen-everything", "pattern:rick-allen-animal"],
+    "default_kit_sound": "A big rock kit with its room left in",
+    "generation_rules": [
+      "The snare on 2 and 4, loud and alone.",
+      "The hat in eighths or gapped sixteenths, opened at the end of the phrase.",
+      "A crash on the 1 where a part turns.",
+      "No step needs more than one hand and one left-foot pedal beside the kick."
+    ],
+    "avoid": ["Ghost notes", "Two hands and a pedal at once"],
+    "lineage_display": {
+      "primary_ancestors": ["drummer:john-bonham", "drummer:stewart-copeland"],
+      "primary_descendants": [],
+      "lineage_blurb": "He names John Bonham as his guiding light, and rebuilt a hard rock backbeat for one hand and two feet."
+    },
+    "tags": ["hard rock", "def leppard", "1980s", "1990s", "sheffield"]
+  },
+  "formation": {
+    "first_instrument": "drums",
+    "institutions": [],
+    "traditions": [
+      {
+        "tradition": "Led Zeppelin, through Steve Clark",
+        "impact": "The guitarist Steve Clark had him listen to Led Zeppelin, and John Bonham became \"a guiding light\" (interview, about 2002).",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:musictoday-rick-allen-interview"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "year": 1978,
+        "event": "Joined Def Leppard at 15, after his mother answered their advertisement for a drummer.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:rick-allen-drummer-wikipedia"]
+        }
+      },
+      {
+        "year": 1984,
+        "event": "A car crash near Sheffield on 31 December cost him his left arm. He worked out a new way of playing with his feet from his hospital bed.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": [
+            "src:rick-allen-drummer-wikipedia",
+            "src:moderndrummer-rick-allen-perseverance"
+          ]
+        }
+      },
+      {
+        "year": 1986,
+        "event": "Back on stage in Ireland in August, with a second drummer, Jeff Rich, for the first shows, then at Monsters of Rock.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:rick-allen-drummer-wikipedia"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:rick-allen-two-hands",
+      "label": "Two hands, 1978-1984",
+      "years": {
+        "from": 1978,
+        "to": 1984
+      },
+      "context": "Real drums on High 'n' Dry (1981). On Pyromania (1983) the engineer Mike Shipley says the kick, snare and toms were Fairlight samples and only the cymbals were played.",
+      "defining_traits": ["a straight hard rock backbeat", "a large acoustic kit on stage"],
+      "kit_setup_id": "kit:rick-allen-1983",
+      "key_recording_ids": ["rec:def-leppard-pyromania-1983"]
+    },
+    {
+      "id": "era:rick-allen-hysteria",
+      "label": "The electronic kit and Hysteria, 1985-1995",
+      "years": {
+        "from": 1985,
+        "to": 1995
+      },
+      "context": "Four left-foot pedals and an electronic kit. Hysteria was built from sequenced samples, with his kit and cymbals over them.",
+      "defining_traits": ["the snare from the left foot", "machine parts under played cymbals"],
+      "kit_setup_id": "kit:rick-allen-electronic",
+      "key_recording_ids": ["rec:def-leppard-hysteria-1987"]
+    },
+    {
+      "id": "era:rick-allen-slang",
+      "label": "Acoustic drums again, from 1996",
+      "years": {
+        "from": 1996
+      },
+      "context": "Slang was begun as a band in a rented house in Marbella, with an acoustic kit, samples and foot pedals.",
+      "defining_traits": ["a drier, played kit", "an opened hat at the end of the phrase"],
+      "key_recording_ids": ["rec:def-leppard-slang-1996"]
+    }
+  ],
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "centre",
+      "evidence": {
+        "confidence": "inferred",
+        "source_ids": ["src:rick-allen-record-alignment"],
+        "note": "No source measures his placement."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "notes": "Straight in four of the five songs; Blood Runs Cold divides most beats in six."
+    },
+    "dynamics": {
+      "range": 0.35,
+      "default_level": "f",
+      "balance": "A loud, even backbeat; no ghost notes in the sequences."
+    },
+    "density": {
+      "groove_notes_per_bar": [10, 18],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.5
+    },
+    "consistency": 0.9,
+    "tempo_comfort_bpm": [62, 120],
+    "timekeeping_context": ["sequencer", "free"],
+    "descriptors": ["steady", "heavy", "plain"]
+  },
+  "technique_profile": {
+    "hand_techniques": [
+      {
+        "name": "One-handed timekeeping",
+        "description": "The right hand keeps the hat or the ride and plays the cymbals and most of the fills.",
+        "weight": 0.9,
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:rick-allen-drummer-wikipedia",
+            "src:moderndrummer-rick-allen-perseverance"
+          ]
+        }
+      }
+    ],
+    "foot_techniques": [
+      {
+        "name": "Left-foot pedals for the left hand",
+        "description": "Four pedals trigger, from left to right, a closing hat, a bass drum, a snare and a tom.",
+        "weight": 1.0,
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:rick-allen-drummer-wikipedia"]
+        }
+      }
+    ],
+    "rudiments": [
+      {
+        "name": "Single strokes shared by hand and foot",
+        "usage": ["groove", "fill"],
+        "weight": 0.6
+      }
+    ],
+    "coordination": {
+      "independence": 0.7,
+      "linear_playing": 0.2,
+      "ostinato_usage": 0.7,
+      "polyrhythm_usage": 0.0,
+      "odd_meter_fluency": 0.1,
+      "double_bass": 0.1,
+      "devices": [],
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "Lakh MIDI Dataset sequences read bar by bar: All I Want Is Everything, Blood Runs Cold, Hysteria, Armageddon It, Animal",
+          "MusicRadar, Modern Drummer, Tape Op and Ultimate Classic Rock interviews",
+          "Wikipedia: Rick Allen and the album and song pages"
+        ],
+        "note": "No source read names a cross-rhythm or a metric device. What sets his coordination apart is the snare and toms given to the left foot, which is a technique."
+      }
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["big", "processed", "then dry and acoustic"],
+    "cymbal_character": "Hat in eighths or sixteenths, opened at the end of a phrase; a crash on the 1 of a part.",
+    "by_era": [
+      {
+        "era_id": "era:rick-allen-hysteria",
+        "description": "Samples sequenced on the Fairlight, a Simmons kit and acoustic sounds over them."
+      },
+      {
+        "era_id": "era:rick-allen-slang",
+        "description": "An acoustic kit with some samples, recorded in a marble-floored house in Spain."
+      }
+    ],
+    "sample_hints": {
+      "80s": "A huge gated snare, a tight clicking kick, big toms.",
+      "90s": "A real kick and snare with the room left in."
+    },
+    "evidence": {
+      "confidence": "widely_reported",
+      "source_ids": [
+        "src:musicradar-def-leppard-rocket",
+        "src:ultimateclassicrock-rick-allen-slang"
+      ]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:rick-allen-left-foot-snare",
+      "label": "The left foot takes the snare",
+      "category": "technique",
+      "description": "The right hand keeps time while a left-foot pedal plays the backbeat his left hand used to.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:def-leppard-slang-1996"
+        }
+      ],
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:rick-allen-drummer-wikipedia"]
+      }
+    },
+    {
+      "id": "trait:rick-allen-opened-hat",
+      "label": "The hat opened every second bar",
+      "category": "groove",
+      "description": "Sixteenths on the hat with a gap after each beat, opened on the \"and\" of 4 in every other bar.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:def-leppard-slang-1996"
+        }
+      ],
+      "pattern_ids": ["pattern:rick-allen-everything"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:rick-allen-record-alignment"]
+      }
+    },
+    {
+      "id": "trait:rick-allen-plain-backbeat",
+      "label": "A plain, heavy backbeat",
+      "category": "musical_approach",
+      "description": "Snare on 2 and 4 with little around it, each part questioned by the producer Mutt Lange until only what mattered was left.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:def-leppard-hysteria-1987"
+        }
+      ],
+      "pattern_ids": ["pattern:rick-allen-animal"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:musicradar-rick-allen-monsters-of-rock", "src:lakh-midi-clean"]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:rick-allen-everything",
+        "name": "All I Want Is Everything: the groove",
+        "type": "groove",
+        "function": "Sixteenths on the hat with a gap after each beat, opened on the \"and\" of 4; the kick on 1, 3, the \"and\" of 3 and the \"and\" of 4.",
+        "style_ids": ["style:hard-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:rick-allen-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 87,
+          "playable_range_bpm": [84, 92]
+        },
+        "lanes": {
+          "hihat": "x.xxx.xxx.xxx.o.",
+          "snare": "....x.......x...",
+          "kick": "x.......x.x...x."
+        },
+        "source": {
+          "recording_id": "rec:def-leppard-slang-1996",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1996"]
+      },
+      {
+        "id": "pattern:rick-allen-animal",
+        "name": "Animal: the groove",
+        "type": "groove",
+        "function": "Hat in eighths, snare on 2 and 4, kick on 1 and 3.",
+        "style_ids": ["style:hard-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:rick-allen-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record. A beat he demoed on an acoustic kit; the record was tracked to a drum machine."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 119,
+          "playable_range_bpm": [114, 124]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x.......x......."
+        },
+        "source": {
+          "recording_id": "rec:def-leppard-hysteria-1987",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1987"]
+      }
+    ]
+  },
+  "equipment": [
+    {
+      "id": "kit:rick-allen-1983",
+      "label": "The stage kit, 1983",
+      "era_ids": ["era:rick-allen-two-hands"],
+      "context": "live",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "snare"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "tom_2"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "crash_1"
+        },
+        {
+          "instrument": "ride"
+        }
+      ],
+      "layout_notes": "A Ludwig kit with dark, shining shells, the name on the front head, and cymbals set high all round. More drums than are listed may be out of shot.",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:def-leppard-rockpop-film-1983"]
+      }
+    },
+    {
+      "id": "kit:rick-allen-electronic",
+      "label": "The electronic kit, from 1985",
+      "era_ids": ["era:rick-allen-hysteria"],
+      "context": "both",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "snare"
+        },
+        {
+          "instrument": "tom_1"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "crash_1"
+        }
+      ],
+      "layout_notes": "Electronic drums, a Simmons he thinks was an SPS7, with four left-foot pedals for a closing hat, a bass drum, a snare and a tom.",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:rick-allen-drummer-wikipedia", "src:musicradar-def-leppard-rocket"]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "John Bonham",
+        "kind": "drummer",
+        "id": "drummer:john-bonham"
+      },
+      "scope": "individual",
+      "strength": 0.7,
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:musictoday-rick-allen-interview"],
+        "note": "\"John Bonham really became a sort of a guiding light.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Stewart Copeland",
+        "kind": "drummer",
+        "id": "drummer:stewart-copeland"
+      },
+      "scope": "individual",
+      "strength": 0.4,
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:musictoday-rick-allen-interview"],
+        "note": "The first name he gives when asked for his early heroes."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Billy Cobham",
+        "kind": "drummer",
+        "id": "drummer:billy-cobham"
+      },
+      "scope": "individual",
+      "strength": 0.4,
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:musictoday-rick-allen-interview"],
+        "note": "\"I started listening to Billy Cobham.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Kenny Clarke",
+        "kind": "drummer",
+        "id": "drummer:kenny-clarke"
+      },
+      "scope": "individual",
+      "strength": 0.2,
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:musictoday-rick-allen-interview"],
+        "note": "Named among the big band records he listened to."
+      }
+    }
+  ]
 }

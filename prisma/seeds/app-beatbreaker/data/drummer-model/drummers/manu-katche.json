@@ -2,10 +2,20 @@
   "meta": {
     "id": "drummer:manu-katche",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
+    "record_status": "draft",
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "completeness": 0.5,
+    "open_questions": [
+      "In Your Eyes: Wikipedia credits Jerry Marotta with additional drums; which hits are his is not known, and the sequence's toms are left out.",
+      "Andy Newmark is credited with additional drums on ...Nothing Like the Sun, on no named track.",
+      "Hats, ride, cross-stick, toms, cymbals and splashes in every song rest on the sequences alone.",
+      "Steam and the other songs on Us where he plays electronic drums beside programming are not scored: the parts cannot be told apart.",
+      "Who made the light blue kit he plays in Athens in 1987: the badge cannot be read in the film.",
+      "Fragile is listed for him in the library; the sequences found have no drum part that fits the record.",
+      "His handedness: no source read says."
+    ]
   },
   "identity": {
     "name": "Manu Katché",
@@ -21,10 +31,19 @@
     },
     "active": {
       "from": 1980,
-      "ongoing": true
+      "ongoing": true,
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:manu-katche-wikipedia"],
+        "note": "The first year is approximate: no source read dates his first session."
+      }
     },
     "primary_instruments": ["drum kit"],
-    "summary": "French drummer of Ivorian descent who played on Peter Gabriel's So and Sting's records, and leads ECM jazz albums."
+    "summary": "French drummer of Ivorian descent, trained as a classical percussionist: high, tight drums, tiny splash cymbals used as punctuation and hits between the beats, on Peter Gabriel's So and Sting's records of 1987 and 1991, then his own jazz albums.",
+    "handedness": "unknown",
+    "kit_orientation": "right_handed",
+    "setup_type": "drum_kit",
+    "home_scenes": ["Paris studios (from the early 1980s)"]
   },
   "style_profile": {
     "genres": [
@@ -37,7 +56,11 @@
         "style_id": "style:jazz-fusion",
         "weight": 0.6
       }
-    ]
+    ],
+    "versatility": 0.8,
+    "groove_vs_chops": 0.25,
+    "role_tendency": "accompanist",
+    "descriptors": ["session", "syncopated", "splash cymbals", "light touch"]
   },
   "affiliations": [
     {
@@ -46,6 +69,10 @@
       "years": {
         "from": 1986,
         "to": 2002
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:manu-katche-wikipedia"]
       }
     },
     {
@@ -54,6 +81,10 @@
       "years": {
         "from": 1987,
         "to": 1993
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:manu-katche-wikipedia"]
       }
     },
     {
@@ -62,10 +93,18 @@
       "years": {
         "from": 1990,
         "to": 2003
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:manu-katche-wikipedia"]
       }
     }
   ],
-  "key_recording_ids": ["rec:peter-gabriel-so-1986", "rec:sting-nothing-like-the-sun-1987"],
+  "key_recording_ids": [
+    "rec:peter-gabriel-so-1986",
+    "rec:sting-nothing-like-the-sun-1987",
+    "rec:sting-the-soul-cages-1991"
+  ],
   "legacy": {
     "contribution": {
       "description": "Shaped the drumming of 1980s art pop on Peter Gabriel's So (1986) and Sting's ...Nothing Like the Sun (1987), then took it to ECM with Jan Garbarek and his own bands.",
@@ -76,7 +115,452 @@
     }
   },
   "beatbreaker": {
-    "group": "Pop and session drummers",
-    "build_priority": 1
-  }
+    "style_key": "manukatche",
+    "headline_pattern_ids": [
+      "pattern:manu-katche-in-your-eyes",
+      "pattern:manu-katche-sledgehammer",
+      "pattern:manu-katche-be-still"
+    ],
+    "default_kit_sound": "High and tight: a cracking snare, short hats, small splashes",
+    "generation_rules": [
+      "A plain kick, with the snare or a cross-stick in an unexpected place.",
+      "Cross-stick for a verse, the full snare for a chorus.",
+      "A splash to mark a phrase, not a crash on every 1."
+    ],
+    "avoid": ["Long fills", "A wash of crashes"],
+    "tags": ["session", "peter gabriel", "sting", "1980s", "france"]
+  },
+  "formation": {
+    "first_instrument": "piano",
+    "institutions": [
+      {
+        "name": "Conservatoire de Saint-Maur",
+        "type": "conservatory",
+        "notes": "Percussion.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:manu-katche-sound-on-sound-2005"]
+        }
+      },
+      {
+        "name": "Conservatoire de Paris",
+        "type": "conservatory",
+        "notes": "Classical percussion. He says he left after a year and a half; Sound on Sound says he earned a Grand Prix there.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": [
+            "src:manu-katche-modern-drummer-2010",
+            "src:manu-katche-sound-on-sound-2005"
+          ]
+        }
+      }
+    ],
+    "traditions": [
+      {
+        "tradition": "Classical percussion",
+        "impact": "He read charts easily at sessions because of piano and classical music.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:manu-katche-modern-drummer-2010"]
+        }
+      },
+      {
+        "tradition": "African music heard in France",
+        "impact": "He names African and Celtic music, Motown, English pop, Led Zeppelin, the Who, Weather Report and the Mahavishnu Orchestra as what made him.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:manu-katche-modern-drummer-2010"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "year": 1986,
+        "event": "Recorded So with Peter Gabriel. Sledgehammer was cut in two or three takes while his taxi to the airport was on its way.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:manu-katche-musicradar-2017", "src:manu-katche-sound-on-sound-2005"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:manu-katche-paris",
+      "label": "Paris sessions, 1980-1985",
+      "years": {
+        "from": 1980,
+        "to": 1985
+      },
+      "context": "Sessions with French singers; Michel Jonasz's Unis vers l'uni (1985).",
+      "defining_traits": ["reads the chart and plays at once"]
+    },
+    {
+      "id": "era:manu-katche-gabriel-sting",
+      "label": "Peter Gabriel and Sting, 1986-2002",
+      "years": {
+        "from": 1986,
+        "to": 2002
+      },
+      "context": "So and its tour, ...Nothing Like the Sun, The Soul Cages, Us and the Secret World tour, with many other singers' records between.",
+      "defining_traits": [
+        "splash cymbals as punctuation",
+        "hits between the beats",
+        "a high, tight sound"
+      ],
+      "kit_setup_id": "kit:manu-katche-athens-1987",
+      "key_recording_ids": [
+        "rec:peter-gabriel-so-1986",
+        "rec:sting-nothing-like-the-sun-1987",
+        "rec:sting-the-soul-cages-1991"
+      ]
+    },
+    {
+      "id": "era:manu-katche-leader",
+      "label": "Bandleader, from 2005",
+      "years": {
+        "from": 2005
+      },
+      "context": "Neighbourhood (2005), Playground (2007) and Third Round (2010) on ECM, then his own bands.",
+      "defining_traits": ["writes at the piano, not from a groove"]
+    }
+  ],
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "centre",
+      "evidence": {
+        "confidence": "inferred",
+        "source_ids": ["src:manu-katche-record-alignment"],
+        "note": "No source measures his placement."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.1,
+      "notes": "Most of the nine songs are written straight. Sledgehammer shuffles its sixteenths from bar 79 in the sequence, and Englishman in New York swings for sixteen bars."
+    },
+    "dynamics": {
+      "range": 0.6,
+      "default_level": "mf",
+      "balance": "Cross-stick for a verse, the full snare for a chorus."
+    },
+    "density": {
+      "groove_notes_per_bar": [6, 22],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.6
+    },
+    "consistency": 0.9,
+    "tempo_comfort_bpm": [65, 128],
+    "timekeeping_context": ["free", "click"],
+    "descriptors": ["precise", "light", "between the beats"]
+  },
+  "technique_profile": {
+    "hand_techniques": [
+      {
+        "name": "Cross-stick",
+        "description": "One a bar in Be Still My Beating Heart, off the beat in Englishman in New York, on 2 and 4 in They Dance Alone, as the sequences write it.",
+        "weight": 0.7,
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean"]
+        }
+      }
+    ],
+    "rudiments": [
+      {
+        "name": "Drag",
+        "usage": ["groove"],
+        "weight": 0.3
+      }
+    ],
+    "coordination": {
+      "independence": 0.7,
+      "linear_playing": 0.2,
+      "ostinato_usage": 0.6,
+      "polyrhythm_usage": 0.1,
+      "odd_meter_fluency": 0.4,
+      "double_bass": 0.0,
+      "devices": [],
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "Lakh MIDI Dataset sequences read bar by bar: Sledgehammer, In Your Eyes, Englishman in New York, Be Still My Beating Heart, We'll Be Together, They Dance Alone, All This Time, Mad About You, The Soul Cages",
+          "Modern Drummer web exclusive (2010); Sound on Sound (2005); MusicRadar (2017); Yamaha's artist page",
+          "Wikipedia: Manu Katché and each album's page"
+        ],
+        "note": "Sound on Sound says he plays \"between beats rather than on them\"; no source read names a cross-rhythm or a metric device. In Your Eyes places the first snare of the bar a sixteenth before 2."
+      }
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["tight", "high-pitched", "bright"],
+    "cymbal_character": "Tiny splash cymbals used as punctuation.",
+    "by_era": [
+      {
+        "era_id": "era:manu-katche-gabriel-sting",
+        "description": "On stage he played back the programming of songs like Don't Give Up and In Your Eyes from a Roland Octapad and an Akai MPC, with contact mics on the toms' shells triggering sounds (Sound on Sound)."
+      }
+    ],
+    "sample_hints": {
+      "80s": "A high, cracking snare, short bright hats, small splashes."
+    },
+    "evidence": {
+      "confidence": "widely_reported",
+      "source_ids": ["src:manu-katche-sound-on-sound-2005"]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:manu-katche-between-the-beats",
+      "label": "Hits between the beats",
+      "category": "groove",
+      "description": "\"Tom hits where nobody else plays them, and playing between beats rather than on them\" (Sound on Sound). In Your Eyes puts the snare a sixteenth before 2 and on 4.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:peter-gabriel-so-1986"
+        }
+      ],
+      "pattern_ids": ["pattern:manu-katche-in-your-eyes"],
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:manu-katche-sound-on-sound-2005"]
+      }
+    },
+    {
+      "id": "trait:manu-katche-splash",
+      "label": "Splash cymbals as punctuation",
+      "category": "sound",
+      "description": "\"Tiny splash cymbals used as punctuation\" (Sound on Sound).",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:peter-gabriel-so-1986"
+        },
+        {
+          "recording_id": "rec:sting-nothing-like-the-sun-1987"
+        }
+      ],
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:manu-katche-sound-on-sound-2005"]
+      }
+    },
+    {
+      "id": "trait:manu-katche-one-cross-stick",
+      "label": "One cross-stick a bar",
+      "category": "groove",
+      "description": "Be Still My Beating Heart: a cross-stick on 2 and nothing on 4 for most of the song, in the sequence.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:sting-nothing-like-the-sun-1987"
+        }
+      ],
+      "pattern_ids": ["pattern:manu-katche-be-still"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:manu-katche-record-alignment"]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:manu-katche-in-your-eyes",
+        "name": "In Your Eyes: the groove",
+        "type": "groove",
+        "function": "The kick on every beat, the snare a sixteenth before 2 and on 4, the hat in sixteenths.",
+        "style_ids": ["style:pop-rock-session"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:manu-katche-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 89,
+          "playable_range_bpm": [84, 94]
+        },
+        "lanes": {
+          "hihat": "xxxxxxxxxxxxxxxx",
+          "snare": "...x........x...",
+          "kick": "x...x...x...x..."
+        },
+        "source": {
+          "recording_id": "rec:peter-gabriel-so-1986",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1986"]
+      },
+      {
+        "id": "pattern:manu-katche-sledgehammer",
+        "name": "Sledgehammer: the groove",
+        "type": "groove",
+        "function": "The hat in quarters, the snare on 2 and 4, the kick on 1, the \"and\" of 2 and 3.",
+        "style_ids": ["style:pop-rock-session"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:manu-katche-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 96,
+          "playable_range_bpm": [90, 102]
+        },
+        "lanes": {
+          "hihat": "x...x...x...x...",
+          "snare": "....x.......x...",
+          "kick": "x.....x.x......."
+        },
+        "source": {
+          "recording_id": "rec:peter-gabriel-so-1986",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1986"]
+      },
+      {
+        "id": "pattern:manu-katche-be-still",
+        "name": "Be Still My Beating Heart: the verse",
+        "type": "groove",
+        "function": "Sixteenths on the hat, one cross-stick on 2, the kick on 1 and the last sixteenth.",
+        "style_ids": ["style:pop-rock-session"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:manu-katche-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 101,
+          "playable_range_bpm": [95, 106]
+        },
+        "lanes": {
+          "hihat": "xxxxxxxxxxxxxxxx",
+          "snare": "....x...........",
+          "kick": "x..............x"
+        },
+        "source": {
+          "recording_id": "rec:sting-nothing-like-the-sun-1987",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1987"]
+      },
+      {
+        "id": "pattern:manu-katche-all-this-time",
+        "name": "All This Time: the groove",
+        "type": "groove",
+        "function": "The hat in quarters, the snare on 2 and 4, the kick on 1, the \"and\" of 2 and 3.",
+        "style_ids": ["style:pop-rock-session"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:manu-katche-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 127,
+          "playable_range_bpm": [120, 132]
+        },
+        "lanes": {
+          "hihat": "x...x...x...x...",
+          "snare": "....x.......x...",
+          "kick": "x.....x.x......."
+        },
+        "source": {
+          "recording_id": "rec:sting-the-soul-cages-1991",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1991"]
+      }
+    ]
+  },
+  "equipment": [
+    {
+      "id": "kit:manu-katche-athens-1987",
+      "label": "The light blue kit, Athens, 1987",
+      "era_ids": ["era:manu-katche-gabriel-sting"],
+      "context": "live",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "snare"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "tom_2"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "crash_1"
+        },
+        {
+          "instrument": "splash"
+        }
+      ],
+      "layout_notes": "Light blue shells with chrome hardware and small cymbals on many stands, seen in Peter Gabriel's Athens concert film. The badge cannot be read. Yamaha's artist page lists a later kit: Oak Custom in purple sparkle, a 22-inch bass drum, 10, 12, 13 and 16-inch toms and his own 14-inch snares.",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": [
+          "src:peter-gabriel-live-in-athens-1987-film",
+          "src:manu-katche-yamaha-artist-page"
+        ]
+      }
+    }
+  ]
 }

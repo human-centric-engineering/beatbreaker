@@ -30,22 +30,27 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=22909"
         }
-      ]
+      ],
+      "style_key": "simonkirke",
+      "song_key": "feel-like-makin-love-bad-company"
     },
     {
       "title": "Shooting Star",
       "drummer_ids": ["drummer:simon-kirke"],
       "drums": {
-        "description": "A mid-tempo backbeat that builds from brushes-quiet verses to a full-band chorus.",
+        "description": "A mid-tempo backbeat in straight eighths, with the crash pushed ahead of beat 3 in the choruses.",
         "evidence": {
           "confidence": "likely",
           "source_ids": [
             "src:simon-kirke-wikipedia",
-            "src:straight-shooter-bad-company-album-wikipedia"
+            "src:straight-shooter-bad-company-album-wikipedia",
+            "src:simon-kirke-record-alignment"
           ]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=QWkpenUniVg"
+      "youtube": "https://www.youtube.com/watch?v=pOP-oF-H9dU",
+      "style_key": "simonkirke",
+      "song_key": "shooting-star"
     }
   ]
 }

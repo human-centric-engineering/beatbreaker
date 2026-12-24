@@ -1,0 +1,46 @@
+{
+  "id": "rec:korn-proud-1997",
+  "title": "Proud",
+  "artist": "Korn",
+  "release": "I Know What You Did Last Summer: The Album",
+  "year": 1997,
+  "type": "studio_track",
+  "style_ids": ["style:nu-metal"],
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:david-silveria",
+      "name": "David Silveria",
+      "drummer_role": "sole_drummer",
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:life-is-peachy-wikipedia"],
+        "note": "Recorded in the Life Is Peachy sessions, on which he is the credited drummer. No published credit for the track by itself was read."
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Proud",
+      "drummer_ids": ["drummer:david-silveria"],
+      "drums": {
+        "description": "A syncopated kick against open hats in the verse, and eighths on the crash in the chorus.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:david-silveria-record-alignment",
+            "src:life-is-peachy-wikipedia"
+          ]
+        }
+      },
+      "style_key": "davidsilveria",
+      "song_key": "proud-korn",
+      "youtube": "https://www.youtube.com/watch?v=Py2j_RS5x4o"
+    }
+  ],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:life-is-peachy-wikipedia"],
+    "note": "A fifteenth song left off Life Is Peachy, later on the film soundtrack."
+  }
+}

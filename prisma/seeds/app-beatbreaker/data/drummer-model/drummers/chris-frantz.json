@@ -2,11 +2,19 @@
   "meta": {
     "id": "drummer:chris-frantz",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
-    "completeness": 0.15,
+    "record_status": "draft",
+    "completeness": 0.45,
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "open_questions": [
+      "Hats, cymbals and toms in every song rest on the sequences alone.",
+      "The ride in the files of And She Was and Wild Wild Life: he says he does not use one, without saying since when.",
+      "Who plays the toms over the groove of Burning Down the House, and the tom of Once in a Lifetime: Frantz or a percussion player.",
+      "Whether the drums of Once in a Lifetime are one performance or a tape loop.",
+      "Which kit is on which record: he gives the order Slingerland, Rogers, Tama, Pearl, without dates.",
+      "His Modern Drummer interview (May 1984) is behind a paywall, and his memoir, Remain in Love (2020), was not read."
+    ]
   },
   "identity": {
     "name": "Chris Frantz",
@@ -23,10 +31,81 @@
     "home_scenes": ["New York, CBGB"],
     "active": {
       "from": 1973,
-      "ongoing": true
+      "ongoing": true,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:chris-frantz-wikipedia"],
+        "note": "From the Artistics, with David Byrne."
+      }
     },
-    "summary": "Talking Heads' and Tom Tom Club's drummer."
+    "summary": "Talking Heads' and Tom Tom Club's drummer.",
+    "primary_instruments": ["drum kit"],
+    "roles": ["band_member", "composer", "producer"]
   },
+  "formation": {
+    "first_instrument": "drums",
+    "traditions": [
+      {
+        "tradition": "Marching band",
+        "impact": "His first playing: \"I guess John Philip Sousa would be my first influence.\"",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:chris-frantz-musicradar-interview"]
+        }
+      },
+      {
+        "tradition": "Southern soul",
+        "impact": "He played along to Stax records and found the feel \"wasn't anything like\" the other hits of the day.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:chris-frantz-musicradar-tips"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:chris-frantz-early-talking-heads",
+      "label": "Talking Heads as a four-piece, 1975-1979",
+      "years": {
+        "from": 1975,
+        "to": 1979
+      },
+      "context": "CBGB, and three albums. Al Green's Take Me to the River was slowed \"as slow as possible without messing up\" (Songfacts).",
+      "defining_traits": ["plain, spare beats"],
+      "key_recording_ids": ["rec:talking-heads-talking-heads-77-1977"]
+    },
+    {
+      "id": "era:chris-frantz-grooves",
+      "label": "The groove records and Tom Tom Club, 1980-1984",
+      "years": {
+        "from": 1980,
+        "to": 1984
+      },
+      "context": "Songs built from jams at Compass Point, percussion players beside the kit, and his own band with Tina Weymouth.",
+      "defining_traits": ["one bar held for a whole song", "percussion around the kit"],
+      "kit_setup_id": "kit:chris-frantz-stop-making-sense",
+      "key_recording_ids": [
+        "rec:talking-heads-remain-in-light-1980",
+        "rec:tom-tom-club-tom-tom-club-1981",
+        "rec:talking-heads-speaking-in-tongues-1983"
+      ]
+    },
+    {
+      "id": "era:chris-frantz-late-talking-heads",
+      "label": "The songs again, 1985-1988",
+      "years": {
+        "from": 1985,
+        "to": 1988
+      },
+      "context": "David Byrne now brought demos: for True Stories \"just a beatbox drum machine and a guitar\" (Songfacts).",
+      "defining_traits": ["plain backbeat", "short snare fills"],
+      "key_recording_ids": [
+        "rec:talking-heads-little-creatures-1985",
+        "rec:talking-heads-true-stories-1986"
+      ]
+    }
+  ],
   "style_profile": {
     "genres": [
       {
@@ -43,8 +122,366 @@
         "style_id": "style:post-punk",
         "weight": 0.5
       }
+    ],
+    "versatility": 0.4,
+    "groove_vs_chops": 0.05,
+    "role_tendency": "accompanist",
+    "descriptors": ["steady", "spare", "danceable"]
+  },
+  "feel_profile": {
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "ratio_by_tempo": [
+        {
+          "bpm": 102,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 117,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 126,
+          "ratio": 0.53
+        },
+        {
+          "bpm": 137,
+          "ratio": 0.5
+        }
+      ],
+      "notes": "Measured from the cymbals on the four records: the off-beat falls at 11.8 to 12.8 of 24, straight."
+    },
+    "dynamics": {
+      "range": 0.25,
+      "default_level": "mf",
+      "balance": "An even kick and snare with the hats behind; next to no soft strokes in the sequences."
+    },
+    "density": {
+      "groove_notes_per_bar": [10, 18],
+      "fill_frequency": "rare",
+      "space_usage": 0.6
+    },
+    "consistency": 0.9,
+    "tempo_comfort_bpm": [98, 139],
+    "interaction": "Holds one bar under the bass, percussion and guitars.",
+    "descriptors": ["even", "repetitive"]
+  },
+  "technique_profile": {
+    "coordination": {
+      "independence": 0.25,
+      "linear_playing": 0.0,
+      "ostinato_usage": 0.8,
+      "polyrhythm_usage": 0.1,
+      "odd_meter_fluency": 0.0,
+      "double_bass": 0.0,
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "MusicRadar interview and top 5 tips",
+          "Songfacts: interview and Genius of Love",
+          "The Line of Best Fit, 2020",
+          "MusicRadar on Once in a Lifetime",
+          "Wikipedia: Chris Frantz, five songs and four albums"
+        ],
+        "note": "None found. No source notates a device; Modern Drummer (May 1984) is behind a paywall."
+      }
+    },
+    "voice_language": {
+      "hihat": "Eighths nearly throughout, opened now and then.",
+      "snare": "A backbeat; in the verse of And She Was, 4 alone in every other bar.",
+      "cymbals": "Crashes only at the head of a phrase: \"I have some nice splashy cymbals, but no rides.\""
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["dry", "close"],
+    "by_era": [
+      {
+        "era_id": "era:chris-frantz-early-talking-heads",
+        "description": "On Take Me to the River effects were added \"to make it sound like it was almost under water\"."
+      }
+    ],
+    "sample_hints": {
+      "80s": "A dry, close kit with an even snare."
+    },
+    "evidence": {
+      "confidence": "likely",
+      "source_ids": ["src:chris-frantz-songfacts"],
+      "note": "The effects are his account. Dry and close is this library's own description."
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:chris-frantz-loop-part",
+      "label": "A loop played by hand",
+      "category": "groove",
+      "description": "One bar kept up for a whole song. Of Genius of Love he says: \"It's played by hand, but it's a loop part. It doesn't have any fills or anything.\"",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:tom-tom-club-tom-tom-club-1981"
+        },
+        {
+          "recording_id": "rec:talking-heads-remain-in-light-1980"
+        },
+        {
+          "recording_id": "rec:talking-heads-speaking-in-tongues-1983"
+        }
+      ],
+      "pattern_ids": [
+        "pattern:chris-frantz-once-in-a-lifetime",
+        "pattern:chris-frantz-burning-down-the-house"
+      ],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:chris-frantz-songfacts-genius-of-love"]
+      }
+    },
+    {
+      "id": "trait:chris-frantz-no-ride",
+      "label": "No ride cymbal",
+      "category": "orchestration",
+      "description": "\"I don't use a ride cymbal. I think rides are mainly for jazz.\" Time stays on the hats.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:talking-heads-remain-in-light-1980"
+        },
+        {
+          "recording_id": "rec:talking-heads-speaking-in-tongues-1983"
+        }
+      ],
+      "pattern_ids": ["pattern:chris-frantz-burning-down-the-house"],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:chris-frantz-musicradar-interview"],
+        "note": "He gives no date. Two of the four sequences write a ride in one passage each."
+      }
+    },
+    {
+      "id": "trait:chris-frantz-one-backbeat",
+      "label": "The missing backbeat",
+      "category": "groove",
+      "description": "In the verses of And She Was the snare leaves out 2 in every other bar.",
+      "audibility": "obvious",
+      "frequency": "occasional",
+      "heard_on": [
+        {
+          "recording_id": "rec:talking-heads-little-creatures-1985"
+        }
+      ],
+      "pattern_ids": ["pattern:chris-frantz-and-she-was"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:chris-frantz-record-alignment"]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:chris-frantz-once-in-a-lifetime",
+        "name": "Once in a Lifetime: the bar",
+        "type": "groove",
+        "function": "The snare on 2, a sixteenth before 3 and on 4. The kick on 2 is the least sure.",
+        "style_ids": ["style:funk"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:chris-frantz-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 117,
+          "playable_range_bpm": [110, 124]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x..x....x...",
+          "kick": "x.x.x...x......."
+        },
+        "source": {
+          "recording_id": "rec:talking-heads-remain-in-light-1980",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1980"]
+      },
+      {
+        "id": "pattern:chris-frantz-burning-down-the-house",
+        "name": "Burning Down the House: the groove",
+        "type": "groove",
+        "function": "The kick in eighths with gaps on 2 and 4, under the backbeat.",
+        "style_ids": ["style:funk"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:chris-frantz-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 102,
+          "playable_range_bpm": [95, 110]
+        },
+        "lanes": {
+          "hihat": "xxx.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x.x...x.x.x...x."
+        },
+        "source": {
+          "recording_id": "rec:talking-heads-speaking-in-tongues-1983",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1983"]
+      },
+      {
+        "id": "pattern:chris-frantz-and-she-was",
+        "name": "And She Was: the verse's second bar",
+        "type": "groove",
+        "function": "The snare on 4 alone, the kick on 1, the \"and\" of 2 and 3.",
+        "style_ids": ["style:new-wave"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:chris-frantz-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 126,
+          "playable_range_bpm": [118, 134]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "............x...",
+          "kick": "x.....x.x......."
+        },
+        "source": {
+          "recording_id": "rec:talking-heads-little-creatures-1985",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1985"]
+      },
+      {
+        "id": "pattern:chris-frantz-wild-wild-life",
+        "name": "Wild Wild Life: the groove",
+        "type": "groove",
+        "function": "Pairs of kicks on 1 and 3 with a backbeat.",
+        "style_ids": ["style:new-wave"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:chris-frantz-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 137,
+          "playable_range_bpm": [130, 144]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x.x.....x.x....."
+        },
+        "source": {
+          "recording_id": "rec:talking-heads-true-stories-1986",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1986"]
+      }
     ]
   },
+  "equipment": [
+    {
+      "id": "kit:chris-frantz-stop-making-sense",
+      "label": "The black kit of Stop Making Sense, 1983",
+      "era_ids": ["era:chris-frantz-grooves"],
+      "years": {
+        "from": 1983,
+        "to": 1983
+      },
+      "context": "live",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "tom_2"
+        },
+        {
+          "instrument": "floor_tom_1"
+        },
+        {
+          "instrument": "snare"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "crash_1"
+        },
+        {
+          "instrument": "crash_2"
+        }
+      ],
+      "layout_notes": "Seen in the film: a black finish with chrome hardware and two cymbals set high; the number of toms is hard to make out. The badge is not legible in the clip. He says he played Slingerland, then Rogers, then Tama, and Pearl for \"the past 12 years or so\" when interviewed, long after the film.",
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:talking-heads-stop-making-sense-clip",
+          "src:chris-frantz-musicradar-interview"
+        ]
+      }
+    }
+  ],
   "affiliations": [
     {
       "name": "Talking Heads",
@@ -68,6 +505,63 @@
         "confidence": "verified",
         "source_ids": ["src:chris-frantz-wikipedia"]
       }
+    },
+    {
+      "name": "The Heads",
+      "type": "band_member",
+      "years": {
+        "from": 1996,
+        "to": 1996
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:chris-frantz-wikipedia"],
+        "note": "One album, No Talking, Just Head."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Al Jackson Jr.",
+        "kind": "drummer",
+        "id": "drummer:al-jackson-jr"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:chris-frantz-musicradar-tips", "src:chris-frantz-musicradar-interview"],
+        "note": "\"Al Jackson Jr., the drummer on the great Stax records, is the best.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Charlie Watts",
+        "kind": "drummer",
+        "id": "drummer:charlie-watts"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:chris-frantz-musicradar-interview", "src:chris-frantz-musicradar-tips"],
+        "note": "One of his first idols."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Ringo Starr",
+        "kind": "drummer",
+        "id": "drummer:ringo-starr"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:chris-frantz-musicradar-interview", "src:chris-frantz-musicradar-tips"],
+        "note": "One of his first idols; his garage bands copied the Beatles."
+      }
     }
   ],
   "legacy": {
@@ -80,12 +574,28 @@
     }
   },
   "beatbreaker": {
-    "group": "New wave drummers",
-    "build_priority": 1
+    "style_key": "chrisfrantz",
+    "headline_pattern_ids": [
+      "pattern:chris-frantz-once-in-a-lifetime",
+      "pattern:chris-frantz-burning-down-the-house",
+      "pattern:chris-frantz-and-she-was",
+      "pattern:chris-frantz-wild-wild-life"
+    ],
+    "default_kit_sound": "A dry, close studio kit",
+    "generation_rules": [
+      "One bar, held.",
+      "Eighths on the hats.",
+      "A short snare fill at the end of a section, or none."
+    ],
+    "avoid": ["Ride patterns", "Drum solos", "Busy fills"],
+    "tags": ["new wave", "funk", "talking heads", "tom tom club", "1980s", "us"]
   },
   "key_recording_ids": [
     "rec:talking-heads-talking-heads-77-1977",
     "rec:talking-heads-remain-in-light-1980",
-    "rec:tom-tom-club-tom-tom-club-1981"
+    "rec:tom-tom-club-tom-tom-club-1981",
+    "rec:talking-heads-speaking-in-tongues-1983",
+    "rec:talking-heads-little-creatures-1985",
+    "rec:talking-heads-true-stories-1986"
   ]
 }

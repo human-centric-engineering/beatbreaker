@@ -21,13 +21,15 @@
           "source_ids": ["src:roadhouse-blues-wikipedia", "src:morrison-hotel-wikipedia"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=BgQg3J7xU1k",
+      "youtube": "https://www.youtube.com/watch?v=rtU0ss9Zki4",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=6665"
         }
-      ]
+      ],
+      "style_key": "johndensmore",
+      "song_key": "roadhouse-blues"
     },
     {
       "title": "Peace Frog",

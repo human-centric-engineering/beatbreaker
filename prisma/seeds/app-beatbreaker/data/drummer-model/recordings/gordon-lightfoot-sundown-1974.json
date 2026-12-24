@@ -1,0 +1,39 @@
+{
+  "id": "rec:gordon-lightfoot-sundown-1974",
+  "title": "Sundown",
+  "artist": "Gordon Lightfoot",
+  "year": 1974,
+  "type": "album",
+  "style_ids": ["style:folk-rock", "style:pop-rock-session"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:sundown-song-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:jim-gordon",
+      "name": "Jim Gordon",
+      "drummer_role": "co_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Sundown",
+      "drummer_ids": ["drummer:jim-gordon"],
+      "drums": {
+        "description": "One steady bar almost all the way, the hat on the off-beats.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:jim-gordon-record-alignment",
+            "src:sundown-song-wikipedia"
+          ]
+        }
+      },
+      "style_key": "jimgordon",
+      "song_key": "sundown",
+      "youtube": "https://www.youtube.com/watch?v=1IBdZ645S-o"
+    }
+  ]
+}

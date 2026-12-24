@@ -1,0 +1,46 @@
+[
+  {
+    "id": "src:what-the-hell-have-i-wikipedia",
+    "type": "encyclopedia",
+    "title": "What the Hell Have I (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/What_the_Hell_Have_I",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Personnel (Kinney on drums and percussion), the Last Action Hero soundtrack, June 1993, Andy Wallace's mix and the 1999 remix."
+  },
+  {
+    "id": "src:sean-kinney-beatit-them-bones",
+    "type": "news",
+    "title": "Sean Kinney on \"Them Bones\" (BeatIt)",
+    "url": "https://en.beatit.tv/?p=10303",
+    "reliability": 0.75,
+    "accessed": "2026-12-24",
+    "notes": "Quotes his MusicRadar interview: the disjointed groove, DW kits on every album, a 24-inch kick, 14-inch rack tom, 16- and 18-inch floor toms, purple sparkle."
+  },
+  {
+    "id": "src:sean-kinney-musicradar-greatest-beat",
+    "type": "magazine",
+    "title": "Sean Kinney's greatest drum beat of all time (MusicRadar)",
+    "url": "https://www.musicradar.com/news/drums/sean-kinneys-greatest-drum-beat-of-all-time-586177",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Download festival, 2013, for Rhythm: \"The Alice In Chains man in praise of Ringo\". The answer itself is in a video that was not seen."
+  },
+  {
+    "id": "src:alice-in-chains-them-bones-video-1992",
+    "type": "recording",
+    "title": "Alice in Chains, Them Bones (the band's own upload of the 1992 video)",
+    "url": "https://www.youtube.com/watch?v=zTuD8k3JvxQ",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "He is close up at the kit at 0:46 and 2:19. Used for the likeness."
+  },
+  {
+    "id": "src:sean-kinney-record-alignment",
+    "type": "analysis",
+    "title": "Sean Kinney's records laid against their sequences (dynamic programming over drum-band onsets, 2026-12-24)",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "By song, kicks and snares on the record, and by chance: We Die Young (6JA25BIxgtk) 98% and 99%, 42% and 43%; Man in the Box (TAqZb52sgpU) 85% and 95%, 35% and 35%, before its kick was corrected from the record; Them Bones (zTuD8k3JvxQ) 96% and 97%, 53% and 44%; Dam That River (Vtpgj9CQvJo) 100% and 100%, 46% and 40%; What the Hell Have I (qKXIk45pL0o) 94% and 92%, 52% and 33%; No Excuses (r80HF68KM8g) 96% and 97%, 42% and 29%; Nutshell (G23iLGhh9lo) 97% and 99%, 58% and 34%; not scored: Would? (EiZR4xyFK6Q, the Singles soundtrack) 80% and 96%, 54% and 26%; Rooster (uAE6Il6OTcs) 83% and 100%, 39% and 26%; Heaven Beside You (TEAylKJb-to) 78% and 94%, 45% and 22%; Over Now (Id3h3eRiuOs) 89% and 91%, 54% and 30%."
+  }
+]

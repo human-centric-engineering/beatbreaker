@@ -22,10 +22,10 @@
       "title": "Radio Free Europe",
       "drummer_ids": ["drummer:bill-berry"],
       "drums": {
-        "description": "Straight eighths on the hi-hat and a firm snare backbeat that push the murky debut single along at a brisk, unfussy clip.",
+        "description": "Straight eighths on the hi-hat and a firm snare backbeat that push the murky debut single along at a brisk, unfussy clip. Producer Mitch Easter overdubbed a second snare.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:murmur-album-wikipedia"]
+          "source_ids": ["src:murmur-album-wikipedia", "src:radio-free-europe-soundonsound-2009"]
         }
       },
       "youtube": "https://www.youtube.com/watch?v=Ac0oaXhz1u8",
@@ -34,7 +34,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=408760"
         }
-      ]
+      ],
+      "style_key": "billberry",
+      "song_key": "radio-free-europe"
     },
     {
       "title": "Talk About the Passion",

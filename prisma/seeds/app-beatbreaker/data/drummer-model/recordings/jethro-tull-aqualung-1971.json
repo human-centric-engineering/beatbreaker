@@ -9,7 +9,7 @@
     {
       "drummer_id": "drummer:clive-bunker",
       "name": "Clive Bunker",
-      "drummer_role": "sole_drummer"
+      "drummer_role": "co_drummer"
     }
   ],
   "tracks": [
@@ -20,34 +20,38 @@
         "description": "Moves between crashing accents on the riff, near silence in the acoustic verse and an up-tempo rock section, all inside one track.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:aqualung-song-wikipedia"]
+          "source_ids": ["src:aqualung-song-wikipedia", "src:clive-bunker-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=N4zPu3ISCGs",
+      "youtube": "https://www.youtube.com/watch?v=0Idy43XYwLo",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=23535"
         }
-      ]
+      ],
+      "style_key": "clivebunker",
+      "song_key": "aqualung"
     },
     {
       "title": "Locomotive Breath",
       "drummer_ids": ["drummer:clive-bunker"],
       "drums": {
-        "description": "After the piano intro a relentless hi-hat and snare chug drives the song like the runaway train in the lyric.",
+        "description": "Ian Anderson's bass drum on every beat and hi-hat, laid down first, with Bunker's runs down the toms and cymbals added every other bar.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:locomotive-breath-wikipedia"]
+          "source_ids": ["src:locomotive-breath-wikipedia", "src:clive-bunker-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=eSUdlUmtg3Q",
+      "youtube": "https://www.youtube.com/watch?v=c4JqvK3Fwn8",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=10225"
         }
-      ]
+      ],
+      "style_key": "clivebunker",
+      "song_key": "locomotive-breath"
     },
     {
       "title": "Cross-Eyed Mary",
@@ -65,7 +69,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=10334"
         }
-      ]
+      ],
+      "style_key": "clivebunker",
+      "song_key": "cross-eyed-mary"
     }
   ],
   "evidence": {

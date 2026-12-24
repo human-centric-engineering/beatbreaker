@@ -1,0 +1,46 @@
+[
+  {
+    "id": "src:jimmy-chamberlin-moderndrummer-1994",
+    "type": "magazine",
+    "title": "Jimmy Chamberlin (Modern Drummer, January 1994, transcript at starla.org)",
+    "url": "https://www.starla.org/articles/md94.htm",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Interview, read in a fan site's transcript: lessons, matched grip, crashes with the left hand, one China, some fifteen snare drums on Siamese Dream, two of them on Today, ghost notes and ruffs, clicks."
+  },
+  {
+    "id": "src:jimmy-chamberlin-moderndrummer-1996",
+    "type": "magazine",
+    "title": "Jimmy Chamberlin (Modern Drummer, May 1996, transcript at starla.org)",
+    "url": "https://www.starla.org/articles/md1.htm",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Interview, read in a fan site's transcript: 1979 is a drum loop with him playing over it, Love's pattern was played on pads, two kits on Mellon Collie, the order of his rack toms, sizzle cymbals, Paice, Bonham, Cobham, Weckl and Bozzio."
+  },
+  {
+    "id": "src:jimmy-chamberlin-musicradar-six-best",
+    "type": "magazine",
+    "title": "6 of the best: Jimmy Chamberlin on Pumpkins classics and jazz explorations (MusicRadar)",
+    "url": "https://www.musicradar.com/news/six-of-the-best-jimmy-chamberlin-on-pumpkins-classics-and-jazz-explorations",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Interview: flamacues over verses, Mellon Collie recorded by him and Billy Corgan, the marching groove of Tonight, Tonight with a clave on the hi-hat, Tony Williams."
+  },
+  {
+    "id": "src:smashing-pumpkins-bullet-video-1995",
+    "type": "recording",
+    "title": "The Smashing Pumpkins, Bullet with Butterfly Wings (the band's own upload of the 1995 video)",
+    "url": "https://www.youtube.com/watch?v=8-r-V0uK4u0",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "He is close up at the kit at 1:06 to 1:08 and 1:54 to 1:56. Used for the likeness."
+  },
+  {
+    "id": "src:jimmy-chamberlin-record-alignment",
+    "type": "analysis",
+    "title": "Jimmy Chamberlin's records laid against their sequences (dynamic programming over drum-band onsets, 2026-12-24)",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "By song, kicks and snares on the record, and by chance: Cherub Rock (q-KE9lvU810) 91% and 97%, 57% and 37%; Today (zAgvyL9-usc) 98% and 92%, 52% and 31%; Zero (vDgUTnIyDtQ) 97% and 95%, 54% and 35%; not scored: Bullet with Butterfly Wings (xCmA1uC0r9A) 96% and 79%, 64% and 29%; not scored: Tonight, Tonight (wXOCH-XVPro, without strings) 95% and 72%, 55% and 41%; on the album take (cTrbHUJUzqM) 94% and 74%, 49% and 40%; To Forgive (biRyxAaR4Sw) 93% and 98%, 56% and 20%."
+  }
+]

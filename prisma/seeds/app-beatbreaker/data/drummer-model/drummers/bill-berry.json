@@ -2,11 +2,17 @@
   "meta": {
     "id": "drummer:bill-berry",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
-    "completeness": 0.15,
+    "record_status": "draft",
+    "completeness": 0.5,
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "open_questions": [
+      "Hats, ride, bell, toms, crashes and cross-sticks in every song rest on the sequences alone.",
+      "Nothing here from Reckoning, Fables of the Reconstruction, Lifes Rich Pageant or New Adventures in Hi-Fi: no sequence found fits, and Begin the Begin, the part he was proudest of in 1988, is not in the Lakh files.",
+      "Radio Free Europe: which strokes are his snare and which Mitch Easter's overdub.",
+      "Drum sizes: he says only a really small tom and a rather big one."
+    ]
   },
   "identity": {
     "name": "Bill Berry",
@@ -23,10 +29,87 @@
     "home_scenes": ["Athens, Georgia"],
     "active": {
       "from": 1980,
-      "to": 1997
+      "to": 1997,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:bill-berry-wikipedia"],
+        "note": "His years in R.E.M.; he has recorded since, with The Bad Ends."
+      }
     },
-    "summary": "R.E.M.'s drummer."
+    "summary": "R.E.M.'s drummer from 1980 to 1997: economical, hard-hitting, with toms used as part of the beat, and one of the band's four writers.",
+    "primary_instruments": ["drum kit"],
+    "roles": ["band_member"]
   },
+  "formation": {
+    "first_instrument": "drums",
+    "institutions": [],
+    "traditions": [
+      {
+        "tradition": "School band and pep band",
+        "impact": "Drums from the fourth grade in the school band, then marching and pep band, a country-club combo and a theatre orchestra.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:bill-berry-moderndrummer-1988"]
+        }
+      },
+      {
+        "tradition": "Jazz",
+        "impact": "\"I was a pretty good jazz drummer for a kid. Today I can't play jazz to save my life.\"",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:bill-berry-moderndrummer-1988"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "year": 1980,
+        "event": "Took up the drums again for R.E.M. after giving them up at the end of high school, and changed his grip: \"I grabbed the sticks like hammers and played like Gene Krupa would.\"",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:bill-berry-moderndrummer-1988"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:bill-berry-irs",
+      "label": "Murmur to Document, 1983-1987",
+      "years": {
+        "from": 1983,
+        "to": 1987
+      },
+      "context": "The I.R.S. albums. For Document he cut each song twice, once with a click and once without.",
+      "defining_traits": [
+        "straight, driving eighths",
+        "fast kick and snare with no cymbal",
+        "the ride bell in the chorus"
+      ],
+      "kit_setup_id": "kit:bill-berry-tama-1987",
+      "key_recording_ids": ["rec:rem-murmur-1983", "rec:rem-document-1987"]
+    },
+    {
+      "id": "era:bill-berry-warner",
+      "label": "Green to New Adventures in Hi-Fi, 1988-1996",
+      "years": {
+        "from": 1988,
+        "to": 1996
+      },
+      "context": "The Warner albums, on which the band also swapped instruments.",
+      "defining_traits": [
+        "toms for a backbeat",
+        "slow 6/8 ballads",
+        "a plain beat under a mandolin"
+      ],
+      "key_recording_ids": [
+        "rec:rem-green-1988",
+        "rec:rem-out-of-time-1991",
+        "rec:rem-automatic-for-the-people-1992",
+        "rec:rem-monster-1994"
+      ]
+    }
+  ],
   "style_profile": {
     "genres": [
       {
@@ -42,8 +125,379 @@
         "style_id": "style:folk-rock",
         "weight": 0.3
       }
+    ],
+    "versatility": 0.5,
+    "groove_vs_chops": 0.15,
+    "role_tendency": "accompanist",
+    "descriptors": ["economical", "driving", "direct"]
+  },
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "centre",
+      "evidence": {
+        "confidence": "inferred",
+        "source_ids": ["src:bill-berry-record-alignment"],
+        "note": "No source measures his placement."
+      }
+    },
+    "dynamics": {
+      "range": 0.5,
+      "default_level": "f",
+      "balance": "\"Now I just hit them as hard as I can\"; also \"I know drummers who hit harder than me\" (Modern Drummer, 1988)."
+    },
+    "density": {
+      "groove_notes_per_bar": [8, 16],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.5
+    },
+    "consistency": 0.75,
+    "tempo_comfort_bpm": [91, 205],
+    "interaction": "Peter Buck says he uses the space between hi-hat and snare, \"kind of disco-y\" (Song Exploder, 2020, by Wikipedia).",
+    "descriptors": ["steady", "unfussy"],
+    "timekeeping_context": ["free", "click"]
+  },
+  "technique_profile": {
+    "grip": ["matched_american"],
+    "hand_techniques": [
+      {
+        "name": "\"Power rock grip\"",
+        "description": "His own name for it, taken up around 1980 in place of the traditional grip, which he no longer uses: \"It hurts my wrist and arms if I do.\"",
+        "weight": 0.9,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:bill-berry-moderndrummer-1988"],
+          "note": "He does not say which matched grip it is."
+        }
+      },
+      {
+        "name": "The bell of the ride",
+        "description": "A really heavy ride: \"I play the bell on it almost constantly.\"",
+        "weight": 0.7,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:bill-berry-moderndrummer-1988"]
+        }
+      }
+    ],
+    "coordination": {
+      "independence": 0.4,
+      "linear_playing": 0.1,
+      "ostinato_usage": 0.4,
+      "polyrhythm_usage": 0.0,
+      "odd_meter_fluency": 0.2,
+      "double_bass": 0.0,
+      "devices": [],
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "The eight MIDI sequences of his songs scored here (Lakh MIDI Dataset), bar by bar",
+          "Modern Drummer, May 1988 (interview)",
+          "Sound on Sound, Radio Free Europe (2009)",
+          "Wikipedia: Bill Berry"
+        ],
+        "note": "None found: straight eighths and sixteenths, and a waltz and a 6/8, which are meters. His toms as figures in the beat are a trait, not a device."
+      }
+    },
+    "voice_language": {
+      "toms": "\"I play a lot of toms, and not just rollarounds. I like to use them as figures in beats.\"",
+      "ride": "The bell, on a heavy cymbal."
+    },
+    "implements": {
+      "sticks": 1.0
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["direct", "dry", "hard"],
+    "cymbal_character": "Two crashes, a splash and a heavy ride played on the bell.",
+    "by_era": [
+      {
+        "era_id": "era:bill-berry-irs",
+        "description": "On Murmur he insisted on a drum booth; Mitch Easter overdubbed a second snare on Radio Free Europe, and much of that snare's sound is the overdub."
+      }
+    ],
+    "evidence": {
+      "confidence": "verified",
+      "source_ids": ["src:bill-berry-moderndrummer-1988", "src:radio-free-europe-soundonsound-2009"]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:bill-berry-toms-in-the-beat",
+      "label": "Toms as part of the beat",
+      "category": "groove",
+      "description": "Toms on 2 and 4 in place of the snare through the verses of Man on the Moon; the snare waits for the chorus.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:rem-automatic-for-the-people-1992"
+        }
+      ],
+      "pattern_ids": ["pattern:bill-berry-man-on-the-moon-verse"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:bill-berry-moderndrummer-1988",
+          "src:lakh-midi-clean",
+          "src:bill-berry-record-alignment"
+        ],
+        "note": "The habit is his own account; which drum is a tom in this song is from the sequence."
+      }
+    },
+    {
+      "id": "trait:bill-berry-economy",
+      "label": "Nothing extra",
+      "category": "groove",
+      "description": "An economical beat that stays out of the song's way. Joey Waronker, who followed him in R.E.M.: \"It's really, really subtle rhythmically.\"",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:rem-out-of-time-1991"
+        }
+      ],
+      "pattern_ids": ["pattern:bill-berry-losing-my-religion"],
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:bill-berry-wikipedia"]
+      }
+    },
+    {
+      "id": "trait:bill-berry-bell",
+      "label": "The bell in the chorus",
+      "category": "sound",
+      "description": "The ride's bell sounds with the backbeat.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:rem-document-1987"
+        }
+      ],
+      "pattern_ids": ["pattern:bill-berry-the-one-i-love-chorus"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:bill-berry-moderndrummer-1988", "src:lakh-midi-clean"],
+        "note": "He says he plays the bell almost constantly; the strokes in The One I Love are from the sequence."
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:bill-berry-losing-my-religion",
+        "name": "Losing My Religion: the groove",
+        "type": "groove",
+        "function": "Eighths on the hat, the kick on 1, the \"and\" of 2 and 3.",
+        "style_ids": ["style:alternative-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:bill-berry-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 125,
+          "playable_range_bpm": [116, 132]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x.....x.x......."
+        },
+        "source": {
+          "recording_id": "rec:rem-out-of-time-1991",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1991"]
+      },
+      {
+        "id": "pattern:bill-berry-man-on-the-moon-verse",
+        "name": "Man on the Moon: the verse",
+        "type": "groove",
+        "function": "Toms for a backbeat, the snare silent.",
+        "style_ids": ["style:alternative-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:bill-berry-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 118,
+          "playable_range_bpm": [108, 126]
+        },
+        "lanes": {
+          "ride": "x.x.x.x.x.x.x.x.",
+          "tom_1": "....x...........",
+          "floor_tom_1": "............x...",
+          "kick": "x.....x........."
+        },
+        "source": {
+          "recording_id": "rec:rem-automatic-for-the-people-1992",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1992"]
+      },
+      {
+        "id": "pattern:bill-berry-the-one-i-love-chorus",
+        "name": "The One I Love: the chorus",
+        "type": "groove",
+        "function": "Eighths on the ride, the bell with the backbeat.",
+        "style_ids": ["style:alternative-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:bill-berry-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 127.5,
+          "playable_range_bpm": [118, 134]
+        },
+        "lanes": {
+          "ride": "x.x.B.x.x.x.B.x.",
+          "snare": "....x.......x...",
+          "kick": "x.......x.x....."
+        },
+        "source": {
+          "recording_id": "rec:rem-document-1987",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1987"]
+      }
     ]
   },
+  "equipment": [
+    {
+      "id": "kit:bill-berry-tama-1987",
+      "label": "The Tama set of about 1987",
+      "era_ids": ["era:bill-berry-irs"],
+      "years": {
+        "from": 1987,
+        "to": 1988
+      },
+      "context": "both",
+      "drums": [
+        {
+          "instrument": "kick",
+          "brand": "Tama"
+        },
+        {
+          "instrument": "snare",
+          "brand": "Tama"
+        },
+        {
+          "instrument": "tom_1",
+          "brand": "Tama",
+          "notes": "Really small."
+        },
+        {
+          "instrument": "tom_2",
+          "brand": "Tama"
+        },
+        {
+          "instrument": "floor_tom_1",
+          "brand": "Tama",
+          "notes": "Rather big."
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat",
+          "notes": "Remote-control, mounted on the rack."
+        },
+        {
+          "instrument": "crash_1"
+        },
+        {
+          "instrument": "crash_2"
+        },
+        {
+          "instrument": "splash"
+        },
+        {
+          "instrument": "ride",
+          "notes": "Really heavy, played on the bell."
+        }
+      ],
+      "layout_notes": "\"A basic Tama set\", the same as Kenny Aronoff's, with three toms: which is on the floor is a guess, and so is the make of the snare. No electronic drums.",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:bill-berry-moderndrummer-1988"]
+      }
+    },
+    {
+      "id": "kit:bill-berry-grey-pearl-1983",
+      "label": "The grey pearl kit on Letterman, 1983",
+      "era_ids": ["era:bill-berry-irs"],
+      "years": {
+        "from": 1983,
+        "to": 1983
+      },
+      "context": "live",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "snare"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "tom_2"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "crash_1"
+        }
+      ],
+      "layout_notes": "Pale grey pearl, chrome hardware; make not readable. It may be the studio's or a hire.",
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:rem-letterman-1983"]
+      }
+    }
+  ],
   "affiliations": [
     {
       "name": "R.E.M.",
@@ -55,6 +509,58 @@
       "evidence": {
         "confidence": "verified",
         "source_ids": ["src:bill-berry-wikipedia"]
+      }
+    },
+    {
+      "name": "Hindu Love Gods",
+      "type": "band_member",
+      "years": {
+        "from": 1984
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:bill-berry-wikipedia"]
+      }
+    },
+    {
+      "name": "The Bad Ends",
+      "type": "band_member",
+      "years": {
+        "from": 2022
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:bill-berry-wikipedia"]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Gene Krupa",
+        "kind": "drummer",
+        "id": "drummer:gene-krupa"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:bill-berry-moderndrummer-1988"],
+        "note": "\"Gene Krupa is still my hero\"; his father loved him too."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Ginger Baker",
+        "kind": "drummer",
+        "id": "drummer:ginger-baker"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:bill-berry-moderndrummer-1988"],
+        "note": "Asked who had influenced him: \"I always thought Ginger Baker was cool. I listened to Blind Faith a lot.\""
       }
     }
   ],
@@ -68,12 +574,27 @@
     }
   },
   "beatbreaker": {
-    "group": "Alternative rock drummers",
-    "build_priority": 1
+    "style_key": "billberry",
+    "headline_pattern_ids": [
+      "pattern:bill-berry-losing-my-religion",
+      "pattern:bill-berry-man-on-the-moon-verse",
+      "pattern:bill-berry-the-one-i-love-chorus"
+    ],
+    "default_kit_sound": "An even studio rock kit with a full ride",
+    "generation_rules": [
+      "Straight eighths on the hat, a firm 2 and 4, a simple kick.",
+      "Move the backbeat to the toms for a verse now and then.",
+      "Short snare fills, or snare then toms."
+    ],
+    "avoid": ["Ghost notes and busy fills", "Double kick", "Electronic sounds"],
+    "tags": ["alternative rock", "r.e.m.", "1980s", "1990s", "usa"]
   },
   "key_recording_ids": [
     "rec:rem-murmur-1983",
     "rec:rem-document-1987",
-    "rec:rem-automatic-for-the-people-1992"
+    "rec:rem-green-1988",
+    "rec:rem-out-of-time-1991",
+    "rec:rem-automatic-for-the-people-1992",
+    "rec:rem-monster-1994"
   ]
 }

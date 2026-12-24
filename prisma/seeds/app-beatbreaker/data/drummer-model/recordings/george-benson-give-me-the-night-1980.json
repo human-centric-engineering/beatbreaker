@@ -11,20 +11,30 @@
   },
   "drum_performances": [
     {
+      "drummer_id": "drummer:jr-robinson",
+      "name": "John 'JR' Robinson",
+      "drummer_role": "co_drummer"
+    },
+    {
       "drummer_id": "drummer:carlos-vega",
       "name": "Carlos Vega",
-      "drummer_role": "sole_drummer"
+      "drummer_role": "co_drummer"
     }
   ],
   "tracks": [
     {
       "title": "Give Me the Night",
-      "drummer_ids": ["drummer:carlos-vega"],
+      "drummer_ids": ["drummer:jr-robinson"],
       "drums": {
-        "description": "A tight, glossy disco-funk groove with crisp sixteenth hats.",
+        "description": "Quarters on the kick and hats, a plain backbeat, and one short snare fill that keeps coming back.",
         "evidence": {
-          "confidence": "likely",
-          "source_ids": ["src:give-me-the-night-album-wikipedia"]
+          "confidence": "widely_reported",
+          "source_ids": [
+            "src:give-me-the-night-album-wikipedia",
+            "src:give-me-the-night-song-wikipedia",
+            "src:jr-robinson-moderndrummer-2011",
+            "src:jr-robinson-record-alignment"
+          ]
         }
       },
       "youtube": "https://www.youtube.com/watch?v=Omnpu8mzX4c",
@@ -33,7 +43,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=3417826"
         }
-      ]
+      ],
+      "style_key": "jrrobinson",
+      "song_key": "give-me-the-night"
     }
   ]
 }

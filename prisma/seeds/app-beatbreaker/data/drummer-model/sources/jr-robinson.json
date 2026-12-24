@@ -1,0 +1,104 @@
+[
+  {
+    "id": "src:jr-robinson-moderndrummer-2011",
+    "type": "magazine",
+    "title": "John \"JR\" Robinson, web exclusive (Modern Drummer, February 2011)",
+    "url": "https://www.moderndrummer.com/2011/02/john-jr-robinson/",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "What he listened to, the grip, the bass drum \"exactly on the beat\", Give Me the Night cut in a day."
+  },
+  {
+    "id": "src:jr-robinson-dmme",
+    "type": "interview",
+    "title": "Interview with John \"JR\" Robinson (DMME.net)",
+    "url": "https://web.archive.org/web/20200717035749/http://dmme.net/interview-with-john-jr-robinson.html",
+    "reliability": 0.75,
+    "accessed": "2026-12-24",
+    "notes": "Early bands and kits, Berklee, Ed Soph, Ian Paice, what a drummer has that a machine lacks. Read in the Internet Archive's copy."
+  },
+  {
+    "id": "src:jr-robinson-slapklatz",
+    "type": "interview",
+    "title": "Behind 10 of JR's biggest hits (SlapKlatz)",
+    "url": "http://slapklatz.com/endorsers/john-jr-robinson/stories-behind-the-biggest-hits/",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "His own account of the sessions, from a company whose product he endorses."
+  },
+  {
+    "id": "src:jr-robinson-drum-channel-rock-with-you",
+    "type": "interview",
+    "title": "Behind the \"Rock With You\" Sessions with John JR Robinson (Drum Channel)",
+    "url": "https://www.youtube.com/watch?v=avAu_mlzGkA",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Read from the automatic captions. The fill out of \"straight 16s and triplets\", no drum overdubs, the parts on Off the Wall his own."
+  },
+  {
+    "id": "src:jr-robinson-yamaha-photo-1985",
+    "type": "encyclopedia",
+    "title": "Promotional photograph with Yamaha drums, 1985 (Wikimedia Commons)",
+    "url": "https://commons.wikimedia.org/wiki/File:John_JR_Robinson_in_mid-80s.jpg",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Used for the likeness. The date is the caption's on Wikipedia."
+  },
+  {
+    "id": "src:im-so-excited-song-wikipedia",
+    "type": "encyclopedia",
+    "title": "I'm So Excited - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/I%27m_So_Excited",
+    "reliability": 0.7,
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "src:so-excited-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "So Excited! - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/So_Excited!",
+    "reliability": 0.7,
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "src:saving-all-my-love-for-you-wikipedia",
+    "type": "encyclopedia",
+    "title": "Saving All My Love for You - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Saving_All_My_Love_for_You",
+    "reliability": 0.7,
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "src:dancing-on-the-ceiling-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Dancing on the Ceiling (album) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dancing_on_the_Ceiling",
+    "reliability": 0.7,
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "src:change-the-world-song-wikipedia",
+    "type": "encyclopedia",
+    "title": "Change the World - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Change_the_World",
+    "reliability": 0.7,
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "src:give-me-the-night-song-wikipedia",
+    "type": "encyclopedia",
+    "title": "Give Me the Night (song) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Give_Me_the_Night_(song)",
+    "reliability": 0.7,
+    "accessed": "2026-12-24"
+  },
+  {
+    "id": "src:jr-robinson-record-alignment",
+    "type": "analysis",
+    "title": "Eight drum sequences lined up with the records John Robinson plays on, 24 December 2026",
+    "url": "https://colinraffel.com/projects/lmd/",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "BeatBreaker's own check of the Lakh files against official uploads: the share of kicks and snares within 45 ms, and the tempo."
+  }
+]

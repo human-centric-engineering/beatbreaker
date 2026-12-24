@@ -1,0 +1,91 @@
+[
+  {
+    "id": "src:tre-cool-drum-magazine-1996",
+    "type": "magazine",
+    "title": "From the archive: Tre Cool, King of Punk Rools (DRUM! Magazine)",
+    "url": "https://www.drummagazine.com/features/post/from-the-archive-tre-cool-king-of-punk-rools/",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Interview given at 23, about 1996: dozens of kits, a Pearl Export at 12, a new Slingerland, big band and orchestra at Mendocino College, reggae, hitting as hard as he can."
+  },
+  {
+    "id": "src:tre-cool-rolling-stone-2009",
+    "type": "magazine",
+    "title": "Tre Cool on Growing Up Punk and Finding Green Day's Groove (Rolling Stone, 15 May 2009)",
+    "url": "https://www.rollingstone.com/music/music-news/tre-cool-on-growing-up-punk-and-finding-green-days-groove-79514/",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Interview by David Fricke: too many drums at first, \"Play the song, don't play the instrument\", locking with Mike Dirnt."
+  },
+  {
+    "id": "src:basket-case-sound-on-sound",
+    "type": "magazine",
+    "title": "Classic Tracks: Green Day 'Basket Case' (Sound on Sound)",
+    "url": "https://www.soundonsound.com/techniques/classic-tracks-green-day-basket-case",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Engineer Neil King on Dookie at Fantasy Studios: the mics, the room, fills cut into steadier takes, his attitude close to Keith Moon's."
+  },
+  {
+    "id": "src:tre-cool-musicradar-career-in-beats",
+    "type": "magazine",
+    "title": "Career in Beats: Tre Cool (MusicRadar)",
+    "url": "https://www.musicradar.com/rhythm/career-in-beats-tre-cool-255589",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "By Rich Chamberlain: Burnout, Basket Case, Longview, Hitchin' a Ride and American Idiot described."
+  },
+  {
+    "id": "src:tre-cool-behindthedrums-2010",
+    "type": "forum",
+    "title": "Tré Cool (BehindTheDrums, archived 24 July 2010)",
+    "url": "https://web.archive.org/web/20100724131159/http://www.behindthedrums.com/TreCool.htm",
+    "reliability": 0.5,
+    "accessed": "2026-12-24",
+    "notes": "An unsourced equipment list: Ludwig Classic Maple, Zildjian cymbals. No splash is listed; an Oriental Classic China is."
+  },
+  {
+    "id": "src:green-day-basket-case-video",
+    "type": "recording",
+    "title": "Green Day, Basket Case, official music video (Green Day's own upload)",
+    "url": "https://www.youtube.com/watch?v=NUTGr5t3MoY",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "He is at the kit at 0:26, 1:25 and 1:41. Used for the likeness and the kit. Filmed in monochrome, the colours added afterwards (Wikipedia, Basket Case)."
+  },
+  {
+    "id": "src:dookie-album-personnel-wikipedia",
+    "type": "encyclopedia",
+    "title": "Dookie (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Dookie",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Tré Cool, drums, the only drummer. Track lengths: Welcome to Paradise 3:44."
+  },
+  {
+    "id": "src:insomniac-green-day-wikipedia",
+    "type": "encyclopedia",
+    "title": "Insomniac (Green Day album) (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Insomniac_(Green_Day_album)",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Tré Cool, drums, the only drummer."
+  },
+  {
+    "id": "src:nimrod-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Nimrod (album) (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Nimrod_(album)",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Tré Cool, drums, bongos and tambourine, the only drummer."
+  },
+  {
+    "id": "src:tre-cool-record-alignment",
+    "type": "analysis",
+    "title": "Tré Cool's records laid against their sequences (dynamic programming over drum-band onsets, 2026-12-24)",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Share of each sequence's kicks and snares with an onset on the record within 45 ms (by chance): 2000 Light Years Away 95% and 93% (33%, 38%); Burnout 97% and 93% (39%, 39%); Longview, on the triplet grid, 95% and 89% (45%, 38%); Basket Case 93% and 97% (44%, 35%); She 92% and 89% (40%, 25%); Geek Stink Breath 100% and 99% (42%, 31%); Walking Contradiction 95% and 97% (43%, 38%); The Grouch 94% and 96% (47%, 41%)."
+  }
+]

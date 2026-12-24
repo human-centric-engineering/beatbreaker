@@ -20,16 +20,18 @@
         "description": "A tight, understated beat that keeps out of the way of the minor-key guitar figure.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:bobby-elliott-wikipedia"]
+          "source_ids": ["src:bobby-elliott-wikipedia", "src:bobby-elliott-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=040XXYx6_5E",
+      "youtube": "https://www.youtube.com/watch?v=wJcZpZltfvI",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=197615"
         }
-      ]
+      ],
+      "style_key": "bobbyelliott",
+      "song_key": "bus-stop"
     }
   ],
   "evidence": {

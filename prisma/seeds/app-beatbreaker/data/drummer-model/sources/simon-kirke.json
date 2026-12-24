@@ -1,0 +1,92 @@
+[
+  {
+    "id": "src:simon-kirke-tracktalk-2021",
+    "type": "interview",
+    "title": "Live From My Drum Room, TrackTalk: Simon Kirke on \"All Right Now\" and \"Can't Get Enough\" (recorded 22 November 2021)",
+    "url": "https://www.youtube.com/watch?v=p18VnwS8M8o",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Read from the automatic captions. Quarters on the hats after Zigaboo Modeliste, Honky Tonk Women, the claves and maracas dubbed, the count-in on Can't Get Enough, the kit in the basement at Headley Grange."
+  },
+  {
+    "id": "src:simon-kirke-musicradar-wishing-well",
+    "type": "magazine",
+    "title": "Drum heroes week: Simon Kirke on Free's Wishing Well (MusicRadar)",
+    "url": "https://www.musicradar.com/news/drums/drum-heroes-week-simon-kirke-on-frees-wishing-well-600515",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "His kits: a Ludwig Super Classic, a Hayman in Free, always a four-piece."
+  },
+  {
+    "id": "src:simon-kirke-musicradar-classic-albums",
+    "type": "magazine",
+    "title": "Classic albums featuring Simon Kirke (MusicRadar, from Rhythm magazine)",
+    "url": "https://www.musicradar.com/news/drums/classic-albums-featuring-simon-kirke-626513",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Kirke on Fire and Water, Al Jackson and Russ Kunkel: \"It was what you didn't play.\""
+  },
+  {
+    "id": "src:simon-kirke-musicradar-feel-like-makin-love",
+    "type": "magazine",
+    "title": "Simon Kirke on the making of Feel Like Makin' Love (MusicRadar, 2026)",
+    "url": "https://www.musicradar.com/artists/paul-had-this-riff-mick-had-this-little-country-verse-and-neither-idea-was-going-anywhere-so-i-said-hang-on-why-dont-you-combine-them-bad-company-drummer-simon-kirke-on-the-making-of-the-bands-biggest-hit-song",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "A country verse joined to a loud chorus, by his account at his suggestion, and recorded in two takes."
+  },
+  {
+    "id": "src:simon-kirke-vwmusic",
+    "type": "interview",
+    "title": "An Interview with Simon Kirke of Bad Company & Free (VWMusic)",
+    "url": "https://vwmusicrocks.com/an-interview-with-simon-kirke-of-bad-company-free/",
+    "reliability": 0.75,
+    "accessed": "2026-12-24",
+    "notes": "Al Jackson as his \"No. 1 influence\", how his style settled, playing simply for Paul Rodgers, Headley Grange."
+  },
+  {
+    "id": "src:simon-kirke-dmme",
+    "type": "interview",
+    "title": "Interview with Simon Kirke (DMME.net)",
+    "url": "https://dmme.net/?p=269",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "On the rim stroke in Shooting Star: \"just one of those unplanned things.\""
+  },
+  {
+    "id": "src:simon-kirke-blues-gr",
+    "type": "interview",
+    "title": "Q&A with drummer Simon Kirke (Blues.Gr)",
+    "url": "https://blues.gr/profiles/blogs/q-a-with-drummer-simon-kirke-kept-the-beat-for-two-of-the-most-po",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Levon Helm once told him to keep it simple."
+  },
+  {
+    "id": "src:simon-kirke-scott-k-fish-1983",
+    "type": "interview",
+    "title": "Simon Kirke: Drum Practice Routines, 1983 (Life Beyond the Cymbals, Scott K. Fish)",
+    "url": "https://scottkfish.com/2019/02/10/simon-kirke-drum-practice-routines-1983/",
+    "reliability": 0.75,
+    "accessed": "2026-12-24",
+    "notes": "The written summary of a 1983 interview: no click track, and a tendency to play behind the beat \"like Charlie Watts\". The recording was not heard."
+  },
+  {
+    "id": "src:free-doing-their-thing-1970",
+    "type": "recording",
+    "title": "Free, All Right Now, Doing Their Thing, 1970 (the band's own upload)",
+    "url": "https://www.youtube.com/watch?v=vqdCZ0yHNa4",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "Kirke close up at 0:38 and 3:44; the gold four-piece at 0:20. Used for the likeness."
+  },
+  {
+    "id": "src:simon-kirke-record-alignment",
+    "type": "analysis",
+    "title": "Six Free and Bad Company drum sequences lined up with the records, 24 December 2026",
+    "url": "https://colinraffel.com/projects/lmd/",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "BeatBreaker's own check of the Lakh files against the bands' own uploads: the share of kicks and snares within 45 ms, the tempo and where the off-beat falls."
+  }
+]

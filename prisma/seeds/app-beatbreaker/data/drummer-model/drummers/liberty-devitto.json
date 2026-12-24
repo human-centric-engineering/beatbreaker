@@ -2,16 +2,23 @@
   "meta": {
     "id": "drummer:liberty-devitto",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
+    "record_status": "draft",
+    "completeness": 0.5,
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "open_questions": [
+      "Hats, ride, foot hat, toms, crashes and cross-sticks in every song rest on the sequences alone.",
+      "When he left Billy Joel's band: he says 2003, Wikipedia 2006.",
+      "His grip: the 1979 film does not show his left hand at work.",
+      "Which make the brushed-metal kit of 1979 is, and which kits are on the albums.",
+      "Big Man on Mulberry Street: the horn breaks are not scored; the one sequence does not fit there.",
+      "Big Shot and Only the Good Die Young are not scored: no sequence found gets the kick and snare right."
+    ]
   },
   "identity": {
     "name": "Liberty DeVitto",
     "full_name": "Liberatori DeVitto",
-    "nationality": ["American"],
-    "roles": ["band_member", "session"],
     "born": {
       "date": "1950-08-08",
       "place": "Brooklyn, New York",
@@ -20,25 +27,456 @@
         "source_ids": ["src:liberty-devitto-wikipedia"]
       }
     },
+    "nationality": ["American"],
+    "home_scenes": ["Long Island, New York"],
     "active": {
       "from": 1970,
-      "ongoing": true
+      "ongoing": true,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:liberty-devitto-wikipedia", "src:liberty-devitto-classicrockhistory"]
+      }
     },
+    "summary": "Billy Joel's drummer from Turnstiles (1976) into the 2000s: a loud, plain New York backbeat that changes with the song.",
     "primary_instruments": ["drum kit"],
-    "summary": "Billy Joel's drummer from 1976 to 2006."
+    "roles": ["band_member", "session"]
   },
+  "formation": {
+    "first_instrument": "snare drum",
+    "traditions": [
+      {
+        "tradition": "Big band",
+        "impact": "Gene Krupa \"was the first drummer I actually listened to\": his mother loved big bands.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:liberty-devitto-vwmusic"]
+        }
+      },
+      {
+        "tradition": "1960s rock",
+        "impact": "\"When The Beatles hit, Ringo was my guy. That's when I took to the drums seriously\"; then Dino Danelli, Carmine Appice and Jim Capaldi.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:liberty-devitto-vwmusic"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "year": 1976,
+        "event": "Recorded the basic tracks of Turnstiles with Billy Joel and the bassist Doug Stegmeyer, just the three of them.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:liberty-devitto-classicrockhistory"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:liberty-devitto-turnstiles",
+      "label": "Turnstiles, 1976",
+      "years": {
+        "from": 1976,
+        "to": 1976
+      },
+      "context": "Joel's first album with his own touring band in the studio.",
+      "defining_traits": ["quick stops with the piano", "a Wipe Out pattern shared with the piano"],
+      "key_recording_ids": ["rec:billy-joel-turnstiles-1976"]
+    },
+    {
+      "id": "era:liberty-devitto-ramone",
+      "label": "The Phil Ramone albums, 1977-1986",
+      "years": {
+        "from": 1977,
+        "to": 1986
+      },
+      "context": "The Stranger to The Bridge. \"Phil taught us how to play in the studio.\"",
+      "defining_traits": [
+        "two and four first",
+        "sixteenths on the hat",
+        "a new feel for each part of a song"
+      ],
+      "kit_setup_id": "kit:liberty-devitto-houston-1979",
+      "key_recording_ids": [
+        "rec:billy-joel-the-stranger-1977",
+        "rec:billy-joel-52nd-street-1978",
+        "rec:billy-joel-glass-houses-1980",
+        "rec:billy-joel-the-nylon-curtain-1982",
+        "rec:billy-joel-the-bridge-1986"
+      ]
+    },
+    {
+      "id": "era:liberty-devitto-later",
+      "label": "Storm Front and after, 1989-2006",
+      "years": {
+        "from": 1989,
+        "to": 2006
+      },
+      "context": "Storm Front has, he says, \"some of my best drumming\"; River of Dreams (1993) has him on one track.",
+      "defining_traits": ["playing he rates among his best"]
+    }
+  ],
   "style_profile": {
     "genres": [
       {
         "style_id": "style:pop-rock-session",
-        "weight": 0.8
+        "weight": 0.8,
+        "authority": 0.6
       },
       {
         "style_id": "style:rock",
         "weight": 0.7
+      },
+      {
+        "style_id": "style:rock-and-roll",
+        "weight": 0.4
+      },
+      {
+        "style_id": "style:big-band-swing",
+        "weight": 0.2
+      }
+    ],
+    "versatility": 0.75,
+    "groove_vs_chops": 0.2,
+    "role_tendency": "driver",
+    "descriptors": ["hard-hitting", "plain", "song-minded", "dramatic"]
+  },
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "centre",
+      "evidence": {
+        "confidence": "inferred",
+        "source_ids": ["src:liberty-devitto-record-alignment"],
+        "note": "No source measures his placement."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "ratio_by_tempo": [
+        {
+          "bpm": 92,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 131,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 141,
+          "ratio": 0.63
+        }
+      ],
+      "notes": "By song, not by tempo, measured on the records: It's Still Rock and Roll to Me shuffles with the off-beat at 15 to 15.5 of 24; The Stranger, My Life and Scenes from an Italian Restaurant are straight; the slow ends of The Stranger swing."
+    },
+    "dynamics": {
+      "range": 0.7,
+      "default_level": "f",
+      "balance": "Joel wanted \"a New York-style drummer, which meant an aggressive hard hitter\" (VWMusic)."
+    },
+    "density": {
+      "groove_notes_per_bar": [8, 16],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.4
+    },
+    "consistency": 0.75,
+    "tempo_comfort_bpm": [66, 187],
+    "interaction": "He locks with the piano: the Prelude, its band stops and the hits of Angry Young Man are played in unison with it.",
+    "descriptors": ["driving", "emphatic"],
+    "timekeeping_context": ["free"]
+  },
+  "technique_profile": {
+    "hand_techniques": [
+      {
+        "name": "A brush and a stick",
+        "description": "The rhythm of Just the Way You Are \"started out as a samba beat, like a bossa nova with a brush and a stick\", made up with Phil Ramone.",
+        "weight": 0.3,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:liberty-devitto-songfacts"]
+        }
+      }
+    ],
+    "coordination": {
+      "independence": 0.5,
+      "linear_playing": 0.0,
+      "ostinato_usage": 0.4,
+      "polyrhythm_usage": 0.0,
+      "odd_meter_fluency": 0.2,
+      "double_bass": 0.0,
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "The Songfacts, VWMusic and ClassicRockHistory interviews: no device named",
+          "The Lakh MIDI sequences of the eight songs, lined up with the records",
+          "Wikipedia (Liberty DeVitto, the albums and the songs)"
+        ]
+      }
+    },
+    "voice_language": {
+      "kick": "On every beat in My Life; in sixteenths under Brenda and Eddie.",
+      "snare": "Two and four; on 2, 3 and 4, or on every beat, for a chorus.",
+      "hihat": "Sixteenths for The Stranger; opened off the beat in Scenes from an Italian Restaurant.",
+      "toms": "Struck with the snare or the kick at a section's end."
+    },
+    "implements": {
+      "sticks": 1.0,
+      "brushes": 0.1
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["tight", "close", "loud"],
+    "cymbal_character": "Left to ring: Phil Ramone mixed Scenes from an Italian Restaurant with little equalisation, the bass and drums focused and tight and the cymbals ringing.",
+    "sample_hints": {
+      "70s": "A tight, dry rock kit recorded close, with ringing cymbals."
+    },
+    "evidence": {
+      "confidence": "widely_reported",
+      "source_ids": ["src:scenes-from-an-italian-restaurant-wikipedia"]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:liberty-devitto-two-and-four",
+      "label": "Two and four",
+      "category": "groove",
+      "description": "\"People want to hear just 'two and four'\": the plain backbeat Phil Ramone taught him to trust.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:billy-joel-52nd-street-1978"
+        },
+        {
+          "recording_id": "rec:billy-joel-glass-houses-1980"
+        },
+        {
+          "recording_id": "rec:billy-joel-the-nylon-curtain-1982"
+        }
+      ],
+      "pattern_ids": ["pattern:liberty-devitto-my-life"],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:liberty-devitto-songfacts"]
+      }
+    },
+    {
+      "id": "trait:liberty-devitto-feels",
+      "label": "A new feel for each part",
+      "category": "musical_approach",
+      "description": "Scenes from an Italian Restaurant goes from a ballad to a dance band to a double-time groove and back, with a new pattern for each.",
+      "audibility": "obvious",
+      "frequency": "frequent",
+      "heard_on": [
+        {
+          "recording_id": "rec:billy-joel-the-stranger-1977"
+        }
+      ],
+      "pattern_ids": ["pattern:liberty-devitto-brenda-and-eddie"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:lakh-midi-clean",
+          "src:liberty-devitto-record-alignment",
+          "src:scenes-from-an-italian-restaurant-wikipedia"
+        ]
+      }
+    },
+    {
+      "id": "trait:liberty-devitto-chorus-snare",
+      "label": "More snare for the chorus",
+      "category": "groove",
+      "description": "The snare on 2, 3 and 4 in the chorus of You May Be Right, and on every beat at the ends of Allentown.",
+      "audibility": "obvious",
+      "frequency": "frequent",
+      "heard_on": [
+        {
+          "recording_id": "rec:billy-joel-glass-houses-1980"
+        },
+        {
+          "recording_id": "rec:billy-joel-the-nylon-curtain-1982"
+        }
+      ],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:lakh-midi-clean", "src:liberty-devitto-record-alignment"]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:liberty-devitto-my-life",
+        "name": "My Life: the verse",
+        "type": "groove",
+        "function": "The kick on the \"and\" of 2 and of 4 pushes the plain backbeat.",
+        "style_ids": ["style:pop-rock-session"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:liberty-devitto-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 131,
+          "playable_range_bpm": [118, 138]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x.....x.x.....x."
+        },
+        "source": {
+          "recording_id": "rec:billy-joel-52nd-street-1978",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1978"]
+      },
+      {
+        "id": "pattern:liberty-devitto-the-stranger",
+        "name": "The Stranger: the chorus",
+        "type": "groove",
+        "function": "Sixteenths on the hat over a kick that comes a sixteenth early.",
+        "style_ids": ["style:pop-rock-session"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:liberty-devitto-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 92,
+          "playable_range_bpm": [84, 98]
+        },
+        "lanes": {
+          "hihat": "xxxxxxxxxxxxxxxx",
+          "snare": "....x.......x...",
+          "kick": "x..x....x..x...."
+        },
+        "source": {
+          "recording_id": "rec:billy-joel-the-stranger-1977",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1977"]
+      },
+      {
+        "id": "pattern:liberty-devitto-brenda-and-eddie",
+        "name": "Scenes from an Italian Restaurant: Brenda and Eddie",
+        "type": "groove",
+        "function": "A running kick in sixteenths under eighths on the hat.",
+        "style_ids": ["style:rock-and-roll"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:liberty-devitto-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 99,
+          "playable_range_bpm": [88, 104]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x..xxx.xx..xxx.x"
+        },
+        "source": {
+          "recording_id": "rec:billy-joel-the-stranger-1977",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1977"]
       }
     ]
   },
+  "equipment": [
+    {
+      "id": "kit:liberty-devitto-houston-1979",
+      "label": "The brushed-metal kit in Houston, 1979",
+      "era_ids": ["era:liberty-devitto-ramone"],
+      "years": {
+        "from": 1979,
+        "to": 1979
+      },
+      "context": "live",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "tom_2"
+        },
+        {
+          "instrument": "floor_tom_1"
+        },
+        {
+          "instrument": "snare"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat",
+          "brand": "Zildjian",
+          "size": "15 in"
+        },
+        {
+          "instrument": "ride",
+          "brand": "Zildjian",
+          "size": "20 in"
+        },
+        {
+          "instrument": "crash_1",
+          "brand": "Zildjian",
+          "size": "18 in"
+        },
+        {
+          "instrument": "crash_2",
+          "brand": "Zildjian",
+          "size": "18 in"
+        }
+      ],
+      "layout_notes": "The drums are read from the film: a rank of toms with bright metal shells and chrome stands, two crashes high at either side. No make can be read. The cymbals are the 1980 set-up on cymbal.wiki: A New Beat hats, an A Rock crash, an A medium thin crash and an A Ping ride. By 1990 he was with Sabian.",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:billy-joel-prelude-houston-1979", "src:liberty-devitto-cymbal-wiki"]
+      }
+    }
+  ],
   "affiliations": [
     {
       "name": "Billy Joel's band",
@@ -46,14 +484,101 @@
       "years": {
         "from": 1976,
         "to": 2006
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:liberty-devitto-wikipedia"],
+        "note": "He says 2003 himself in two interviews; Wikipedia has 2006."
       }
     },
     {
       "name": "The Slim Kings",
-      "type": "band_member"
+      "type": "band_member",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:liberty-devitto-classicrockhistory"]
+      }
+    },
+    {
+      "name": "The Lords of 52nd Street",
+      "type": "band_member",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:liberty-devitto-classicrockhistory"]
+      }
     }
   ],
-  "key_recording_ids": ["rec:billy-joel-the-stranger-1977", "rec:billy-joel-glass-houses-1980"],
+  "relationships": [
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Gene Krupa",
+        "kind": "drummer",
+        "id": "drummer:gene-krupa"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:liberty-devitto-vwmusic"],
+        "note": "\"He was the first drummer I actually listened to.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Ringo Starr",
+        "kind": "drummer",
+        "id": "drummer:ringo-starr"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:liberty-devitto-vwmusic"],
+        "note": "\"Ringo was my guy\"; he calls The Nylon Curtain \"me being Ringo\" elsewhere."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Dino Danelli",
+        "kind": "drummer",
+        "id": "drummer:dino-danelli"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:liberty-devitto-vwmusic"],
+        "note": "Followed Ringo Starr."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Carmine Appice",
+        "kind": "drummer",
+        "id": "drummer:carmine-appice"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:liberty-devitto-vwmusic"],
+        "note": "Followed Ringo Starr and Dino Danelli."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Jim Capaldi",
+        "kind": "drummer"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:liberty-devitto-vwmusic"],
+        "note": "\"From Traffic.\""
+      }
+    }
+  ],
   "legacy": {
     "contribution": {
       "description": "Gave Billy Joel's records \"a New York-type drummer, aggressive and hard hitting\" for thirty years, the longest tenure in Joel's band, on records that sold some 150 million copies.",
@@ -64,7 +589,27 @@
     }
   },
   "beatbreaker": {
-    "group": "Pop and session drummers",
-    "build_priority": 2
-  }
+    "style_key": "libertydevitto",
+    "headline_pattern_ids": [
+      "pattern:liberty-devitto-my-life",
+      "pattern:liberty-devitto-the-stranger",
+      "pattern:liberty-devitto-brenda-and-eddie"
+    ],
+    "default_kit_sound": "A tight, dry rock kit, recorded close",
+    "generation_rules": [
+      "Two and four, hit hard, with a kick that pushes the next bar.",
+      "A new pattern for each section; more snare for a chorus.",
+      "Short fills on the snare and the toms at the turns."
+    ],
+    "avoid": ["Ghost notes", "Double kick", "Drum-machine sounds"],
+    "tags": ["pop rock", "billy joel", "1970s", "1980s", "usa", "new york"]
+  },
+  "key_recording_ids": [
+    "rec:billy-joel-turnstiles-1976",
+    "rec:billy-joel-the-stranger-1977",
+    "rec:billy-joel-52nd-street-1978",
+    "rec:billy-joel-glass-houses-1980",
+    "rec:billy-joel-the-nylon-curtain-1982",
+    "rec:billy-joel-the-bridge-1986"
+  ]
 }

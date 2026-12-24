@@ -2,11 +2,18 @@
   "meta": {
     "id": "drummer:jimmy-chamberlin",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
-    "completeness": 0.15,
+    "record_status": "draft",
+    "completeness": 0.55,
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "open_questions": [
+      "Hats, ride, foot hat, toms, crashes and cross-sticks in every song rest on the sequences alone.",
+      "He plays ghost notes and left-handed ruffs, by his own account; the sequences hold none, so none are scored.",
+      "Tonight, Tonight and Bullet with Butterfly Wings are not scored: no sequence found fits them well enough. He says the hi-hat of Tonight, Tonight plays a clave, and nobody has transcribed it here.",
+      "Nothing from Gish, or from after 1996, is scored: no sequence was found.",
+      "Which kit plays which song on Mellon Collie: he gives the rule, not a list."
+    ]
   },
   "identity": {
     "name": "Jimmy Chamberlin",
@@ -16,16 +23,121 @@
       "evidence": {
         "confidence": "verified",
         "source_ids": ["src:jimmy-chamberlin-wikipedia"]
-      }
+      },
+      "place": "Joliet, Illinois"
     },
     "nationality": ["American"],
     "home_scenes": ["Chicago, late 1980s"],
     "active": {
       "from": 1988,
-      "ongoing": true
+      "ongoing": true,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:jimmy-chamberlin-wikipedia"],
+        "note": "From the Smashing Pumpkins in 1988; he had played in show and polka bands before."
+      }
     },
-    "summary": "The Smashing Pumpkins' drummer."
+    "summary": "The Smashing Pumpkins' drummer: big-band hands, fast rolls and ghost notes in a loud rock band.",
+    "primary_instruments": ["drum kit"],
+    "roles": ["band_member", "bandleader"]
   },
+  "formation": {
+    "first_instrument": "drums",
+    "institutions": [
+      {
+        "name": "Northern Illinois University",
+        "type": "college",
+        "notes": "\"For about a year.\"",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:jimmy-chamberlin-moderndrummer-1994"]
+        }
+      }
+    ],
+    "traditions": [
+      {
+        "tradition": "Big-band jazz",
+        "impact": "Lessons from nine with Charlie Adams, then three years with a pupil of his who \"was really into the big-band thing\".",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:jimmy-chamberlin-moderndrummer-1994"]
+        }
+      },
+      {
+        "tradition": "Drum and bugle corps",
+        "impact": "He played traditional grip there, and matched otherwise.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:jimmy-chamberlin-moderndrummer-1994"]
+        }
+      },
+      {
+        "tradition": "Orchestral and Latin percussion",
+        "impact": "Lessons with Hugh Wilson, a timpanist: \"a 180 degree turn for me\".",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:jimmy-chamberlin-moderndrummer-1994"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "event": "Played on television with Eddie Carossa's polka band while still at school, and later with the show band J.P. and the Cats.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": [
+            "src:jimmy-chamberlin-moderndrummer-1994",
+            "src:jimmy-chamberlin-moderndrummer-1996"
+          ]
+        }
+      },
+      {
+        "year": 1988,
+        "event": "Joined the Smashing Pumpkins.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:jimmy-chamberlin-wikipedia"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:jimmy-chamberlin-gish-siamese",
+      "label": "Gish and Siamese Dream, 1991-1993",
+      "years": {
+        "from": 1991,
+        "to": 1993
+      },
+      "context": "Gish (1991) and Siamese Dream (1993), both with Butch Vig.",
+      "defining_traits": [
+        "constant snare fills",
+        "a new snare drum for almost every song",
+        "sudden drops from loud to nothing"
+      ],
+      "kit_setup_id": "kit:jimmy-chamberlin-siamese-dream-1993",
+      "key_recording_ids": [
+        "rec:the-smashing-pumpkins-gish-1991",
+        "rec:the-smashing-pumpkins-siamese-dream-1993"
+      ]
+    },
+    {
+      "id": "era:jimmy-chamberlin-mellon-collie",
+      "label": "Mellon Collie, 1995-1996",
+      "years": {
+        "from": 1995,
+        "to": 1996
+      },
+      "context": "Mellon Collie and the Infinite Sadness (1995), with Flood and Alan Moulder. Dismissed from the band in July 1996.",
+      "defining_traits": [
+        "plain time where the song wants it",
+        "a marching snare drum",
+        "playing over loops"
+      ],
+      "kit_setup_id": "kit:jimmy-chamberlin-mellon-collie-1995",
+      "key_recording_ids": ["rec:the-smashing-pumpkins-mellon-collie-and-the-infinite-sadness-1995"]
+    }
+  ],
   "style_profile": {
     "genres": [
       {
@@ -41,8 +153,433 @@
         "style_id": "style:psychedelic-rock",
         "weight": 0.3
       }
+    ],
+    "versatility": 0.75,
+    "groove_vs_chops": 0.65,
+    "role_tendency": "driver",
+    "descriptors": ["explosive", "quick-handed", "dynamic", "jazz-trained"]
+  },
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "centre",
+      "evidence": {
+        "confidence": "inferred",
+        "source_ids": ["src:jimmy-chamberlin-record-alignment"],
+        "note": "No source measures his placement."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "notes": "The four songs scored here are straight."
+    },
+    "dynamics": {
+      "range": 0.9,
+      "default_level": "f",
+      "balance": "\"The songs will be balls-out, and just drop to nothing, and I'll use things like ghost notes and left-handed ruffs\" (Modern Drummer, 1994)."
+    },
+    "density": {
+      "groove_notes_per_bar": [10, 24],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.35
+    },
+    "consistency": 0.75,
+    "tempo_comfort_bpm": [63, 180],
+    "interaction": "He and Billy Corgan recorded much of Mellon Collie as a pair.",
+    "descriptors": ["restless", "driving"],
+    "timekeeping_context": ["free"]
+  },
+  "technique_profile": {
+    "grip": ["matched_american"],
+    "hand_techniques": [
+      {
+        "name": "Matched grip",
+        "description": "\"I've pretty much been a matched-grip player\"; traditional only in drum and bugle corps.",
+        "weight": 0.9,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:jimmy-chamberlin-moderndrummer-1994"],
+          "note": "Which matched grip it is, he does not say."
+        }
+      },
+      {
+        "name": "Crashes with the left hand",
+        "description": "\"I have a tendency to play all my crashes with my left hand; I don't have anything on my right side except my ride cymbal and one China.\"",
+        "weight": 0.7,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:jimmy-chamberlin-moderndrummer-1994"]
+        }
+      },
+      {
+        "name": "Ghost notes and left-handed ruffs",
+        "description": "Taken, he says, from the jazz he listens to.",
+        "weight": 0.8,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:jimmy-chamberlin-moderndrummer-1994"]
+        }
+      }
+    ],
+    "rudiments": [
+      {
+        "name": "Single stroke roll",
+        "usage": ["fill", "groove"],
+        "weight": 0.9
+      },
+      {
+        "name": "Flamacue",
+        "usage": ["groove"],
+        "weight": 0.4
+      }
+    ],
+    "coordination": {
+      "independence": 0.75,
+      "linear_playing": 0.3,
+      "ostinato_usage": 0.4,
+      "polyrhythm_usage": 0.2,
+      "odd_meter_fluency": 0.4,
+      "double_bass": 0.0,
+      "devices": [
+        {
+          "kind": "timeline",
+          "where": ["groove"],
+          "description": "A clave played on the hi-hat over a marching snare: \"I had that clave hi-hat part in my back pocket from guys like Alex Acuna.\"",
+          "examples": ["Tonight, Tonight"],
+          "evidence": {
+            "confidence": "verified",
+            "source_ids": ["src:jimmy-chamberlin-musicradar-six-best"],
+            "note": "His own account; no notation was read, and the song is not scored."
+          }
+        }
+      ]
+    },
+    "foot_techniques": [
+      {
+        "name": "Slide technique",
+        "description": "For double strokes on the bass drum.",
+        "weight": 0.6,
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:jimmy-chamberlin-wikipedia"]
+        }
+      }
+    ],
+    "voice_language": {
+      "snare": "\"Probably my strongest suit\": rolls, ruffs, rimshots, and a different drum for nearly every song on Siamese Dream.",
+      "toms": "Rack toms set out of order, 14, 10 and 13 inches, to break up his high-to-low fills (1996).",
+      "crash": "With the left hand."
+    },
+    "implements": {
+      "sticks": 1.0,
+      "brushes": 0.1,
+      "notes": "Brushes on Take Me Down (Modern Drummer, 1996)."
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["loud", "bright", "cutting"],
+    "cymbal_character": "Sabian cymbals in 1996, with \"about twenty sizzle cymbals\" made for him.",
+    "by_era": [
+      {
+        "era_id": "era:jimmy-chamberlin-gish-siamese",
+        "description": "About fifteen snare drums at the sessions, from a chrome Yamaha to a 1939 Radio King; two of them share Today."
+      },
+      {
+        "era_id": "era:jimmy-chamberlin-mellon-collie",
+        "description": "The big kit for the fast rock songs, a four-piece jazz kit for the straighter ones."
+      }
+    ],
+    "sample_hints": {
+      "90s": "A tight, bright, close-miked rock kit with a cutting snare."
+    },
+    "evidence": {
+      "confidence": "verified",
+      "source_ids": [
+        "src:jimmy-chamberlin-moderndrummer-1994",
+        "src:jimmy-chamberlin-moderndrummer-1996"
+      ]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:jimmy-chamberlin-snare-rolls",
+      "label": "Fast single strokes on the snare",
+      "category": "fill",
+      "description": "Single-stroke rolls and quick fills: Cherub Rock opens on two rolls, then the snare answers the kick for six bars.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:the-smashing-pumpkins-siamese-dream-1993"
+        }
+      ],
+      "pattern_ids": ["pattern:jimmy-chamberlin-cherub-answer"],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:jimmy-chamberlin-record-alignment",
+          "src:jimmy-chamberlin-moderndrummer-1996"
+        ]
+      }
+    },
+    {
+      "id": "trait:jimmy-chamberlin-busy-kick",
+      "label": "A kick in sixteenths under a plain backbeat",
+      "category": "groove",
+      "description": "The foot fills in between the hands: Cherub Rock, Today.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:the-smashing-pumpkins-siamese-dream-1993"
+        }
+      ],
+      "pattern_ids": [
+        "pattern:jimmy-chamberlin-cherub-riff",
+        "pattern:jimmy-chamberlin-today-verse"
+      ],
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:jimmy-chamberlin-record-alignment", "src:lakh-midi-clean"]
+      }
+    },
+    {
+      "id": "trait:jimmy-chamberlin-drop",
+      "label": "From full force to nothing",
+      "category": "feel",
+      "description": "\"The songs will be balls-out, and just drop to nothing.\"",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:the-smashing-pumpkins-siamese-dream-1993"
+        }
+      ],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jimmy-chamberlin-moderndrummer-1994"]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:jimmy-chamberlin-today-verse",
+        "name": "Today: the verse",
+        "type": "groove",
+        "function": "The snare on 2 and 4 and twice off the beat, the kick in pairs.",
+        "style_ids": ["style:alternative-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:jimmy-chamberlin-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 82,
+          "playable_range_bpm": [76, 90]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x..x....x..x",
+          "kick": "x.x...x.x.x...x."
+        },
+        "source": {
+          "recording_id": "rec:the-smashing-pumpkins-siamese-dream-1993",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1993"]
+      },
+      {
+        "id": "pattern:jimmy-chamberlin-cherub-riff",
+        "name": "Cherub Rock: the riff",
+        "type": "groove",
+        "function": "Eighths on the ride over a kick in sixteenths.",
+        "style_ids": ["style:alternative-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:jimmy-chamberlin-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 86,
+          "playable_range_bpm": [78, 92]
+        },
+        "lanes": {
+          "ride": "x.x.x.x.x.x.x.x.",
+          "hihat_pedal": "k.k.k.k.k.k.k.k.",
+          "snare": "....x.......x.x.",
+          "kick": "xx.x..xx.xxx.x.x"
+        },
+        "source": {
+          "recording_id": "rec:the-smashing-pumpkins-siamese-dream-1993",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1993"]
+      },
+      {
+        "id": "pattern:jimmy-chamberlin-cherub-answer",
+        "name": "Cherub Rock: the snare answers the kick",
+        "type": "groove",
+        "function": "The snare fills every sixteenth the kick leaves.",
+        "style_ids": ["style:alternative-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:jimmy-chamberlin-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 84,
+          "playable_range_bpm": [72, 92]
+        },
+        "lanes": {
+          "snare": ".xx.xx.x.xx.x.x.",
+          "kick": "x..x..x.x..x.x.x"
+        },
+        "source": {
+          "recording_id": "rec:the-smashing-pumpkins-siamese-dream-1993",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1993"]
+      }
     ]
   },
+  "equipment": [
+    {
+      "id": "kit:jimmy-chamberlin-siamese-dream-1993",
+      "label": "The Siamese Dream sessions, 1993",
+      "era_ids": ["era:jimmy-chamberlin-gish-siamese"],
+      "years": {
+        "from": 1992,
+        "to": 1993
+      },
+      "context": "studio",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "snare",
+          "brand": "Pearl",
+          "size": "6.5 in",
+          "material": "chrome"
+        },
+        {
+          "instrument": "snare_2",
+          "brand": "Slingerland",
+          "notes": "A 1939 Radio King; he names the model, not the maker."
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "ride"
+        },
+        {
+          "instrument": "crash_1"
+        },
+        {
+          "instrument": "china"
+        }
+      ],
+      "layout_notes": "About fifteen snare drums stood by him. Today uses the Pearl Free-Floating snare for the loud parts and the Radio King for the verse. The ride and one China are all he keeps on his right.",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jimmy-chamberlin-moderndrummer-1994"]
+      }
+    },
+    {
+      "id": "kit:jimmy-chamberlin-mellon-collie-1995",
+      "label": "The Yamaha kits of Mellon Collie and its tour",
+      "era_ids": ["era:jimmy-chamberlin-mellon-collie"],
+      "years": {
+        "from": 1995,
+        "to": 1996
+      },
+      "context": "both",
+      "drums": [
+        {
+          "instrument": "kick",
+          "brand": "Yamaha",
+          "size": "24 in",
+          "notes": "New for the tour; he meant to go back to a 20-inch."
+        },
+        {
+          "instrument": "snare"
+        },
+        {
+          "instrument": "tom_1",
+          "brand": "Yamaha",
+          "size": "14 in"
+        },
+        {
+          "instrument": "tom_2",
+          "brand": "Yamaha",
+          "size": "10 in"
+        },
+        {
+          "instrument": "tom_3",
+          "brand": "Yamaha",
+          "size": "13 in"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat",
+          "brand": "Sabian"
+        },
+        {
+          "instrument": "ride",
+          "brand": "Sabian"
+        },
+        {
+          "instrument": "crash_1",
+          "brand": "Sabian"
+        }
+      ],
+      "layout_notes": "Rack toms 14, 10 and 13 inches from left to right, \"to force myself to do things differently\". On the record: the big kit \"for all of the fast rock stuff\", a four-piece jazz kit for the straighter songs.",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jimmy-chamberlin-moderndrummer-1996"]
+      }
+    }
+  ],
   "affiliations": [
     {
       "name": "The Smashing Pumpkins",
@@ -66,6 +603,145 @@
         "confidence": "verified",
         "source_ids": ["src:jimmy-chamberlin-wikipedia"]
       }
+    },
+    {
+      "name": "The Jimmy Chamberlin Complex",
+      "type": "bandleader",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:jimmy-chamberlin-wikipedia"]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Alex Acuña",
+        "kind": "drummer",
+        "id": "drummer:alex-acuna"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jimmy-chamberlin-musicradar-six-best"],
+        "note": "The clave on the hat in Tonight, Tonight."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Ian Paice",
+        "kind": "drummer",
+        "id": "drummer:ian-paice"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jimmy-chamberlin-wikipedia", "src:jimmy-chamberlin-moderndrummer-1996"],
+        "note": "Named in 1996 and in 2007."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "John Bonham",
+        "kind": "drummer",
+        "id": "drummer:john-bonham"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jimmy-chamberlin-wikipedia", "src:jimmy-chamberlin-moderndrummer-1996"],
+        "note": "Named in 1996 and in 2007."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Keith Moon",
+        "kind": "drummer",
+        "id": "drummer:keith-moon"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jimmy-chamberlin-wikipedia"],
+        "note": "One of \"the obvious\"."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Gene Krupa",
+        "kind": "drummer",
+        "id": "drummer:gene-krupa"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jimmy-chamberlin-wikipedia"],
+        "note": "\"Any of the jazz greats - Gene Krupa, those people.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Buddy Rich",
+        "kind": "drummer",
+        "id": "drummer:buddy-rich"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jimmy-chamberlin-wikipedia"],
+        "note": "Among the jazz musicians he names."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Tony Williams",
+        "kind": "drummer",
+        "id": "drummer:tony-williams"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": [
+          "src:jimmy-chamberlin-wikipedia",
+          "src:jimmy-chamberlin-musicradar-six-best"
+        ],
+        "note": "\"I tend to pull more stuff from Elvin Jones and Tony now.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Elvin Jones",
+        "kind": "drummer",
+        "id": "drummer:elvin-jones"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jimmy-chamberlin-wikipedia"],
+        "note": "As above."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Billy Cobham",
+        "kind": "drummer",
+        "id": "drummer:billy-cobham"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:jimmy-chamberlin-wikipedia", "src:jimmy-chamberlin-moderndrummer-1996"],
+        "note": "Named in 1996."
+      }
     }
   ],
   "legacy": {
@@ -78,79 +754,24 @@
     }
   },
   "beatbreaker": {
-    "group": "Alternative rock drummers",
-    "build_priority": 1
+    "style_key": "jimmychamberlin",
+    "headline_pattern_ids": [
+      "pattern:jimmy-chamberlin-today-verse",
+      "pattern:jimmy-chamberlin-cherub-riff",
+      "pattern:jimmy-chamberlin-cherub-answer"
+    ],
+    "default_kit_sound": "A tight, bright rock kit with a cutting snare",
+    "generation_rules": [
+      "A firm backbeat with the kick busy in sixteenths beneath it.",
+      "For a break, the snare fills the sixteenths the kick leaves.",
+      "Fills begin on the snare; the floor tom doubles it for weight."
+    ],
+    "avoid": ["Double kick", "A drum machine's evenness"],
+    "tags": ["alternative rock", "smashing pumpkins", "1990s", "chicago", "usa"]
   },
   "key_recording_ids": [
     "rec:the-smashing-pumpkins-gish-1991",
     "rec:the-smashing-pumpkins-siamese-dream-1993",
     "rec:the-smashing-pumpkins-mellon-collie-and-the-infinite-sadness-1995"
-  ],
-  "relationships": [
-    {
-      "type": "influenced_by",
-      "target": {
-        "name": "Gene Krupa",
-        "kind": "drummer",
-        "id": "drummer:gene-krupa"
-      },
-      "strength": 0.4,
-      "evidence": {
-        "confidence": "likely",
-        "source_ids": ["src:jimmy-chamberlin-wikipedia"]
-      }
-    },
-    {
-      "type": "influenced_by",
-      "target": {
-        "name": "Buddy Rich",
-        "kind": "drummer",
-        "id": "drummer:buddy-rich"
-      },
-      "strength": 0.4,
-      "evidence": {
-        "confidence": "likely",
-        "source_ids": ["src:jimmy-chamberlin-wikipedia"]
-      }
-    },
-    {
-      "type": "influenced_by",
-      "target": {
-        "name": "Keith Moon",
-        "kind": "drummer",
-        "id": "drummer:keith-moon"
-      },
-      "strength": 0.4,
-      "evidence": {
-        "confidence": "likely",
-        "source_ids": ["src:jimmy-chamberlin-wikipedia"]
-      }
-    },
-    {
-      "type": "influenced_by",
-      "target": {
-        "name": "Ian Paice",
-        "kind": "drummer",
-        "id": "drummer:ian-paice"
-      },
-      "strength": 0.4,
-      "evidence": {
-        "confidence": "likely",
-        "source_ids": ["src:jimmy-chamberlin-wikipedia"]
-      }
-    },
-    {
-      "type": "influenced_by",
-      "target": {
-        "name": "John Bonham",
-        "kind": "drummer",
-        "id": "drummer:john-bonham"
-      },
-      "strength": 0.4,
-      "evidence": {
-        "confidence": "likely",
-        "source_ids": ["src:jimmy-chamberlin-wikipedia"]
-      }
-    }
   ]
 }

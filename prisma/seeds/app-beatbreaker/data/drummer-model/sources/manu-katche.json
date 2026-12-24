@@ -1,0 +1,64 @@
+[
+  {
+    "id": "src:manu-katche-modern-drummer-2010",
+    "type": "magazine",
+    "title": "Manu Katché: Gearing Up: Web Exclusive (Modern Drummer, 21 October 2010)",
+    "url": "https://www.moderndrummer.com/?p=1955",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Interview by Dave Previ: piano first, classical percussion, why he left the conservatoire, what he listened to, the 22-inch bass drum."
+  },
+  {
+    "id": "src:manu-katche-sound-on-sound-2005",
+    "type": "magazine",
+    "title": "Manu Katché: Session Drumming & Music Technology (Sound on Sound, November 2005)",
+    "url": "https://www.soundonsound.com/people/manu-katche",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Interview by Franck Ernould: training, the splash cymbals and hits between beats, the Octapad and MPC on stage, Sledgehammer in three takes."
+  },
+  {
+    "id": "src:manu-katche-musicradar-2017",
+    "type": "magazine",
+    "title": "Manu Katche on TV stardom, A-list sessions and groove-writing tips (MusicRadar, 15 May 2017)",
+    "url": "https://musicradar.com/news/manu-katche-on-tv-stardom-a-list-sessions-and-groove-writing-tips",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Interview by David West: Sledgehammer in two or three takes before his taxi, after a version with Chester Thompson; writing at the piano."
+  },
+  {
+    "id": "src:manu-katche-yamaha-artist-page",
+    "type": "manufacturer_profile",
+    "title": "Manu Katche (Yamaha Artists)",
+    "url": "https://yamaha.com/artists/manukatche.html",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Biography and gear list: Oak Custom in purple sparkle, sizes, his signature snares."
+  },
+  {
+    "id": "src:peter-gabriel-live-in-athens-1987-film",
+    "type": "recording",
+    "title": "Peter Gabriel, Sledgehammer, Live in Athens 1987 (Peter Gabriel's own upload)",
+    "url": "https://www.youtube.com/watch?v=W9oYSawDEkA",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "He is at the kit at 0:44, 4:37 and 5:18. Used for the likeness and the kit. Filmed over three nights at the Lycabettus Theatre in 1987 (Wikipedia, Live in Athens 1987)."
+  },
+  {
+    "id": "src:the-soul-cages-wikipedia",
+    "type": "encyclopedia",
+    "title": "The Soul Cages (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/The_Soul_Cages",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Manu Katché, drums, the only drummer; six percussionists."
+  },
+  {
+    "id": "src:manu-katche-record-alignment",
+    "type": "analysis",
+    "title": "Manu Katché's records laid against their sequences (dynamic programming over drum-band onsets, 2026-12-24)",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Share of each sequence's kicks and snares with an onset on the record within 45 ms (by chance): Sledgehammer 97% and 94% (36%, 29%); In Your Eyes 98% and 93% (46%, 29%); Englishman in New York 89% and 85% (33%, 33%); Be Still My Beating Heart 91% and 97% (45%, 29%); We'll Be Together 96% and 98% (43%, 36%); They Dance Alone 94% and 88% (32%, 23%); All This Time 98% and 100% (27%, 31%); Mad About You 99% and 99% (35%, 33%); The Soul Cages 100% and 99% (35%, 24%). Left out: That Voice Again 87% and 84% (46%, 37%); Planet of New Orleans 83% and 99% (36%, 29%); Digging in the Dirt 87% and 96% (56%, 36%); Straight to My Heart 96% and 85% (35%, 45%). Files and MD5s are in the song comments."
+  }
+]

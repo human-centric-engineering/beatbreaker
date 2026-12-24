@@ -1,0 +1,39 @@
+{
+  "id": "rec:talking-heads-true-stories-1986",
+  "title": "True Stories",
+  "artist": "Talking Heads",
+  "year": 1986,
+  "type": "album",
+  "style_ids": ["style:new-wave"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:true-stories-talking-heads-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:chris-frantz",
+      "name": "Chris Frantz",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Wild Wild Life",
+      "drummer_ids": ["drummer:chris-frantz"],
+      "drums": {
+        "description": "One bar from end to end: pairs of kicks on 1 and 3, a backbeat, and straight eighths on the hats.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:chris-frantz-record-alignment",
+            "src:true-stories-talking-heads-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "chrisfrantz",
+      "song_key": "wild-wild-life",
+      "youtube": "https://www.youtube.com/watch?v=H8C7VP8wFmg"
+    }
+  ]
+}

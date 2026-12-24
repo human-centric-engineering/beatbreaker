@@ -28,7 +28,7 @@
           "source_ids": ["src:welcome-to-paradise-wikipedia"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=OR7R9Kuw2fY",
+      "youtube": "https://www.youtube.com/watch?v=1o-wiosXJB8",
       "transcriptions": [
         {
           "site": "songsterr",
@@ -46,13 +46,15 @@
           "source_ids": ["src:longview-song-wikipedia"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=42BBdzzgPNM",
+      "youtube": "https://www.youtube.com/watch?v=uB_EwbbBkZQ",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=23529"
         }
-      ]
+      ],
+      "style_key": "trecool",
+      "song_key": "longview"
     },
     {
       "title": "Basket Case",
@@ -64,13 +66,15 @@
           "source_ids": ["src:basket-case-song-wikipedia"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=NUTGr5t3MoY",
+      "youtube": "https://www.youtube.com/watch?v=AJDiYxKSAqQ",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=1401"
         }
-      ]
+      ],
+      "style_key": "trecool",
+      "song_key": "basket-case"
     },
     {
       "title": "When I Come Around",
@@ -89,6 +93,42 @@
           "url": "https://www.songsterr.com/a/wa/song?id=8686"
         }
       ]
+    },
+    {
+      "title": "Burnout",
+      "drummer_ids": ["drummer:tre-cool"],
+      "drums": {
+        "description": "Fast punk with the snare rolling into the bars, and a run of drum breaks near the end.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:tre-cool-record-alignment",
+            "src:dookie-album-personnel-wikipedia"
+          ]
+        }
+      },
+      "style_key": "trecool",
+      "song_key": "burnout",
+      "youtube": "https://www.youtube.com/watch?v=Kxj1OcYfAgg"
+    },
+    {
+      "title": "She",
+      "drummer_ids": ["drummer:tre-cool"],
+      "drums": {
+        "description": "A quarter-note hat under the bass, then the ride, then crashes on 2.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:tre-cool-record-alignment",
+            "src:dookie-album-personnel-wikipedia"
+          ]
+        }
+      },
+      "style_key": "trecool",
+      "song_key": "she",
+      "youtube": "https://www.youtube.com/watch?v=kRhAy_tiCi4"
     }
   ]
 }

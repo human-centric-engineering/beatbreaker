@@ -20,10 +20,32 @@
         "description": "A galloping shuffle-rock groove with a swung feel under the twin-guitar harmony.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:peter-criss-wikipedia", "src:destroyer-kiss-album-wikipedia"]
+          "source_ids": [
+            "src:peter-criss-wikipedia",
+            "src:destroyer-kiss-album-wikipedia",
+            "src:peter-criss-record-alignment"
+          ]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=Dz4EFziVkNE"
+      "youtube": "https://www.youtube.com/watch?v=naXPoz1Du34"
+    },
+    {
+      "title": "Shout It Out Loud",
+      "drummer_ids": ["drummer:peter-criss"],
+      "drums": {
+        "description": "A backbeat verse, then the snare on all four beats with the kick on the \"and\" of 3.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:peter-criss-record-alignment",
+            "src:destroyer-kiss-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "petercriss",
+      "song_key": "shout-it-out-loud",
+      "youtube": "https://www.youtube.com/watch?v=lFGLcsrwT6o"
     }
   ],
   "evidence": {

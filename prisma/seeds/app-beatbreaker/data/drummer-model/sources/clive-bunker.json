@@ -1,0 +1,56 @@
+[
+  {
+    "id": "src:clive-bunker-mike-dolbear",
+    "type": "interview",
+    "title": "Clive Bunker, British Drum Icons (Mike Dolbear, 26 March 2017)",
+    "url": "http://mikedolbear.com/british-drum-icons/drummer-clive-bunker/",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "In his own words: the mixed kit of the first Tull gigs, the double Ludwig from Manny's in Black Oyster, the first long solo, percussion on stage, soft and loud playing, leaving to marry."
+  },
+  {
+    "id": "src:clive-bunker-jethrotull-com",
+    "type": "biography",
+    "title": "Clive Bunker (jethrotull.com, past band members)",
+    "url": "http://jethrotull.com/the-attic/past-band-members-and-guests/clive-bunker/",
+    "reliability": 0.75,
+    "accessed": "2026-12-24",
+    "notes": "The band's own page: after Ginger Baker and Mitch Mitchell; he felt the music was growing more complex than his blues-rock roots."
+  },
+  {
+    "id": "src:clive-bunker-sounds-1974",
+    "type": "magazine",
+    "title": "Clive Bunker, by Rob Mackie (Sounds, 9 March 1974; Jethro Tull Press)",
+    "url": "http://www.tullpress.com/s9mar74.htm",
+    "reliability": 0.75,
+    "accessed": "2026-12-24",
+    "notes": "Why he left, the touring, and his factory."
+  },
+  {
+    "id": "src:jethro-tull-nothing-is-easy-isle-of-wight-1970",
+    "type": "recording",
+    "title": "Jethro Tull, Nothing Is Easy, Isle of Wight 1970 (Mercury Studios)",
+    "url": "https://www.youtube.com/watch?v=axEK3x5KIYc",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "Bunker close up at 2:56 to 3:00 and standing at 5:56 to 6:00. Used for the likeness."
+  },
+  {
+    "id": "src:cross-eyed-mary-wikipedia",
+    "type": "encyclopedia",
+    "title": "Cross-Eyed Mary - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cross-Eyed_Mary",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Clive Bunker, drums and percussion."
+  },
+  {
+    "id": "src:clive-bunker-record-alignment",
+    "type": "analysis",
+    "title": "Five Jethro Tull drum sequences lined up with the records, 24 December 2026",
+    "url": "https://colinraffel.com/projects/lmd/",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "BeatBreaker's own check of the Lakh files against the band's own uploads: the share of kicks and snares within 45 ms, the tempo and where the off-beat falls."
+  }
+]

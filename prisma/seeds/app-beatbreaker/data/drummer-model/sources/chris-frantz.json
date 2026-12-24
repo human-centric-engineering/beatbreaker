@@ -1,0 +1,92 @@
+[
+  {
+    "id": "src:chris-frantz-musicradar-interview",
+    "type": "interview",
+    "title": "Interview: Chris Frantz on Tom Tom Club, Talking Heads and drum solos (MusicRadar)",
+    "url": "https://www.musicradar.com/news/drums/interview-chris-frantz-on-tom-tom-club-talking-heads-and-drum-solos-518146",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Influences, his kits (Slingerland, Rogers, Tama, Pearl), \"I don't use a ride cymbal\", African music around Remain in Light."
+  },
+  {
+    "id": "src:chris-frantz-musicradar-tips",
+    "type": "interview",
+    "title": "Chris Frantz's top 5 tips for drummers (MusicRadar)",
+    "url": "https://www.musicradar.com/tuition/drums/chris-frantzs-top-5-tips-for-drummers-621451",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "On Al Jackson Jr., Ringo Starr, Charlie Watts and Gene Krupa, and on drum machines."
+  },
+  {
+    "id": "src:chris-frantz-songfacts",
+    "type": "interview",
+    "title": "Chris Frantz of Talking Heads (Songfacts)",
+    "url": "https://www.songfacts.com/blog/interviews/chris-frantz-of-talking-heads",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Take Me to the River slowed down at Eno's suggestion; Wild Wild Life demoed with a drum machine; Clyde Stubblefield."
+  },
+  {
+    "id": "src:chris-frantz-songfacts-genius-of-love",
+    "type": "interview",
+    "title": "Chris Frantz: \"Genius of Love\" (Songfacts, Playing My Song)",
+    "url": "https://www.songfacts.com/blog/playingmysong/chris-frantz-genius-of-love",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "The drum part of Genius of Love: \"It's played by hand, but it's a loop part\", with the tom-toms added after the bass."
+  },
+  {
+    "id": "src:chris-frantz-best-fit",
+    "type": "interview",
+    "title": "Talking Heads' Chris Frantz picks the songs that soundtracked his life (The Line of Best Fit, 2020)",
+    "url": "https://www.thelineofbestfit.com/features/interviews/talking-heads-chris-frantz-nine-favourite-songs",
+    "reliability": 0.75,
+    "accessed": "2026-12-24",
+    "notes": "Learning the drums on British Invasion records, then James Brown and the Temptations."
+  },
+  {
+    "id": "src:once-in-a-lifetime-musicradar",
+    "type": "magazine",
+    "title": "\"We were human samplers\": how Talking Heads created Once in a Lifetime (MusicRadar)",
+    "url": "https://www.musicradar.com/artists/we-were-human-samplers-wed-listen-to-the-tapes-isolate-the-best-bits-then-learn-how-to-play-them-over-and-over-again-how-talking-heads-created-their-classic-hit-once-in-a-lifetime",
+    "reliability": 0.75,
+    "accessed": "2026-12-24",
+    "notes": "The jams at Compass Point, the two-bar bass riff, and who was in the room."
+  },
+  {
+    "id": "src:talking-heads-stop-making-sense-clip",
+    "type": "recording",
+    "title": "Stop Making Sense: Burning Down the House, clip (A24)",
+    "url": "https://www.youtube.com/watch?v=3Z2LhwMprLQ",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "Frantz side on at 1:55 to 1:58, the kit from the front at 1:03. Used for the likeness and the kit."
+  },
+  {
+    "id": "src:little-creatures-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Little Creatures - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Little_Creatures",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Chris Frantz, drums; Steve Scales, percussion. The band cut the backing tracks first."
+  },
+  {
+    "id": "src:true-stories-talking-heads-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "True Stories (Talking Heads album) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/True_Stories_(Talking_Heads_album)",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Chris Frantz, drums. Paulinho da Costa's percussion is on three other songs."
+  },
+  {
+    "id": "src:chris-frantz-record-alignment",
+    "type": "analysis",
+    "title": "Talking Heads drum sequences lined up with the records, 24 December 2026",
+    "url": "https://colinraffel.com/projects/lmd/",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "BeatBreaker's own check of the Lakh files against the band's own uploads, album and Stop Making Sense takes: the share of kicks and snares within 45 ms, the tempo and where the off-beat falls."
+  }
+]

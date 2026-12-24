@@ -25,10 +25,13 @@
         "description": "A heavy, steady groove with tom accents under the bass line.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:dirt-alice-in-chains-album-wikipedia"]
+          "source_ids": [
+            "src:dirt-alice-in-chains-album-wikipedia",
+            "src:sean-kinney-record-alignment"
+          ]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=Nco_kh8xJDs",
+      "youtube": "https://www.youtube.com/watch?v=EiZR4xyFK6Q",
       "transcriptions": [
         {
           "site": "songsterr",
@@ -52,7 +55,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=22808"
         }
-      ]
+      ],
+      "style_key": "seankinney",
+      "song_key": "them-bones"
     },
     {
       "title": "Rooster",
@@ -76,10 +81,13 @@
       "title": "Dam That River",
       "drummer_ids": ["drummer:sean-kinney"],
       "drums": {
-        "description": "A driving, heavy groove with a stop-start riff.",
+        "description": "A driving riff in six beats, the ride in quarters, and verses in four on the open hat.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:dirt-alice-in-chains-album-wikipedia"]
+          "source_ids": [
+            "src:dirt-alice-in-chains-album-wikipedia",
+            "src:sean-kinney-record-alignment"
+          ]
         }
       },
       "youtube": "https://www.youtube.com/watch?v=Vtpgj9CQvJo",
@@ -88,7 +96,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=25027"
         }
-      ]
+      ],
+      "style_key": "seankinney",
+      "song_key": "dam-that-river"
     }
   ]
 }

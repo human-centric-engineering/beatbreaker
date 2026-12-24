@@ -1,0 +1,39 @@
+{
+  "id": "rec:talking-heads-little-creatures-1985",
+  "title": "Little Creatures",
+  "artist": "Talking Heads",
+  "year": 1985,
+  "type": "album",
+  "style_ids": ["style:new-wave"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:little-creatures-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:chris-frantz",
+      "name": "Chris Frantz",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "And She Was",
+      "drummer_ids": ["drummer:chris-frantz"],
+      "drums": {
+        "description": "The snare on 4 alone in every other bar of the verse, then a backbeat with a kick on the \"and\" of 2 in the choruses.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:chris-frantz-record-alignment",
+            "src:little-creatures-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "chrisfrantz",
+      "song_key": "and-she-was",
+      "youtube": "https://www.youtube.com/watch?v=Q4W8RY3fxdI"
+    }
+  ]
+}

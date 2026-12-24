@@ -25,34 +25,54 @@
         "description": "Rolling snare patterns with a martial edge drive the song under the string orchestra.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:mellon-collie-wikipedia"]
+          "source_ids": ["src:mellon-collie-wikipedia", "src:jimmy-chamberlin-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=NOG3eus4ZSo"
+      "youtube": "https://www.youtube.com/watch?v=JzSeC5sFyT8"
     },
     {
       "title": "Bullet with Butterfly Wings",
       "drummer_ids": ["drummer:jimmy-chamberlin"],
       "drums": {
-        "description": "Quiet, restrained verses that explode into heavy, crashing choruses.",
+        "description": "A kick on every beat under the verses, then a heavy, crashing backbeat in the choruses.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:mellon-collie-wikipedia"]
+          "source_ids": ["src:mellon-collie-wikipedia", "src:jimmy-chamberlin-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=8-r-V0uK4u0"
+      "youtube": "https://www.youtube.com/watch?v=xCmA1uC0r9A"
     },
     {
       "title": "Zero",
       "drummer_ids": ["drummer:jimmy-chamberlin"],
       "drums": {
-        "description": "A pounding, unvaried eighth-note beat under the chugging riff.",
+        "description": "A plain, pounding backbeat under the chugging riff, the ride and hat in quarters.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:mellon-collie-wikipedia"]
+          "source_ids": ["src:mellon-collie-wikipedia", "src:jimmy-chamberlin-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=3wk7C64kaP4"
+      "youtube": "https://www.youtube.com/watch?v=vDgUTnIyDtQ",
+      "style_key": "jimmychamberlin",
+      "song_key": "zero"
+    },
+    {
+      "title": "To Forgive",
+      "drummer_ids": ["drummer:jimmy-chamberlin"],
+      "drums": {
+        "description": "Slow and spare: eighths on the hat, a plain backbeat and a kick that leans past 3.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:jimmy-chamberlin-record-alignment",
+            "src:mellon-collie-wikipedia"
+          ]
+        }
+      },
+      "style_key": "jimmychamberlin",
+      "song_key": "to-forgive",
+      "youtube": "https://www.youtube.com/watch?v=biRyxAaR4Sw"
     }
   ]
 }

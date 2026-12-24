@@ -27,7 +27,27 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=16245"
         }
-      ]
+      ],
+      "style_key": "billberry",
+      "song_key": "losing-my-religion"
+    },
+    {
+      "title": "Shiny Happy People",
+      "drummer_ids": ["drummer:bill-berry"],
+      "drums": {
+        "description": "A slow waltz on the cross-stick stops into a bright backbeat in four, and comes back in the middle.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:bill-berry-record-alignment",
+            "src:out-of-time-rem-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "billberry",
+      "song_key": "shiny-happy-people",
+      "youtube": "https://www.youtube.com/watch?v=HEeucik5Zr4"
     }
   ]
 }

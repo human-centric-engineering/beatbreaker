@@ -60,10 +60,30 @@
         "description": "A suite of changing feels, from ballad to swing to fast rock and roll.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:the-stranger-album-wikipedia"]
+          "source_ids": ["src:the-stranger-album-wikipedia", "src:liberty-devitto-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=izzM9LXqP-U"
+      "youtube": "https://www.youtube.com/watch?v=Hxx8IWIvKg0",
+      "style_key": "libertydevitto",
+      "song_key": "scenes-from-an-italian-restaurant"
+    },
+    {
+      "title": "The Stranger",
+      "drummer_ids": ["drummer:liberty-devitto"],
+      "drums": {
+        "description": "A sixteenth-note hat over a tight kick and backbeat, between two slow passages on the ride.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:liberty-devitto-record-alignment",
+            "src:the-stranger-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "libertydevitto",
+      "song_key": "the-stranger",
+      "youtube": "https://www.youtube.com/watch?v=E5ofVsxTPoc"
     }
   ]
 }

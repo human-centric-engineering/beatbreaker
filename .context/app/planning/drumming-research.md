@@ -24417,3 +24417,1383 @@ sweatband, a red lacquered touring kit.
 - The records: 7UIrXIqQ1nQ, fTkHFQC3wow, mmasR6_1lBo, 1k8craCGpgs,
   vlw5MqGI7xQ, YalgKfrOdsI; uH64qV71uUQ, 4fKOzeUBIMI, -GlUFI6iWdU,
   kxVbQRZ_zm4 (YouTube), beat-tracked
+
+## EJ. Steven Adler (2026-12-24)
+
+The `stevenadler` style plays **songs** the way `cozypowell` and `stevesmith`
+do: each New picks one of his records, and its tempo and grooves come with it.
+His record (`drummer-model/drummers/steven-adler.json`) was a 15-a candidate
+and is now a draft at schema 1.6.0, with `sources/steven-adler.json`. He files
+with the Hard rock drummers, beside Roger Taylor and Ian Paice, two of the
+drummers he learned from.
+
+**Who he is.** Born Michael Coletti in Cleveland on 22 January 1965 and raised
+in Los Angeles, where he met Saul Hudson (Slash) at Bancroft Junior High. They
+formed Road Crew in 1983; he joined Guns N' Roses in June 1985, played on
+_Appetite for Destruction_ (1987) and _G N' R Lies_ (1988), and was dismissed
+on 11 July 1990. Adler's Appetite ran from 2003 to 2011 (Wikipedia).
+
+**What he does.** "I always liked drummers like Roger Taylor, Keith Moon, Ian
+Paice, John Densmore. I just learned from playing to those drummers." Of the
+sound: "I told him I wanted my bass drum to sound like a cannon and my snare
+to sound like a machine gun" (Rhythm, June 2012). Izzy Stradlin: the songs
+"were written with Steve playing the drums and his sense of swing was the push
+and pull that give the songs their feel" (Wikipedia). The album's drums took
+six days, and "Sweet Child O' Mine" was "played one time" (Blabbermouth). On
+the two songs here the beat is plain: the hat open in quarters, the snare on 2
+and 4, the kick on 1 and 3 with a push on the "and" of 4, a crash on each
+section's 1.
+
+**Which records are his.** Wikipedia's personnel for both songs has "Steven
+Adler – drums". On _Use Your Illusion_ only "Civil War" is his, its drum track
+"heavily edited"; the rest is Matt Sorum's.
+
+**The songs.**
+
+| Song                  | Year | Tempo (record)              | Meter | Bars from                                                             | On the record (by chance)         | Sections                                                                                                          |
+| --------------------- | ---- | --------------------------- | ----- | --------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Welcome to the Jungle | 1987 | 123, the breakdown 129      | 4/4   | Lakh, "Welcome to the Jungle.2.mid", 96d4202e4892b15c01bdc746457bc83c | kicks 91% (39%), snares 96% (42%) | the tom lead-in, riff, three verses and choruses, bridge, solo, tom breakdown, last choruses, ending              |
+| Sweet Child o' Mine   | 1987 | 125, 127 from the breakdown | 4/4   | Lakh, "Sweet Child O' Mine.1.mid", 8f36d26f294bfa1d7b95fa4d51134a93   | kicks 98% (31%), snares 99% (36%) | the drums' entry, riff, two verses and choruses, solo on the ride, chorus, long solo, breakdown, build, last part |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh
+MIDI Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0). They are not
+transcriptions with an author. Each was laid over the album take bar by bar by
+dynamic programming on the drums' onsets, and a note counts as on the record
+when an onset in its band falls within 45 ms. The hats and cymbals cannot be
+checked as well as the kick and snare: they rest on the sequence. The names of
+the parts are read from the bars.
+
+**Readings.** Jungle's file is written at double time and read at the
+record's. It starts here at bar 13: the file's cymbals in bars 5 to 12 could
+not be found on the record. In the breakdown the record plays the tom figure
+three bars longer than the file (the line-up closes with no gap at three, and
+not at two or fewer), so bar 104 is played three times more. The file has quarters on a
+high bongo in the choruses (GM note 60); no such sound was found on the
+record, so they are left out, and those bars are kick and snare only. Four
+cowbell notes in bar 101 are kept. Sweet Child is the file's bars 16 to 176:
+the cymbals before and the free ending after are not borne out by the record.
+Two snare strokes 40 ms apart in bar 173 are written as a flam.
+
+**Left out, and why.** Paradise City: two files with the same bars but for
+one; the snare lines up (93%) but the kick does not (78% against 40% by
+chance), and about half a minute of the record's fast coda is missing. Civil
+War: both files hold a kick and a snare and no cymbal or tom. Mr. Brownstone,
+Nightrain, Rocket Queen and Patience: the files have no drums.
+
+**Library notes.** The library's links for both songs are the official videos,
+whose audio is not the album take: Sweet Child's runs 5:03 against 5:54. It
+calls Jungle "shuffle-tinged"; the sequence is straight.
+
+**Open questions.** What his right hand plays in Jungle's choruses, and what
+he plays before its bar 13. His snare and cymbals on the album.
+
+**The style.** Studio rock (Big Rusty's damped kick under the DRS kit's
+cracking snare, Crocell's big cymbals). Weight 0.9; figures and fills from the
+two songs; phraseMark crash 0.8. The likeness is the film for "Sweet Child
+o' Mine", directed by Nigel Dick: a mane of teased blond hair, a black "TSOL"
+T-shirt, a dark kit; the film is black and white, so the colours are a reading.
+
+### Sources (EJ)
+
+- Wikipedia: Steven Adler; Appetite for Destruction; Sweet Child o' Mine;
+  Welcome to the Jungle
+- "Interview: Steven Adler & Matt Sorum, the Guns N' Roses story" (Rhythm, via
+  MusicRadar, 18 June 2012):
+  https://www.musicradar.com/news/drums/interview-steven-adler-matt-sorum-the-guns-n-roses-story-549356
+- "Original Guns N' Roses drummer Steven Adler explains his 'timing' issues"
+  (Blabbermouth):
+  https://blabbermouth.net/news/original-guns-n-roses-drummer-steven-adler-explains-his-timing-issues-on-appetite-for-destruction-album
+- "Steven Adler: How Guns N' Roses made Appetite for Destruction" (Classic
+  Rock, via Louder):
+  https://www.loudersound.com/features/steven-adler-how-guns-n-roses-made-appetite-for-destruction
+- "Steven Adler's 1988 Tama Rockstar drum kit is up for sale" (MusicRadar, 23
+  August 2019):
+  https://www.musicradar.com/news/steven-adlers-1988-tama-rockstar-drum-kit-is-up-for-sale
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records: CP3sn7T0rxY, D2gWc5Sw75w and 2Ou85hM1xm8 (YouTube), lined up; the
+  film, 1w7OgIMMRc4
+
+## EK. Vinnie Paul (2026-12-24)
+
+The `vinniepaul` style plays **songs** the way `stevenadler` does: each New
+picks one of his records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/vinnie-paul.json`) was a candidate and is now a draft
+at schema 1.6.0, with `sources/vinnie-paul.json`. He opens the Groove, nu and
+industrial metal drummers.
+
+**Who he is.** Vincent Paul Abbott, born in Abilene, Texas, on 11 March 1964,
+died on 22 June 2018. He founded Pantera with his brother Darrell in 1981, then
+Damageplan (2003 to 2004), and played in Hellyeah from 2006 (Wikipedia). The
+school band gave him a tuba; his father sent him back for drums. He played in a
+corps-style high school drum line (Modern Drummer, August 1994).
+
+**What he does.** "Metal music is about the guitar and drums locking in and
+operating like a machine together" (MusicRadar). On two bass drums he led from
+the left: "I just moved my left foot to the second drum and continued to play
+the 8ths with my left and the other notes with my right" (Modern Drummer).
+Becoming is "just a bounce with the right foot on every other note"; on Walk
+"the hi-hat was quarter notes right on the downbeat" (MusicRadar, 2014). He
+held his sticks backwards (Wikipedia).
+
+**No triggers on record.** The batch note calls his kick triggered. He says
+otherwise: "I don't use any triggers" (Modern Drummer, 1994), and Terry Date
+says of sampling the drums, "we never did" (Rolling Stone). On stage in arenas a
+ddrum sample sat under the kick. The sound was an AKG 414 in the drum, silver
+dollars on the batter head and wooden beaters (MusicRadar, 2014).
+
+**Which records are his.** Wikipedia's personnel for all three albums has him on
+drums, with congas on "Planet Caravan".
+
+**The songs.**
+
+| Song           | Year | Tempo (record)                       | Meter          | Bars from (Lakh)                                       | On the record (by chance)         |
+| -------------- | ---- | ------------------------------------ | -------------- | ------------------------------------------------------ | --------------------------------- |
+| Walk           | 1992 | 119 a dotted quarter, 129 at the end | 12/8           | "Walk.mid", 447ea138620bdd0f56e76689e151e1fe           | kicks 96% (56%), snares 94% (38%) |
+| Mouth for War  | 1992 | 156                                  | 4/4, two 19/16 | "Mouth for War.mid", d3aa26d6851ee13e0015e2d4a347aec3  | kicks 92% (58%), snares 95% (42%) |
+| Hollow         | 1992 | 94, then 98 to 102                   | 12/8, then 4/4 | "Hollow.mid", 82a425a422b4617bca2fa1986e3a7828         | kicks 96% (51%), snares 95% (32%) |
+| Cemetery Gates | 1990 | 145                                  | 4/4, one 3/4   | "Cemetary Gates.mid", f7fae0faf455cfe3249f08c81b6a74b8 | kicks 93% (55%), snares 92% (36%) |
+| Becoming       | 1994 | 129                                  | 4/4            | "Becoming.mid", 19ce40bf7eeb27e7a6360c4a3ce69b16       | kicks 84% (65%), snares 97% (39%) |
+| I'm Broken     | 1994 | 74                                   | changes        | "I'm Broken.mid", d5238983e5149782dde88d0d32741011     | kicks 98% (48%), snares 97% (34%) |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh
+MIDI Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the
+album take. A note counts as on the record when an onset in its band falls
+within 45 ms. Chance is high for the kick because he plays so many. Hats, ride
+and cymbals cannot be checked this way and rest on the sequence, except Walk's
+hat. The names of the parts are read from the bars.
+
+**Readings.** Walk's file writes the quarter-note cymbal as a splash; it is the
+half-open hat here, on his word and Bonedo's lesson. Mouth for War's bar lines
+slip by three sixteenths twice, so two bars are in 19/16; he also speaks of a
+floor tom part at its front, where the file has kick and snare. Hollow leaves out
+bar 1, bars 46 to 49 (shorter than the record's gap) and everything from bar
+115, which is not on the record, and a foot hat in sixteenths that the record's
+high band does not show. Becoming plays bar 68 twice, as the record does. Its
+thirty-second kicks, averaged over each bar's repeats, stand out from the places
+between them. I'm Broken's bar lines are drawn from its crashes and backbeats: a
+reading. No note is moved in any of them.
+
+**Left out, and why.** Cowboys from Hell: the snare fits (98%), but the kick
+does not (79% against 57% by chance), and in twelve bars the kicks fall where the
+record has none. Planet Caravan: congas only, one bar over and over. Suicide
+Note Pt. II: a lone kick.
+
+**Library notes.** The links for Walk, Mouth for War and Cemetery Gates are
+the official videos, not the album takes. Sources disagree on kits: Wikipedia
+has Tama on _Vulgar Display of Power_, he says Remo; for Becoming he says Pearl
+in 2014, but Remo in 1994.
+
+**The style.** Crocell, a metal band's kit. Weight 1; figures and fills from the
+songs. The likeness is the film for "Walk": a cap on backwards, long dark hair,
+a goatee, pale gloves. The film is lit red and violet, so the colours are a
+reading.
+
+### Sources (EK)
+
+- Wikipedia: Vinnie Paul; Cowboys from Hell; Vulgar Display of Power; Far Beyond
+  Driven; Becoming
+- "Vinnie Paul: The King of Thrash Metal Drumming" (Modern Drummer, August 1994):
+  https://www.moderndrummer.com/2018/06/vinnie-paul-the-king-of-thrash-metal-drumming
+- "How to play Vinnie Paul's biggest beats" (MusicRadar, 2014):
+  https://www.musicradar.com/news/drums/how-to-play-vinnie-pauls-biggest-beats-604584
+- "Vinnie Paul: 5 drum tips for groove playing" (MusicRadar):
+  https://www.musicradar.com/tuition/drums/vinnie-paul-5-drum-tips-for-groove-playing-601728
+- "How Vinnie Paul and Pantera Revolutionized the Art of Metal" (Rolling Stone, 2018):
+  https://www.rollingstone.com/music/music-news/how-vinnie-paul-and-pantera-revolutionized-the-art-of-metal-666086/
+- "Pantera: Walk auf dem Schlagzeug lernen" (Bonedo, in German):
+  https://www.bonedo.de/artikel/pantera-walk-auf-dem-schlagzeug-lernen-mit-noten-und-audios/
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records, on Pantera's channel: XNjKN0_wx3s, H_FGvWihZLQ, ImXNU8Kg4H0,
+  cSZf8ZYHV7o, NLP0xP2M4S8, aYErFMmDBb8 and Um6wZvfjZcM (YouTube), lined up; the
+  film, AkFqg5wAuFk
+
+## EL. Jim Gordon (2026-12-24)
+
+The `jimgordon` style plays **songs** the way `vinniepaul` does: each New picks
+one of his records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/jim-gordon.json`) was a candidate and is now a draft at
+schema 1.6.0, with `sources/jim-gordon.json` and four new recordings. He joins the
+Pop and session drummers.
+
+**Who he is.** James Beck Gordon, born in Los Angeles on 14 July 1945, died on 13
+March 2023. At 17 he passed up a music scholarship to UCLA to back the Everly
+Brothers, and became Hal Blaine's protégé in the Los Angeles studios. He toured
+with Delaney & Bonnie and with Joe Cocker's Mad Dogs & Englishmen, was the drummer
+of Derek and the Dominos, and joined Traffic in 1971 (Wikipedia). His illness and
+his crime are stated once, in the record.
+
+**What he does.** He could "organize his drum parts quickly and duplicate them
+perfectly in take after take", with "a more deliberate rock feel accented by a
+strong backbeat" than the players he grew up on (The Arts Fuse, 2024, on Joel
+Selvin's biography). At Criteria his kit was in a round drum booth, with a
+microphone on every drum (Sound on Sound).
+
+**Which records are his.** Each credit is from Wikipedia's personnel for the song
+or the album: _Layla and Other Assorted Love Songs_, sole drummer; What Is Life;
+Wichita Lineman, the session of 27 May 1968; _No Secrets_, tracks 3 and 5; _Pretzel
+Logic_, all but track 2; _Sundown_, tracks 1 to 3 and 5 to 9.
+
+**The songs.**
+
+| Song                         | Year | Tempo (record) | Bars from (Lakh)                                                       | On the record (by chance)         |
+| ---------------------------- | ---- | -------------- | ---------------------------------------------------------------------- | --------------------------------- |
+| Layla                        | 1970 | 115            | "Layla.1.mid", 287c4825d862e5dff57f414d093ed6a4                        | kicks 92% (37%), snares 96% (39%) |
+| Bell Bottom Blues            | 1970 | 67             | "Bell Bottom Blues.2.mid", 73f4f536d3d42293bd789b342985e38c            | kicks 92% (32%), snares 98% (27%) |
+| What Is Life                 | 1970 | 131            | "What Is Life.mid", c6818561bf04e44db8865af9cfeb2259                   | kicks 87% (60%), snares 91% (35%) |
+| Rikki Don't Lose That Number | 1974 | 116            | "Rikki Don't Lose That Number.3.mid", 9e3d9ab48a772bc4ec8f4be5f247250f | kicks 97% (33%), snares 96% (30%) |
+| Wichita Lineman              | 1968 | 85             | "Wichita Lineman.mid", 6699e4ed2fc9b8b83f9f7d01f3405f03                | kicks 99% (35%), snares 89% (33%) |
+| We Have No Secrets           | 1972 | 115            | "(We Have) No Secrets.mid", 97125a5ecb564e57fa8da06f047f44e2           | kicks 93% (40%), snares 90% (34%) |
+| Sundown                      | 1974 | 106            | "Sundown.1.mid", 754aebf4aa8288c3591fa7c0f9772413                      | kicks 99% (38%), snares 93% (28%) |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh
+MIDI Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the
+record. A note counts as on the record when an onset in its band falls within 45
+ms. Hats, ride, cross-stick and cymbals cannot be checked this way and rest on the
+sequence. The names of the parts are read from the bars.
+
+**Bars played again.** Three records are longer than their files. Layla's coda has
+twelve more bars, What Is Life four and Sundown seven. In each the bars around the gap
+are one groove, and playing the bars beside it again lines up; which hat or
+crash falls in them is a guess.
+
+**Readings.** Bell Bottom Blues was recorded across the sequencer's bar lines at a
+steady 64, and is read on that beat from its four-count. We Have No Secrets starts
+at bar 12, where the drums come in, and the record has one beat more before bar 91.
+Layla leaves out the solo, where the file has no snare and the record does, and
+stops where the file does, about a minute and a half early. Tambourines and claps are left out as
+overdubs. The Arts Fuse has him leave a beat out in Sundown's verses; the file does
+not, and still fits.
+
+**Left out, and why.** The Low Spark of High Heeled Boys: kicks 69% (22% by
+chance), and 171 seconds of the record missing. Pretzel Logic, Midnight at the
+Oasis, Classical Gas and After Midnight: too loose a match. Carefree Highway: one
+bar over and over. Rainy Day People: about twenty bars that are not on the record.
+Rockin' Pneumonia: no credit found. Summer Breeze, Hummingbird and Diamond Girl:
+several drummers, not named by track. My Sweet Lord: disputed with Ringo Starr. Keep
+On Growing, Apache and You're So Vain: no sequence found.
+
+**The style.** SM Drums, a 1960s Ludwig; weight 0.65; figures and fills from the
+songs. The likeness is The Johnny Cash Show, November 1970: brown curls, a printed
+white shirt, a natural wood kit.
+
+### Sources (EL)
+
+- Wikipedia: Jim Gordon (musician); Layla and Other Assorted Love Songs; What Is
+  Life; Wichita Lineman; No Secrets; Pretzel Logic; Rikki Don't Lose That Number;
+  Sundown (the song and the album)
+- "Drums & Demons" reviewed (The Arts Fuse, 2024): https://artsfuse.org/?p=287539
+- "Classic Tracks: Derek & The Dominos, Layla" (Sound on Sound):
+  https://www.soundonsound.com/techniques/classic-tracks-derek-dominos-layla
+- Drummerworld: https://www.drummerworld.com/drummers/Jim_Gordon.html
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records, on the artists' channels: TngViNw2pOo, tQjxIvcGGdE, 5Y5olEjNjAw,
+  BsImSBO-ya4, V7GmuV3Dog4, 4aMGK19UlmA and 1IBdZ645S-o (YouTube), lined up; the film,
+  uZC9285n_Vc, a fan's upload used for the likeness only
+
+## EM. Rick Allen (2026-12-24)
+
+The `rickallen` style plays **songs** the way `jimgordon` does: each New picks
+one of his records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/rick-allen.json`) was a candidate and is now a draft at
+schema 1.6.0, with `sources/rick-allen.json` and one new recording, _Slang_. He
+joins the Hard rock drummers.
+
+**Who he is.** Richard John Cyril Allen, born in Dronfield, Derbyshire, on 1
+November 1963. He joined Def Leppard on his fifteenth birthday. A car crash on 31
+December 1984 cost him his left arm. He worked out a way of playing with his feet
+from his hospital bed, and was back on stage in August 1986 (Wikipedia; Modern
+Drummer).
+
+**How he plays.** Four pedals under his left foot trigger, from left to right, a
+closing hat, a bass drum, a snare and a tom (Wikipedia). His right hand keeps time
+and plays the cymbals.
+
+**How each record's drums were made.** This decides what is scored.
+
+- _High 'n' Dry_ (1981): real drums (Mike Shipley, Tape Op 118).
+- _Pyromania_ (1983): Shipley, the engineer, says the kick, snare and toms were
+  Fairlight samples: "There are no real drums. The cymbals are played."
+- _Hysteria_ (1987): samples sequenced on the Fairlight (Mix, 1999, cited by
+  Wikipedia). Allen says "we kept a lot of the drum machine parts and I went in and
+  overdubbed real kit and also overdubbed cymbals" (MusicRadar). Which hits are his
+  is not documented song by song. Animal is the one song he demoed on an acoustic
+  kit before the accident; the studio version was tracked to a drum machine
+  (Wikipedia).
+- _Slang_ (1996): his own playing. "Set up an acoustic kit, did some samples, put
+  some foot pedals down on the ground" (Ultimate Classic Rock).
+- _Adrenalize_ (1992) and the new song on _Vault_ (1995): no source found.
+
+So the two Slang songs are presented as his performance and carry most of the weight. The three from
+Hysteria are kept because he is documented as playing on that record, over the
+machine parts, and each says so in its comment and on the stage.
+
+**The songs.**
+
+| Song                     | Year | Tempo (record) | Bars from (Lakh)                                                 | On the record (by chance)           | Whose part                 |
+| ------------------------ | ---- | -------------- | ---------------------------------------------------------------- | ----------------------------------- | -------------------------- |
+| All I Want Is Everything | 1996 | 87             | "All I Want Is Everything.mid", 1b8611c230d070f9e6fbb1c956598133 | kicks 100% (36%), snares 100% (26%) | his                        |
+| Blood Runs Cold          | 1996 | 62             | "Blood Runs Cold.mid", 4da38c74f59c09c5452dc27e4b178193          | kicks 100% (42%), snares 98% (29%)  | his                        |
+| Hysteria                 | 1987 | 107            | "Hysteria.2.mid", 036f08ba348a01ce2b20d3a9c242b141               | kicks 99% (60%), snares 99% (33%)   | machine, with his overdubs |
+| Armageddon It            | 1987 | 120            | "Armageddon It.1.mid", 7dce3573fbd3f666398d69dee3908370          | kicks 100% (47%), snares 99% (34%)  | machine, with his overdubs |
+| Animal                   | 1987 | 119            | "Animal.mid", 94893b79a6774d1a123f2726c92b4788                   | kicks 88% (51%), snares 96% (36%)   | his demo, then a machine   |
+
+**What the bars are.** Fan-made MIDI sequences from the Lakh MIDI Dataset's
+`clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the record; the two
+Slang files are by Johan Treptow. A note counts as on the record when an onset in its
+band falls within 45 ms. Hats, ride, toms and cymbals cannot be checked this way and
+rest on the sequence. The names of the parts are read from the bars. No bars were added.
+
+**One arm.** Every step of the scored bars was read for how many things sound together
+beside the kick. None asks for more than his right hand and one left-foot pedal: it
+is nearly always the hat or a cymbal with the snare. The speed of his one hand was
+not tested. The app gives the second part to a second hand, on the stage and in its
+playability check, because it has no player with one arm. That is a limit of the app.
+
+**Readings.** Six bars had a step with a tom under two other things (Hysteria 26, 28
+and 30, which come round again; Armageddon It 6, 118 and 139). One tom is left out of
+each: neither two hands nor his hand and a pedal can play it. Hysteria leaves out
+bar 152, which is not on the record. Armageddon It stops at bar 152, before the fade.
+Animal leaves out bars 73 to 80, whose kick does not match (61%, 45% by chance). A tambourine and
+a shaker in All I Want Is Everything are left out as overdubs.
+
+**Left out, and why.** Photograph: its file matches (99% and 99%), but the engineer
+says a machine plays all but the cymbals. Women: 75% and 77%. Love Bites and Love and
+Affection: the timekeeping is on sounds that cannot be named, and Love Bites has 19% of
+the record's hits. Heaven Is and When Love and Hate Collide: nothing found on how the
+drums were made. Miss You in a Heartbeat and both files of Two Steps Behind: no drums
+in them.
+
+**The style.** Big Rusty for Slang and Big room for Hysteria, both sampled: Hysteria's
+sounds were samples of drums, and the app has no Simmons kit. Weight 0.8; figures and
+fills from the songs. The likeness is Germany, December 1983, a year before the
+accident, because the drawn player has two arms: reddish-blond curls, a bare chest, flag
+shorts, a dark Ludwig kit.
+
+### Sources (EM)
+
+- Wikipedia: Rick Allen (drummer); Pyromania; Hysteria (the album and the song); Animal;
+  Armageddon It; Slang
+- "Rick Allen recalls his Monsters of Rock drumming re-birth" (MusicRadar):
+  https://www.musicradar.com/news/drums/rick-allen-recalls-his-monsters-of-rock-drumming-re-birth-604568
+- "Story Behind The Song: Def Leppard's Rocket" (MusicRadar):
+  https://www.musicradar.com/news/drums/story-behind-the-song-def-leppards-rocket-604546
+- Mike Shipley (Tape Op 118): https://backup.tapeop.com/interviews/118/mike-shipley/index.html
+- Ultimate Classic Rock on Slang: https://ultimateclassicrock.com/rick-allen-def-leppard-slang/
+- Def Leppard History, 13 May 1996: https://www.deflepparduk.com/13thmay1996.html
+- "Perseverance" (Modern Drummer): https://www.moderndrummer.com/2011/12/def-leppards-rick-allen-perseverance/
+- Musictoday interview, about 2002 (oocities.org), for his influences
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records on YouTube: wgTUiH7R5-c, XJBrrOarTfs, 4O76L_x_zfA and hYnrtSLPUZQ, on the
+  band's channel, and hYQiMn8AukA, a fan's upload used only to line up All I Want Is
+  Everything; the film, qSnxHmpfUkA
+
+## EN. Manu Katché (2026-12-24)
+
+The `manukatche` style plays **songs** the way `jimgordon` does: each New picks one
+of his records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/manu-katche.json`) was a candidate and is now a draft at
+schema 1.6.0, with `sources/manu-katche.json` and a new recording, _The Soul Cages_.
+He joins the Pop and session drummers.
+
+**Who he is.** Born on 27 October 1958 in Saint-Maur-des-Fossés, near Paris, of
+Ivorian descent (Wikipedia). Piano came first, then classical percussion at the
+Conservatoire, which he says he left after a year and a half; he worked in Paris as a
+session drummer until he met Peter Gabriel in 1986 (Modern Drummer, 2010). Sting's
+records of 1987 and 1991 followed, and from 2005 his own albums on ECM.
+
+**What he does.** "High-pitched sounds, distinctive syncopation, tiny splash cymbals
+used as punctuation, tom hits where nobody else plays them, and playing between beats
+rather than on them" (Sound on Sound, 2005). Sledgehammer took two or three takes
+with a taxi on its way (MusicRadar, 2017; three, in Sound on Sound).
+
+**Which records are his.** From Wikipedia's personnel for each album. _So_: drums on
+tracks 2 to 5; Sledgehammer is the second, In Your Eyes the fifth, with additional
+drums by Jerry Marotta. _...Nothing Like the Sun_: tracks 1 to 10; Kenwood
+Dennard plays on 11, and Andy Newmark has "additional drums" on no named track. _The Soul Cages_:
+the only drummer.
+
+**The songs.**
+
+| Song                      | Year | Tempo (record) | Bars from (Lakh)                                                        | On the record (by chance)          |
+| ------------------------- | ---- | -------------- | ----------------------------------------------------------------------- | ---------------------------------- |
+| Sledgehammer              | 1986 | 96             | "Sledgehammer.mid", 0c3ba923489886ec496195d6e4bd4209                    | kicks 97% (36%), snares 94% (29%)  |
+| In Your Eyes              | 1986 | 89             | "In Your Eyes.mid", 9f215cbbfda79653ebba2b3ee64b780c                    | kicks 98% (46%), snares 93% (29%)  |
+| Englishman in New York    | 1987 | 102            | "English Man In New York.3.mid", 6ed7f01079ba0eeecff68f8104e51d84       | kicks 98% (34%), snares 85% (34%)  |
+| Be Still My Beating Heart | 1987 | 101            | "Be Still My Beating Heart.mid", a16b9842d972d194243ee68192215f4c       | kicks 91% (45%), snares 97% (29%)  |
+| We'll Be Together         | 1987 | 116            | "We'll Be Together.2.mid", 5c9b82a4ea28ba4aae9d76eb66958751             | kicks 96% (43%), snares 98% (36%)  |
+| They Dance Alone          | 1987 | 66             | "They Dance Alone (Gueca Solo).1.mid", 81b1ff859335f7ead85f55a567156670 | kicks 94% (32%), snares 88% (23%)  |
+| All This Time             | 1991 | 127            | "All This Time.mid", 891ae9e81decbcea18c29b29bd41d9ba                   | kicks 98% (27%), snares 100% (31%) |
+| Mad About You             | 1991 | 85             | "Mad About You.mid", 1f3b22ed58d2f4f696be2f45c894a8c2                   | kicks 99% (35%), snares 99% (33%)  |
+| The Soul Cages            | 1991 | 105            | "The Soul Cages.2.mid", 8fb40b850e6be7e5f222e9dcdb154513                | kicks 100% (35%), snares 99% (24%) |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI
+Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the record. A
+note counts as on the record when an onset in its band falls within 45 ms. Hats, ride,
+cross-stick, toms, cymbals and splashes cannot be checked this way and rest on the
+sequence. The scores are for the whole file, before the cuts below. The names of the
+parts are read from the bars.
+
+**Bars played again, and bars cut.** All This Time has thirty-two more bars than its
+file before bar 72. Of four stretches tried there, bars 40 to 71 fit best, so they are
+played again. In Your Eyes is about ten bars shorter on the record, in a part where
+every bar is alike; bars 53 to 63 go. Sledgehammer stops at bar 112, before the snare
+goes loose, and leaves out bars 95 to 99. They Dance Alone stops at bar 82: the record
+then has 25 seconds the file lacks. Englishman in New York leaves out the hip-hop
+beat, whose kicks do not fit.
+
+**What is not his.** Tambourines, congas, cabasas and shakers are left out: Mino
+Cinélu is the percussionist of the 1987 album, and six are credited on _The Soul
+Cages_. In Your Eyes also loses the file's toms, since talking drum and a second
+drummer are on the track. Sledgehammer has a Linn 9000 credited, and the file does not
+mark its hits.
+
+**Left out, and why.** Don't Give Up: no snare in the file, a Linn on the record.
+Steam: his electronic drums and the programming cannot be told apart. That Voice Again
+(87% and 84%, by chance 46% and 37%), Digging in the Dirt (kicks 87% against 56%),
+Straight to My Heart (snares 85% against 45%), Planet of New Orleans (kicks 83%
+against 36%) and Fragile (snares 69%): too loose. Red Rain is Jerry Marotta's. _Brand
+New Day_ is shared with Vinnie Colaiuta, not split by track. No sequence was found of
+Robbie Robertson's, Joni Mitchell's or his Tears for Fears tracks.
+
+**The style.** The bright, tight kit, for the high sound; weight 0.6; figures and
+fills from the songs. The likeness is Athens, 1987: a white shirt, black hair brushed
+back, a light blue kit.
+
+### Sources (EN)
+
+- Wikipedia: Manu Katché; So; ...Nothing Like the Sun; The Soul Cages; Us; On Every
+  Street; Live in Athens 1987
+- "Manu Katché: Gearing Up: Web Exclusive" (Modern Drummer, 2010):
+  https://www.moderndrummer.com/?p=1955
+- "Manu Katché" (Sound on Sound, 2005):
+  https://www.soundonsound.com/people/manu-katche
+- "Manu Katche on TV stardom" (MusicRadar, 2017):
+  https://musicradar.com/news/manu-katche-on-tv-stardom-a-list-sessions-and-groove-writing-tips
+- Yamaha Artists: https://yamaha.com/artists/manukatche.html
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records, on the artists' channels: OBdYYVF0Mk4, kU8OJAOMbPg, _HATOKmdaKc,
+  Ng4P6FWVdcE, KYps5LfOaGg, KORlks3EJdM, 4LdUme7QZLY, MxtYzo0OLXs and PjCo_gmZJ5E
+  (YouTube), lined up; the film, W9oYSawDEkA
+
+## EO. Tré Cool (2026-12-24)
+
+The `trecool` style plays **songs** the way `manukatche` does: each New picks one of
+his records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/tre-cool.json`) was a candidate and is now a draft at schema
+1.6.0, with `sources/tre-cool.json` and two new recordings, _Insomniac_ and _Nimrod_.
+He joins the Punk drummers.
+
+**Who he is.** Frank Edwin Wright III, born on 9 December 1972 in Frankfurt
+(Wikipedia). He grew up in Mendocino County and was in the Lookouts at 12. He played
+big band and orchestral percussion at Mendocino College, and reggae with friends (DRUM!). He
+took over from John Kiffmeyer in Green Day in 1990.
+
+**What he does.** "When I started, I had too many drums. I was a little reggae-happy
+and into fancier beats than was needed. It took me awhile to get it: Play the song,
+don't play the instrument" (Rolling Stone, 2009). He hits "as hard as I possibly can"
+(DRUM!). On _Dookie_ the producers let him play his wild fills, then cut the best into
+the steadier takes; the engineer heard Keith Moon's attitude in him (Sound on Sound).
+
+**Which records are his.** From Wikipedia's personnel for each album. _Kerplunk_: he
+drums on the album, Billie Joe Armstrong on track 6; John Kiffmeyer's drums are on
+tracks 13 to 16, an earlier EP added to the CD. So 2000 Light Years Away (track 1) and
+Christie Road (track 4) are Tré Cool's. _Dookie_, _Insomniac_ and _Nimrod_: the only
+drummer.
+
+**The songs.**
+
+| Song                  | Year | Tempo (record) | Bars from (Lakh)                                                | On the record (by chance)          |
+| --------------------- | ---- | -------------- | --------------------------------------------------------------- | ---------------------------------- |
+| 2000 Light Years Away | 1991 | 186            | "2,000 Light Years Away.mid", ea897b73cfe5be47201cbb5e817149fe  | kicks 95% (33%), snares 93% (38%)  |
+| Burnout               | 1994 | 182            | "Burn Out.mid", 285e7ba568196cc406696d541871b9fd                | kicks 97% (39%), snares 93% (39%)  |
+| Longview              | 1994 | 141            | "Long View.mid", 79eefd18c9d493bb0f8747312b29656c, on triplets  | kicks 95% (45%), snares 89% (38%)  |
+| Basket Case           | 1994 | 177            | "Basket Case.1.mid", 0a4725923006c995ed5174f10c8d663a           | kicks 93% (44%), snares 97% (35%)  |
+| She                   | 1994 | 183            | "She.1.mid", 0e243d941130adf97f886c2cf90f2447                   | kicks 92% (40%), snares 89% (25%)  |
+| Geek Stink Breath     | 1995 | 131            | "Geek Stink Breath.1.mid", 5451ee88ead48ff381053fe9674fb50d     | kicks 100% (42%), snares 99% (31%) |
+| Walking Contradiction | 1995 | 155            | "Walking Contradiction.2.mid", 38bf35fd13dccd7943aa3cd88e51cdea | kicks 95% (43%), snares 97% (38%)  |
+| The Grouch            | 1997 | 170            | "The Grouch.mid", 44dc10ac8547537616e7c1659e38321d              | kicks 94% (47%), snares 96% (41%)  |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI
+Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the record. A
+note counts as on the record when an onset in its band falls within 45 ms. Hats, ride,
+toms and cymbals cannot be checked this way and rest on the sequence. The scores are
+for the whole file, before the cuts below. The names of the parts are read from the bars.
+
+**What was changed.** Longview was played in by hand and shuffles, so its notes are
+put on the triplets they fall near and it is written in 12/8; as the file has it the
+match is 89% and 85%. Its choruses have a high tom on every beat under a snare and a
+china, three hands on 4: the tom is read as the crash, because MusicRadar hears
+"ear-splitting crashes" there. That is a reading, not a finding. Four bars of Basket
+Case go to the nearest sixteenth. The pedal-hat eighths of 2000 Light Years Away are read as a closed
+hat. Chinas and splashes in the files are read as crashes: a china is on an undated list
+of his cymbals, but nothing places one on these records.
+
+**Bars cut or missing.** 2000 Light Years Away loses its free ending (bars 109 and
+110). Walking Contradiction starts at bar 5, where the kick begins to fit. Longview's file
+is about seven chorus bars shorter than the record; they are not added. In She, the
+fills at bars 52, 68, 76 and 84 are loose and rest on the file.
+
+**Left out, and why.** Welcome to Paradise: two takes, _Kerplunk_ (3:30) and _Dookie_
+(3:44). One file fits neither well: 73% and 77% on _Dookie_'s, 69% and 77% on
+_Kerplunk_'s, so neither is scored. Hitchin' a Ride (snares 83%), Chump (snares 64%), Stuck with Me (kicks 70%),
+Prosthetic Head (83% and 76%) and Minority (kicks 86% against 60%): too loose. Christie Road (89%
+and 94%), 86 (95% and 89%), King for a Day (89% and 90%) and Platypus (90% and 94%, against
+64% and 48% by chance) fit less well than the eight chosen. The other Green Day titles in the
+dataset were not lined up.
+
+**The style.** A rock kit in a room, for _Dookie_'s, where the whole studio floor was
+used for the drums; no ghost notes; weight 0.8; figures and fills from the songs. The likeness
+is the Basket Case video of 1994: a yellow T-shirt, bleached hair, a dark oyster kit. The
+film was shot in monochrome and coloured afterwards.
+
+### Sources (EO)
+
+- Wikipedia: Tré Cool; John Kiffmeyer; Kerplunk; Dookie; Insomniac; Nimrod; Warning;
+  Basket Case
+- "From the archive: Tre Cool, King of Punk Rools" (DRUM! Magazine):
+  https://www.drummagazine.com/features/post/from-the-archive-tre-cool-king-of-punk-rools/
+- "Tre Cool on Growing Up Punk and Finding Green Day's Groove" (Rolling Stone, 2009):
+  https://www.rollingstone.com/music/music-news/tre-cool-on-growing-up-punk-and-finding-green-days-groove-79514/
+- "Classic Tracks: Green Day 'Basket Case'" (Sound on Sound):
+  https://www.soundonsound.com/techniques/classic-tracks-green-day-basket-case
+- "Career in Beats: Tre Cool" (MusicRadar):
+  https://www.musicradar.com/rhythm/career-in-beats-tre-cool-255589
+- BehindTheDrums, equipment list (archived 2010):
+  https://web.archive.org/web/20100724131159/http://www.behindthedrums.com/TreCool.htm
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records, on Green Day's channel: Yhea380bYp0, Kxj1OcYfAgg, uB_EwbbBkZQ,
+  AJDiYxKSAqQ, kRhAy_tiCi4, vlmhpGywG0g, Q3tRypF_3DE and p-LWwzbUXBc (YouTube), lined
+  up; the film, NUTGr5t3MoY
+
+## EP. John Densmore (2026-12-24)
+
+The `johndensmore` style plays **songs** the way `trecool` does: each New picks one of his
+records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/john-densmore.json`) was a candidate and is now a draft at schema
+1.6.0, with `sources/john-densmore.json` and one new recording, _Waiting for the Sun_. He joins the
+Blues and psychedelic rock drummers.
+
+**Who he is.** John Paul Densmore, born on 1 December 1944 in Los Angeles (Wikipedia). Piano
+first, then marching band, orchestral timpani and dance band. He joined Ray Manzarek and Jim
+Morrison in 1965, brought in Robby Krieger, and stayed until the Doors ended in 1973. Then the
+Butts Band, with Krieger, until 1975.
+
+**What he does.** Elvin Jones is his idol (Wikipedia), and Art Blakey "comes to mind immediately"
+(MusicRadar). "I was the pulse without a bass player": on stage he held back Manzarek's left
+hand and answered Morrison's lines. "I'm a real fan of dynamics. That's everything to me"
+(Modern Drummer). He suggested a more Latin rhythm for Light My Fire (Wikipedia).
+
+**His hands.** He plays a traditional grip for press rolls, and "for a louder crack on the two and
+four, I use the new grip" (MusicRadar). The sequences show no grip. They write a cross-stick only
+in Light My Fire and one passage of L.A. Woman, and the line-up cannot tell a cross-stick from a
+snare. On Riders on the Storm he says his left hand plays the cymbal's pattern on the snare (his own lesson); the file has it
+in a few bars only.
+
+**Which records are his.** Wikipedia's personnel lists him as the only drummer on all five albums:
+_The Doors_, _Strange Days_, _Waiting for the Sun_, _Morrison Hotel_ and _L.A. Woman_.
+
+**The songs.** The scores are for the bars kept.
+
+| Song                | Year | Tempo (record) | Bars from (Lakh)                                              | On the record (by chance)                                                            |
+| ------------------- | ---- | -------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Light My Fire       | 1967 | 126            | "Light My Fire.1.mid", c9865cabea4caf32cd4cead3332321a8       | organ solo: kicks 93% (50%), snares 100% (31%); after the solos 95% (54%), 89% (33%) |
+| Strange Days        | 1967 | 121            | "Strange Days.mid", ab32e237c91cf2f8d2aeccc603c3f478          | kicks 94% (57%), snares 90% (38%)                                                    |
+| Hello, I Love You   | 1968 | 118 to 123     | "Hello, I Love You.1.mid", 07e75542cc7fd861b0bf6c7a248643fe   | kicks 94% (44%), snares 97% (35%)                                                    |
+| Roadhouse Blues     | 1970 | 120            | "Roadhouse Blues.3.mid", 90edbf84234ae3f01cfbe87e26dc69ee     | kicks 94% (56%), snares 92% (36%)                                                    |
+| Love Her Madly      | 1971 | 147            | "Love Her Madly.1.mid", 6f3b6510146cd262976640016cd5ebf9      | kicks 98% (42%), snares 96% (25%)                                                    |
+| L.A. Woman          | 1971 | 172 to 165     | "La Woman.mid", 1003ca48f676dc912fadd3b8e9043f01              | kicks 97% (49%), snares 94% (27%)                                                    |
+| Riders on the Storm | 1971 | 103.5          | "Riders on the Storm.6.mid", 67b28944e9ad0c2e09f59b7b3df1308c | kicks 98% (42%), snares 90% (32%)                                                    |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI
+Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the record. A
+note counts as on the record when an onset in its band falls within 45 ms. Hats, ride,
+toms and cymbals cannot be checked this way and rest on the sequence.
+
+**Swing, measured.** With each file lined up, the record's cymbal onsets were averaged over the
+beat. Roadhouse Blues puts the off-beat at 16/24, a 2:1 shuffle, and is written in triplets.
+Riders on the Storm and the solos of Light My Fire put it halfway: they are called jazz, but their
+eighths are straight. L.A. Woman and Love Her Madly are at about 12.5 to 13, written straight.
+
+**Bars cut or missing.** The file of Light My Fire has a stock fill every fourth bar of the solos,
+copied through. With those bars the snare match is 75%; without them, 100%. So the groove
+is kept, 48 bars of it, and the fills and most of the solos' length are not here. L.A. Woman loses the slow "Mr. Mojo Risin'" passage and the climb back to speed, bars 192 to
+264: the kick there is near chance and the record has some eighteen seconds more. Its smaller drift, 172 to 165, is
+in the sections' ratios. Riders on the Storm (about ten bars), Hello, I Love You
+(six) and Love Her Madly (29 seconds) are shorter than their records; nothing was added.
+
+**Left out, and why.** Break On Through: the best of three files has 82% of the kicks and 68% of the
+snares, and none writes the bossa's rim clicks. Love Me Two Times: 95% and 96% with note 31 read as the
+kick, but the file drifts against its own beat and the band's stops fall on no grid. The Crystal
+Ship: 97% and 83%, its snare figure wrong in the verse. Twentieth Century Fox (74% and 92%), People Are
+Strange (71% and 88%), Touch Me (85% and 64%), The Unknown Soldier and End of the Night: too loose. Spanish
+Caravan has no drums in the file. So there is no waltz or march here.
+
+**The style.** The sampled 1960s Ludwig, for the make he moved to in late 1967; weight 0.4 ("You're
+not a pounder." "Yeah, that's right"); figures and fills from the songs. The likeness is the Hollywood Bowl on 5 July
+1968: a dark red jacket, dark wavy hair, the small kit in Mod Orange.
+
+### Sources (EP)
+
+- Wikipedia: John Densmore; The Doors (album); Strange Days; Waiting for the Sun; Morrison
+  Hotel; L.A. Woman; Light My Fire; Riders on the Storm; Roadhouse Blues
+- "John Densmore talks drumming, classic tracks and his book The Doors Unhinged" (MusicRadar):
+  https://www.musicradar.com/news/drums/john-densmore-talks-drumming-classic-tracks-and-his-book-the-doors-unhinged-601088
+- "John Densmore" (Modern Drummer, June 2010): https://www.moderndrummer.com/2010/06/john-densmore/
+- "John Densmore's Mod" (Not So Modern Drummer, 2017):
+  https://www.notsomoderndrummer.com/not-so-modern-drummer/2017/4/11/john-densmores-mod-the-hunt-for-the-ludwig-mod-orange-kit-he-used-with-the-doors
+- John Densmore Drum Lesson, "Riders On The Storm" (The Doors' channel, read from its captions): BNgHN5kd5yw
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records, on The Doors' channel: qoX6AKuYWL8, tHOK87ozcho, zJxJaV_oTd4, rtU0ss9Zki4,
+  qvI4c2EjpvM, wkNU7KTG2Wo and 7G2-FPlvY58 (YouTube), lined up; the film, edq9egDwPQI
+
+## EQ. Bill Berry (2026-12-24)
+
+The `billberry` style plays **songs** the way `johndensmore` does: each New picks one of his
+records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/bill-berry.json`) was a candidate and is now a draft at schema
+1.6.0, with `sources/bill-berry.json`. He joins the Alternative rock drummers.
+
+**Who he is.** William Thomas Berry, born on 31 July 1958 in Duluth, Minnesota. R.E.M.'s drummer
+from 1980. He had an aneurysm on stage in Lausanne on 1 March 1995, came back, and left in
+October 1997 (Wikipedia). So nothing on _Up_ (1998) or later is his.
+
+**What he does.** Drums from the fourth grade: school band, pep band, a country-club combo. "I
+was a pretty good jazz drummer for a kid. Today I can't play jazz to save my life." He gave up at
+the end of high school, and for R.E.M. "grabbed the sticks like hammers and played like Gene Krupa
+would". Krupa "is still my hero". "I play a lot of toms, and not just rollarounds. I like to use them
+as figures in beats" (all Modern Drummer, 1988). Man on the Moon does just that.
+
+**His hands and his kit.** A "power rock grip"; traditional "never. It hurts my wrist and arms". A
+basic Tama set in 1987 with three toms, a remote hi-hat, two crashes, a splash and a really heavy
+ride: "I play the bell on it almost constantly." No electronic drums (Modern Drummer).
+
+**Which records are his.** Wikipedia's personnel has him on drums on _Murmur_, _Document_, _Green_,
+_Out of Time_, _Automatic for the People_ and _Monster_. The band swapped instruments, so _Out of Time_ was
+checked by track: he drums on Losing My Religion and Shiny Happy People, and plays bass on Half a World Away
+and Country Feedback. On Radio Free Europe Mitch Easter overdubbed a second snare, and "a lot of
+the snare sound comes from that overdub" (Sound on Sound). For _Document_ Berry cut every song twice, once to
+a click; he guesses half the takes used have it.
+
+**The songs.** The scores are for the bars kept.
+
+| Song                                                      | Year | Tempo (record) | Bars from (Lakh)                                                                                  | On the record (by chance)          |
+| --------------------------------------------------------- | ---- | -------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Radio Free Europe                                         | 1983 | 157            | "Radio Free Europe.mid", d40669aea4f0ddd840bc2a57fe7b7417                                         | kicks 98% (37%), snares 99% (34%)  |
+| It's the End of the World as We Know It (And I Feel Fine) | 1987 | 205            | "It's The End of the World as We Know It (and I Feel Fine).mid", c433dcc24b44ac50cce350ba08796ae7 | kicks 98% (47%), snares 98% (47%)  |
+| The One I Love                                            | 1987 | 127.5          | "The One I Love.mid", 4f7b340324c3aeca4032ec9aacc225ec                                            | kicks 99% (32%), snares 95% (36%)  |
+| Orange Crush                                              | 1988 | 120            | "Orange Crush.mid", 49283fa0fb7d5c7f93f300ee3ea352af                                              | kicks 94% (47%), snares 97% (36%)  |
+| Losing My Religion                                        | 1991 | 125            | "Losing My Religion.mid", e8022123e913f165f5cc2d0bcd9354ba                                        | kicks 98% (48%), snares 100% (32%) |
+| Shiny Happy People                                        | 1991 | 125, waltz 87  | "Shiny Happy People.1.mid", f9e70f51897e709e5eff2b67072d6f0d                                      | kicks 98% (40%), snares 96% (34%)  |
+| Man on the Moon                                           | 1992 | 118            | "Man on the Moon.1.mid", f787a7e8647c8dedd8f50703259471b1                                         | kicks 93% (54%), snares 99% (31%)  |
+| Strange Currencies                                        | 1994 | 91, in 6/8     | "Strange Currencies.mid", 6b57c111b2ed9cc8623637af0d717b27                                        | kicks 95% (30%), snares 100% (28%) |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI
+Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the record. A
+note counts as on the record when an onset in its band falls within 45 ms. Hats, ride, bell,
+toms, cross-sticks and crashes cannot be checked this way and rest on the sequence.
+
+**Cymbals read again.** Several files write the hat on a splash or china note. On the
+record's treble that lane either dies at once, and is read as a closed hat (Radio Free Europe,
+End of the World, Orange Crush), or rings on, and is read as a crash (The One I Love, Strange Currencies).
+
+**The weak places.** The opening snare fill of End of the World: 95%, but 60% by chance. The kick in bars 102
+to 109 of Radio Free Europe (75%) and in bars 83 to 90 of Man on the Moon (76%). The sixteenths of the fills in The One I
+Love. Shiny Happy People's waltz has few hits to count: 86% of 28 kicks, all 16 snares.
+
+**Bars cut or missing.** The One I Love loses its free ending, Orange Crush three bars of snare
+sixteenths that the record does not bear out. End of the World lacks about a minute of the
+record, Radio Free Europe the last 25 seconds, Shiny Happy People the last half minute, and Orange Crush 13 seconds of the
+bridge. Nothing was added.
+
+**Left out, and why.** Everybody Hurts: a Univox drum machine takes his place on most of it
+(Wikipedia). Fall on Me: 100% and 92%, but the chorus writes a snare where the record has the kick.
+Driver 8: only 24 bars. Bang and Blame (88% and 89%) falls to 56% in one passage. The Wake-Up Bomb (94%
+and 79%), Undertow, Texarkana, Radio Song and Drive: too loose. Bittersweet Me, E-Bow the Letter, Find the River
+and Star 69 have little or no kick in the file; What's the Frequency, Kenneth?, Nightswimming and Country Feedback
+have no drums. The Great Beyond (1999) is not his. So nothing from _Reckoning_, _Fables of the
+Reconstruction_, _Lifes Rich Pageant_ or _New Adventures in Hi-Fi_.
+
+**The style.** The sampled DRS kit, an even studio set; weight 0.7 ("I just hit them as hard as I can", but
+"I know drummers who hit harder than me"); figures and fills from the songs. The likeness is
+Late Night with David Letterman, 6 October 1983: shaggy dark hair, a white sleeveless T-shirt, a pale grey
+pearl kit. His trousers and shoes are hidden there and are a guess.
+
+### Sources (EQ)
+
+- Wikipedia: Bill Berry; Murmur; Document; Green; Out of Time; Automatic for the People; Monster; New
+  Adventures in Hi-Fi; Losing My Religion; Orange Crush; Everybody Hurts
+- "Bill Berry" (Modern Drummer, May 1988), read in the Internet Archive's scan text:
+  https://archive.org/stream/modern-drummer-issue-102/md102cs_djvu.txt
+- "Classic Tracks: REM 'Radio Free Europe'" (Sound on Sound, November 2009):
+  https://www.soundonsound.com/techniques/classic-tracks-rem-radio-free-europe
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records, on R.E.M.'s channel: njoIPDlA7gs, KjjxH9O_PjA, rWH9bPLX1RM, wPfzuFVuFMk, japBNRP47-8, HEeucik5Zr4,
+  SNqxWkQ9MP4 and EVwbhCtpHqU (YouTube), lined up; the Letterman show, dW62Q0TTgS0
+
+## ER. Jimmy Chamberlin (2026-12-24)
+
+The `jimmychamberlin` style plays **songs** the way `billberry` does: each New picks one of his
+records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/jimmy-chamberlin.json`) was a candidate and is now a draft at schema
+1.6.0, with `sources/jimmy-chamberlin.json`. He joins the Alternative rock drummers.
+
+**Who he is.** James Joseph Chamberlin, born on 10 June 1964 in Joliet, Illinois. The Smashing Pumpkins'
+drummer from 1988 to July 1996, again from 1998, out from 2009, back for good since 2018; Zwan from 2001 to 2003, and the
+Jimmy Chamberlin Complex (Wikipedia). So _Adore_ (1998) is not his.
+
+**What he does.** Lessons from nine with Charlie Adams, then with a pupil of his "really into the big-band
+thing", then with a timpanist. "Snare drumming is probably my strongest suit." "I'll use things like ghost notes
+and left-handed ruffs, which are representative of a lot of jazz I listen to." He hates clicks. Matched grip,
+traditional only in drum and bugle corps. He crashes with his left hand and keeps only the ride and one China on
+his right (all Modern Drummer, 1994).
+
+**His kits.** Some fifteen snare drums at the _Siamese Dream_ sessions. Today's loud parts have a Pearl
+chrome Free-Floating snare and its verse a 1939 Radio King, edited together over a click (1994). On _Mellon Collie_ the
+big Yamaha kit played the fast rock songs, a four-piece jazz kit the straighter ones; his rack toms ran 14, 10,
+13 inches (1996).
+
+**Which records are his.** He is the only drummer in Wikipedia's personnel for _Siamese Dream_ and _Mellon
+Collie_, and is named on the pages of Cherub Rock and Today. Not all of _Mellon Collie_ is plain
+drumming: 1979 is "a drum loop with me playing over the top of it", and he played Love's pattern on
+pads (Modern Drummer, 1996). Neither is scored.
+
+**The songs.** The scores are for the bars kept.
+
+| Song        | Year | Tempo (record) | Bars from (Lakh)                                    | On the record (by chance)         |
+| ----------- | ---- | -------------- | --------------------------------------------------- | --------------------------------- |
+| Cherub Rock | 1993 | 84 to 89       | "Cherub Rock.mid", 3bbc0d92f236c7cba6448caaffa12e2f | kicks 91% (57%), snares 97% (37%) |
+| Today       | 1993 | 82             | "Today.1.mid", c53b6fe2bdba41dfe717e36fd9e71208     | kicks 98% (52%), snares 92% (31%) |
+| Zero        | 1995 | 127 to 131     | "Zero.mid", 4499bdea7230cde5a4450122fb9fc7c6        | kicks 97% (54%), snares 95% (35%) |
+| To Forgive  | 1995 | 63             | "To Forgive.mid", c4684f2256fbabacbfcc4edb5b8c1287  | kicks 93% (56%), snares 98% (20%) |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI Dataset's `clean_midi` files
+(Colin Raffel, CC BY 4.0), each laid over the record. A note counts as on the record when an onset in its
+band falls within 45 ms. Hats, ride, bell, toms, cross-sticks and crashes cannot be checked this way and rest on
+the sequence.
+
+**What is missing.** He is known for ghost notes; none of the four files has one. They are left out, not guessed.
+
+**The weak places.** Zero's fill, bars 35 to 39: 65% of 23 snares. Cherub Rock's kick in the choruses: 83% to 86%, against
+53% to 61% by chance.
+
+**Bars cut or missing.** Cherub Rock loses its free ending, and a tom wherever a crash and the snare already take both
+hands. To Forgive lacks one bar of the record. Nothing was added.
+
+**Left out, and why.** Tonight, Tonight: kicks 95%, snares 72% (55% and 41% by chance). The snare is the song, and its long
+rolls score 54% to 60%, against 40% to 47%. By his own account the hi-hat plays a clave there, after Alex Acuña; the file has
+plain quarters. Bullet with Butterfly Wings: kicks 96%, snares 79% (64% and 29%). The verses are right to the note, but the
+misses run through every chorus: 67%, 83%, 72% and 78% of the snares. Bodies (87% and 88%, but 63% and 49% by chance), Jellybelly, Drown, Silverfuck and Thru the Eyes of
+Ruby: too loose. Quiet: no kick in the file. Cherry: on no grid. Mayonaise: no official upload of the album take to test
+against. Clones (We're All): 89% and 94%, but a cover from a box set whose drummer is credited only for the set. Disarm and Thirty-Three: no kit in
+the file. Perfect and Ava Adore: made without him. The set has nothing from _Gish_, Zwan or his later records.
+
+**The likeness.** The band's own upload of the Bullet with Butterfly Wings video (1995), at 1:06 to 1:08 and 1:54 to 1:56: slim, dark loose
+hair, sideburns, a pale jacket over a lilac crew-neck, a near-black kit.
+
+### Sources (ER)
+
+- [Jimmy Chamberlin (Wikipedia)](https://en.wikipedia.org/wiki/Jimmy_Chamberlin)
+- [Siamese Dream (Wikipedia)](https://en.wikipedia.org/wiki/Siamese_Dream)
+- [Mellon Collie and the Infinite Sadness (Wikipedia)](https://en.wikipedia.org/wiki/Mellon_Collie_and_the_Infinite_Sadness)
+- [Modern Drummer, January 1994, transcript](https://www.starla.org/articles/md94.htm)
+- [Modern Drummer, May 1996, transcript](https://www.starla.org/articles/md1.htm)
+- [6 of the best: Jimmy Chamberlin (MusicRadar)](https://www.musicradar.com/news/six-of-the-best-jimmy-chamberlin-on-pumpkins-classics-and-jazz-explorations)
+- [Bullet with Butterfly Wings, the video (YouTube)](https://www.youtube.com/watch?v=8-r-V0uK4u0)
+- [Lakh MIDI Dataset](https://colinraffel.com/projects/lmd/)
+
+## ES. Sean Kinney (2026-12-24)
+
+The `seankinney` style plays **songs** the way `jimmychamberlin` does: each New picks one of his
+records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/sean-kinney.json`) was a candidate and is now a draft at schema
+1.6.0, with `sources/sean-kinney.json`. He joins the Grunge drummers.
+
+**Who he is.** Sean Howard Kinney, born on 27 May 1966 in Renton, Washington. A kit at five, his grandfather's
+band at nine, Alice in Chains from its start in 1987; also on Jerry Cantrell's _Boggy Depot_ (1998) and with
+Spys4Darwin (Wikipedia).
+
+**What he does.** Heavy, unhurried time tied to the riff, and odd bars that do not sound odd. Of Them Bones: "it was a pretty
+straightforward sort of metal-edged tune. I remember working on it but not wanting it to be straightforward... The
+grooves were disjointed, timing-wise" (MusicRadar, quoted by BeatIt). On _Jar of Flies_ he sometimes used brushes. The
+opening of No Excuses came from him trying side-stick patterns; the producer, Toby Wright, says they "eventually wound up with some
+bongos and some smaller drums set up over the hi-hat that we incorporated into that groove" (Wikipedia).
+
+**His kits.** "I've used DW kits on all of the albums." For Them Bones a 24-inch kick, a rack tom of "probably" 14, floor toms of
+16 and 18, in purple sparkle (BeatIt).
+
+**Which records are his.** He is the only drummer in Wikipedia's personnel for _Facelift_, _Dirt_ and _Jar of Flies_ and
+on the page of What the Hell Have I. Before _Facelift_ he broke his hand, and Greg Gilmore of Mother Love Bone rehearsed in his place;
+Kinney cut the cast off and played the record himself. No guest and no programmed drums were found.
+
+**The songs.** The scores are for the bars kept.
+
+| Song                 | Year | Tempo (record) | Meter    | Bars from (Lakh)                                             | On the record (by chance)           |
+| -------------------- | ---- | -------------- | -------- | ------------------------------------------------------------ | ----------------------------------- |
+| We Die Young         | 1990 | 126            | 4/4      | "We Die Young.mid", b31aa911330d4ff788fd357f0b2e684d         | kicks 98% (42%), snares 99% (43%)   |
+| Man in the Box       | 1990 | 105 to 111     | 4/4      | "Man in a Box (live).mid", eb951820f4cce44b6f82858917efa015  | kicks 85% (35%), snares 95% (35%)   |
+| Them Bones           | 1992 | 82, 85 in 4/4  | 7/8, 4/4 | "Them Bones.mid", ae70ae6e69ac0b5c5d59bd47c5787e0e           | kicks 96% (53%), snares 97% (44%)   |
+| Dam That River       | 1992 | 124            | 6/4, 4/4 | "Dam That River.mid", 34d5c45560b34492d2a3ac211c608875       | kicks 100% (46%), snares 100% (40%) |
+| What the Hell Have I | 1993 | 100 to 102     | 4/4      | "What the Hell Have I.mid", e866ffea15be656914de2dedeae19fad | kicks 94% (52%), snares 92% (33%)   |
+| No Excuses           | 1994 | 115 to 119     | 4/4      | "No Excuses.2.mid", 9c8e53f526358a62d454dd35c3d1a1e2         | kicks 96% (42%), snares 97% (29%)   |
+| Nutshell             | 1994 | 67 to 69       | 4/4      | "Nutshell.mid", 0df17c6f56e4396014217b60f5a7d7ef             | kicks 97% (58%), snares 99% (34%)   |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI Dataset's `clean_midi` files
+(Colin Raffel, CC BY 4.0), each laid over the record. A note counts as on the record when an onset in its
+band falls within 45 ms. Hats, ride, bell, toms, hand drums and crashes cannot be checked this way and rest on
+the sequence.
+
+**What was changed from the record.** Man in the Box: its file is named for a live take, and its kick
+differs from the record's in three passages, each time it comes round. In the chorus the record leaves 1 empty for three bars in
+four and puts the kick on the "and" of 1; the lead into the chorus has a two-bar figure of its own; the verse has no kick on the "and" of 4.
+Before the change 85% of its kicks were on the record. Nutshell and Them Bones lose hat and ride sixteenths that have no onset on the
+record.
+
+**Bars added.** Them Bones is shorter in the file than on the record. The first four bars of the riff, two bars of 4/4 and eight
+of 7/8 in the middle, and the closing 4/4 twice more are repeats of the file's own bars, put where the record has them. Which
+cymbal plays the eight is not known.
+
+**Bars cut.** We Die Young's first four, a hat and a floor-tom roll that the record does not show; Dam That River's pickup; the drumless
+openings of Nutshell and What the Hell Have I.
+
+**Left out, and why.** Would? (tested against the _Singles_ soundtrack release of 1992, where it came out before _Dirt_): snares 96%, kicks 80% (26%
+and 54% by chance). The file has seven kicks to the bar, the beater sounds on three, and the rest go with the bass. Rooster:
+100% and 83% (26% and 39%); every bar has a kick under 2 that the record lacks. Heaven Beside You: 94% and 78%, the kick wrong in
+verse, chorus and bridge. Over Now: 91% and 89%, against 30% and 54%, too close to chance to trust the kick, and 39 seconds short at the front. Don't Follow: 100% and 92%, but
+two bars repeated for 20. I Stay Away (87% and 72%), Angry Chair (79% and 73%), Sludge Factory, Brother and Killer Is Me:
+too loose. So nothing from _Alice in Chains_ (1995) is here. No file was found of Rain When I Die, nor of the albums since 2009.
+
+**The likeness.** The band's own upload of the Them Bones video (1992), at 0:46 and 2:19: dark wavy hair well past the
+shoulders, clean-shaven, a grey T-shirt, a black DW kit.
+
+### Sources (ES)
+
+- [Sean Kinney (Wikipedia)](https://en.wikipedia.org/wiki/Sean_Kinney)
+- [Facelift (Wikipedia)](<https://en.wikipedia.org/wiki/Facelift_(album)>)
+- [Dirt (Wikipedia)](<https://en.wikipedia.org/wiki/Dirt_(Alice_in_Chains_album)>)
+- [Jar of Flies (Wikipedia)](https://en.wikipedia.org/wiki/Jar_of_Flies)
+- [What the Hell Have I (Wikipedia)](https://en.wikipedia.org/wiki/What_the_Hell_Have_I)
+- [Sean Kinney on "Them Bones" (BeatIt)](https://en.beatit.tv/?p=10303)
+- [Sean Kinney's greatest drum beat of all time (MusicRadar)](https://www.musicradar.com/news/drums/sean-kinneys-greatest-drum-beat-of-all-time-586177)
+- [Them Bones, the video (YouTube)](https://www.youtube.com/watch?v=zTuD8k3JvxQ)
+- [Lakh MIDI Dataset](https://colinraffel.com/projects/lmd/)
+
+## ET. Danny Seraphine (2026-12-24)
+
+The `dannyseraphine` style plays **songs** the way `johndensmore` does: each New picks one of his
+records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/danny-seraphine.json`) was a candidate and is now a draft at schema
+1.6.0, with `sources/danny-seraphine.json` and three new recordings, _Chicago VI_, _Chicago VII_ and
+_Chicago 16_. He is the first of a new group, the Jazz rock drummers.
+
+**Who he is.** Daniel Peter Seraphine, born on 28 August 1948 in Chicago (Wikipedia). Drums from
+nine; private lessons with Bob Tilles at DePaul University, then Chuck Flores, then two years with Jo
+Jones in the mid-1970s. In 1967 he, Walter Parazaider and Terry Kath left a cover band to
+start one with horns. He was let go in May 1990, stopped playing for about fifteen years, and came
+back in 2006 with California Transit Authority.
+
+**What he does.** "There's Buddy and a lot of Gene Krupa" (Modern Drummer, 2011). He plays off the horns: "I'm
+kicking it like I'm thinking how would Buddy kick". His fills are "a trademark of mine": on Beginnings the
+producer signalled him from the booth to keep playing through the vamp. "The triplet is the base of
+swing", and the foot hat is his timekeeper, on the quarter note (all Drumeo).
+
+**His hands and feet.** Both grips, traditional for double strokes, ghost notes and shuffles. "I got a heavy foot."
+A second bass drum from the late 1970s. The sequences show no grip.
+
+**Which records are his.** Wikipedia's personnel has him as the only drummer on _Chicago Transit Authority_,
+_Chicago_, _V_, _VI_ and _16_, and on all of _VII_ but "Skinny Boy" (Ross Salomone). Of _Chicago 16_ he says "none was
+done on 16, 16 was all live drums" (1994). _Chicago 17_ was programmed in part, and Jeff Porcaro, Carlos Vega
+and John Robinson have a track each; he programmed most of _18_ himself.
+
+**The songs.** The scores are for the bars kept.
+
+| Song                                      | Year | Tempo (record)   | Bars from (Lakh)                                                                    | On the record (by chance)               |
+| ----------------------------------------- | ---- | ---------------- | ----------------------------------------------------------------------------------- | --------------------------------------- |
+| Does Anybody Really Know What Time It Is? | 1969 | 118, a shuffle   | "Does Anybody Really Know What Time It Is?.2.mid", 08f3e83fcc3f538265636f28271b7d6f | kicks 93% (44%), snares 93% (33%)       |
+| 25 or 6 to 4                              | 1970 | 148              | "25 or 6 to 4.1.mid", 40b1b81e29a78fc7567e0924f560d0e6                              | without its fills: 97% (60%), 98% (44%) |
+| Colour My World                           | 1970 | 52, in 12/8      | "Colour My World.mid", 79a702d53870687a6eace1c2c3cf0d8d                             | kicks 100% (31%), snares 96% (20%)      |
+| Saturday in the Park                      | 1972 | 114              | "Saturday In The Park.4.mid", b91bdb7ac3eb0163f184f615c4b30215                      | kicks 94% (38%), snares 95% (36%)       |
+| Feelin' Stronger Every Day                | 1973 | 156 to 163       | "Feelin' Stronger Every Day.mid", d1fd86e92da5587bef06959dc399a501                  | kicks 94% (40%), snares 94% (30%)       |
+| Wishing You Were Here                     | 1974 | 68               | "Wishing You Were Here.mid", 7bda07f7b19461d26d845d0ffbc0f552                       | kicks 96% (38%), snares 95% (28%)       |
+| Hard to Say I'm Sorry / Get Away          | 1982 | 72, 65, then 131 | "Hard to Say I'm Sorry Get Away.1.mid", 06731e2e16ed4b6bf256dd7b24c445ce            | kicks 100% (38%), snares 99% (31%)      |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI
+Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the album take. A
+note counts as on the record when an onset in its band falls within 45 ms. Hats, ride, foot hat, cross-sticks,
+toms and cymbals cannot be checked this way and rest on the sequence.
+
+**Swing, measured.** The record's off-beat in Does Anybody moves between 15 and 18 of 24, a shuffle, written in triplets.
+Saturday in the Park is straight, but its middle, bars 62 to 72, puts it at 16 and is written in triplets.
+
+**Meters.** The fanfare of Does Anybody goes through 4/4, 7/8, 9/8, 5/8 and 6/8 (Wikipedia). No file writes
+its drums, so it is not scored, and neither is the free piano prelude: the scored part is all 4/4. Of the Ballet for a Girl in
+Buchannon only Colour My World is here, in 12/8.
+
+**Bars cut.** 25 or 6 to 4 misses on one thing: snare sixteenths in the file's fills, which the record does not have.
+Every bar with one is out, 29 of them (bar 112's one soft stroke is there, so it stays), and so are the opening riff's: what is left is the groove, not the fills he is known
+for, and the record is some 85 seconds longer. Feelin' Stronger loses its introduction and choruses (kicks 53% to 68%), the change
+to the second half and five snare rolls. Saturday in the Park loses two short breaks.
+
+**Left out, and why.** Beginnings: three files; the best has 92% of the kicks but 71% of the snares over its first 83 bars. Make Me
+Smile: 93% and 71%; three of the six snare strokes of its verse, 24 bars, are not on the record.
+If You Leave Me Now: 94% and 77%. No Tell Lover: 75% and 76%. Hard Habit to Break: 84% of the kicks, and
+from the partly programmed _Chicago 17_, like You're the Inspiration, whose file has no snare. Look Away and What Kind of Man Would I Be?, from the
+late 1980s, were not lined up: six programmers are listed on _19_. After the Love Has Gone is a live
+file from 2004. I'm a Man and Questions 67 and 68 are not in Lakh.
+
+**The style.** A sampled 1960s kit; weight 0.55; figures and fills from the songs. The likeness is Tanglewood, 1970:
+brown wavy hair, a drooping moustache, a purple tunic with pale embroidery, a dark wood kit.
+
+### Sources (ET)
+
+- Wikipedia: Danny Seraphine; Chicago Transit Authority (album); Chicago (album); Chicago V; Chicago VI; Chicago VII; Chicago 16;
+  Chicago 17; Does Anybody Really Know What Time It Is?; 25 or 6 to 4
+- "Danny Seraphine update" (Modern Drummer, May 2011): https://www.moderndrummer.com/2011/05/danny-seraphine-update/
+- "The Art Of Jazz Rock Drumming" (Drumeo, read from its captions): https://www.youtube.com/watch?v=45Ue586twWA
+- "Old Interview: Danny Seraphine, October 21, 1994" (Jefitoblog):
+  https://www.jefitoblog.com/old-interview-danny-seraphine-october-21-1994/
+- Email interview (perplexio76, November 2005):
+  https://perplexio76.blogspot.com/2005/11/email-interview-with-danny-seraphine.html
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0): https://colinraffel.com/projects/lmd/
+- The records, on Chicago's channel: 9FzCWLOHUes, F9MyD-wJEwY, cWkXmx-0phc, 2AqprU5H2Tk, DljvkWj_siY, Zv0OwvsP0ek
+  and WR1g8upudrw (YouTube), lined up; the film, DPZUgfOqAdg
+
+## EU. Liberty DeVitto (2026-12-24)
+
+The `libertydevitto` style plays **songs** the way `trecool` does: each New picks one of his records, and its tempo and grooves come with it. His record (`drummer-model/drummers/liberty-devitto.json`) was a candidate and is now a draft at schema 1.6.0, with `sources/liberty-devitto.json` and three new recordings, _Turnstiles_, _The Nylon Curtain_ and _The Bridge_. He joins the Pop and session drummers.
+
+**Who he is.** Born in New York on 8 August 1950 (Wikipedia). Snare drum at school, then a kit; Gene Krupa was the first drummer he listened to, and Ringo Starr made him serious, followed by Dino Danelli, Carmine Appice and Jim Capaldi (VWMusic). He joined Billy Joel for _Turnstiles_ (1976), whose basic tracks were three people: him, Doug Stegmeyer and Joel (ClassicRockHistory). He says he left in 2003; Wikipedia has 2006. It is an open question in his record.
+
+**What he does.** Joel wanted "a New York-style drummer, which meant an aggressive hard hitter" (VWMusic). Phil Ramone "taught us how to play in the studio", and that "people want to hear just 'two and four'" (Songfacts). The bars show it: a plain backbeat nearly everywhere, a new kick pattern for each section, more snare for a chorus. His grip is not recorded: no source found names it, and the 1979 film does not show his left hand at work.
+
+**Which records are his.** Wikipedia's personnel, album by album: he is the only drummer on _Turnstiles_, _The Stranger_, _52nd Street_, _Glass Houses_, _The Nylon Curtain_, _An Innocent Man_ and _Storm Front_. On _The Bridge_ Vinnie Colaiuta plays Baby Grand. On _River of Dreams_ he has one track, Shades of Grey, so nothing from it is scored. _Piano Man_ and _Streetlife Serenade_ are other drummers'.
+
+**The songs.** The scores are for the bars kept.
+
+| Song                              | Year | Tempo (record)  | Bars from (Lakh)                                                                                                  | On the record (by chance)                                                              |
+| --------------------------------- | ---- | --------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Prelude/Angry Young Man           | 1976 | 180 to 189      | "Prelude Angry Young Man.2.mid", f54eb7b186d39e89d008ffca218f9ac6, and ".1.mid", 17cd2fc7abdaaab11388eeb1f1ee7f24 | first: kicks 93% (38%), snares 95% (41%); second, by section: 93% to 100%, 83% to 100% |
+| The Stranger                      | 1977 | 76, 92, 72      | "The Stranger.mid", 13ad37b8fc7c44edfd24db0be856bc45                                                              | kicks 96% (35%), snares 99% (28%)                                                      |
+| Scenes from an Italian Restaurant | 1977 | 66, 95, 99, 70  | "Scenes from an Italian Restaurant.mid", a9f3a19b6530a3da4112f177e2398fbf                                         | kicks 90% (40%), snares 96% (39%)                                                      |
+| My Life                           | 1978 | 131             | "My Life.3.mid", c9a5bc48bde7721c83c6c67dafc8618d                                                                 | kicks 97% (28%), snares 97% (29%)                                                      |
+| You May Be Right                  | 1980 | 150             | "You May Be Right.mid", 5938ef499f9f8da50adc06f469b5cf6c                                                          | kicks 98% (29%), snares 97% (36%)                                                      |
+| It's Still Rock and Roll to Me    | 1980 | 141 to the beat | "It's Still Rock and Roll to Me.mid", 354e9f7008c06423aeabbd2c347cea70                                            | kicks 99% (29%), snares 95% (45%)                                                      |
+| Allentown                         | 1982 | 114             | "Allentown.mid", 838c0238810adfa7963c6dff68d4a50e                                                                 | kicks 99% (28%), snares 100% (35%)                                                     |
+| Big Man on Mulberry Street        | 1986 | 113 to the beat | "Big Man on Mulberry Street.mid", c41c79a8830d0e371cc4beb172e4c035                                                | kicks 95% (32%), snares 99% (31%)                                                      |
+
+Prelude/Angry Young Man is put together from two files. The second writes the hits between the verses off the grid; the first's bars 83 to 89 line up at all eight places where the record has them, and are used there. Some 14 seconds after the last verse fit neither file and are left out. Big Man on Mulberry Street is without its horn breaks. The two songs in 12/8 count quarters, so their bpm is one and a half times the beat. In Scenes, 394 soft strokes of the file's cymbal swells are left out: with the ride and the backbeat they want a third hand.
+
+Hats, ride, foot hat, toms, crashes and cross-sticks rest on the files alone.
+
+**Left out on the match.** Big Shot (77%, 77%), Only the Good Die Young (78%, 70%), Zanzibar (94%, 86%), Stiletto (88%, 85%), Don't Ask Me Why (61%, 78%), Close to the Borderline (71%, 88%), I Go to Extremes (98%, 88%), This Is the Time (74%, 97%) and The Downeaster "Alexa" (68%, 87%). The Movin' Out file has no drums. We Didn't Start the Fire fits (98%, 96%) but has electronic percussion by Sammy Merendino.
+
+**Good matches held back.** Eight songs were enough. Tell Her About It (98%, 97%), Uptown Girl (97%, 97%), Honesty (99%, 100%), A Matter of Trust (98%, 95%), Pressure (95%, 93%), and Miami 2017 in the live version on _Songs in the Attic_ (97%, 93%) could be added.
+
+**The kit.** `studioRock`, sampled, tight and dry. The likeness is from the Houston film of 25 November 1979 on Joel's own channel: an orange-red shirt, wire glasses, dark hair to the shoulders and a kit with brushed-metal shells. No make can be read.
+
+### Sources (EU)
+
+- [Liberty DeVitto](https://en.wikipedia.org/wiki/Liberty_DeVitto), and the album pages for [Turnstiles](<https://en.wikipedia.org/wiki/Turnstiles_(album)>), [The Stranger](<https://en.wikipedia.org/wiki/The_Stranger_(album)>), [52nd Street](<https://en.wikipedia.org/wiki/52nd_Street_(album)>), [Glass Houses](<https://en.wikipedia.org/wiki/Glass_Houses_(album)>), [The Nylon Curtain](https://en.wikipedia.org/wiki/The_Nylon_Curtain), [The Bridge](<https://en.wikipedia.org/wiki/The_Bridge_(Billy_Joel_album)>) and [River of Dreams](https://en.wikipedia.org/wiki/River_of_Dreams) (Wikipedia)
+- [Prelude/Angry Young Man](https://en.wikipedia.org/wiki/Prelude/Angry_Young_Man), [Scenes from an Italian Restaurant](https://en.wikipedia.org/wiki/Scenes_from_an_Italian_Restaurant) and [Big Man on Mulberry Street](https://en.wikipedia.org/wiki/Big_Man_on_Mulberry_Street) (Wikipedia)
+- [Songfacts interview](https://www.songfacts.com/blog/writing/liberty-devitto)
+- [VWMusic interview](https://vwmusicrocks.com/an-interview-with-liberty-devitto/)
+- [ClassicRockHistory.com interview](https://www.classicrockhistory.com/liberty-devitto-the-classicrockhistory-com-interview/)
+- [cymbal.wiki](https://cymbal.wiki/wiki/Liberty_DeVitto)
+- [Prelude/Angry Young Man, Houston, 1979](https://www.youtube.com/watch?v=kjZhuA6v99s) (official film)
+- The Lakh MIDI Dataset, clean_midi subset. Not read: Modern Drummer, November 1982 (behind a paywall); classicrockrevisited.com (refuses automated access).
+
+## EV. Peter Criss (2026-12-24)
+
+Kiss's drummer from 1973 to 1980. Eight songs from 1974 to 1977, read from the Lakh MIDI Dataset's clean_midi files and lined up with the takes on the band's
+channel. Hit is the share of the file's notes with an onset of the record within 45 ms; chance is the same with the notes moved at random.
+
+| Song                   | Take                   | File (MD5)                       | Kick, chance | Snare, chance |
+| ---------------------- | ---------------------- | -------------------------------- | ------------ | ------------- |
+| Strutter               | Kiss, 1974             | 670ed9ec3f26dc3a001dab697f543713 | 95%, 47%     | 92%, 37%      |
+| Got to Choose          | Hotter Than Hell, 1974 | a6e6872f0401deb5668158382b6fdb51 | 99%, 51%     | 100%, 38%     |
+| Rock and Roll All Nite | Dressed to Kill, 1975  | 221fee97d8075c31814affb58bd2ed29 | 93%, 38%     | 93%, 31%      |
+| Deuce                  | Alive!, 1975           | c35cf1980886091c9829d8af46ea7b45 | 94%, 54%     | 92%, 51%      |
+| Firehouse              | Alive!, 1975           | abdc9e973b863edf275eb7b6591ba1ad | 95%, 55%     | 89%, 45%      |
+| Shout It Out Loud      | Destroyer, 1976        | 5b33100025d82a57b3a23ed8dd1e7d9b | 99%, 42%     | 93%, 34%      |
+| Shock Me               | Love Gun, 1977         | ef76eb4e81ca5b4673fa5cbbc3cc4791 | 97%, 33%     | 90%, 32%      |
+| Plaster Caster         | Love Gun, 1977         | c98052c5678596500ce50bac325ce13a | 100%, 33%    | 99%, 35%      |
+
+**Live or studio.** Deuce and Firehouse fit Alive! better than the 1974 album (whole file, studio: 94% and 87%; 87% and 81%). Got to Choose fits both, and the
+studio take is scored.
+
+**Firehouse's snare.** By section: introduction 15 of 17, first verse 14 of 15, stops 12 of 13, chorus 23 of 27, second verse 28 of 32, bars 50-61 18 of 23,
+solo 50 of 55, snare alone 23 of 23, last chorus 25 of 28. Bar 57's fill has five of the misses and bar 44's three. Without bar 57 it is 91%.
+
+**Feel.** All eight are straight: the off-beat falls between 12.2 and 13.0 of 24 on the record's cymbals. Detroit Rock City is a shuffle, near 16.
+
+**Credits.** Wikipedia lists Criss as the only drummer on all six albums. On Alive! only his drum tracks were left without overdubs (Ultimate Classic Rock). He
+plays one song on Dynasty and none on Unmasked.
+
+**His own words.** Jazz before rock, Gene Krupa, Charlie Watts behind Strutter's opening fill, a cha-cha pattern in Deuce (Beat); Mitch Mitchell and the
+fills of Shock Me (MusicRadar); some six months of lessons with Krupa (That Music Magazine).
+
+**Left out** (kick, snare): Detroit Rock City 83%, 67%; She 96%, 73% (91%, 70% on Alive!); Black Diamond 86%, 89% on Alive!; Christine Sixteen 88%, 86%; I
+Want You 79%, 92%; Strange Ways 82%, 98%; Mr. Speed 87%, 84%; Hard Luck Woman 65%, 100%; God of Thunder 78%, 75%; Take Me 63%, 91%; Calling Dr. Love 74%, 71%.
+Love Gun's file has no hats. Beth has no rock kit part to score.
+
+**Not settled.** Hats, cymbals, toms and cowbell rest on the files. No reliable source gives his drum or cymbal sizes.
+
+Sources: Wikipedia (Peter Criss and the six albums); https://beat.com.au/?p=57563;
+https://www.musicradar.com/news/drums/6-career-defining-records-of-peter-criss-215270; https://thatmusicmag.com/krupa-and-the-catman/;
+https://www.moderndrummer.com/article/peter-criss/; https://ultimateclassicrock.com/kiss-alive/; the band's own videos Ff9efKdyz84 (1975) and
+6v0SLja6TrM (1995).
+
+## EW. Simon Kirke (2026-12-24)
+
+The drummer of Free (1968 to 1973) and Bad Company (from 1973). Six songs from 1970 to 1975, read from the Lakh MIDI Dataset's clean_midi files and lined up
+with the takes on the bands' own channels. Hit is the share of the kept notes with an onset of the record within 45 ms, after the corrections below; chance is the same with the notes moved at
+random; "as filed" is the kept bars before any correction.
+
+| Song                  | Take                   | File (MD5)                       | Kick, chance | Snare, chance | As filed |
+| --------------------- | ---------------------- | -------------------------------- | ------------ | ------------- | -------- |
+| All Right Now         | Fire and Water, 1970   | 94cf9dfd2c49ae8f057cb3dbcd320c31 | 98%, 28%     | 84%, 36%      | 96%, 81% |
+| Can't Get Enough      | Bad Company, 1974      | 314d8cbebf622861f8302e61cc2551c6 | 97%, 39%     | 92%, 31%      | same     |
+| Rock Steady           | Bad Company, 1974      | 9b6daa1bd54bb76bb396274ef6d467fa | 95%, 33%     | 98%, 29%      | 84%, 97% |
+| Ready for Love        | Bad Company, 1974      | 197d6f27003b8567579ef909c269820f | 91%, 30%     | 95%, 22%      | 86%, 85% |
+| Feel Like Makin' Love | Straight Shooter, 1975 | f0936418e528eeb7a4f33e114fa8d941 | 95%, 30%     | 93%, 18%      | 94%, 93% |
+| Shooting Star         | Straight Shooter, 1975 | 1ef00353ca4390046bfabbd0ee1d9e77 | 90%, 36%     | 93%, 21%      | 89%, 93% |
+
+The corrected figures flatter a little: a note taken out because the record is silent there can no longer miss. That matters most for Rock Steady and Ready for Love.
+
+**Which All Right Now.** The album take, 5:34 (7cQ4jNDRTOo). The single edit (3:48) is the same performance cut; Bob Clearmountain's remix is from 1991. The
+snare misses are nearly all in the soft roll of the break, bars 62 to 72 (57%); without it, 93%. Averaged over bars 64 to 70, each soft sixteenth rises above the 32nds round it.
+By section, snare: 94, 100, 100, 84, 57 (the break), 100, 89, 97, 91.
+
+**What was changed.** All Right Now: no kick on beat 1 in bars 94 to 105; no 32nds in bar 71; no hats under two fills. Rock Steady: 25 bars lose kicks on the "and" of 2 and of 4,
+and the chorus bars one on the "and" of 2. Ready for Love: soft snare runs in bars 23 and 31, one kick in six bars, kick runs in 44 and 45. Feel Like
+Makin' Love: one kick a sixteenth earlier in five bars. Shooting Star: the push a sixteenth later in twelve bars. Nothing is added that the files do not have.
+
+**Shooting Star, by section** (kick, snare): 100, 100; 92, 100; first chorus 82, 84; 85, 100; second chorus 85, 89; solo 90, 91; 95, 92; 89, 93; fade 93, 94. The misses are
+spread over the chorus figures.
+
+**Feel.** Can't Get Enough is a shuffle, the off-beat at 14.8 to 15.5 of 24. The rest are straight (12.0 in Feel Like Makin' Love and Shooting Star). Ready for Love gave too few beats to measure. He says he does not record with a click
+and tends to play behind the beat, "like Charlie Watts" (Scott K. Fish, 1983).
+
+**Credits.** Wikipedia's personnel lists name Kirke as the only drummer on Fire and Water, on Bad Company ("all but 8", Seagull) and on Straight Shooter, from the sleeves.
+
+**His own words.** Quarters on the hats in All Right Now came at the session, after Zigaboo Modeliste; take six, he thinks; Paul Rodgers' claves and his own maracas
+were dubbed; Honky Tonk Women was in his ear; the count on Can't Get Enough is his, from the basement of Headley Grange (TrackTalk, 2021). Al Jackson is his first
+influence (VWMusic); with Russ Kunkel's Fire and Rain it settled his style: "It was what you didn't play, leaving those gaps for others to fill" (MusicRadar).
+
+**Kits.** A Hayman in Free and a Ludwig Super Classic, "always a four-piece" (MusicRadar). A 1970 film shows a gold four-piece.
+
+**Left out** (kick, snare): Run With the Pack 82%, 86%, its kick wrong in all three verses; If You Needed Somebody (Holy Water, 1990) 78%, 99%, four different bars in all. A file named Feel Like Makin'
+Love is Ready for Love, mislabelled. The dataset has no other Free or Bad Company title, and none of his sessions were found.
+
+**Not settled.** Hats, cymbals and toms rest on the files. Rock Steady's low end hints at two kicks the file lacks. Modern Drummer's two pieces are behind a paywall.
+
+Sources: Wikipedia (Simon Kirke, All Right Now and the three albums); https://www.youtube.com/watch?v=p18VnwS8M8o;
+https://www.musicradar.com/news/drums/drum-heroes-week-simon-kirke-on-frees-wishing-well-600515;
+https://www.musicradar.com/news/drums/classic-albums-featuring-simon-kirke-626513; MusicRadar on Feel Like Makin' Love (2026);
+https://vwmusicrocks.com/an-interview-with-simon-kirke-of-bad-company-free/; https://dmme.net/?p=269;
+https://blues.gr/profiles/blogs/q-a-with-drummer-simon-kirke-kept-the-beat-for-two-of-the-most-po;
+https://scottkfish.com/2019/02/10/simon-kirke-drum-practice-routines-1983/; the band's own film vqdCZ0yHNa4 (1970).
+
+## EX. Chris Frantz (2026-12-24)
+
+The drummer of Talking Heads (1975 to 1991) and Tom Tom Club. Four songs from 1980 to 1986, read from the Lakh MIDI Dataset's clean_midi files and lined up with the takes on
+the band's own channel. Hit is the share of the kept notes with an onset of the record within 45 ms, after the corrections below; chance is the same with the
+notes moved at random; "as filed" is the whole file before any correction.
+
+| Song                   | Take                      | File (MD5)                       | Kick, chance | Snare, chance | As filed   |
+| ---------------------- | ------------------------- | -------------------------------- | ------------ | ------------- | ---------- |
+| Once in a Lifetime     | Remain in Light, 1980     | 44b649bc93f34c626b454f707e593036 | 90%, 37%     | 96%, 38%      | 90%, 96%   |
+| Burning Down the House | Speaking in Tongues, 1983 | f2d67ffcacd03851f7bda224bd72a2fa | 100%, 39%    | 100%, 38%     | 100%, 100% |
+| And She Was            | Little Creatures, 1985    | 746ef0d02c4e267fcce4ddddae276609 | 100%, 24%    | 98%, 34%      | 100%, 98%  |
+| Wild Wild Life         | True Stories, 1986        | 68cbf8d12229739504a02bddc4a8c491 | 100%, 28%    | 98%, 34%      | 100%, 97%  |
+
+**Album or Stop Making Sense.** Both files that could follow the film were lined up with both takes; the album is scored each time. Once in a Lifetime has 64% of its kicks and 75%
+of its snares on the 1983 take, so it follows the album. Burning Down the House has 100% and 97% there, because the bar is the same, but the live take runs at 107 to 111 against the album's 102 to 103 and has
+music the file lacks before bar 98; on the album every bar falls in place. And She Was and Wild Wild Life are later than the film.
+
+**Once in a Lifetime, by section** (kick, snare): intro 94, 100; first verse 88, 100; choruses and the bars between 93, 99; second verse 88, 100; second chorus 91, 98; bridge 84, 100; last choruses 92, 100; the way out 91, 83. The kick on 2, under the snare, is the weak one: 60% are on the record. It is kept, as filed.
+
+**What was changed.** And She Was: the kick on the "and" of 2 is taken out of 33 bars, where a second file (667e18eb58621c5d9b0c8c940efadacb) has none and the record's onset is weak. As every kick also hit before, the
+match does not show it: averaged over the verses, the low band there stands at 3.7 against 8.4 in the bars that keep the kick. Once in a Lifetime: the tom on the "and" of 4 is taken
+out of 24 bars in the choruses, where the record is silent at that point. Nothing is added.
+
+**Whose part is it.** Wikipedia's personnel lists name Frantz as the only drummer on all four albums. Remain in Light was put together from long loops of jams, with Robert Palmer and José Rossy
+among the percussionists; no drum machine is credited. Steve Scales plays percussion on Burning Down the House and on Little Creatures. True Stories has no percussion credit on Wild Wild Life. Shaker, tambourine and cowbell are left out. So are the toms over the groove of Burning Down
+the House, which with hats and snare need three hands in 33 bars; the break where they play alone is kept. No source says who played either. Of Genius of Love he says he added the "tom-tom here and there" after the bass, so some may be his.
+
+**His own words.** Genius of Love: "It's played by hand, but it's a loop part. It doesn't have any fills or anything" (Songfacts). "I don't use a ride cymbal. I think rides are mainly for jazz" (MusicRadar); the files write a ride at the end of And She Was and in seven
+bars of Wild Wild Life, kept and marked. On Take Me to the River, Eno said "play it as slow as possible without messing up". True Stories came as demos, "just a beatbox drum machine and a guitar". Al Jackson Jr. "is the best"; Ringo Starr and Charlie Watts were his
+first idols.
+
+**Kits.** Slingerland, then Rogers, Tama and Pearl, without dates (MusicRadar). The film shows a black kit.
+
+**Feel.** All four are straight: the off-beat at 11.8 to 12.8 of 24.
+
+**Left out** (kick, snare). Take Me to the River: 69%, 74% on the album (45%, 21% by chance) and 75%, 76% on the 1983 take. The sequence is the band's arrangement, not Al Green's, but its kick doubles the bass and its snare fills are not on either record. Psycho Killer: 94%, 84%
+(30%, 26% by chance). The chorus holds, with the snare on 1 and 3 in the file and the brighter strokes there on the record; but the one snare stroke of its verse is on the record only about half the time, it has no hats to speak of, it plays the verse through the bridge and the last chorus, and it stops 40 seconds early.
+In the film that song has a drum machine. A second Wild Wild Life has another kick (86%). The dataset has no Tom Tom Club and no other Talking Heads title.
+
+**Not settled.** Hats, cymbals and toms rest on the files. Modern Drummer (May 1984) is behind a paywall; his memoir, Remain in Love (2020), was not read. Reverb's piece on the drums of Burning Down the House and Equipboard refused
+automated access (403).
+
+Sources: Wikipedia (Chris Frantz, the four albums, Once in a Lifetime, Burning Down the House, Psycho Killer, Stop Making Sense);
+https://www.musicradar.com/news/drums/interview-chris-frantz-on-tom-tom-club-talking-heads-and-drum-solos-518146;
+https://www.musicradar.com/tuition/drums/chris-frantzs-top-5-tips-for-drummers-621451; MusicRadar on Once in a Lifetime;
+https://www.songfacts.com/blog/interviews/chris-frantz-of-talking-heads; https://www.songfacts.com/blog/playingmysong/chris-frantz-genius-of-love;
+https://www.thelineofbestfit.com/features/interviews/talking-heads-chris-frantz-nine-favourite-songs; A24's clip from the film, 3Z2LhwMprLQ.
+
+## EY. Bobby Elliott (2026-12-24)
+
+The Hollies' drummer from 1963, after Don Rathbone; Stay, that October, was his first single with them. Eight songs from 1966 to 1974, read from the Lakh MIDI Dataset's clean_midi files and lined up
+with uploads on the band's own channel. Hit is the share of the kept notes with an onset of the record within 45 ms; chance is the same with the notes moved at random.
+
+| Song                            | Take                     | File (MD5)                       | Kick, chance | Snare, chance |
+| ------------------------------- | ------------------------ | -------------------------------- | ------------ | ------------- |
+| Bus Stop                        | single, 1966             | 27248f0488cf5a18f78c25f4afaa929c | 95%, 69%     | 94%, 38%      |
+| Stop Stop Stop                  | single, 1966             | 4def36d3bf6d2cd805ff4dd5b0d42c3c | 100%, 40%    | 99%, 43%      |
+| Carrie Anne                     | single, 1967             | 4a4e9e200d24281925869237c8bed8e9 | 97%, 49%     | 94%, 38%      |
+| Jennifer Eccles                 | single, 1968             | 1949703821d0db96bac84c37243e09c8 | 92%, 57%     | 96%, 34%      |
+| Blowin' in the Wind             | Hollies Sing Dylan, 1969 | c3a1415b4822fe521c3e32c146cfd9b1 | 96%, 57%     | 94%, 31%      |
+| He Ain't Heavy, He's My Brother | single, 1969             | f1d70316edc46c828a95d6f3f441b57c | 98%, 36%     | 96%, 28%      |
+| Long Cool Woman                 | Distant Light, 1971      | 12e2c5f685147587afb0fe5a5a44b0f6 | 99%, 28%     | 99%, 33%      |
+| The Air That I Breathe          | single and Hollies, 1974 | eb7a0d43132e3e59d45d04a6c1d0d012 | 98%, 36%     | 93%, 24%      |
+
+**Which recordings.** All are the original takes, in the remasters the band's label issued in 2003 (The Air That I Breathe is an undated upload of the band's own). No later remake was used. Whether each is
+the mono or the stereo mix was not settled. Bus Stop's kick is the closest to chance, because the bass runs through the same band; on another upload of the same take (040XXYx6_5E) it is 99% against 67%.
+Jennifer Eccles is on the channel at four lengths, 2:44 to 2:56, with more or less of the break: the 2:44 is scored, without seven bars the file has.
+
+**What was changed.** Only The Air That I Breathe: a run of soft snare strokes in bars 71 and 84, where the record is silent, is taken out (86% of the snares as filed), and its choruses lose the hats, as the file
+asks for hats, ride and snare at once. Nothing is added to any song. Tambourine, handclaps, cowbell, shakers and hand drums are left out throughout.
+
+**Weakest passages** (kick, snare): Carrie Anne's first verse 91%, 86%; Jennifer Eccles on the ride 86 to 89% of the kicks; He Ain't Heavy bars 60 to 63, 82% of each, one fill; The Air That I Breathe's first choruses, 85% of the snares;
+Blowin' in the Wind's last choruses, 86% of the snares, in the fills.
+
+**Feel.** Blowin' in the Wind swings, the off-beat at 15.2 to 15.9 of 24, and is scored in triplets. Bus Stop (12.0 to 12.8), Carrie Anne (11.5 to 12.0), Jennifer Eccles, He Ain't Heavy and The Air That I Breathe (12.0) are straight. Stop Stop
+Stop and Long Cool Woman gave too few strokes between the beats to measure.
+
+**Credits.** The band's session listing (hollies.co.uk, archived) dates every session. It names stand-ins in February and March 1967, "due to illness of Bobby Elliott": Mitch Mitchell, Clem Cattini and Dougie Wright. It names none for the eight songs here.
+Carrie Anne needs the most care: it was cut on 1 May 1967, inside the months when Wikipedia's list of members has others filling in for him on stage. The listing has no stand-in that day, and Sony's upload
+of the album version credits "Drums: Bobby Elliott". Wikipedia's personnel lists name him on Hollies Sing Dylan, Hollies (1974) and Long Cool Woman.
+
+**His own words.** He Ain't Heavy was a first or second take with Elton John at a piano too big to move, so he dragged his drums to it; the fills were made up as he went, "my drumming way of doing my own arrangements",
+and John Scott wrote the strings round them. Long Cool Woman was the last song needed for the album: he had it slowed down and the bass kept on the beat, and for the fill after the guitar, "I just went ba ba ba". The file has those three
+beats, bar 60. In Carrie Anne they left a gap for the solo, and the steel drum was added later.
+
+**Where it comes from.** Chico Hamilton's brushes, Krupa and Goodman on biscuit tins, then a jazz club, backing Ronnie Ross and Don Rendell. He names Mel Lewis, Larry Bunker, Kenny Clare, Ronnie Verrell and Earl Palmer.
+
+**Kits.** Trixon with an Acrolite snare on Stay (1963); Premier for three years; by 1969 a blue sparkle Ludwig Super Classic with a brass 400 snare. An 18-inch Paiste with rivets is on several early records.
+
+**Left out** (kick, snare): Dear Eloise 92%, 82%, its crashing middle section 91%, 72%; King Midas in Reverse 86% (65% by chance), 97%; Pay You Back With Interest 83%, 90%; On a Carousel 80%, 84%; Mighty Quinn, whose file is in another order from the record.
+I'm Alive has no drums in its file. The dataset has none of the singles before 1965.
+
+**Not settled.** Hats, cymbals and toms rest on the files, but for a top band that agrees with the quarters of Long Cool Woman. Stop Stop Stop's 2 and 4 are a side stick in the file, and the record's strokes have no body below 300 Hz,
+which agrees but does not prove it. He Ain't Heavy may have a kick just ahead of beat 3 in the verses. His book (2020) was not read; Abbey Road's, Zildjian's and Parade's pages refuse automated reading.
+
+Sources: Wikipedia (Bobby Elliott, Carrie Anne, Evolution, Hollies Sing Dylan, Hollies, Long Cool Woman, list of members);
+https://web.archive.org/web/20180925220015/http://www.hollies.co.uk/music-archive/session-listing.html;
+https://web.archive.org/web/20110727162049/http://www.hollies.co.uk/bandprofilebobelliott.html;
+http://mikedolbear.com/british-drum-icons/drummer-bobby-elliot/; https://www.musicradar.com/news/drums/the-drummers-of-60s-british-pop-620800;
+https://www.youtube.com/watch?v=v-Gntx2Xp0o (Percussion Discussion Podcast); https://www.youtube.com/watch?v=un7ZrJWNZPk (the band's upload of a podcast);
+https://www.youtube.com/watch?v=Mk0XFhL26YE (Sony's credits for Carrie Anne); https://www.youtube.com/watch?v=eUWZqbumaZo and Y_zw5JElVc0 (film).
+
+## EZ. John 'JR' Robinson (2026-12-24)
+
+The drummer of Rufus from 1978 and Quincy Jones's drummer from Off the Wall on. Eight songs from 1979 to 1996, read from the Lakh MIDI Dataset's clean_midi files and lined up with
+official uploads. Hit is the share of the kept notes with an onset of the record within 45 ms, after the corrections below; chance is the same with the notes moved at random; "as filed" is the kept
+bars before any correction, but with the toms and percussion named below left out.
+
+| Song                           | Record                    | File (MD5)                       | Kick, chance | Snare, chance | As filed  |
+| ------------------------------ | ------------------------- | -------------------------------- | ------------ | ------------- | --------- |
+| Don't Stop 'Til You Get Enough | Michael Jackson, 1979     | 1f4f9c5b4da2e269c5ed28f793b06b26 | 99%, 28%     | 99%, 41%      | same      |
+| Rock with You                  | Michael Jackson, 1979     | 1c96807d3bdeb078f517be3226de631f | 93%, 27%     | 100%, 29%     | same      |
+| Off the Wall                   | Michael Jackson, 1979     | 95711c28d17b5d6b67253a787ef2640f | 100%, 33%    | 98%, 37%      | same      |
+| Give Me the Night              | George Benson, 1980       | 0f40dfee5fbb80871c46e00d932886ac | 100%, 33%    | 98%, 37%      | 100%, 94% |
+| I'm So Excited                 | The Pointer Sisters, 1982 | 0654748aa9a89aa3008e9c19948fe085 | 98%, 35%     | 91%, 39%      | 98%, 90%  |
+| Saving All My Love for You     | Whitney Houston, 1985     | d98e8f67633505b2e7fd2ff7a5c2439b | 100%, 27%    | 93%, 26%      | same      |
+| Dancing on the Ceiling         | Lionel Richie, 1986       | c580733326d7cb631cac3d700bbc7aba | 98%, 44%     | 97%, 33%      | same      |
+| Change the World               | Eric Clapton, 1996        | cf737935e1a7faf683fb860300441afa | 99%, 30%     | 98%, 24%      | same      |
+
+**Credits.** Wikipedia's personnel lists, song by song. Off the Wall: Robinson on tracks 1 to 6 and 8 to 10, and on each song's own page. Give Me the Night: tracks 1 to 6, 8 and 10, and the song's page; Carlos Vega has 7 and 9. I'm So
+Excited: the song's page, and the only drummer on the album. Saving All My Love for You: the song's page; the album lists five drummers without tracks. Dancing on the Ceiling: tracks 1 and 8. Change the World: the article's account of the session, and his own. He also tells
+of cutting Don't Stop 'Til You Get Enough, Rock with You and I'm So Excited (SlapKlatz). No drum machine is credited on any of the eight.
+
+**What was changed.** Give Me the Night: two strokes come out of a roll that returns five times (bars 88, 104, 114, 124, 134), heard in none of them. The break, bars 89 to 96, is cut: 57% of its kicks and 50% of its snares are on the record. A tom figure
+and a cowbell are taken to be percussion. I'm So Excited: one stroke out of the fill in bars 172, 180, 236 and 244; two pushed crashes put on the grid. Nothing is added but bars: Don't Stop repeats its own bar 10 for 59 bars after bar 121, where the
+file has a second break that the record does not. Those bars score 100% for either drum up to 337 seconds; in the fade the kick falls to 56 to 81%.
+
+**By section.** Rock with You, kick: verses 100%, introduction and choruses 88 to 96%, nearly all of it one soft stroke before beat 3, heard about half the time. I'm So Excited, snare: 100, 97, 95, 96, 88, 84. The extended version (F6m53yhdrGA), which the file follows bar for bar,
+gives the whole file 100% and 93%. Saving All My Love for You, snare: 100, 97, 100, 83, 92, 79, 94; the misses are soft strokes in fills. Don't Stop's break: snare 84%.
+
+**Which take.** Don't Stop is the 6:05 version, not the 4:14 video. I'm So Excited is the 3:53 upload; whether it is the 1982 record or the 1984 remix is not stated. Dancing on the Ceiling is the official video, 5:16 with its spoken scene: the other upload is a 2012 re-recording.
+
+**Feel.** Straight throughout: the off-beat is at 12.0 to 12.5 of 24 where it could be measured. Saving All My Love for You is in 6/8, 1.82 seconds a bar. He says: "I always focus with the bass drum exactly on the beat, no matter what kind of thing it is" (Modern Drummer, 2011).
+
+**His own words.** The Rock with You fill sets "straight 16s and triplets" against each other; Quincy Jones had asked for an opening the whole world would know the song by, and the next take was the record. There were no drum overdubs, only claps (Drum Channel). He
+says the parts on Off the Wall were his. He recorded Give Me the Night in a day during the 1980 Rufus tour.
+
+**Left out** (kick, snare). Slow Hand 100%, 100% and We Are the World 95%, 99%: both pass, but each is one plain pattern and eight is the limit. Ain't Nobody 80%, 85%, the synth bass over the kick. All Night Long 82%, 92%. Just a Gigolo 88%, 90%, about
+16 bars missing. Higher Love 91%, 91%: drum machines, his playing and samples of him are mixed and cannot be told apart. The songs of Bad: a drum programmer is credited beside him; not scored. Thriller: he says he is not on it.
+
+**Not settled.** Hats, cymbals, toms and rim strokes rest on the files. He dates the Rock with You session to early 1980, after the album came out.
+
+Sources: Wikipedia (John Robinson, the songs and their albums); http://slapklatz.com/endorsers/john-jr-robinson/stories-behind-the-biggest-hits/;
+https://www.youtube.com/watch?v=avAu_mlzGkA; https://www.moderndrummer.com/2011/02/john-jr-robinson/; https://web.archive.org/web/20200717035749/http://dmme.net/interview-with-john-jr-robinson.html;
+the 1985 photograph, https://commons.wikimedia.org/wiki/File:John_JR_Robinson_in_mid-80s.jpg.
+
+## FA. David Silveria (2026-12-24)
+
+Korn's drummer in the studio from 1993 to 2006. Seven songs from 1994 to 1999, read from the Lakh MIDI Dataset's clean_midi files and lined up with the takes on the band's own channel. Hit is the share of the kept
+notes with an onset of the record within 45 ms, after the corrections below; chance is the same with the notes moved at random; "as filed" is the kept bars before any correction.
+
+| Song             | Take                    | File (MD5)                       | Kick, chance | Snare, chance | As filed |
+| ---------------- | ----------------------- | -------------------------------- | ------------ | ------------- | -------- |
+| Blind            | Korn, 1994              | 97245eb49b1c88b2c196b588e103442f | 96%, 51%     | 92%, 27%      | 96%, 89% |
+| Twist            | Life Is Peachy, 1996    | d405d50b248897e8b861833568de207e | 94%, 59%     | 97%, 37%      | same     |
+| No Place to Hide | Life Is Peachy, 1996    | bbef153d752c18470766a6b99f4d2e88 | 94%, 54%     | 94%, 30%      | 88%, 94% |
+| Proud            | soundtrack, 1997        | 363a47546020a249f29f13925ddaa484 | 93%, 57%     | 94%, 39%      | 89%, 94% |
+| Got the Life     | Follow the Leader, 1998 | 3f10803e7b0f271b2f7123b31742781b | 93%, 65%     | 98%, 40%      | same     |
+| Freak on a Leash | Follow the Leader, 1998 | 938ea1ff59b4cb8fbf56471cd1355851 | 92%, 53%     | 92%, 34%      | 92%, 84% |
+| Make Me Bad      | Issues, 1999            | 7762c2c21404c87ba1f3e83c95b570ee | 92%, 56%     | 98%, 25%      | 89%, 95% |
+
+The corrected figures flatter a little: a note taken out because the record is silent there can no longer miss.
+
+**Kick or bass.** Fieldy's bass is slapped and clicks, so a kick's chance rate is 51 to 65%, twice a snare's. Got the Life is the closest, 28 points over chance. In Blind, Proud, Make Me Bad and No Place to Hide the
+band of the beater's click (2.5 to 7 kHz) was read step by step as well as the low band: the kept kicks stand above the steps round them, and the ones taken out do not. A slapped bass clicks there too, so this does not
+settle every note.
+
+**What was changed.** Blind: the bar lines redrawn (3/16 at bar 25, 2/4 at 46 and 59); one soft snare out in eight bars. No Place to Hide: the file's note 41 read as the kick; bar 64 made 3/4; kicks out in
+bars 7 to 13, 48, 52 to 55, 65 to 73 and 76; two ride notes under a 32nd roll in bars 49 and 74. Proud: a kick a sixteenth earlier in 29 bars; one kick out of bars 12, 29 and 67; a tom out of bar 66. Freak on a Leash: the second of a pair of 32nds
+on the snare out of 35 bars; two 32nds a bar on the ride out of six bars; one tom out of 16 bars, where three hands would be needed; bars 13 to 16 played twice, since the first verse is four bars longer on
+the record. Make Me Bad: one kick out of 32 bars, soft snares out of four. Twist and Got the Life: nothing. No other note is added.
+
+**Weakest passages** (kick). Twist, bars 11 to 14, 76%. No Place to Hide, bars 73 to 76 and 85 to 92, 82%. Proud, bars 63 to 66, 81%. Got the Life, bars 74 to 81, 82%. Freak on a Leash, second chorus, 86%, and last chorus, 87%. Make Me Bad, bars 74 to
+81, 82%. Snare: Freak on a Leash, second verse, 76%, all in the soft strokes; its loud snares are at 97%.
+
+**Tempo.** Blind runs at about 92 to 94 in the riffs, 87 in the verses and 99 at the end of them. Twist 80 to 85, No Place to Hide 100 to 110, Proud 116 to 121, Got the Life 123 to 124, Freak on a Leash 99 to 109, Make Me Bad 110. The
+steadiest are the two latest-sounding productions, Got the Life and Make Me Bad. Straight where it could be measured.
+
+**Credits.** Wikipedia's personnel lists, from the sleeves, name Silveria on drums on all four albums. Follow the Leader adds Justin Walden, "additional drums, programming", without songs. Issues has drum programming by Jonathan Davis,
+Fieldy and Jeffy Lube, and extra drums by Davis on Dead, Trash, 4U, It's Gonna Go Away, Wish You Could Be Me and Dirty, not on Make Me Bad. Proud was a fifteenth song from the Life Is Peachy sessions, later on the
+I Know What You Did Last Summer soundtrack; no credit for the track by itself was read. Mike Bordin only finished a tour in 2000.
+
+**His own words.** He started at about nine, had a kit at thirteen and never took a lesson. Good God and Twist grew from beats of his. Life Is Peachy was three songs a day for five days, no more than three takes each
+(Modern Drummer, April 1997). "I am a funky groove drummer." On the first three records "we would purposely speed up and slow down parts"; Issues was made in Pro Tools to a click (2013). Ross Robinson says his timing followed the
+lead vocal (Rolling Stone, 2014). Blind's introduction is a faster version of Primus's Too Many Puppies (Wikipedia, on the song).
+
+**Kit.** A 20-inch kick and a 3.5-inch piccolo snare: "They're small drums, but I get a lot of volume out of them." The hard side of DW beaters on a Danmar pad; an 808 sample on a pad (1997). Paiste cymbals and green shells in the film for Blind.
+No source shows a china.
+
+**Left out** (kick, snare). Helmet in the Bush 96%, 99%: written on a drum machine by others (Louder, MusicRadar, Rolling Stone). Trash 90%, 24 over chance, with extra drums by Davis. Clown 91%, 85%, and no upload of the album take by the band.
+Predictable 86%, 82%; Divine 83%, 83%; Ass Itch 82%, 97%; Kill You 79%, 97%; Good God 76%, 79%; Falling Away from Me 75%, 84%; Lowrider 86%, 74%; Porno Creep 64%, 66%. Not lined up: Sean Olson (no official upload found) and
+Kick the P.A. (with the Dust Brothers). Blind's outro, from 3:54, matches about half its snares. The dataset has nothing from the 2002, 2003 or 2005 albums.
+
+**Not settled.** Hats, cymbals and toms rest on the files, and so does how loud each soft stroke is.
+
+Sources: Wikipedia (David Silveria, Korn (album), Life Is Peachy, Follow the Leader, Issues, Blind);
+https://web.archive.org/web/20220415085242/https://www.moderndrummer.com/wp-content/uploads/2017/07/md209cs.pdf;
+https://loudwire.com/former-korn-drummer-david-silveria-band-bashing-past-mistakes/;
+https://www.rollingstone.com/music/music-news/korns-1994-debut-lp-the-oral-history-of-the-most-important-metal-record-of-the-last-20-years-44821/3/;
+https://www.loudersound.com/bands-artists/the-stories-behind-every-song-on-korn-debut-album;
+https://www.musicradar.com/news/guitars/james-munky-shaffer-talks-korns-debut-album-track-by-track-it-blew-people-away-629737;
+https://drummerszone.com/artists/david-silveria/3140/profile/; the band's own film SGK00Q7xx-s.
+
+## FB. Clive Bunker (2026-12-24)
+
+Jethro Tull's first drummer, 1967 to 1971. Five songs from 1969 to 1971, read from the Lakh MIDI Dataset's clean_midi files and lined up with the takes on the band's
+own channel. Hit is the share of the kept notes with an onset of the record within 45 ms, after the corrections below; chance is the same with the notes moved at random; "as filed" is
+before any correction.
+
+| Song                | Take           | File (MD5)                       | Kick, chance | Snare, chance | As filed  |
+| ------------------- | -------------- | -------------------------------- | ------------ | ------------- | --------- |
+| Living in the Past  | single, 1969   | 2c20744ec808ad4da8b189afae9c9039 | 93%, 56%     | 95%, 34%      | 93%, 91%  |
+| A New Day Yesterday | Stand Up, 1969 | 82d4568e79994cf5bafed8c92153d6d9 | 98%, 46%     | 87%, 41%      | 96%, 86%  |
+| Aqualung            | Aqualung, 1971 | 1cd79072b26f1ff071e13c47b6312e4c | 97%, 42%     | 93%, 36%      | 95%, 89%  |
+| Cross-Eyed Mary     | Aqualung, 1971 | 80c98bd683a2cbb9aeda05e8f72bff3a | 95%, 35%     | 95%, 37%      | 93%, 89%  |
+| Locomotive Breath   | Aqualung, 1971 | 4cad0f144b4b862f55f7a9512f550458 | 100%, 38%    | 90%, 40%      | 100%, 85% |
+
+The corrected figures flatter a little: a note taken out because the record is silent there can no longer miss.
+
+**Which takes.** The original album or single performances: 8mSIX8G_0Mk, JajGBIfGWZM, 0Idy43XYwLo, 0ufuH4vZ77w and c4JqvK3Fwn8, none of them Steven Wilson's remixes. Living in
+the Past was mixed again for the 1972 album; which mix the upload has is not settled.
+
+**Credits.** Wikipedia's personnel lists name Bunker on Stand Up, on Living in the Past, on Aqualung, and on the pages for the songs Aqualung and Cross-Eyed Mary. He left after that album; Barriemore Barlow followed.
+
+**Locomotive Breath is shared.** Ian Anderson: "I went out and played to [that] with a hi-hat and bass drum. Then Clive [Bunker] went out and added the tom-toms and the cymbals" (Rolling
+Stone, 2018, quoted on Wikipedia). The kick on every beat and the hats are Anderson's. The song is kept for the runs, and its comment, `feel` and the hint say so.
+
+**What was changed.** Living in the Past: the ride in eighths, not sixteenths (the record's cymbal band has nothing between the eighths, and the other file gives them to a tambourine), and no snare on the second
+sixteenth of beat 4 in 17 fills. Aqualung: bars 103 to 122, where the file pastes the half-time verse, play the fast verse's bar, as the record does: from 80% and 78% to 92% and 95% over bars 91 to 122.
+Cross-Eyed Mary: soft strokes out of the introduction, one snare out of six bars, one kick out of three, one kick a sixteenth later in two and gone in one, and a "low tom" in eighths read as hats.
+Locomotive Breath: one snare sixteenth out of six bars and moved in two. A New Day Yesterday: nothing taken out; pick-ups and rolls written in triplets.
+
+**A New Day Yesterday, by section** (kick, snare): 97, 92; 100, 100; 96, 77; 97, 90; 100, 89; 96, 83; 95, 83. The misses are the soft strokes of the ruffs and the rolls; the backbeat is there nine times in ten.
+
+**Feel.** Straight in every song measured. Living in the Past, often called swinging, puts the off-beat at 11.8 to 12.4 of 24. Seconds a bar, song and record: Living in the Past, 5/4, 1.99 and 1.99;
+A New Day Yesterday, 6/8, 1.95 and 1.95; Cross-Eyed Mary 2.79 and 2.79, its 2/4 bars 1.40 and 1.38; Aqualung 1.96 and 1.96, then 1.33 and 1.33 to 1.36.
+
+**His own words.** The first Tull kit was a mixture; on the first American tour he bought "a double Ludwig" at Manny's, in Black Oyster. "If you played too technical it would just end up rubbish" in the big halls.
+Percussion and stadium rock in one set was "the joy of Tull" (Mike Dolbear, 2017). He left to marry (Dolbear; Sounds, 1974); the band's page adds that he felt the music was growing more complex than his roots. After Ginger Baker and
+Mitch Mitchell (jethrotull.com), Buddy Rich and Bobby Elliott (AllMusic, by way of Wikipedia).
+
+**Left out** (kick, snare): Sweet Dream, 93% and 78%, with some 45 seconds missing from the file. Bourée, 72% and 74% against the Stand Up take, a loose played-in part. Rainbow Blues, Thick as a Brick and
+Bungle in the Jungle are from after his time. The dataset has nothing from This Was or Benefit.
+
+**Not settled.** Hats, cymbals and toms rest on the files. Cross-Eyed Mary's choruses seem to have a snare on 2 that the file lacks in three bars. The files are short of their records: Living in the Past by four bars, Cross-Eyed Mary by
+its last minute.
+
+**Not read.** Modern Drummer, December 1990: the magazine's archive is behind a paywall, so a copy on a fan site was left alone. A drumforum.org thread on the 1970 kit refused automated access.
+
+Sources: Wikipedia (Clive Bunker, Stand Up, Aqualung (album and song), Living in the Past (song), Locomotive Breath, Cross-Eyed Mary); http://mikedolbear.com/british-drum-icons/drummer-clive-bunker/;
+http://jethrotull.com/the-attic/past-band-members-and-guests/clive-bunker/; http://www.tullpress.com/s9mar74.htm (Sounds, 9 March 1974); the Isle of Wight film, axEK3x5KIYc (1970).
+
+## FC. George "Funky" Brown (2026-12-24)
+
+The first drummer of Kool & the Gang (1964 on). Five songs from 1973 to 1981, read from the Lakh MIDI Dataset's clean_midi files and lined up with the takes on the band's
+own channel. Hit is the share of the kept notes with an onset of the record within 45 ms, after the corrections below; chance is the same with the notes moved at random; "as filed" is the
+kept bars before any correction.
+
+| Song           | Take                    | File (MD5)                       | Kick, chance | Snare, chance | As filed   |
+| -------------- | ----------------------- | -------------------------------- | ------------ | ------------- | ---------- |
+| Funky Stuff    | Wild and Peaceful, 1973 | d20dc3939fe2156ca8ed3645cee5bf4d | 95%, 50%     | 100%, 34%     | 95%, 80%   |
+| Jungle Boogie  | Wild and Peaceful, 1973 | 96be05ec4574383beb198183e84f473f | 98%, 39%     | 100%, 46%     | same       |
+| Ladies' Night  | Ladies' Night, 1979     | 0f9c0db106d4ba0f1006c317f4a59026 | 100%, 30%    | 99%, 29%      | 96%, 99%   |
+| Celebration    | Celebrate!, 1980        | 6d6f578322b0c36874bf6dd2ac8b7c6f | 100%, 31%    | 100%, 31%     | 100%, 100% |
+| Get Down On It | Something Special, 1981 | 2cb02acb19100742ced101ecc8d2fcf6 | 100%, 17%    | 98%, 35%      | same       |
+
+A note taken out because the record is silent there can no longer miss, so the corrected figures flatter a little. That matters for Funky Stuff.
+
+**What was changed.** Funky Stuff: every second bar of the file ends with two quick soft snare strokes. Averaged over 29 bars the record has nothing there (0.2 and -0.3 standard deviations,
+against 5.0 for the backbeat), so they are out, with the fill of bar 33 and one stroke in bar 46. Ladies' Night: a kick on the "and" of 4 in 22 bars, on the record in
+two. Celebration: one kick in each of the two stops. Nothing is added.
+
+**What the files lack.** Jungle Boogie's file is one two-bar riff. Bar by bar, the record leaves it for another kick from about 0:46 to 1:00 and through most of 1:28 to 2:01. Those bars are
+left out, not filled. Ladies' Night skips 42 seconds before bar 124 and the last 46, Get Down On It about three bars before bar 110. Funky Stuff's second break on the bell (bars 57 and 58)
+is not what the record plays and is cut.
+
+**Feel.** Jungle Boogie's sixteenths swing: over nineteen bars the kicks between the eighths fall at 7.3 and 19.3 of 24, about 60 to 40. Funky Stuff is near enough straight (off-beat at 12.5 to 12.8, sixteenths at 6 and 18 to 19), as are the hits.
+
+**Machine or man.** Each album's personnel on Wikipedia has him as the only drummer. He says "I didn't use any click. Ever", and that Deodato, from 1979, had him play snare, bass
+drum and hats alone and go back for the cymbals: the crashes on the last three songs are overdubs. Ladies' Night drifts between about 110 and 116, and Too Hot and Get Down On It move too.
+No source found puts a drum machine on the five. Emergency (1984) credits him with "drums, Oberheim DMX", so its songs are out. Claps, tambourine and cowbell are not scored.
+
+**His own words** (Red Bull Music Academy, 2015). Two lessons, then Buddy Rich's rudiment book in a basement. A green Gretsch jazz kit at first, taken on tour by bus. Funky Stuff began with him "just
+noodling around". A wallet on the snare, its top head tuned right down, in the mid-seventies. Of four on the floor: "I found it boring." He gave up the drum kit in the late eighties or the
+nineties.
+
+**Left out.** Too Hot: every kick and snare is on the record, but the usable file is one bar for 120 bars, and the other's fills are not on the record (44%). Fresh and Cherish: the DMX. "Medley" and "What Would
+the World Be Without Music": the second is mislabelled, a run of later disco grooves that hits 82% and 80% against the 1971 live take; the first is a medley of the hits. The dataset has no Hollywood Swinging, Summer Madness, or
+anything before 1973.
+
+**Not settled.** Hats, cymbals and the ride bell rest on the files; whatever rings after beat 2 in Jungle Boogie may be an open hat, not a crash. The bass guitar shares the kick's band. The Mix article on Celebration refused
+automated access (403) and Modern Drummer's June 2015 interview is behind a paywall: neither was read.
+
+Sources: https://daily.redbullmusicacademy.com/2015/09/george-brown-interview; https://www.youtube.com/watch?v=2xzeuZf1lp8 (Questlove Supreme extract, captions);
+https://www.youtube.com/watch?v=RJlFAnqfPJM (film, 1973); https://www.youtube.com/watch?v=TKUGDDrsW58 (The Midnight Special); Wikipedia (George Brown, Kool & the Gang, Wild and Peaceful,
+Ladies' Night, Celebrate!, Something Special, Emergency, Funky Stuff, Jungle Boogie); https://colinraffel.com/projects/lmd/.

@@ -40,13 +40,15 @@
           "source_ids": ["src:cowboys-from-hell-wikipedia"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=RVMvART9kb8",
+      "youtube": "https://www.youtube.com/watch?v=cSZf8ZYHV7o",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=14038"
         }
-      ]
+      ],
+      "style_key": "vinniepaul",
+      "song_key": "cemetery-gates"
     },
     {
       "title": "Domination",

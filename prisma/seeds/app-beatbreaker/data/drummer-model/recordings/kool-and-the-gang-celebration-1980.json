@@ -19,16 +19,18 @@
         "description": "A steady, bright disco-funk backbeat.",
         "evidence": {
           "confidence": "likely",
-          "source_ids": ["src:george-brown-wikipedia"]
+          "source_ids": ["src:george-brown-wikipedia", "src:george-brown-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=3GwjfUFyY6M",
+      "youtube": "https://www.youtube.com/watch?v=1Qu6Dyn-c6M",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=35905"
         }
-      ]
+      ],
+      "style_key": "georgebrown",
+      "song_key": "celebration"
     }
   ]
 }

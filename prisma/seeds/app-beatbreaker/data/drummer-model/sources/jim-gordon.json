@@ -1,0 +1,82 @@
+[
+  {
+    "id": "src:artsfuse-drums-and-demons-2024",
+    "type": "magazine",
+    "title": "Book Review: \"Drums & Demons: The Tragic Journey of Jim Gordon\" (The Arts Fuse, 2024)",
+    "url": "https://artsfuse.org/?p=287539",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "On Joel Selvin's biography: Blaine's protégé; parts organised quickly and duplicated take after take; Sundown; 60 takes of You're So Vain."
+  },
+  {
+    "id": "src:drummerworld-jim-gordon",
+    "type": "biography",
+    "title": "Jim Gordon (Drummerworld)",
+    "url": "https://www.drummerworld.com/drummers/Jim_Gordon.html",
+    "reliability": 0.5,
+    "accessed": "2026-12-24",
+    "notes": "\"Over six feet tall and extremely muscular\"; replaced Jim Keltner in Delaney & Bonnie's band; the pairing with Carl Radle."
+  },
+  {
+    "id": "src:soundonsound-layla",
+    "type": "magazine",
+    "title": "Classic Tracks: Derek & The Dominos, Layla (Sound on Sound)",
+    "url": "https://www.soundonsound.com/techniques/classic-tracks-derek-dominos-layla",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Ron Albert on the session at Criteria: the drum booth and the microphones on Gordon's kit."
+  },
+  {
+    "id": "src:derek-dominos-johnny-cash-film-1970",
+    "type": "recording",
+    "title": "Derek and the Dominos, It's Too Late, The Johnny Cash Show, November 1970 (a fan's upload, used only for the likeness and the kit)",
+    "url": "https://www.youtube.com/watch?v=uZC9285n_Vc",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "He is at the kit at 0:58 and 2:38 to 2:46. The date is from the released audio of the show, 5 November 1970."
+  },
+  {
+    "id": "src:what-is-life-song-wikipedia",
+    "type": "encyclopedia",
+    "title": "What Is Life (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/What_Is_Life",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Jim Gordon, drums."
+  },
+  {
+    "id": "src:wichita-lineman-song-wikipedia",
+    "type": "encyclopedia",
+    "title": "Wichita Lineman (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Wichita_Lineman",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Basic instrumental of 27 May 1968: Jim Gordon, drums."
+  },
+  {
+    "id": "src:no-secrets-carly-simon-wikipedia",
+    "type": "encyclopedia",
+    "title": "No Secrets (Carly Simon album) (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/No_Secrets_(Carly_Simon_album)",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Jim Gordon, drums on tracks 3 and 5, You're So Vain and We Have No Secrets."
+  },
+  {
+    "id": "src:sundown-song-wikipedia",
+    "type": "encyclopedia",
+    "title": "Sundown (Gordon Lightfoot song) (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Sundown_(Gordon_Lightfoot_song)",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: Jim Gordon, drums."
+  },
+  {
+    "id": "src:jim-gordon-record-alignment",
+    "type": "analysis",
+    "title": "Jim Gordon's records laid against their sequences (dynamic programming over drum-band onsets, 2026-12-24)",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Share of each sequence's kicks and snares with an onset on the record within 45 ms (by chance): Layla 92% and 96% (37%, 39%); Bell Bottom Blues 92% and 98% (32%, 27%); What Is Life 87% and 91% (60%, 35%); Rikki Don't Lose That Number 97% and 96% (33%, 30%); Wichita Lineman 99% and 89% (35%, 33%); We Have No Secrets 93% and 90% (40%, 34%); Sundown 99% and 93% (38%, 28%). Left out: The Low Spark of High Heeled Boys, 69% and 80% (22%, 34%), 171 seconds of the record missing. Files and MD5s are in the song comments."
+  }
+]

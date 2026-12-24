@@ -435,12 +435,120 @@ What came of it (built 2026-11-01):
 - **`merge.py` again placed each research section before DW's `## Sources`**;
   both were moved to the end.
 
+## Batches 3 to 5: twenty drummers (claimed 2026-12-24)
+
+The owner asked for twenty in one run, a drummer at a time, each merged before
+the next one starts. Songsterr refused automated access that day (403
+`ERR_ACCESS_POLICY`, which asks tools not to retry or work around it), so its
+tabs are no longer a source. The twenty are therefore the candidates best
+covered by the Lakh MIDI Dataset (CC BY 4.0, Colin Raffel), not the head of the
+ranking, and the family rule is set aside. Keep the record ids.
+
+| Drummer            | Record                     | Style key         | Likeness           | Research | Drummers-tab group                       |
+| ------------------ | -------------------------- | ----------------- | ------------------ | -------- | ---------------------------------------- |
+| Steven Adler       | `drummer:steven-adler`     | `stevenadler`     | `STEVEN_ADLER`     | EJ       | Hard rock drummers                       |
+| Vinnie Paul        | `drummer:vinnie-paul`      | `vinniepaul`      | `VINNIE_PAUL`      | EK       | Groove, nu and industrial metal drummers |
+| Jim Gordon         | `drummer:jim-gordon`       | `jimgordon`       | `JIM_GORDON`       | EL       | Pop and session drummers                 |
+| Rick Allen         | `drummer:rick-allen`       | `rickallen`       | `RICK_ALLEN`       | EM       | Hard rock drummers                       |
+| Manu Katché        | `drummer:manu-katche`      | `manukatche`      | `MANU_KATCHE`      | EN       | Pop and session drummers                 |
+| Tré Cool           | `drummer:tre-cool`         | `trecool`         | `TRE_COOL`         | EO       | Punk drummers                            |
+| John Densmore      | `drummer:john-densmore`    | `johndensmore`    | `JOHN_DENSMORE`    | EP       | Blues and psychedelic rock drummers      |
+| Bill Berry         | `drummer:bill-berry`       | `billberry`       | `BILL_BERRY`       | EQ       | Alternative rock drummers                |
+| Jimmy Chamberlin   | `drummer:jimmy-chamberlin` | `jimmychamberlin` | `JIMMY_CHAMBERLIN` | ER       | Alternative rock drummers                |
+| Sean Kinney        | `drummer:sean-kinney`      | `seankinney`      | `SEAN_KINNEY`      | ES       | Grunge drummers                          |
+| Danny Seraphine    | `drummer:danny-seraphine`  | `dannyseraphine`  | `DANNY_SERAPHINE`  | ET       | Jazz rock drummers                       |
+| Liberty DeVitto    | `drummer:liberty-devitto`  | `libertydevitto`  | `LIBERTY_DEVITTO`  | EU       | Pop and session drummers                 |
+| Peter Criss        | `drummer:peter-criss`      | `petercriss`      | `PETER_CRISS`      | EV       | Hard rock drummers                       |
+| Simon Kirke        | `drummer:simon-kirke`      | `simonkirke`      | `SIMON_KIRKE`      | EW       | Hard rock drummers                       |
+| Chris Frantz       | `drummer:chris-frantz`     | `chrisfrantz`     | `CHRIS_FRANTZ`     | EX       | New wave drummers                        |
+| Bobby Elliott      | `drummer:bobby-elliott`    | `bobbyelliott`    | `BOBBY_ELLIOTT`    | EY       | British Invasion drummers                |
+| John 'JR' Robinson | `drummer:jr-robinson`      | `jrrobinson`      | `JR_ROBINSON`      | EZ       | Pop and session drummers                 |
+| David Silveria     | `drummer:david-silveria`   | `davidsilveria`   | `DAVID_SILVERIA`   | FA       | Groove, nu and industrial metal drummers |
+| Clive Bunker       | `drummer:clive-bunker`     | `clivebunker`     | `CLIVE_BUNKER`     | FB       | Progressive and math rock drummers       |
+| George Brown       | `drummer:george-brown`     | `georgebrown`     | `GEORGE_BROWN`     | FC       | Funk drummers                            |
+
+**What each fork should watch for** (leads to check, not facts):
+
+1. **Steven Adler.** _Appetite for Destruction_ (1987) and _G N' R Lies_. On
+   _Use Your Illusion_ only "Civil War" is his; the rest is Matt Sorum's.
+2. **Vinnie Paul.** Pantera, 1990-2000. He says he used
+   no triggers on record (Modern Drummer, 1994), so a sampled kit.
+3. **Jim Gordon.** _Layla_, Traffic, Steely Dan. Some credits are shared or
+   disputed: settle each. The style's hint keeps to the drumming. Low Spark is not
+   scored: its sequence matches 69% of kicks and lacks 171 s.
+4. **Rick Allen.** Def Leppard. From _Hysteria_ (1987) his feet take the left
+   arm's part on an electronic kit, so those songs may use one, and no bar may
+   need a second hand. _Pyromania_ (1983) is largely programmed: check what is
+   his. (Found: _Hysteria_ is largely
+   sequenced too; the feet took the left arm's part on stage.)
+5. **Manu Katché.** Sting and Peter Gabriel. Several drummers share those
+   albums: check track by track.
+6. **Tré Cool.** Green Day from _Kerplunk_ (1991) on. _39/Smooth_ and the early
+   EPs are John Kiffmeyer's.
+7. **John Densmore.** The Doors, 1967-71: bossa, swing and blues feels. Score
+   each feel as it swings.
+8. **Bill Berry.** R.E.M. to 1997. "The One I Love" and later: check what is a
+   drum machine.
+9. **Jimmy Chamberlin.** The Smashing Pumpkins, 1991-2000 and from 2005.
+   _Adore_ (1998) is not his.
+10. **Sean Kinney.** Alice in Chains. "Would?" and the odd-meter songs: a
+    section to a meter.
+11. **Danny Seraphine.** Chicago to 1990. By the eighties machines and other
+    players share the records.
+12. **Liberty DeVitto.** Billy Joel from _Turnstiles_ (1976). "Piano Man" is
+    Ronnie Tutt's.
+13. **Peter Criss.** Kiss to 1979. _Dynasty_ is mostly Anton Fig's; check the
+    studio take against the _Alive!_ one.
+14. **Simon Kirke.** Free and Bad Company. "All Right Now" has a single edit
+    and an album take.
+15. **Chris Frantz.** Talking Heads. On _Remain in Light_ say what is a loop or
+    percussion.
+16. **Bobby Elliott.** The Hollies from 1963.
+17. **John 'JR' Robinson.** Rufus, Michael Jackson's _Off the Wall_, Steve
+    Winwood's "Higher Love", which layers machines: say what is his.
+18. **David Silveria.** Korn, 1994-2005.
+19. **Clive Bunker.** Jethro Tull, 1968-71. "Living in the Past" is in 5/4.
+    _Thick as a Brick_ is Barriemore Barlow's.
+20. **George Brown.** Kool & the Gang, the early funk and the later disco.
+    Check for machines on the 1980s records.
+
+**What came of it.** All twenty are built, with 129 songs, in one run on
+2026-12-24. Every song is a Lakh file lined up with the record; its comment gives
+the file, its MD5 and how much of the kick and snare is on the record, next to
+what chance would give. Hats, cymbals and toms mostly rest on the files.
+
+- **The bar for a song** was about 90% of kicks and of snares, 25 points over
+  chance. A few sit at 84 to 89% on one of them, with the misses explained in the
+  comment ("All Right Now", "A New Day Yesterday", "Englishman in New York").
+- **Left out for want of a good file**, and worth a transcription: "Would?",
+  "Rooster", "Beginnings", "Make Me Smile", "Detroit Rock City", "Psycho
+  Killer", "Bourée", "Hollywood Swinging", "Summer Madness".
+- **Notes taken out flatter a score.** They come out only for a mistake the file
+  repeats or a passage the record contradicts, and the comment gives the match
+  before and after.
+- **`bpm` counts quarters in every meter.** "Longview" first went in at 141 to the
+  dotted quarter, two thirds of its speed, and no test sees that: compare the
+  seconds a bar lasts with the record.
+- **Credits it corrected:** "Give Me the Night" is John Robinson's, not Carlos
+  Vega's; Ian Anderson plays the kick and hats of "Locomotive Breath".
+
 ## The brief each fork gets
 
 Paste this to each fork, with its row from the batch table and `S`, the
 scratchpad the batch runs from.
 
-> You are one fork of eight. Build one drummer completely, in your own folder
+**Sources of bars, from 2026-12-24.** Never fetch from Songsterr, its API or
+its file server: it refuses automated tools. Where the brief says "tab", read a
+drum part from a source that allows this use: the Lakh MIDI Dataset's
+`clean_midi` files (CC BY 4.0), or files the owner supplies. A Lakh file is a
+fan-made sequence by an unknown hand, not a transcription with an author:
+compare the versions of a song, line the best one up with the record, name the
+file and its MD5 in the song's comment, and say what it is in the hint and the
+research. It goes in the comment, not under the track's `transcriptions`. Leave
+the song out if its drums do not match the record. Check the terms of any other
+source before fetching from it.
+
+> You are building one drummer in a batch. Build that drummer completely, in your own folder
 > `<OUT>` = `$S/drummers/<key>/`. The parent merges your files into the repo
 > with the repo's `scripts/lineage/batch/merge.py`.
 >
@@ -449,8 +557,8 @@ scratchpad the batch runs from.
 > `npm run validate`.
 >
 > **Machine etiquette.** One process at a time, in the foreground: nothing in
-> the background, no parallel downloads, no watcher loops. Seven other forks
-> share the machine. Downloads go in their own new empty directory under
+> the background, no parallel downloads, no watcher loops. The owner is
+> using the machine. Downloads go in their own new empty directory under
 > `<OUT>/dl/`; keep audio small (22050 Hz mono wav) and video short
 > (`--download-sections`, 480p). **Every HTTP request sends a generic
 > User-Agent (`Mozilla/5.0`), never the owner's name or email.** macOS has no
@@ -500,7 +608,7 @@ scratchpad the batch runs from.
 > (`kenneyjones`, `budgie`, `mikejoyce`) in
 > `prisma/seeds/app-beatbreaker/data/styles.ts`;
 > `lib/app/breaks/catalogue/schemas.ts`; in `lib/app/breaks/`, `sections.ts`
-> (a song: at most 32 distinct bars, 26 sections, 32 arrangement slots),
+> (a song's limits are its constants: read them there, not here),
 > `meter.ts`, `lanes.ts`, `generate.ts` and `critic.ts`; the model's
 > `README.md`, `schema/*.json`, `lib/app/lineage/check.ts`, `build.ts`,
 > `layout.ts` (`GENRE_FAMILY`: list any genre you add) and
@@ -510,15 +618,21 @@ scratchpad the batch runs from.
 > Quality, not a quota: there is no minimum, and a drummer who played on few
 > songs worth hearing gets few. Each reproduces the flow of the record:
 > intro, verse, chorus, bridge, solo, outro as sections in the record's
-> order. Accuracy over speed. For each: **confirm from a discography or the
+> order. A section is a part of the
+> record, as long as the record plays it, and its bars are `written` in the
+> record's order; a repeat is `{ again, times }`, not bars copied out nor a
+> section a bar. A tempo change is a section's `tempoRatio` or `tempo` map, a
+> beat of triplets or quintuplets a `tuplets` span with `grid: true`, a change
+> of kit a section's own `params.kit`. A bar in another meter still starts a
+> section. If a limit stops a song, say which one in `notes.md`; never bend
+> the song to fit. Accuracy over speed. For each: **confirm from a discography or the
 > sleeve that your drummer plays on it** (the 15-b lines are mostly
 > `likely`); tempo from the tab's tempo map and the record beat-tracked;
 > meter and swing; structure with bar counts; the part per section as lane
 > strings, with fills. Comment each song and figure as the newest styles do
 > (record, tab id, revision and `aiGenerated`, tempo evidence, which bars).
 > Prefer human tabs; use a machine tab only where nothing human exists,
-> checked against the record, and say so. Search Songsterr again for
-> transcriptions 15-b missed. Where a song is a reconstruction, say so in
+> checked against the record, and say so. See "Sources of bars" above. Where a song is a reconstruction, say so in
 > its comment, the hint and the research.
 >
 > **Validate** with your `work/check.ts` (schema parse, then every song over

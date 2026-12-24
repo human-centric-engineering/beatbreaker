@@ -34,7 +34,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=355"
         }
-      ]
+      ],
+      "style_key": "seankinney",
+      "song_key": "man-in-the-box"
     },
     {
       "title": "We Die Young",
@@ -52,7 +54,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=25021"
         }
-      ]
+      ],
+      "style_key": "seankinney",
+      "song_key": "we-die-young"
     }
   ]
 }

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "src:moderndrummer-vinnie-paul-1994",
+    "type": "magazine",
+    "title": "Vinnie Paul: the king of thrash metal drumming (Modern Drummer cover story, August 1994, reposted June 2018)",
+    "url": "https://www.moderndrummer.com/2018/06/vinnie-paul-the-king-of-thrash-metal-drumming",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "\"I lead with my left foot\"; \"I don't use any triggers\" (recording); a ddrum sample under the kick in arenas; Remo drums with Acousticon shells; one take, punched in, \"90% of it is live\"."
+  },
+  {
+    "id": "src:musicradar-vinnie-paul-beats-2014",
+    "type": "magazine",
+    "title": "How to play Vinnie Paul's biggest beats (MusicRadar, Drum Expo 2014)",
+    "url": "https://www.musicradar.com/news/drums/how-to-play-vinnie-pauls-biggest-beats-604584",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Walk: \"The hi-hat was quarter notes right on the downbeat\". Becoming: \"just a bounce with the right foot on every other note\". The kick sound: AKG 414, silver dollars, wooden beaters."
+  },
+  {
+    "id": "src:musicradar-vinnie-paul-tips",
+    "type": "magazine",
+    "title": "Vinnie Paul: 5 drum tips for groove playing (MusicRadar)",
+    "url": "https://www.musicradar.com/tuition/drums/vinnie-paul-5-drum-tips-for-groove-playing-601728",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "John Bonham and Phil Rudd as groove models; locking to the guitar, no bass in his monitors."
+  },
+  {
+    "id": "src:rollingstone-vinnie-paul-2018",
+    "type": "magazine",
+    "title": "How Vinnie Paul and Pantera Revolutionized the Art of Metal (Rolling Stone, June 2018)",
+    "url": "https://www.rollingstone.com/music/music-news/how-vinnie-paul-and-pantera-revolutionized-the-art-of-metal-666086/",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "Becoming began as a kick pattern of his. Terry Date on sampling the drums: \"we never did\"."
+  },
+  {
+    "id": "src:bonedo-pantera-walk",
+    "type": "magazine",
+    "title": "Pantera \"Walk\" auf dem Schlagzeug lernen (Bonedo)",
+    "url": "https://www.bonedo.de/artikel/pantera-walk-auf-dem-schlagzeug-lernen-mit-noten-und-audios/",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "A lesson, in German: half-open hats in quarters in the verse, the ride bell before the chorus, eighth triplets on the floor tom, a half-time ending with half-open hats."
+  },
+  {
+    "id": "src:pantera-walk-video",
+    "type": "recording",
+    "title": "Pantera, Walk (official music video)",
+    "url": "https://www.youtube.com/watch?v=AkFqg5wAuFk",
+    "reliability": 0.8,
+    "accessed": "2026-12-24",
+    "notes": "He is at the kit at 0:17, 0:35, 0:44 to 0:48 and 0:58."
+  },
+  {
+    "id": "src:vinnie-paul-record-alignment",
+    "type": "analysis",
+    "title": "Vinnie Paul's records laid against their sequences (dynamic programming over drum-band onsets, 2026-12-24)",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Share of each sequence's kicks and snares with an onset on the album take within 45 ms (by chance): Walk 96% and 94% (56%, 38%); Mouth for War 92% and 95% (58%, 42%); Hollow 96% and 95% (51%, 32%); Cemetery Gates 93% and 92% (55%, 36%); Becoming 84% and 97% (65%, 39%); I'm Broken 98% and 97% (48%, 34%). Left out: Cowboys from Hell, kicks 79% (57%), twelve bars of them where the record has none. Files and MD5s are in the song comments."
+  }
+]

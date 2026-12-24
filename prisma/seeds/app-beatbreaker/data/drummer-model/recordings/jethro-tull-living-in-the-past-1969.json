@@ -15,10 +15,13 @@
       "title": "Living in the Past",
       "drummer_ids": ["drummer:clive-bunker"],
       "drums": {
-        "description": "A light, swinging groove in 5/4, the odd meter played so smoothly that it became a top-three UK single.",
+        "description": "A light 5/4 in straight eighths, the snare on 1, the \"and\" of 2, 4 and 5, so smooth that it became a top-three UK single.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:living-in-the-past-song-wikipedia"]
+          "source_ids": [
+            "src:living-in-the-past-song-wikipedia",
+            "src:clive-bunker-record-alignment"
+          ]
         }
       },
       "youtube": "https://www.youtube.com/watch?v=8mSIX8G_0Mk",
@@ -27,7 +30,9 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=39218"
         }
-      ]
+      ],
+      "style_key": "clivebunker",
+      "song_key": "living-in-the-past"
     }
   ]
 }

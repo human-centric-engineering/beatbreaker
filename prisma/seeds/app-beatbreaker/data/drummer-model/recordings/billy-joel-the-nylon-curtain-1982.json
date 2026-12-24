@@ -1,0 +1,39 @@
+{
+  "id": "rec:billy-joel-the-nylon-curtain-1982",
+  "title": "The Nylon Curtain",
+  "artist": "Billy Joel",
+  "year": 1982,
+  "type": "album",
+  "style_ids": ["style:pop-rock-session", "style:rock"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:the-nylon-curtain-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:liberty-devitto",
+      "name": "Liberty DeVitto",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Allentown",
+      "drummer_ids": ["drummer:liberty-devitto"],
+      "drums": {
+        "description": "A plain backbeat, then the snare on every beat, and the kick in eighths for the bridge.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:liberty-devitto-record-alignment",
+            "src:the-nylon-curtain-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "libertydevitto",
+      "song_key": "allentown",
+      "youtube": "https://www.youtube.com/watch?v=BopLuwJJEkY"
+    }
+  ]
+}

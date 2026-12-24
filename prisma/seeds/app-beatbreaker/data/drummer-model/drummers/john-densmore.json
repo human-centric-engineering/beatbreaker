@@ -2,35 +2,142 @@
   "meta": {
     "id": "drummer:john-densmore",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
-    "completeness": 0.15,
+    "record_status": "draft",
+    "completeness": 0.55,
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "open_questions": [
+      "Hats, ride, foot hat, toms, crashes and cross-sticks in every song rest on the sequences alone.",
+      "Break On Through is not scored: no sequence found writes its bossa.",
+      "L.A. Woman: the slow middle and the climb back to speed are not scored; the one sequence does not fit there.",
+      "Riders on the Storm: he says his left hand plays the ride's pattern on the snare; the sequence has it in a few bars only.",
+      "Which kit is on which album: a collector says the white Gretsch stayed in the studio while the orange Ludwig toured.",
+      "Which cymbals he used, past a ride with rivets."
+    ]
   },
   "identity": {
     "name": "John Densmore",
     "full_name": "John Paul Densmore",
     "born": {
-      "date": "1944",
+      "date": "1944-12-01",
       "evidence": {
         "confidence": "widely_reported",
         "source_ids": ["src:john-densmore-wikipedia"]
-      }
+      },
+      "place": "Los Angeles, California"
     },
     "nationality": ["American"],
+    "home_scenes": ["Los Angeles, Sunset Strip"],
     "active": {
       "from": 1965,
-      "ongoing": true
+      "ongoing": true,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:john-densmore-wikipedia"],
+        "note": "From the Doors in 1965; he recorded an album with Chuck D in 2026."
+      }
     },
-    "summary": "The Doors' drummer on every recording, whose playing drew on jazz and world music."
+    "summary": "The Doors' drummer on every recording: jazz touch, Latin and shuffle feels, and dynamics that follow the singer.",
+    "primary_instruments": ["drum kit"],
+    "roles": ["band_member"]
   },
+  "formation": {
+    "first_instrument": "piano",
+    "institutions": [
+      {
+        "name": "California State University, Northridge",
+        "type": "college",
+        "notes": "Studied ethnic music under the jazz cellist Fred Katz.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:john-densmore-wikipedia"]
+        }
+      },
+      {
+        "name": "Kinnara School of Music, Los Angeles",
+        "type": "other",
+        "notes": "Studied under Ravi Shankar, with Robby Krieger.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:john-densmore-wikipedia"]
+        }
+      }
+    ],
+    "traditions": [
+      {
+        "tradition": "School marching band, orchestra and dance band",
+        "impact": "Timpani, marching band, dance band and private lessons before the Doors; he puts his hands down to the rudiments.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": [
+            "src:john-densmore-moderndrummer-2010",
+            "src:john-densmore-musicradar-2014"
+          ]
+        }
+      },
+      {
+        "tradition": "Jazz",
+        "impact": "He and Ray Manzarek talked about Coltrane and Miles when they first met; he watched Art Blakey from beside the hi-hat at Shelly's Manne-Hole.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": [
+            "src:john-densmore-moderndrummer-2010",
+            "src:john-densmore-musicradar-2014"
+          ]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "year": 1965,
+        "event": "Joined Ray Manzarek and Jim Morrison, and recommended Robby Krieger, who had played with him in the Psychedelic Rangers.",
+        "evidence": {
+          "confidence": "widely_reported",
+          "source_ids": ["src:john-densmore-wikipedia"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:john-densmore-first-albums",
+      "label": "The Doors to Waiting for the Sun, 1967-1968",
+      "years": {
+        "from": 1967,
+        "to": 1968
+      },
+      "context": "The Doors and Strange Days (1967), Waiting for the Sun (1968).",
+      "defining_traits": [
+        "Latin rhythm in a rock song",
+        "light time under long solos",
+        "toms alone for a verse"
+      ],
+      "kit_setup_id": "kit:john-densmore-mod-orange-1967",
+      "key_recording_ids": [
+        "rec:the-doors-the-doors-1967",
+        "rec:the-doors-strange-days-1967",
+        "rec:the-doors-waiting-for-the-sun-1968"
+      ]
+    },
+    {
+      "id": "era:john-densmore-blues",
+      "label": "Morrison Hotel and L.A. Woman, 1970-1971",
+      "years": {
+        "from": 1970,
+        "to": 1971
+      },
+      "context": "Back to the blues: L.A. Woman was cut in the band's rehearsal room in a couple of takes a song.",
+      "defining_traits": ["a triplet shuffle", "four on the floor", "a riveted ride"],
+      "key_recording_ids": ["rec:the-doors-morrison-hotel-1970", "rec:the-doors-l-a-woman-1971"]
+    }
+  ],
   "style_profile": {
     "genres": [
       {
         "style_id": "style:psychedelic-rock",
         "weight": 1.0,
-        "authority": 0.6
+        "authority": 0.7
       },
       {
         "style_id": "style:blues-rock",
@@ -39,9 +146,377 @@
       {
         "style_id": "style:jazz",
         "weight": 0.3
+      },
+      {
+        "style_id": "style:bossa-nova",
+        "weight": 0.2
+      }
+    ],
+    "versatility": 0.7,
+    "groove_vs_chops": 0.35,
+    "role_tendency": "colourist",
+    "descriptors": ["light", "crisp", "dynamic", "jazz-minded"]
+  },
+  "feel_profile": {
+    "beat_placement": {
+      "overall": "centre",
+      "evidence": {
+        "confidence": "inferred",
+        "source_ids": ["src:john-densmore-record-alignment"],
+        "note": "No source measures his placement."
+      }
+    },
+    "swing": {
+      "straight_16_lilt": 0.0,
+      "ratio_by_tempo": [
+        {
+          "bpm": 103,
+          "ratio": 0.5
+        },
+        {
+          "bpm": 120,
+          "ratio": 0.667
+        },
+        {
+          "bpm": 126,
+          "ratio": 0.5
+        }
+      ],
+      "notes": "By song, not by tempo, measured from the cymbals on the records: Roadhouse Blues is a triplet shuffle; Riders on the Storm and the solos of Light My Fire are straight; L.A. Woman and Love Her Madly are within a few hundredths of straight."
+    },
+    "dynamics": {
+      "range": 0.85,
+      "default_level": "mf",
+      "balance": "\"I'm a real fan of dynamics. That's everything to me\" (Modern Drummer, 2010)."
+    },
+    "density": {
+      "groove_notes_per_bar": [10, 16],
+      "fill_frequency": "phrase_ends",
+      "space_usage": 0.5
+    },
+    "consistency": 0.7,
+    "tempo_comfort_bpm": [103, 172],
+    "interaction": "He watched Jim Morrison all the time, answered his lines, and held back Ray Manzarek's left hand, the bass, when it sped up in a solo.",
+    "descriptors": ["light", "conversational"],
+    "timekeeping_context": ["free"]
+  },
+  "technique_profile": {
+    "grip": ["traditional", "matched_american"],
+    "hand_techniques": [
+      {
+        "name": "Traditional grip, turned over for a backbeat",
+        "description": "\"When I do a press roll, I use the traditional grip. Sometimes I flip it around; for a louder crack on the two and four, I use the new grip.\"",
+        "weight": 0.9,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:john-densmore-musicradar-2014"],
+          "note": "The matched grip is his \"new grip\"; which matched grip it is, he does not say."
+        }
+      },
+      {
+        "name": "Press rolls after Art Blakey",
+        "description": "\"I certainly copped and worked on press rolls\"; he remembers one in Wild Child.",
+        "weight": 0.6,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:john-densmore-musicradar-2014"]
+        }
+      },
+      {
+        "name": "The left hand with the ride",
+        "description": "On Riders on the Storm his left hand plays the cymbal's own pattern on the snare.",
+        "weight": 0.5,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:john-densmore-riders-lesson"]
+        }
+      }
+    ],
+    "rudiments": [
+      {
+        "name": "Multiple bounce roll",
+        "usage": ["fill"],
+        "weight": 0.6
+      }
+    ],
+    "coordination": {
+      "independence": 0.6,
+      "linear_playing": 0.1,
+      "ostinato_usage": 0.5,
+      "polyrhythm_usage": 0.0,
+      "odd_meter_fluency": 0.2,
+      "double_bass": 0.0,
+      "devices": [
+        {
+          "kind": "timeline",
+          "where": ["groove"],
+          "description": "A clave pattern played as a rim click under a driving ride, for a bossa nova beat at the start of the song.",
+          "examples": ["Break On Through (To the Other Side)"],
+          "evidence": {
+            "confidence": "widely_reported",
+            "source_ids": ["src:the-doors-1967-album-wikipedia"],
+            "note": "Wikipedia's description; no notation was read, and no sequence found writes it."
+          }
+        }
+      ]
+    },
+    "voice_language": {
+      "ride": "Set low, \"so I can ride on it\"; the bell and a riveted sizzle.",
+      "snare": "Rim clicks for the Latin verses, a turned stick for a louder 2 and 4.",
+      "toms": "Alone under a verse (Strange Days), or single loud hits in a quiet passage (The End)."
+    },
+    "implements": {
+      "sticks": 1.0,
+      "brushes": 0.3,
+      "notes": "Brushes are credited to him on Morrison Hotel and L.A. Woman (Wikipedia)."
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["light", "open", "jazz-sized"],
+    "cymbal_character": "A riveted ride that sizzles, an idea taken from Ed Thigpen and Chico Hamilton: \"I'm taking that for my sound.\"",
+    "by_era": [
+      {
+        "era_id": "era:john-densmore-blues",
+        "description": "L.A. Woman was recorded on eight tracks in the rehearsal room, not a studio."
+      }
+    ],
+    "sample_hints": {
+      "60s": "A small 1960s Ludwig kit, a bright snare and a sizzling ride."
+    },
+    "evidence": {
+      "confidence": "verified",
+      "source_ids": ["src:john-densmore-musicradar-2014"]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:john-densmore-latin-verse",
+      "label": "A Latin verse in a rock song",
+      "category": "groove",
+      "description": "He suggested a more Latin rhythm for Light My Fire, and played a bossa nova with a clave on the rim for Break On Through.",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:the-doors-the-doors-1967"
+        }
+      ],
+      "pattern_ids": ["pattern:john-densmore-light-my-fire-verse"],
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:light-my-fire-wikipedia", "src:the-doors-1967-album-wikipedia"]
+      }
+    },
+    {
+      "id": "trait:john-densmore-sizzle",
+      "label": "The sizzle ride",
+      "category": "sound",
+      "description": "Rivets in the ride cymbal: \"you can hear it on the records\" (his own lesson on Riders on the Storm).",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:the-doors-l-a-woman-1971"
+        }
+      ],
+      "pattern_ids": ["pattern:john-densmore-riders"],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:john-densmore-riders-lesson", "src:john-densmore-musicradar-2014"]
+      }
+    },
+    {
+      "id": "trait:john-densmore-dynamics",
+      "label": "Sudden loud hits in the quiet",
+      "category": "fill",
+      "description": "The tom hits in the quiet middle of The End: \"it increased the tension.\"",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:the-doors-the-doors-1967"
+        }
+      ],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:john-densmore-moderndrummer-2010"]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:john-densmore-light-my-fire-verse",
+        "name": "Light My Fire: the verse",
+        "type": "groove",
+        "function": "A cross-stick on 2 and the \"and\" of 3 over a kick that pushes 3.",
+        "style_ids": ["style:psychedelic-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:john-densmore-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 126,
+          "playable_range_bpm": [118, 132]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....c.....c.....",
+          "kick": "x.....x.x......."
+        },
+        "source": {
+          "recording_id": "rec:the-doors-the-doors-1967",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1967"]
+      },
+      {
+        "id": "pattern:john-densmore-riders",
+        "name": "Riders on the Storm: the groove",
+        "type": "groove",
+        "function": "Soft eighths on the ride, the foot hat with the backbeat.",
+        "style_ids": ["style:psychedelic-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:john-densmore-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 103,
+          "playable_range_bpm": [96, 108]
+        },
+        "lanes": {
+          "ride": "x.x.x.x.x.x.x.x.",
+          "hihat_pedal": "....k.......k...",
+          "snare": "....x.......x...",
+          "kick": "x.......x......."
+        },
+        "source": {
+          "recording_id": "rec:the-doors-l-a-woman-1971",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1971"]
+      },
+      {
+        "id": "pattern:john-densmore-la-woman",
+        "name": "L.A. Woman: four on the floor",
+        "type": "groove",
+        "function": "The kick on every beat under a ride in eighths.",
+        "style_ids": ["style:blues-rock"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:john-densmore-record-alignment"],
+          "note": "From a fan-made MIDI sequence by an unknown hand, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 170,
+          "playable_range_bpm": [155, 175]
+        },
+        "lanes": {
+          "ride": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x...x...x...x..."
+        },
+        "source": {
+          "recording_id": "rec:the-doors-l-a-woman-1971",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1971"]
       }
     ]
   },
+  "equipment": [
+    {
+      "id": "kit:john-densmore-mod-orange-1967",
+      "label": "The Ludwig in Mod Orange, from September 1967",
+      "era_ids": ["era:john-densmore-first-albums", "era:john-densmore-blues"],
+      "years": {
+        "from": 1967,
+        "to": 1974
+      },
+      "context": "live",
+      "drums": [
+        {
+          "instrument": "kick",
+          "brand": "Ludwig",
+          "size": "20 in"
+        },
+        {
+          "instrument": "tom_1",
+          "brand": "Ludwig",
+          "size": "12 in"
+        },
+        {
+          "instrument": "floor_tom_1",
+          "brand": "Ludwig",
+          "size": "14 in"
+        },
+        {
+          "instrument": "snare",
+          "brand": "Ludwig",
+          "material": "chrome"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "ride",
+          "notes": "With rivets, set low."
+        },
+        {
+          "instrument": "crash_1"
+        }
+      ],
+      "layout_notes": "Sizes and dates are from a collector's research (Not So Modern Drummer, 2017), which has the set first used on 9 September 1967 and a white pearl Gretsch kept for the studio. Densmore says he moved from Gretsch because \"I liked the sound of Ludwig\", and has a chrome piccolo snare and a regular one. The orange kit is in the 1968 Hollywood Bowl film. More toms were added in 1970.",
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": [
+          "src:john-densmore-mod-orange-nsmd-2017",
+          "src:john-densmore-musicradar-2014",
+          "src:the-doors-hollywood-bowl-light-my-fire"
+        ]
+      }
+    }
+  ],
   "affiliations": [
     {
       "name": "The Doors",
@@ -54,9 +529,78 @@
         "confidence": "widely_reported",
         "source_ids": ["src:john-densmore-wikipedia"]
       }
+    },
+    {
+      "name": "The Butts Band",
+      "type": "band_member",
+      "years": {
+        "from": 1973,
+        "to": 1975
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:john-densmore-wikipedia"]
+      }
     }
   ],
-  "key_recording_ids": ["rec:the-doors-the-doors-1967", "rec:the-doors-l-a-woman-1971"],
+  "relationships": [
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Elvin Jones",
+        "kind": "drummer",
+        "id": "drummer:elvin-jones"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:john-densmore-wikipedia"],
+        "note": "He calls Jones his idol."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Art Blakey",
+        "kind": "drummer",
+        "id": "drummer:art-blakey"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:john-densmore-musicradar-2014"],
+        "note": "\"Art Blakey comes to mind immediately.\""
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Ed Thigpen",
+        "kind": "drummer",
+        "id": "drummer:ed-thigpen"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:john-densmore-musicradar-2014", "src:john-densmore-riders-lesson"],
+        "note": "The rivets in his ride."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Chico Hamilton",
+        "kind": "drummer",
+        "id": "drummer:chico-hamilton"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:john-densmore-musicradar-2014"],
+        "note": "Rivets again: \"That's it. I'm taking that for my sound.\""
+      }
+    }
+  ],
   "legacy": {
     "contribution": {
       "description": "Played a lean, crisp style that brought jazz (Elvin Jones his idol), Latin, Indian and African rhythm into the Doors' rock, studying with Ravi Shankar; Bill Ward names him with Mitch Mitchell as the 'orchestrational' drummers.",
@@ -67,7 +611,26 @@
     }
   },
   "beatbreaker": {
-    "group": "Blues and psychedelic rock drummers",
-    "build_priority": 1
-  }
+    "style_key": "johndensmore",
+    "headline_pattern_ids": [
+      "pattern:john-densmore-light-my-fire-verse",
+      "pattern:john-densmore-riders",
+      "pattern:john-densmore-la-woman"
+    ],
+    "default_kit_sound": "A small 1960s Ludwig, light and open",
+    "generation_rules": [
+      "Eighths on the ride or hat, light, over a simple kick.",
+      "A cross-stick for a Latin verse, the snare for the chorus.",
+      "Fills on the snare first, then the toms."
+    ],
+    "avoid": ["Heavy, constant crashing", "Double kick"],
+    "tags": ["psychedelic rock", "the doors", "1960s", "1970s", "usa"]
+  },
+  "key_recording_ids": [
+    "rec:the-doors-the-doors-1967",
+    "rec:the-doors-strange-days-1967",
+    "rec:the-doors-waiting-for-the-sun-1968",
+    "rec:the-doors-morrison-hotel-1970",
+    "rec:the-doors-l-a-woman-1971"
+  ]
 }

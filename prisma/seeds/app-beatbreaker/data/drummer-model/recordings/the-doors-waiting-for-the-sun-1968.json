@@ -1,0 +1,39 @@
+{
+  "id": "rec:the-doors-waiting-for-the-sun-1968",
+  "title": "Waiting for the Sun",
+  "artist": "The Doors",
+  "year": 1968,
+  "type": "album",
+  "style_ids": ["style:psychedelic-rock"],
+  "evidence": {
+    "confidence": "widely_reported",
+    "source_ids": ["src:waiting-for-the-sun-album-wikipedia"]
+  },
+  "drum_performances": [
+    {
+      "drummer_id": "drummer:john-densmore",
+      "name": "John Densmore",
+      "drummer_role": "sole_drummer"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Hello, I Love You",
+      "drummer_ids": ["drummer:john-densmore"],
+      "drums": {
+        "description": "The snare on every beat with the kick between; toms answer the snare in the verse.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:john-densmore-record-alignment",
+            "src:waiting-for-the-sun-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "johndensmore",
+      "song_key": "hello-i-love-you",
+      "youtube": "https://www.youtube.com/watch?v=zJxJaV_oTd4"
+    }
+  ]
+}

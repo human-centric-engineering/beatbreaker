@@ -137,7 +137,9 @@ gi = s.index(f"'{group}'", s.index('export const STYLE_GROUPS'))
 close = s.index(']', gi + len(group) + 2)
 # the group's list ends at the first ']' after the heading
 before = s[:close].rstrip()
-if before.endswith(','):
+if f"'{key}'" in s[gi:close]:
+    pass  # the parent has listed it already
+elif before.endswith(','):
     s = before + f"\n      '{key}',\n    " + s[close:]
 elif before.endswith('['):
     s = before + f"'{key}'" + s[close:]  # the group's first drummer
@@ -153,10 +155,8 @@ j = s.index('\n};\n', s.index('export const LIKENESSES'))
 s = s[:j] + f'\n  {key}: {const},' + s[j:]
 likeness_p.write_text(s)
 
-# research: before the final "## Sources"
-s = research_p.read_text()
-i = s.rindex('\n## Sources\n')
-s = s[:i] + '\n' + (d / 'research.md').read_text().strip('\n') + '\n' + s[i:]
+# research: a new section at the end (an earlier section's own "## Sources" is not the file's end)
+s = research_p.read_text().rstrip('\n') + '\n\n' + (d / 'research.md').read_text().strip('\n') + '\n'
 research_p.write_text(s)
 print('merged', key)
 
