@@ -244318,8 +244318,8 @@ export const STYLES: Record<string, Style> = {
               // bar 35
               {
                 k: '1.......1.......',
-                s: '....2.......2...',
-                r: '1.1.1.1.1.1.1...',
+                s: '....2...........',
+                r: '1.1.1.1.1.1.....',
                 hf: '....1...........',
               },
               // bar 36
@@ -244339,8 +244339,8 @@ export const STYLES: Record<string, Style> = {
               // bar 38
               {
                 k: '...............1',
-                s: '....2...........',
-                r: '..1.1.........11',
+                s: '................',
+                r: '..1...........11',
                 hf: '............1...',
               },
               // bar 39
@@ -244359,7 +244359,7 @@ export const STYLES: Record<string, Style> = {
                 t2: '....1.1.....1.1.',
               },
               // bar 41
-              { s: '2.2.2.2.2...2...', r: '..2.....2.......', t2: '....1.1.....1.1.' },
+              { s: '2.2.2.2.....2...', r: '..2.............', t2: '....1.1.....1.1.' },
             ],
             tuplets: [
               {
@@ -244376,7 +244376,7 @@ export const STYLES: Record<string, Style> = {
                 start: 12,
                 span: 4,
                 n: 9,
-                notes: { k: '........1', r: '....1...1', hf: '1........' },
+                notes: { k: '........1', r: '1...1...1', hf: '1........', s: '2........' },
                 grid: true,
               },
               { bar: 10, start: 4, span: 4, n: 8, notes: { hf: '.1......' } },
@@ -244385,7 +244385,7 @@ export const STYLES: Record<string, Style> = {
                 start: 4,
                 span: 4,
                 n: 9,
-                notes: { k: '........1', r: '....1...1', hf: '1........' },
+                notes: { k: '........1', r: '1...1...1', hf: '1........', s: '2........' },
                 grid: true,
               },
               { bar: 11, start: 8, span: 4, n: 8, notes: { s: '.......2', r: '...1...1' } },
@@ -244394,7 +244394,7 @@ export const STYLES: Record<string, Style> = {
                 start: 8,
                 span: 4,
                 n: 9,
-                notes: { k: '1........', s: '....2....', r: '....2....' },
+                notes: { k: '1........', s: '2...2....', r: '2...2....' },
                 grid: true,
               },
             ],
@@ -244474,7 +244474,7 @@ export const STYLES: Record<string, Style> = {
               {
                 k: '........1.......',
                 s: '............2..2',
-                r: '1.1.1...1.1.1.1.',
+                r: '1.1.....1.1.1.1.',
                 hf: '............1...',
               },
               // bar 52
@@ -244487,8 +244487,8 @@ export const STYLES: Record<string, Style> = {
               // bar 53
               {
                 k: '1...............',
-                s: '2.2.2.2.2...2...',
-                r: '..2.....2.......',
+                s: '2.2.2.2.....2...',
+                r: '..2.............',
                 t2: '....1.1.....1.1.',
               },
             ],
@@ -244500,7 +244500,7 @@ export const STYLES: Record<string, Style> = {
                 start: 4,
                 span: 4,
                 n: 7,
-                notes: { s: '2......', r: '...1...', hf: '1......' },
+                notes: { s: '2......', r: '1..1...', hf: '1......' },
                 grid: true,
               },
               {
@@ -244508,7 +244508,7 @@ export const STYLES: Record<string, Style> = {
                 start: 8,
                 span: 4,
                 n: 9,
-                notes: { k: '1........', s: '....2....', r: '....2....' },
+                notes: { k: '1........', s: '2...2....', r: '2...2....' },
                 grid: true,
               },
             ],
@@ -244611,8 +244611,8 @@ export const STYLES: Record<string, Style> = {
               // bar 67
               {
                 k: '1...............',
-                s: '2.2.2.2.2...2...',
-                r: '..2.....2.......',
+                s: '2.2.2.2.....2...',
+                r: '..2.............',
                 t2: '....1.1.....1.1.',
               },
               // bar 68
@@ -244628,7 +244628,7 @@ export const STYLES: Record<string, Style> = {
                 k: '1.......1.......',
                 s: '....2...........',
                 r: '1.1.1.1.1.1.....',
-                hf: '....1.......1...',
+                hf: '....1...........',
               },
             ],
             tuplets: [
@@ -244646,7 +244646,7 @@ export const STYLES: Record<string, Style> = {
                 start: 8,
                 span: 4,
                 n: 9,
-                notes: { k: '1........', s: '....2....', r: '....2....' },
+                notes: { k: '1........', s: '2...2....', r: '2...2....' },
                 grid: true,
               },
               {
@@ -244654,7 +244654,7 @@ export const STYLES: Record<string, Style> = {
                 start: 12,
                 span: 4,
                 n: 9,
-                notes: { s: '.......22', r: '1...1....' },
+                notes: { s: '.......22', r: '1...1....', hf: '1........' },
                 grid: true,
               },
             ],
@@ -244668,11 +244668,11 @@ export const STYLES: Record<string, Style> = {
               {
                 k: '1...............',
                 s: '....2...........',
-                r: '......222.......',
+                r: '......22........',
                 c: '2...............',
               },
               // bar 71
-              { k: '1.......1.......', s: '..2...2.2.......' },
+              { k: '1...............', s: '..2...2.........' },
               // bar 72
               {
                 k: '........1.......',
@@ -244756,14 +244756,21 @@ export const STYLES: Record<string, Style> = {
               { again: 1, times: 1 },
             ],
             tuplets: [
-              { bar: 0, start: 8, span: 4, n: 5, notes: { k: '1....', s: '..2..' }, grid: true },
+              {
+                bar: 0,
+                start: 8,
+                span: 4,
+                n: 5,
+                notes: { k: '1....', s: '..2..', r: '2....' },
+                grid: true,
+              },
               { bar: 0, start: 12, span: 4, n: 9, notes: { s: '....2.2.2' }, grid: true },
               {
                 bar: 1,
                 start: 8,
                 span: 4,
                 n: 9,
-                notes: { t1: '.......1.', t2: '........1' },
+                notes: { t1: '.......1.', t2: '........1', k: '1........', s: '2........' },
                 grid: true,
               },
               {
@@ -244818,7 +244825,7 @@ export const STYLES: Record<string, Style> = {
               {
                 k: '1.......1.......',
                 s: '....2...........',
-                r: '..1.1.1.1.1.1...',
+                r: '..1.1.1.1.1.....',
                 hf: '....1...........',
               },
               // bar 97
@@ -244839,7 +244846,7 @@ export const STYLES: Record<string, Style> = {
               {
                 k: '........1.......',
                 s: '....2.......2...',
-                r: '..1.1.1.1.....11',
+                r: '..1.1.1.......11',
                 hf: '....1.......1...',
               },
               // bar 100
@@ -244859,8 +244866,8 @@ export const STYLES: Record<string, Style> = {
               // bar 102
               {
                 k: '...............1',
-                s: '....2.......2...',
-                r: '1.1.1.....1.1.11',
+                s: '............2...',
+                r: '1.1.......1.1.11',
                 hf: '............1...',
               },
               // bar 103
@@ -244886,16 +244893,16 @@ export const STYLES: Record<string, Style> = {
                 start: 12,
                 span: 4,
                 n: 9,
-                notes: { k: '........1', s: '2........', r: '....1....', hf: '1........' },
+                notes: { k: '........1', s: '2........', r: '1...1....', hf: '1........' },
                 grid: true,
               },
-              { bar: 6, start: 8, span: 4, n: 8, notes: { r: '...1...1' } },
+              { bar: 6, start: 8, span: 4, n: 8, notes: { r: '1..1...1' } },
               {
                 bar: 9,
                 start: 4,
                 span: 4,
                 n: 9,
-                notes: { k: '........1', r: '....1...1', hf: '1........' },
+                notes: { k: '........1', r: '1...1...1', hf: '1........', s: '2........' },
                 grid: true,
               },
               { bar: 10, start: 0, span: 4, n: 8, notes: { r: '...1...1' } },
@@ -244907,7 +244914,7 @@ export const STYLES: Record<string, Style> = {
             label: 'bars 109-125',
             written: [
               // bar 109
-              { s: '............2...' },
+              { s: '................' },
               // bar 110
               { s: '....2...........', r: '....1.1.........' },
               // bar 111
@@ -244963,8 +244970,8 @@ export const STYLES: Record<string, Style> = {
               // bar 123
               {
                 k: '1...............',
-                s: '2.2.2.2.2...2...',
-                r: '..2.....2.......',
+                s: '2.2.2.2.....2...',
+                r: '..2.............',
                 t2: '....1.1.....1.1.',
               },
               // bar 124
@@ -244980,7 +244987,7 @@ export const STYLES: Record<string, Style> = {
                 k: '1.......1.......',
                 s: '....2...........',
                 r: '1.1.1.1.1.1.....',
-                hf: '....1.......1...',
+                hf: '....1...........',
               },
             ],
             tuplets: [
@@ -244989,7 +244996,7 @@ export const STYLES: Record<string, Style> = {
                 start: 12,
                 span: 4,
                 n: 9,
-                notes: { t2: '.1.......', t3: '.....1...' },
+                notes: { t2: '.1.......', t3: '.....1...', s: '2........' },
                 grid: true,
               },
               { bar: 1, start: 0, span: 4, n: 8, notes: { k: '.1......', r: '.1...1..' } },
@@ -245011,7 +245018,7 @@ export const STYLES: Record<string, Style> = {
                 start: 8,
                 span: 4,
                 n: 9,
-                notes: { k: '1........', s: '....2....', r: '....2....' },
+                notes: { k: '1........', s: '2...2....', r: '2...2....' },
                 grid: true,
               },
               {
@@ -245019,7 +245026,7 @@ export const STYLES: Record<string, Style> = {
                 start: 12,
                 span: 4,
                 n: 9,
-                notes: { s: '.......22', r: '1...1....' },
+                notes: { s: '.......22', r: '1...1....', hf: '1........' },
                 grid: true,
               },
             ],
@@ -245033,11 +245040,11 @@ export const STYLES: Record<string, Style> = {
               {
                 k: '1...............',
                 s: '....2...........',
-                r: '......222.......',
+                r: '......22........',
                 c: '2...............',
               },
               // bar 127
-              { k: '1.......1.......', s: '..2...2.2.......' },
+              { k: '1...............', s: '..2...2.........' },
               // bar 128
               {
                 k: '........1.......',
@@ -245053,7 +245060,7 @@ export const STYLES: Record<string, Style> = {
                 hf: '....1.......1...',
               },
               // bar 130
-              { s: '....2.......2...', r: '..1.1.........1.', hf: '............1...' },
+              { s: '............2...', r: '..1...........1.', hf: '............1...' },
               // bar 131
               {
                 k: '1.......1.......',
@@ -245088,14 +245095,21 @@ export const STYLES: Record<string, Style> = {
               { again: 1, times: 2 },
             ],
             tuplets: [
-              { bar: 0, start: 8, span: 4, n: 5, notes: { k: '1....', s: '..2..' }, grid: true },
+              {
+                bar: 0,
+                start: 8,
+                span: 4,
+                n: 5,
+                notes: { k: '1....', s: '..2..', r: '2....' },
+                grid: true,
+              },
               { bar: 0, start: 12, span: 4, n: 9, notes: { s: '....2.2.2' }, grid: true },
               {
                 bar: 1,
                 start: 8,
                 span: 4,
                 n: 9,
-                notes: { t1: '.......1.', t2: '........1' },
+                notes: { t1: '.......1.', t2: '........1', k: '1........', s: '2........' },
                 grid: true,
               },
               {
@@ -245112,7 +245126,7 @@ export const STYLES: Record<string, Style> = {
                 start: 4,
                 span: 4,
                 n: 9,
-                notes: { k: '........1', r: '....1...1', hf: '1........' },
+                notes: { k: '........1', r: '1...1...1', hf: '1........', s: '2........' },
                 grid: true,
               },
               { bar: 4, start: 8, span: 4, n: 9, notes: { r: '....1...1' }, grid: true },
@@ -245167,7 +245181,7 @@ export const STYLES: Record<string, Style> = {
               {
                 k: '1...............',
                 s: '....2.......2...',
-                r: '1.1.1.1.1.....1.',
+                r: '1.1.1.1.......1.',
                 hf: '....1.......1...',
               },
               // bar 146
@@ -245212,9 +245226,9 @@ export const STYLES: Record<string, Style> = {
               // bar 154
               {
                 k: '1.......1.......',
-                s: '....2.......2...',
-                r: '..1.1.1.1.1.1...',
-                hf: '....1.......1...',
+                s: '....2...........',
+                r: '..1.1.1.1.1.....',
+                hf: '....1...........',
               },
               // bar 155
               {
@@ -245265,7 +245279,7 @@ export const STYLES: Record<string, Style> = {
                 start: 8,
                 span: 4,
                 n: 9,
-                notes: { k: '1........', r: '....1...1' },
+                notes: { k: '1........', r: '1...1...1' },
                 grid: true,
               },
               {
@@ -245273,7 +245287,7 @@ export const STYLES: Record<string, Style> = {
                 start: 12,
                 span: 4,
                 n: 9,
-                notes: { k: '........1', r: '....1...1' },
+                notes: { k: '........1', r: '1...1...1', s: '2........', hf: '1........' },
                 grid: true,
               },
               { bar: 16, start: 0, span: 4, n: 8, notes: { r: '...1...1' } },
@@ -249970,7 +249984,7 @@ export const STYLES: Record<string, Style> = {
    ratio is measured from it. The file often strikes three things at once. Two hands cannot, so where a crash and the snare
    fill them the tom is dropped (bars 15, 22, 25, 28, 30 to 34, 37, 42, 44, 45, 47, 48, 50 to 55, 63, 67, 69, 71, 73, 75 to 89), and
    where a crash falls on the ride the ride is dropped. Left out: bars 102 to 106, a free ending of floor tom, crash
-   and snare. The foot hat in eighths, the ride, crashes and toms rest on the file alone. He says of this song that "all
+   and snare, and one stray tambourine note. The foot hat in eighths, the ride, crashes and toms rest on the file alone. He says of this song that "all
    the fills and flams are etched in stone" (Modern Drummer, 1996); the file has no flams and no ghost notes. */
         key: 'cherub-rock',
         title: 'Cherub Rock',
@@ -250677,7 +250691,6 @@ export const STYLES: Record<string, Style> = {
                 r: '1.1.1.1.1.1.....',
                 c: '............1.1.',
                 hf: '1.1.1.1.1.1.1...',
-                p1: '............1...',
               },
             ],
             tuplets: [{ bar: 0, start: 12, span: 4, n: 8, notes: { k: '..1...11' } }],
@@ -256467,7 +256480,7 @@ export const STYLES: Record<string, Style> = {
     label: 'Liberty DeVitto',
     drummer: true,
     bands: ['Billy Joel'],
-    hint: "Billy Joel's drummer from Turnstiles in 1976 into the 2000s, a hard-hitting New Yorker raised on Ringo Starr and Dino Danelli. Each New plays one of the records: Prelude/Angry Young Man (1976), The Stranger and the changing tempos of Scenes from an Italian Restaurant (1977), My Life (1978), You May Be Right and the shuffle of It's Still Rock and Roll to Me (1980), Allentown (1982) and the big-band 12/8 of Big Man on Mulberry Street (1986), without its horn breaks. The stage names the song. Approximations, not the records.",
+    hint: "Billy Joel's drummer from Turnstiles in 1976 into the 2000s, a hard-hitting New Yorker raised on Ringo Starr and Dino Danelli. Each New plays one of the records: Prelude/Angry Young Man (1976), The Stranger and the changing tempos of Scenes from an Italian Restaurant (1977), My Life (1978), You May Be Right and the shuffle of It's Still Rock and Roll to Me (1980), Allentown (1982) and the big-band 12/8 of Big Man on Mulberry Street (1986), without its horn breaks. The stage names the song. Approximations, not the records. MIDI files: Lakh MIDI Dataset by Colin Raffel, CC BY 4.0.",
     toms: true,
     /* No samples of his own kits are free to use. Tight, dry and close: Phil Ramone mixed the bass and drums of Scenes from an Italian Restaurant "focussed and tight" */
     kit: 'studioRock',
@@ -260047,7 +260060,7 @@ export const STYLES: Record<string, Style> = {
     label: 'Peter Criss',
     drummer: true,
     bands: ['Kiss', 'Chelsea'],
-    hint: "Kiss's first drummer, from 1973 to 1980: raised on Gene Krupa and big bands, he drove a loud rock band with a jazz player's tom fills and cymbals pushed off the beat. Each New plays one of the records: Strutter and Got to Choose (1974), Rock and Roll All Nite, and Deuce and Firehouse as they are on Alive! (1975), Shout It Out Loud (1976), Shock Me and Plaster Caster (1977). Detroit Rock City's shuffle is missing: no file fits the record. The bars come from fan-made MIDI files, checked against the records. Approximations, not the records.",
+    hint: "Kiss's first drummer, from 1973 to 1980: raised on Gene Krupa and big bands, he drove a loud rock band with a jazz player's tom fills and cymbals pushed off the beat. Each New plays one of the records: Strutter and Got to Choose (1974), Rock and Roll All Nite, and Deuce and Firehouse as they are on Alive! (1975), Shout It Out Loud (1976), Shock Me and Plaster Caster (1977). Detroit Rock City's shuffle is missing: no file fits the record. The bars come from fan-made MIDI files, checked against the records. Approximations, not the records. MIDI files: Lakh MIDI Dataset by Colin Raffel, CC BY 4.0.",
     toms: true,
     /* No samples of his own Pearl kit are free to use. A big kit played hard */
     kit: 'bigrusty',
@@ -260615,7 +260628,7 @@ export const STYLES: Record<string, Style> = {
    the snares are on the record (54% and 51% by chance); against the studio take 94% and 87%. So the live take is scored. Wikipedia, after Ultimate Classic Rock, says
    his drum tracks were the only ones on Alive! left untouched. Left out: the snare rolls of bars 84-85 and the end from bar 103, where the record goes on for
    longer. The fast snare strokes of bars 39 and 47 are the least sure: half are not found. Bars 7, 9 and 11 have the snare and two toms on beat 3: the high tom's note there is dropped, two hands
-   having no third. The hats' openness, the toms and the cowbell rest on the file; its bongo notes (16) are left out. */
+   having no third. The cowbell is played on the kit. The hats' openness, the toms and the cowbell rest on the file; its bongo notes (16) are left out. */
         key: 'deuce',
         title: 'Deuce (Alive!)',
         feel: 'Kiss, 1975, live: snare and kick on every beat, then a Latin-sounding snare in the second verse (record 131)',
@@ -260983,8 +260996,8 @@ export const STYLES: Record<string, Style> = {
               { k: '1...1...1...1...', s: '2...2...2...2...', h: '3.3.3.3.3.3.3.3.' },
             ],
             tuplets: [
-              { bar: 1, start: 8, span: 4, n: 3, notes: { p2: '111' }, grid: true },
-              { bar: 1, start: 12, span: 4, n: 3, notes: { p2: '111' }, grid: true },
+              { bar: 1, start: 8, span: 4, n: 3, notes: { p1: '111' }, grid: true },
+              { bar: 1, start: 12, span: 4, n: 3, notes: { p1: '111' }, grid: true },
               {
                 bar: 3,
                 start: 0,
@@ -260997,7 +261010,7 @@ export const STYLES: Record<string, Style> = {
               { bar: 3, start: 8, span: 4, n: 3, notes: { t2: '1.1', t3: '1.1' }, grid: true },
               { bar: 3, start: 12, span: 4, n: 3, notes: { t3: '.1.' }, grid: true },
             ],
-            params: {},
+            params: { perc: [{ inst: 'cowbell' }] },
           },
           {
             letter: 'I',
@@ -261332,14 +261345,14 @@ export const STYLES: Record<string, Style> = {
                 s: '....2.......2...',
                 c: '2...............',
                 hf: '....1.1.1.1.1.1.',
-                p2: '........1...1...',
+                p1: '........1...1...',
               },
               // bar 55
               {
                 k: '1.......1.......',
                 s: '....2.......2...',
                 hf: '1.1.1.1.1.1.1.1.',
-                p2: '1...1...1...1...',
+                p1: '1...1...1...1...',
               },
               // bar 56
               {
@@ -261355,7 +261368,7 @@ export const STYLES: Record<string, Style> = {
                 s: '....2.222222....',
                 t2: '............11..',
                 hf: '1.1.1.1.1.1.1.1.',
-                p2: '....1...........',
+                p1: '....1...........',
               },
               // bar 58
               {
@@ -261387,7 +261400,7 @@ export const STYLES: Record<string, Style> = {
                 hf: '............1.1.',
               },
             ],
-            params: {},
+            params: { perc: [{ inst: 'cowbell' }] },
           },
           {
             letter: 'G',
@@ -261408,14 +261421,14 @@ export const STYLES: Record<string, Style> = {
                 s: '....2.......2...',
                 h: '....1.1.1...1.1.',
                 c: '2...............',
-                p2: '........1.......',
+                p1: '........1.......',
               },
               // bar 64
               {
                 k: '1.......1.......',
                 s: '....2.......2...',
                 h: '1...1.1.1...1.1.',
-                p2: '1.......1.......',
+                p1: '1.......1.......',
               },
               // bar 65
               { again: 1, times: 1 },
@@ -261425,7 +261438,7 @@ export const STYLES: Record<string, Style> = {
                 s: '....2..222222.2.',
                 h: '1...............',
                 hf: '....1.1.1.1.1.1.',
-                p2: '1...............',
+                p1: '1...............',
               },
               // bar 67
               {
@@ -261433,21 +261446,21 @@ export const STYLES: Record<string, Style> = {
                 s: '............2...',
                 c: '2...............',
                 hf: '1.1.........1.1.',
-                p2: '............1...',
+                p1: '............1...',
               },
               // bar 68
               {
                 k: '1...............',
                 s: '............2...',
                 hf: '1.1.........1.1.',
-                p2: '............1...',
+                p1: '............1...',
               },
               // bar 69
               {
                 k: '1...............',
                 s: '............2.22',
                 hf: '1.1.........1.1.',
-                p2: '............1...',
+                p1: '............1...',
               },
               // bar 70
               { s: '2222............', t2: '....11111111111.', hf: '1.1.1...........' },
@@ -261457,7 +261470,7 @@ export const STYLES: Record<string, Style> = {
                 s: '....2.......2...',
                 c: '2...............',
                 hf: '1.1.1.1.1.1.1.1.',
-                p2: '...............1',
+                p1: '...............1',
               },
               // bar 72
               {
@@ -261527,7 +261540,7 @@ export const STYLES: Record<string, Style> = {
                 start: 4,
                 span: 4,
                 n: 6,
-                notes: { s: '2...2.', hf: '1..1..', p2: '...1..' },
+                notes: { s: '2...2.', hf: '1..1..', p1: '...1..' },
                 grid: true,
               },
               {
@@ -261535,7 +261548,7 @@ export const STYLES: Record<string, Style> = {
                 start: 8,
                 span: 4,
                 n: 6,
-                notes: { s: '..2...', hf: '1..1..', p2: '1..1..' },
+                notes: { s: '..2...', hf: '1..1..', p1: '1..1..' },
                 grid: true,
               },
               {
@@ -261543,7 +261556,7 @@ export const STYLES: Record<string, Style> = {
                 start: 4,
                 span: 4,
                 n: 6,
-                notes: { s: '2...2.', hf: '1..1..', p2: '...1..' },
+                notes: { s: '2...2.', hf: '1..1..', p1: '...1..' },
                 grid: true,
               },
               {
@@ -261551,7 +261564,7 @@ export const STYLES: Record<string, Style> = {
                 start: 8,
                 span: 4,
                 n: 6,
-                notes: { s: '..2...', hf: '1..1..', p2: '1..1..' },
+                notes: { s: '..2...', hf: '1..1..', p1: '1..1..' },
                 grid: true,
               },
               {
@@ -261559,7 +261572,7 @@ export const STYLES: Record<string, Style> = {
                 start: 4,
                 span: 4,
                 n: 6,
-                notes: { s: '2...2.', hf: '1..1..', p2: '...1..' },
+                notes: { s: '2...2.', hf: '1..1..', p1: '...1..' },
                 grid: true,
               },
               {
@@ -261567,11 +261580,11 @@ export const STYLES: Record<string, Style> = {
                 start: 8,
                 span: 4,
                 n: 6,
-                notes: { s: '..2...', hf: '1..1..', p2: '1..1..' },
+                notes: { s: '..2...', hf: '1..1..', p1: '1..1..' },
                 grid: true,
               },
             ],
-            params: {},
+            params: { perc: [{ inst: 'cowbell' }] },
           },
           {
             letter: 'I',
@@ -261658,7 +261671,7 @@ export const STYLES: Record<string, Style> = {
    the only file. Against the 1997 remaster (m76tw-nU1tM, 3:55) 99% of the kicks and 100% of the snares are on the
    record (51% and 38% by chance); against Alive! (QnpsiTyl9Cs), which runs at 120, 98% and 97%. The studio take is
    scored, at its own tempo. Left out: the six silent bars at the start and the crashes held at the end, bars 101 to 107. The toms carry the
-   choruses and could not be checked this way, nor the cowbell under the solo and the pedal hat: they rest on the file. */
+   choruses and could not be checked this way, nor the cowbell under the solo and the pedal hat: they rest on the file. Where the cowbell, a hat and the snare fall together the hat is dropped, two hands having no third. */
         key: 'got-to-choose',
         title: 'Got to Choose',
         feel: 'Kiss, 1974: tom patterns over a pedalled hat, and a slow backbeat between them (record 110)',
@@ -262040,44 +262053,44 @@ export const STYLES: Record<string, Style> = {
               {
                 k: '1.......1.1...1.',
                 s: '....2.......2...',
-                h: '....1...1.......',
+                h: '........1.......',
                 c: '2.............2.',
-                p2: '1...1...1...1...',
+                p1: '1...1...1...1...',
               },
               // bar 68
               {
                 k: '..1.....1.1...1.',
                 s: '....2.......2...',
-                h: '....1.1.1.3.....',
+                h: '......1.1.3.....',
                 c: '..............2.',
                 hf: '............1...',
-                p2: '1...1...1...1...',
+                p1: '1...1...1...1...',
               },
               // bar 69
               {
                 k: '..1.....1.1...1.',
                 s: '....2.......2...',
-                h: '....1.1.1.3...1.',
+                h: '......1.1.3...1.',
                 hf: '............1...',
-                p2: '1...1...1...1...',
+                p1: '1...1...1...1...',
               },
               // bar 70
               {
                 k: '..1.....1.1...1.',
                 s: '....2.......2...',
-                h: '1.1.1.1.1.3.....',
+                h: '1.1...1.1.3.....',
                 c: '..............2.',
                 hf: '............1...',
-                p2: '1...1...1...1...',
+                p1: '1...1...1...1...',
               },
               // bar 71
               {
                 k: '..1.....1.1...1.',
                 s: '....2.......2...',
-                h: '....1.1.1.3.....',
+                h: '......1.1.3.....',
                 c: '..............2.',
                 hf: '............1...',
-                p2: '1...1...1...1...',
+                p1: '1...1...1...1...',
               },
               // bars 72-79
               { again: 4, times: 2 },
@@ -262087,13 +262100,13 @@ export const STYLES: Record<string, Style> = {
               {
                 k: '..1.....1.1.....',
                 s: '....2.......2...',
-                h: '....3.3.3.3.3...',
-                p2: '1...1...1...1...',
+                h: '......3.3.3.....',
+                p1: '1...1...1...1...',
               },
               // bar 83
               { s: '2...............', t2: '1...............' },
             ],
-            params: {},
+            params: { perc: [{ inst: 'cowbell' }] },
           },
           {
             letter: 'G',
@@ -262881,7 +262894,7 @@ export const STYLES: Record<string, Style> = {
    Against the album take (BAjLI9GQh_A, 3:48) 97% of the kicks and 90% of the snares are on the record (33% and 32% by
    chance). The first chorus is the lowest, 78% of its snares: the misses there and in the second are the soft strokes between the backbeats,
    which the file writes and the record does not show; they are kept as the file has them. "I was breaking out with these crazy, odd-time fills in Shock
-   Me" (Criss, MusicRadar). Left out: the last two bars, a tom roll whose kicks do not fit. One china in the file is put on the second crash. The cowbell, hats and ride rest on the file. */
+   Me" (Criss, MusicRadar). Left out: the last two bars, a tom roll whose kicks do not fit. One china in the file is put on the second crash. The cowbell, hats and ride rest on the file. Where the cowbell falls on 2 and 4 with the snare, the hat or ride is dropped. */
         key: 'shock-me',
         title: 'Shock Me',
         feel: 'Kiss, 1977: a backbeat that keeps slipping off the beat, soft strokes between, a long solo on the ride (record 127)',
@@ -263022,30 +263035,30 @@ export const STYLES: Record<string, Style> = {
               {
                 k: '1.......1.1...1.',
                 s: '....2.......2...',
-                h: '..1.1.1.1.1.1.1.',
+                h: '..1...1.1.1...1.',
                 c: '2...............',
-                p2: '....1.......1...',
+                p1: '....1.......1...',
               },
               // bar 36
               {
                 k: '..1.....1.1.....',
                 s: '....2.......2...',
-                h: '1.1.1.1.1.1.1.1.',
-                p2: '....1.......1...',
+                h: '1.1...1.1.1...1.',
+                p1: '....1.......1...',
               },
               // bar 37
               {
                 k: '1.1.....1.1...1.',
                 s: '....2.......2...',
-                h: '1.1.1.1.1.1.1.1.',
-                p2: '....1.......1...',
+                h: '1.1...1.1.1...1.',
+                p1: '....1.......1...',
               },
               // bar 38
               {
                 k: '..1.....1.1...1.',
                 s: '....2.......2...',
-                h: '1.1.1.1.1.1.1.1.',
-                p2: '....1.......1...',
+                h: '1.1...1.1.1...1.',
+                p1: '....1.......1...',
               },
               // bar 39
               { k: '1.1...1...1.....', s: '....2.........2.', h: '1.1.1.1.1.1.1.1.' },
@@ -263100,7 +263113,7 @@ export const STYLES: Record<string, Style> = {
             tuplets: [
               { bar: 5, start: 12, span: 4, n: 6, notes: { s: '2..222', h: '1.....' }, grid: true },
             ],
-            params: {},
+            params: { perc: [{ inst: 'cowbell' }] },
           },
           {
             letter: 'E',
@@ -263227,16 +263240,16 @@ export const STYLES: Record<string, Style> = {
               {
                 k: '1.......1.1...1.',
                 s: '....2.......2...',
-                r: '....1.1.1.1.1.1.',
+                r: '......1.1.1...1.',
                 c: '2...............',
-                p2: '....1.......1...',
+                p1: '....1.......1...',
               },
               // bar 99
               {
                 k: '..1...1.1.1...1.',
                 s: '....2.......2...',
-                r: '1.1.1.1.1.1.1.1.',
-                p2: '....1.......1...',
+                r: '1.1...1.1.1...1.',
+                p1: '....1.......1...',
               },
               // bar 100
               { again: 1, times: 1 },
@@ -263266,7 +263279,7 @@ export const STYLES: Record<string, Style> = {
                 grid: true,
               },
             ],
-            params: {},
+            params: { perc: [{ inst: 'cowbell' }] },
           },
           {
             letter: 'I',
@@ -263290,9 +263303,9 @@ export const STYLES: Record<string, Style> = {
               // bar 109
               { k: '..1.....1.1...1.', s: '....2.......2..2', r: '1.1.1.1.1.1.1.1.' },
               // bar 110
-              { k: '..1.1...1.1...1.', s: '2.....2.....2...', p2: '....1.......1...' },
+              { k: '..1.1...1.1...1.', s: '2.....2.....2...', p1: '....1.......1...' },
               // bar 111
-              { k: '1...1.1...1...1.', s: '..2.....2...2...', p2: '....1...........' },
+              { k: '1...1.1...1...1.', s: '..2.....2...2...', p1: '....1...........' },
               // bar 112
               {
                 k: '1.....1.1.1...1.',
@@ -263316,7 +263329,7 @@ export const STYLES: Record<string, Style> = {
               // bar 116
               { k: '1...............', c: '2...............' },
             ],
-            params: {},
+            params: { perc: [{ inst: 'cowbell' }] },
           },
         ],
       },
@@ -263653,7 +263666,7 @@ export const STYLES: Record<string, Style> = {
     label: 'Simon Kirke',
     drummer: true,
     bands: ['Free', 'Bad Company'],
-    hint: "The drummer of Free and then of Bad Company, playing simply enough for a singer to lean on: a plain backbeat, a kick that answers the riff, and gaps left for everyone else. Each New plays one of the records: All Right Now (Free, 1970, the album take), Can't Get Enough, Rock Steady and Ready for Love (Bad Company, 1974), Feel Like Makin' Love and Shooting Star (1975). The bars come from fan-made MIDI files, checked against the records and corrected in places. Approximations, not the records.",
+    hint: "The drummer of Free and then of Bad Company, playing simply enough for a singer to lean on: a plain backbeat, a kick that answers the riff, and gaps left for everyone else. Each New plays one of the records: All Right Now (Free, 1970, the album take), Can't Get Enough, Rock Steady and Ready for Love (Bad Company, 1974), Feel Like Makin' Love and Shooting Star (1975). The bars come from fan-made MIDI files, checked against the records and corrected in places. Approximations, not the records. MIDI files: Lakh MIDI Dataset by Colin Raffel, CC BY 4.0.",
     toms: true,
     /* He says he had a Ludwig Super Classic four-piece, "the Beatles kit"; this is a 1960s Ludwig, recorded with its ring */
     kit: 'smdrums',
@@ -266901,7 +266914,7 @@ export const STYLES: Record<string, Style> = {
     label: 'Chris Frantz',
     drummer: true,
     bands: ['Talking Heads', 'Tom Tom Club'],
-    hint: "The drummer of Talking Heads and Tom Tom Club, a soul fan from an art school band: one good bar, held, with the hats in eighths and hardly a fill. Each New plays one of the records: Once in a Lifetime (1980, built from a part played over and over), Burning Down the House (1983), And She Was (1985) and Wild Wild Life (1986). The bars come from fan-made MIDI files, checked against the records and corrected in places; the percussion players' parts are left out. Approximations, not the records.",
+    hint: "The drummer of Talking Heads and Tom Tom Club, a soul fan from an art school band: one good bar, held, with the hats in eighths and hardly a fill. Each New plays one of the records: Once in a Lifetime (1980, built from a part played over and over), Burning Down the House (1983), And She Was (1985) and Wild Wild Life (1986). The bars come from fan-made MIDI files, checked against the records and corrected in places; the percussion players' parts are left out. Approximations, not the records. MIDI files: Lakh MIDI Dataset by Colin Raffel, CC BY 4.0.",
     toms: true,
     /* He names Slingerland, Rogers, Tama and Pearl kits, without dates (MusicRadar): this is the studio rock kit, dry and close */
     kit: 'studioRock',
@@ -268260,7 +268273,7 @@ export const STYLES: Record<string, Style> = {
     label: 'Bobby Elliott',
     drummer: true,
     bands: ['The Hollies'],
-    hint: "The Hollies' drummer from 1963, a jazz player from Lancashire who came to pop: eighths on the hats for the verse and the ride for the chorus, short busy fills on the snare that lead the voices in, and a big band swing when the song asks for one. Each New plays one of the records: Bus Stop and Stop Stop Stop (1966), Carrie Anne (1967), Jennifer Eccles (1968), Blowin' in the Wind and He Ain't Heavy, He's My Brother (1969), Long Cool Woman (1971) and The Air That I Breathe (1974). The bars come from fan-made MIDI files, checked against the records and corrected in one song. Approximations, not the records.",
+    hint: "The Hollies' drummer from 1963, a jazz player from Lancashire who came to pop: eighths on the hats for the verse and the ride for the chorus, short busy fills on the snare that lead the voices in, and a big band swing when the song asks for one. Each New plays one of the records: Bus Stop and Stop Stop Stop (1966), Carrie Anne (1967), Jennifer Eccles (1968), Blowin' in the Wind and He Ain't Heavy, He's My Brother (1969), Long Cool Woman (1971) and The Air That I Breathe (1974). The bars come from fan-made MIDI files, checked against the records and corrected in one song. Approximations, not the records. MIDI files: Lakh MIDI Dataset by Colin Raffel, CC BY 4.0.",
     toms: true,
     /* He says the kit on He Ain't Heavy was a blue sparkle Ludwig Super Classic with a brass 400 snare; this is a 1960s Ludwig, recorded with its ring */
     kit: 'smdrums',
@@ -270372,7 +270385,7 @@ export const STYLES: Record<string, Style> = {
     label: "John 'JR' Robinson",
     drummer: true,
     bands: ['Rufus', 'Michael Jackson', 'George Benson', 'Lionel Richie'],
-    hint: "The drummer of Rufus, and Quincy Jones's first call from Off the Wall on. He puts the kick exactly on the beat, plays the backbeat plain and leaves the rest to the hats: sixteenths, quarters or an open one on every beat. Each New plays one of the records: Don't Stop 'Til You Get Enough, Rock with You and Off the Wall (Michael Jackson, 1979), Give Me the Night (George Benson, 1980), I'm So Excited (the Pointer Sisters, 1982), Saving All My Love for You (Whitney Houston, 1985), Dancing on the Ceiling (Lionel Richie, 1986) and Change the World (Eric Clapton, 1996). The bars come from fan-made MIDI files, checked against the records and corrected in places. Approximations, not the records.",
+    hint: "The drummer of Rufus, and Quincy Jones's first call from Off the Wall on. He puts the kick exactly on the beat, plays the backbeat plain and leaves the rest to the hats: sixteenths, quarters or an open one on every beat. Each New plays one of the records: Don't Stop 'Til You Get Enough, Rock with You and Off the Wall (Michael Jackson, 1979), Give Me the Night (George Benson, 1980), I'm So Excited (the Pointer Sisters, 1982), Saving All My Love for You (Whitney Houston, 1985), Dancing on the Ceiling (Lionel Richie, 1986) and Change the World (Eric Clapton, 1996). The bars come from fan-made MIDI files, checked against the records and corrected in places. Approximations, not the records. MIDI files: Lakh MIDI Dataset by Colin Raffel, CC BY 4.0.",
     toms: true,
     /* An acoustic kit: he had Slingerland drums about 1979 and Yamaha from 1981; this is neither */
     kit: 'smdrums',
@@ -272948,7 +272961,7 @@ export const STYLES: Record<string, Style> = {
     label: 'David Silveria',
     drummer: true,
     bands: ['Korn'],
-    hint: "Korn's drummer from 1993 to 2006, who calls himself a funky groove drummer in a heavy band: a small, high-tuned kit, a kick that jumps about in sixteenths against the slapped bass, and a backbeat that slows and pushes with the voice. Each New plays one of the records: Blind (1994), Twist and No Place to Hide (Life Is Peachy, 1996), Proud (1997), Got the Life and Freak on a Leash (Follow the Leader, 1998) and Make Me Bad (Issues, 1999). The sessions of the last two albums also had programming; only the kit is here. The bars come from fan-made MIDI files, checked against the records and corrected in places. Approximations, not the records.",
+    hint: "Korn's drummer from 1993 to 2006, who calls himself a funky groove drummer in a heavy band: a small, high-tuned kit, a kick that jumps about in sixteenths against the slapped bass, and a backbeat that slows and pushes with the voice. Each New plays one of the records: Blind (1994), Twist and No Place to Hide (Life Is Peachy, 1996), Proud (1997), Got the Life and Freak on a Leash (Follow the Leader, 1998) and Make Me Bad (Issues, 1999). The sessions of the last two albums also had programming; only the kit is here. The bars come from fan-made MIDI files, checked against the records and corrected in places. Approximations, not the records. MIDI files: Lakh MIDI Dataset by Colin Raffel, CC BY 4.0.",
     toms: true,
     /* He names a 20-inch kick and a 3.5-inch piccolo snare, "small drums" (Modern Drummer, April 1997), and plays Paiste cymbals: the
    DRS kit with its snare pitched up and its Paistes speaking short is the nearest of the sampled kits */
@@ -275708,7 +275721,7 @@ export const STYLES: Record<string, Style> = {
     label: 'Clive Bunker',
     drummer: true,
     bands: ['Jethro Tull'],
-    hint: "Jethro Tull's first drummer, from 1967 to 1971, a blues player who liked to go from very soft to very loud: a light five on the ride, a slow blues in six, a heavy riff with rolls round the toms. Each New plays one of the records: Living in the Past (1969, in 5/4), A New Day Yesterday (1969, in 6/8), Aqualung, Cross-Eyed Mary and Locomotive Breath (1971, where Ian Anderson played the bass drum and hi-hat). The bars come from fan-made MIDI files, checked against the records and corrected in places. Approximations, not the records.",
+    hint: "Jethro Tull's first drummer, from 1967 to 1971, a blues player who liked to go from very soft to very loud: a light five on the ride, a slow blues in six, a heavy riff with rolls round the toms. Each New plays one of the records: Living in the Past (1969, in 5/4), A New Day Yesterday (1969, in 6/8), Aqualung, Cross-Eyed Mary and Locomotive Breath (1971, where Ian Anderson played the bass drum and hi-hat). The bars come from fan-made MIDI files, checked against the records and corrected in places. Approximations, not the records. MIDI files: Lakh MIDI Dataset by Colin Raffel, CC BY 4.0.",
     toms: true,
     /* He bought a Ludwig with two bass drums at Manny's in New York on the first American tour; this is a 1960s Ludwig, sampled with one */
     kit: 'smdrums',
@@ -276684,7 +276697,7 @@ export const STYLES: Record<string, Style> = {
             label: 'the riff',
             written: [
               // bar 4
-              { s: '........2.......', t2: '............1...' },
+              { s: '................', t2: '............1...' },
               // bar 5
               { t2: '11....1.1.1.1...' },
               // bar 6
@@ -277672,7 +277685,7 @@ export const STYLES: Record<string, Style> = {
     label: "George 'Funky' Brown",
     drummer: true,
     bands: ['Kool & the Gang'],
-    hint: "The first drummer of Kool & the Gang, a jazz player from Jersey City whose loose, busy kick made the early funk and who then held four on the floor through the disco hits. He said he never played to a click. Each New plays one of the records: Funky Stuff and Jungle Boogie (1973), Ladies' Night (1979), Celebration (1980) and Get Down On It (1981). The bars come from fan-made MIDI files, checked against the records and corrected in places; claps, tambourine and cowbell are left out. Approximations, not the records.",
+    hint: "The first drummer of Kool & the Gang, a jazz player from Jersey City whose loose, busy kick made the early funk and who then held four on the floor through the disco hits. He said he never played to a click. Each New plays one of the records: Funky Stuff and Jungle Boogie (1973), Ladies' Night (1979), Celebration (1980) and Get Down On It (1981). The bars come from fan-made MIDI files, checked against the records and corrected in places; claps, tambourine and cowbell are left out. Approximations, not the records. MIDI files: Lakh MIDI Dataset by Colin Raffel, CC BY 4.0.",
     toms: true,
     /* He says they put a wallet on the snare and tuned its top head right down, "the sound at that time": this is the dry funk and soul kit */
     kit: 'funkSoul',

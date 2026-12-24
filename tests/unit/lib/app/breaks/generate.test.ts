@@ -14,9 +14,16 @@ import { describe, expect, it } from 'vitest';
 import { CANDIDATES, critique, generateGood, playability } from '@/lib/app/breaks/critic';
 import { engrave } from '@/lib/app/breaks/engrave';
 import { deriveB, fitHands, generatePattern } from '@/lib/app/breaks/generate';
-import { LANES, LANE_VALUES, handLanes, handsAt } from '@/lib/app/breaks/lanes';
+import { LANES, LANE_VALUES, PERC_LANES, handLanes, handsAt } from '@/lib/app/breaks/lanes';
 import { METER_KEYS, meterOf, stepsOf } from '@/lib/app/breaks/meter';
-import { playWritten, songBpm, songPartOf, withSong } from '@/lib/app/breaks/songs';
+import {
+  partKey,
+  playWritten,
+  songBpm,
+  songPartOf,
+  songParts,
+  withSong,
+} from '@/lib/app/breaks/songs';
 import { TEST_STYLE_KEYS, testStyles } from '@/tests/helpers/catalogue';
 import type { Bar, Figure, Pattern, ResolvedStyle, Style } from '@/lib/app/breaks/types';
 import { styleParamsSchema } from '@/lib/app/breaks/catalogue/schemas';
@@ -1159,5 +1166,42 @@ describe('anticipations, fills that grow, and a build', () => {
         expect(notes(pat.bars[half])).toBeGreaterThan(notes(pat.bars[0]));
       }
     }
+  });
+});
+
+describe('a written section plays every note it writes', () => {
+  /** Every written section in the catalogue, its repeats played out. */
+  const WRITTEN = TEST_STYLE_KEYS.flatMap((key) => {
+    const st = STYLES[key].params;
+    return songParts(st).flatMap(({ song, section }) => {
+      const played = section && playWritten(section);
+      if (!song || !section || !played) return [];
+      const perc = withSong(st, partKey(song, section)).perc;
+      return [{ where: `${key} ${song.key} ${section.letter}`, played, perc }];
+    });
+  });
+  const sounds = (row: string | undefined) => /[1-9]/.test(row ?? '');
+
+  it('leaves no note under a tuplet that would clear it', () => {
+    expect(WRITTEN.length).toBeGreaterThan(1000);
+    const lost = WRITTEN.flatMap(({ where, played }) =>
+      played.tuplets.flatMap((t) =>
+        LANES.filter((L) => t.grid || t.notes[L])
+          .filter((L) => sounds(played.bars[t.bar][L]?.slice(t.start, t.start + t.span)))
+          .map((L) => `${where}, bar ${t.bar + 1}: ${L} at step ${t.start}`)
+      )
+    );
+    expect(lost).toEqual([]);
+  });
+
+  it('says which instrument a percussion lane is, or it plays as a tambourine or a shaker', () => {
+    const unnamed = WRITTEN.flatMap(({ where, played, perc }) =>
+      PERC_LANES.filter(
+        (L, i) =>
+          !perc?.[i] &&
+          (played.bars.some((b) => sounds(b[L])) || played.tuplets.some((t) => sounds(t.notes[L])))
+      ).map((L) => `${where}: ${L}`)
+    );
+    expect(unnamed).toEqual([]);
   });
 });
