@@ -278,6 +278,7 @@ describe('the drummer model', () => {
       'drummer:gabe-serbian',
       'drummer:gavin-harrison',
       'drummer:gene-krupa',
+      'drummer:george-brown',
       'drummer:ginger-baker',
       'drummer:greg-errico',
       'drummer:hal-blaine',

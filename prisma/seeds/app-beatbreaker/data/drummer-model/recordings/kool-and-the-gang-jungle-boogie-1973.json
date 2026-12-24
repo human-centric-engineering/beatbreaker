@@ -19,16 +19,18 @@
         "description": "A tight, dry funk groove with a syncopated kick under the grunting vocals.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:george-brown-wikipedia"]
+          "source_ids": ["src:george-brown-wikipedia", "src:george-brown-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=-BM5wPOe0xQ",
+      "youtube": "https://www.youtube.com/watch?v=QGKiC2suCHQ",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=40903"
         }
-      ]
+      ],
+      "style_key": "georgebrown",
+      "song_key": "jungle-boogie"
     }
   ]
 }

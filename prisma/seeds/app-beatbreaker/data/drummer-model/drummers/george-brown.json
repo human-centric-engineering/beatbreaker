@@ -2,10 +2,20 @@
   "meta": {
     "id": "drummer:george-brown",
     "schema_version": "1.6.0",
-    "record_status": "candidate",
+    "record_status": "draft",
     "created": "2026-10-22",
-    "updated": "2026-10-22",
-    "authors": ["claude"]
+    "updated": "2026-12-24",
+    "authors": ["claude"],
+    "completeness": 0.5,
+    "open_questions": [
+      "Hats, cymbals and which hat strokes are open rest on the sequences alone.",
+      "Jungle Boogie plays another kick pattern in two passages that no file has: a transcription would fill them.",
+      "Hollywood Swinging, Summer Madness and the records before 1973 (N.T., Give It Up) are not scored: no file in the dataset.",
+      "How Too Hot's kick goes: the record's low end has onsets on the sixteenths that the file lacks, his or the bass guitar's.",
+      "Which kits followed the green Gretsch: a white kit and a see-through amber one are on film, makes not legible.",
+      "When he stopped playing the drum kit: \"maybe the late '80s or '90s\" by his account, 1998 on Wikipedia.",
+      "The Mix article on Celebration refuses automated access and the Modern Drummer interview of June 2015 is behind a paywall: neither was read. Nor was his memoir, Too Hot (2023)."
+    ]
   },
   "identity": {
     "name": "George \"Funky\" Brown",
@@ -15,19 +25,101 @@
       "evidence": {
         "confidence": "likely",
         "source_ids": ["src:george-brown-wikipedia"]
-      }
+      },
+      "place": "Jersey City, New Jersey"
     },
     "died": {
-      "date": "2023-11-17"
+      "date": "2023-11-17",
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": ["src:george-brown-wikipedia"],
+        "note": "The band's own Wikipedia page has 16 November."
+      }
     },
     "nationality": ["American"],
     "home_scenes": ["Jersey City"],
     "active": {
       "from": 1964,
-      "to": 2023
+      "to": 2023,
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:george-brown-wikipedia", "src:kool-and-the-gang-wikipedia"]
+      }
     },
-    "summary": "Founding drummer of Kool & the Gang."
+    "summary": "Founding drummer of Kool & the Gang, and a writer of their hits.",
+    "primary_instruments": ["drum kit", "keyboards"],
+    "roles": ["band_member", "composer"]
   },
+  "formation": {
+    "first_instrument": "drums",
+    "traditions": [
+      {
+        "tradition": "Jazz",
+        "impact": "\"Most of the funk drummers came out of jazz; that was the source.\" His first group with the Bells played Take Five.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:george-brown-rbma-2015"]
+        }
+      },
+      {
+        "tradition": "R&B revue",
+        "impact": "Backed six or seven acts a night in Jersey City's Soul Town Revue while still at school.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:george-brown-rbma-2015"]
+        }
+      }
+    ],
+    "formative_events": [
+      {
+        "event": "Took a $3 lesson from a man who had played with the Shirelles, was given Buddy Rich's rudiment book, took one more lesson and never went back.",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:george-brown-rbma-2015"]
+        }
+      },
+      {
+        "year": 1969,
+        "event": "Gene Redd signed the band and told him that a dance record \"was about locking in the groove\".",
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:george-brown-rbma-2015"]
+        }
+      }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era:george-brown-funk",
+      "label": "The funk records, 1969-1976",
+      "years": {
+        "from": 1969,
+        "to": 1976
+      },
+      "context": "From a self-taught jazz drummer in a young band to Wild and Peaceful, made after the label wanted Soul Makossa redone.",
+      "defining_traits": ["a busy, loose kick", "two-bar grooves", "no click and no overdubs"],
+      "kit_setup_id": "kit:george-brown-white-1973",
+      "key_recording_ids": [
+        "rec:kool-and-the-gang-jungle-boogie-1973",
+        "rec:kool-and-the-gang-wild-and-peaceful-1973"
+      ]
+    },
+    {
+      "id": "era:george-brown-deodato",
+      "label": "The hits with Deodato, 1979-1981",
+      "years": {
+        "from": 1979,
+        "to": 1981
+      },
+      "context": "Eumir Deodato had him play snare, bass drum and hats alone, then add the cymbals.",
+      "defining_traits": ["four on the floor", "eighths on the hats", "cymbals overdubbed"],
+      "key_recording_ids": [
+        "rec:kool-and-the-gang-ladies-night-1979",
+        "rec:kool-and-the-gang-celebration-1980",
+        "rec:kool-and-the-gang-something-special-1981"
+      ]
+    }
+  ],
   "style_profile": {
     "genres": [
       {
@@ -43,8 +135,378 @@
         "style_id": "style:rnb-soul",
         "weight": 0.5
       }
+    ],
+    "versatility": 0.5,
+    "groove_vs_chops": 0.15,
+    "role_tendency": "accompanist",
+    "descriptors": ["funky", "loose", "busy kick", "steady"]
+  },
+  "feel_profile": {
+    "swing": {
+      "straight_16_lilt": 0.2,
+      "ratio_by_tempo": [
+        {
+          "bpm": 101,
+          "ratio": 0.52
+        },
+        {
+          "bpm": 105,
+          "ratio": 0.6
+        }
+      ],
+      "notes": "Measured from the kick and cymbals on the records. Jungle Boogie, at 105, puts its sixteenths at 7.3 and 19.3 of 24, about 60:40; Funky Stuff, at 101, is close to straight, and so are the later hits."
+    },
+    "dynamics": {
+      "range": 0.35,
+      "default_level": "f",
+      "balance": "Kick and snare lead over plain eighths on the hats. The files write next to no soft strokes."
+    },
+    "density": {
+      "groove_notes_per_bar": [12, 18],
+      "fill_frequency": "rare",
+      "space_usage": 0.5
+    },
+    "consistency": 0.85,
+    "tempo_comfort_bpm": [98, 122],
+    "interaction": "Locks to the bass guitar on the funk songs; keeps out of the way of the singing on the hits.",
+    "descriptors": ["driving", "loose"],
+    "timekeeping_context": ["free"]
+  },
+  "technique_profile": {
+    "foot_techniques": [
+      {
+        "name": "Heel and toe on the hi-hat",
+        "description": "For the disco hat of Cosmic Energy he describes a thing he would do \"with the heel and the toe\".",
+        "weight": 0.4,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:george-brown-rbma-2015"]
+        }
+      }
+    ],
+    "hand_techniques": [
+      {
+        "name": "Traditional to matched grip",
+        "description": "He began with traditional grip and moved to matched for power as the venues grew: \"all the finesse\" was in the old one.",
+        "weight": 0.5,
+        "evidence": {
+          "confidence": "verified",
+          "source_ids": ["src:george-brown-rbma-2015"]
+        }
+      }
+    ],
+    "coordination": {
+      "independence": 0.45,
+      "linear_playing": 0.0,
+      "ostinato_usage": 0.4,
+      "polyrhythm_usage": 0.0,
+      "odd_meter_fluency": 0.0,
+      "double_bass": 0.0,
+      "devices_search": {
+        "date": "2026-12-24",
+        "searched": [
+          "Red Bull Music Academy Daily interview (2015)",
+          "Questlove Supreme extract, captions",
+          "Atwood Magazine (2024)",
+          "Wikipedia: George Brown, Kool & the Gang, Wild and Peaceful, Celebrate!, Emergency, the single pages"
+        ],
+        "note": "No source notates a device. The busy kick is described in words only."
+      }
+    },
+    "voice_language": {
+      "hihat": "Eighths, opened on beat 4 in Funky Stuff and off the beat in Ladies' Night.",
+      "snare": "A backbeat; Funky Stuff leaves the last one out of every second bar.",
+      "kick": "Sixteenths either side of beat 3 in the funk; every beat in the hits.",
+      "cymbals": "A crash at the top of a phrase, overdubbed from 1979."
+    }
+  },
+  "sound_profile": {
+    "aesthetic": ["dry", "tight", "fat"],
+    "by_era": [
+      {
+        "era_id": "era:george-brown-funk",
+        "description": "\"We used to put a wallet on the snare and tune the top head down to almost a low\" tom, he says of the mid-seventies records."
+      },
+      {
+        "era_id": "era:george-brown-deodato",
+        "description": "Kick, snare and hats recorded alone, clean and without leakage, with the cymbals added after."
+      }
+    ],
+    "sample_hints": {
+      "70s": "A dead, low-tuned snare and a dry kick."
+    },
+    "evidence": {
+      "confidence": "verified",
+      "source_ids": ["src:george-brown-rbma-2015"]
+    }
+  },
+  "signature_traits": [
+    {
+      "id": "trait:george-brown-busy-kick",
+      "label": "The busy kick",
+      "category": "groove",
+      "description": "Extra kicks a sixteenth either side of the main beats. Producers told him he need not use all that bass drum: \"I'd just let it fly.\"",
+      "audibility": "obvious",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:kool-and-the-gang-wild-and-peaceful-1973"
+        },
+        {
+          "recording_id": "rec:kool-and-the-gang-jungle-boogie-1973"
+        }
+      ],
+      "pattern_ids": ["pattern:george-brown-funky-stuff", "pattern:george-brown-jungle-boogie"],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:george-brown-rbma-2015", "src:george-brown-record-alignment"]
+      }
+    },
+    {
+      "id": "trait:george-brown-no-click",
+      "label": "No click",
+      "category": "feel",
+      "description": "\"I didn't use any click. Ever.\" Ladies' Night moves between about 110 and 116.",
+      "audibility": "subtle",
+      "frequency": "signature",
+      "heard_on": [
+        {
+          "recording_id": "rec:kool-and-the-gang-ladies-night-1979"
+        },
+        {
+          "recording_id": "rec:kool-and-the-gang-celebration-1980"
+        }
+      ],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:george-brown-rbma-2015", "src:george-brown-record-alignment"]
+      }
+    },
+    {
+      "id": "trait:george-brown-kick-snare-hat",
+      "label": "Kick, snare and hats, nothing else",
+      "category": "groove",
+      "description": "On the hits he played the three alone so the time would not move round a crash, and went back for the cymbals.",
+      "audibility": "noticeable_to_drummers",
+      "frequency": "frequent",
+      "heard_on": [
+        {
+          "recording_id": "rec:kool-and-the-gang-ladies-night-1979"
+        },
+        {
+          "recording_id": "rec:kool-and-the-gang-celebration-1980"
+        },
+        {
+          "recording_id": "rec:kool-and-the-gang-something-special-1981"
+        }
+      ],
+      "pattern_ids": ["pattern:george-brown-ladies-night"],
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:george-brown-rbma-2015"]
+      }
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "id": "pattern:george-brown-funky-stuff",
+        "name": "Funky Stuff: the first bar",
+        "type": "groove",
+        "function": "Kicks either side of beat 3, the hats opened on 4. Its answer has no snare on 4.",
+        "style_ids": ["style:funk"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:george-brown-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 101,
+          "playable_range_bpm": [94, 108]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x...",
+          "snare": "....x.......x...",
+          "kick": "xx.....x.x.x...."
+        },
+        "source": {
+          "recording_id": "rec:kool-and-the-gang-wild-and-peaceful-1973",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1973"]
+      },
+      {
+        "id": "pattern:george-brown-jungle-boogie",
+        "name": "Jungle Boogie: the second bar of the riff",
+        "type": "groove",
+        "function": "Three kicks before the backbeat and one just ahead of the next bar. The sixteenths swing lightly on the record.",
+        "style_ids": ["style:funk"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:george-brown-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 105,
+          "playable_range_bpm": [98, 112]
+        },
+        "lanes": {
+          "hihat": "x.x...x.x.x.x.x.",
+          "crash_1": "....x...........",
+          "snare": "....x.......x...",
+          "kick": "xx.x....x......x"
+        },
+        "source": {
+          "recording_id": "rec:kool-and-the-gang-jungle-boogie-1973",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1973"]
+      },
+      {
+        "id": "pattern:george-brown-ladies-night",
+        "name": "Ladies' Night: open hats",
+        "type": "groove",
+        "function": "Four on the floor with every off-beat opened.",
+        "style_ids": ["style:disco"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:george-brown-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 112,
+          "playable_range_bpm": [106, 118]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x...x...x...x..."
+        },
+        "source": {
+          "recording_id": "rec:kool-and-the-gang-ladies-night-1979",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1979"]
+      },
+      {
+        "id": "pattern:george-brown-get-down-on-it",
+        "name": "Get Down On It: the first bar of two",
+        "type": "groove",
+        "function": "A kick under the second backbeat, every other bar.",
+        "style_ids": ["style:disco"],
+        "fidelity": "approximation",
+        "transcription": {
+          "status": "draft",
+          "method": "published_transcription"
+        },
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": ["src:lakh-midi-clean", "src:george-brown-record-alignment"],
+          "note": "From a fan-made MIDI sequence, checked against the record."
+        },
+        "time_signature": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "steps_per_beat": 4,
+        "bars": 1,
+        "feel": "straight",
+        "tempo": {
+          "original_bpm": 111,
+          "playable_range_bpm": [104, 118]
+        },
+        "lanes": {
+          "hihat": "x.x.x.x.x.x.x.x.",
+          "snare": "....x.......x...",
+          "kick": "x.......x...x..."
+        },
+        "source": {
+          "recording_id": "rec:kool-and-the-gang-something-special-1981",
+          "transcription_source_id": "src:lakh-midi-clean"
+        },
+        "tags": ["1981"]
+      }
     ]
   },
+  "equipment": [
+    {
+      "id": "kit:george-brown-white-1973",
+      "label": "White drums, on film in 1973",
+      "era_ids": ["era:george-brown-funk"],
+      "years": {
+        "from": 1973,
+        "to": 1973
+      },
+      "context": "live",
+      "drums": [
+        {
+          "instrument": "kick"
+        },
+        {
+          "instrument": "floor_tom_1"
+        },
+        {
+          "instrument": "tom_1"
+        },
+        {
+          "instrument": "snare"
+        }
+      ],
+      "cymbals": [
+        {
+          "instrument": "hihat"
+        },
+        {
+          "instrument": "crash_1"
+        }
+      ],
+      "layout_notes": "White shells, chrome hardware, the kick without a front head; the band often stands in front of it. In the beginning, he says, he played \"a green Gretsch set\", a jazz kit, with Ludwig snares and some piccolos, and took it on tour by bus. On The Midnight Special he plays a see-through amber kit.",
+      "evidence": {
+        "confidence": "likely",
+        "source_ids": [
+          "src:kool-and-the-gang-hollywood-swinging-film-1973",
+          "src:george-brown-rbma-2015",
+          "src:kool-and-the-gang-midnight-special-jungle-boogie"
+        ]
+      }
+    }
+  ],
   "affiliations": [
     {
       "name": "Kool & the Gang",
@@ -52,24 +514,75 @@
       "years": {
         "from": 1964,
         "to": 2023
+      },
+      "evidence": {
+        "confidence": "widely_reported",
+        "source_ids": ["src:george-brown-wikipedia", "src:kool-and-the-gang-wikipedia"],
+        "note": "First as a jazz group. He moved to keyboards and percussion in later years."
       }
     }
   ],
-  "key_recording_ids": [
-    "rec:kool-and-the-gang-jungle-boogie-1973",
-    "rec:kool-and-the-gang-celebration-1980"
+  "relationships": [
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Buddy Rich",
+        "kind": "drummer",
+        "id": "drummer:buddy-rich"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:george-brown-rbma-2015"],
+        "note": "He learned from Rich's rudiment book, and says his solos channelled him."
+      }
+    },
+    {
+      "type": "influenced_by",
+      "target": {
+        "name": "Elvin Jones",
+        "kind": "drummer",
+        "id": "drummer:elvin-jones"
+      },
+      "scope": "individual",
+      "evidence": {
+        "confidence": "verified",
+        "source_ids": ["src:george-brown-rbma-2015"],
+        "note": "His later solos, he says, were \"channeling Buddy Rich and Elvin Jones\"."
+      }
+    }
   ],
   "legacy": {
     "contribution": {
       "description": "Co-founded Kool & the Gang and played the beat on \"Jungle Boogie\", \"Hollywood Swinging\", \"Ladies' Night\" and \"Celebration\".",
       "evidence": {
-        "confidence": "likely",
-        "source_ids": ["src:george-brown-wikipedia"]
+        "confidence": "widely_reported",
+        "source_ids": ["src:george-brown-wikipedia", "src:george-brown-rbma-2015"]
       }
     }
   },
   "beatbreaker": {
-    "group": "Funk drummers",
-    "build_priority": 2
-  }
+    "style_key": "georgebrown",
+    "headline_pattern_ids": [
+      "pattern:george-brown-funky-stuff",
+      "pattern:george-brown-jungle-boogie",
+      "pattern:george-brown-ladies-night",
+      "pattern:george-brown-get-down-on-it"
+    ],
+    "default_kit_sound": "A dry seventies funk and soul kit",
+    "generation_rules": [
+      "A backbeat under straight eighths on the hats.",
+      "In the funk, extra kicks a sixteenth either side of the beat.",
+      "In the hits, four on the floor and nothing in the way."
+    ],
+    "avoid": ["Double kick", "Drum machine sounds", "Long fills"],
+    "tags": ["funk", "disco", "kool & the gang", "1970s", "1980s", "usa"]
+  },
+  "key_recording_ids": [
+    "rec:kool-and-the-gang-wild-and-peaceful-1973",
+    "rec:kool-and-the-gang-jungle-boogie-1973",
+    "rec:kool-and-the-gang-ladies-night-1979",
+    "rec:kool-and-the-gang-celebration-1980",
+    "rec:kool-and-the-gang-something-special-1981"
+  ]
 }

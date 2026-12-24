@@ -25752,3 +25752,48 @@ its last minute.
 
 Sources: Wikipedia (Clive Bunker, Stand Up, Aqualung (album and song), Living in the Past (song), Locomotive Breath, Cross-Eyed Mary); http://mikedolbear.com/british-drum-icons/drummer-clive-bunker/;
 http://jethrotull.com/the-attic/past-band-members-and-guests/clive-bunker/; http://www.tullpress.com/s9mar74.htm (Sounds, 9 March 1974); the Isle of Wight film, axEK3x5KIYc (1970).
+
+## FC. George "Funky" Brown (2026-12-24)
+
+The first drummer of Kool & the Gang (1964 on). Five songs from 1973 to 1981, read from the Lakh MIDI Dataset's clean_midi files and lined up with the takes on the band's
+own channel. Hit is the share of the kept notes with an onset of the record within 45 ms, after the corrections below; chance is the same with the notes moved at random; "as filed" is the
+kept bars before any correction.
+
+| Song           | Take                    | File (MD5)                       | Kick, chance | Snare, chance | As filed   |
+| -------------- | ----------------------- | -------------------------------- | ------------ | ------------- | ---------- |
+| Funky Stuff    | Wild and Peaceful, 1973 | d20dc3939fe2156ca8ed3645cee5bf4d | 95%, 50%     | 100%, 34%     | 95%, 80%   |
+| Jungle Boogie  | Wild and Peaceful, 1973 | 96be05ec4574383beb198183e84f473f | 98%, 39%     | 100%, 46%     | same       |
+| Ladies' Night  | Ladies' Night, 1979     | 0f9c0db106d4ba0f1006c317f4a59026 | 100%, 30%    | 99%, 29%      | 96%, 99%   |
+| Celebration    | Celebrate!, 1980        | 6d6f578322b0c36874bf6dd2ac8b7c6f | 100%, 31%    | 100%, 31%     | 100%, 100% |
+| Get Down On It | Something Special, 1981 | 2cb02acb19100742ced101ecc8d2fcf6 | 100%, 17%    | 98%, 35%      | same       |
+
+A note taken out because the record is silent there can no longer miss, so the corrected figures flatter a little. That matters for Funky Stuff.
+
+**What was changed.** Funky Stuff: every second bar of the file ends with two quick soft snare strokes. Averaged over 29 bars the record has nothing there (0.2 and -0.3 standard deviations,
+against 5.0 for the backbeat), so they are out, with the fill of bar 33 and one stroke in bar 46. Ladies' Night: a kick on the "and" of 4 in 22 bars, on the record in
+two. Celebration: one kick in each of the two stops. Nothing is added.
+
+**What the files lack.** Jungle Boogie's file is one two-bar riff. Bar by bar, the record leaves it for another kick from about 0:46 to 1:00 and through most of 1:28 to 2:01. Those bars are
+left out, not filled. Ladies' Night skips 42 seconds before bar 124 and the last 46, Get Down On It about three bars before bar 110. Funky Stuff's second break on the bell (bars 57 and 58)
+is not what the record plays and is cut.
+
+**Feel.** Jungle Boogie's sixteenths swing: over nineteen bars the kicks between the eighths fall at 7.3 and 19.3 of 24, about 60 to 40. Funky Stuff is near enough straight (off-beat at 12.5 to 12.8, sixteenths at 6 and 18 to 19), as are the hits.
+
+**Machine or man.** Each album's personnel on Wikipedia has him as the only drummer. He says "I didn't use any click. Ever", and that Deodato, from 1979, had him play snare, bass
+drum and hats alone and go back for the cymbals: the crashes on the last three songs are overdubs. Ladies' Night drifts between about 110 and 116, and Too Hot and Get Down On It move too.
+No source found puts a drum machine on the five. Emergency (1984) credits him with "drums, Oberheim DMX", so its songs are out. Claps, tambourine and cowbell are not scored.
+
+**His own words** (Red Bull Music Academy, 2015). Two lessons, then Buddy Rich's rudiment book in a basement. A green Gretsch jazz kit at first, taken on tour by bus. Funky Stuff began with him "just
+noodling around". A wallet on the snare, its top head tuned right down, in the mid-seventies. Of four on the floor: "I found it boring." He gave up the drum kit in the late eighties or the
+nineties.
+
+**Left out.** Too Hot: every kick and snare is on the record, but the usable file is one bar for 120 bars, and the other's fills are not on the record (44%). Fresh and Cherish: the DMX. "Medley" and "What Would
+the World Be Without Music": the second is mislabelled, a run of later disco grooves that hits 82% and 80% against the 1971 live take; the first is a medley of the hits. The dataset has no Hollywood Swinging, Summer Madness, or
+anything before 1973.
+
+**Not settled.** Hats, cymbals and the ride bell rest on the files; whatever rings after beat 2 in Jungle Boogie may be an open hat, not a crash. The bass guitar shares the kick's band. The Mix article on Celebration refused
+automated access (403) and Modern Drummer's June 2015 interview is behind a paywall: neither was read.
+
+Sources: https://daily.redbullmusicacademy.com/2015/09/george-brown-interview; https://www.youtube.com/watch?v=2xzeuZf1lp8 (Questlove Supreme extract, captions);
+https://www.youtube.com/watch?v=RJlFAnqfPJM (film, 1973); https://www.youtube.com/watch?v=TKUGDDrsW58 (The Midnight Special); Wikipedia (George Brown, Kool & the Gang, Wild and Peaceful,
+Ladies' Night, Celebrate!, Something Special, Emergency, Funky Stuff, Jungle Boogie); https://colinraffel.com/projects/lmd/.

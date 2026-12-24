@@ -20,17 +20,20 @@
           "confidence": "likely",
           "source_ids": [
             "src:something-special-kool-and-the-gang-album-wikipedia",
-            "src:george-brown-wikipedia"
+            "src:george-brown-wikipedia",
+            "src:george-brown-record-alignment"
           ]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=Wjh4p2uIvVU",
+      "youtube": "https://www.youtube.com/watch?v=szCvff6vp4o",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=398394"
         }
-      ]
+      ],
+      "style_key": "georgebrown",
+      "song_key": "get-down-on-it"
     }
   ]
 }

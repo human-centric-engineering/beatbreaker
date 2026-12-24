@@ -197,6 +197,7 @@ describe('drummerSection', () => {
       'sheilae',
       'errico',
       'djjohnson',
+      'georgebrown',
       'bennybenjamin',
       'aljackson',
       'pistolallen',

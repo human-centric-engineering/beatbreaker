@@ -1,0 +1,74 @@
+[
+  {
+    "id": "src:george-brown-rbma-2015",
+    "type": "interview",
+    "title": "Give the Drummer Some: George Brown, Kool & The Gang's Legendary Drummer (J-Zone, Red Bull Music Academy Daily, 15 September 2015)",
+    "url": "https://daily.redbullmusicacademy.com/2015/09/george-brown-interview",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "First lessons, the jazz years, a green Gretsch kit, Funky Stuff, Deodato's way of recording drums, no click, matched grip, why he left the drum kit."
+  },
+  {
+    "id": "src:george-brown-questlove-supreme",
+    "type": "interview",
+    "title": "George Brown Recalls The Success Of Kool & The Gang's Jungle Boogie (Questlove Supreme, YouTube)",
+    "url": "https://www.youtube.com/watch?v=2xzeuZf1lp8",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Read from the automatic captions of an extract on another channel. Funky Stuff, Jungle Boogie and Hollywood Swinging written in rented rehearsal rooms after the label asked for hits."
+  },
+  {
+    "id": "src:kool-and-the-gang-hollywood-swinging-film-1973",
+    "type": "recording",
+    "title": "Kool & The Gang, Hollywood Swinging, live 1973 (Reelin' In The Years archive)",
+    "url": "https://www.youtube.com/watch?v=RJlFAnqfPJM",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "Brown behind white drums, clearest at 3:20. The year is the archive's caption. Used for the likeness."
+  },
+  {
+    "id": "src:kool-and-the-gang-midnight-special-jungle-boogie",
+    "type": "recording",
+    "title": "Jungle Boogie, Kool & the Gang, The Midnight Special (official channel)",
+    "url": "https://www.youtube.com/watch?v=TKUGDDrsW58",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Brown in purple at a see-through amber kit, late in the clip. The upload was watched in stills."
+  },
+  {
+    "id": "src:celebrate-kool-and-the-gang-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Celebrate! - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Celebrate!",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: drums, percussion, backing vocals, George Brown. Produced by Eumir Deodato."
+  },
+  {
+    "id": "src:emergency-kool-and-the-gang-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Emergency (Kool & the Gang album) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Emergency_(Kool_%26_the_Gang_album)",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: George \"Funky\" Brown, drums, Oberheim DMX."
+  },
+  {
+    "id": "src:kool-and-the-gang-wikipedia",
+    "type": "encyclopedia",
+    "title": "Kool & the Gang - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kool_%26_the_Gang",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "His years on drums (1964 to 1998 as listed) and later on keyboards."
+  },
+  {
+    "id": "src:george-brown-record-alignment",
+    "type": "analysis",
+    "title": "Kool & the Gang drum sequences lined up with the records, 24 December 2026",
+    "url": "https://colinraffel.com/projects/lmd/",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "BeatBreaker's own check of the Lakh files against uploads on the band's channel: the share of kicks and snares within 45 ms, the tempo and where the off-beat falls."
+  }
+]

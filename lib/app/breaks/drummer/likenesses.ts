@@ -4796,6 +4796,34 @@ const CLIVE_BUNKER: Persona = {
   kit: { shell: '#3a3d42', finish: 'oyster', hardware: 'chrome', rug: '#3a2a22', streaks: true },
 };
 
+/**
+ * George Brown with Kool & the Gang on stage in 1973, playing "Hollywood Swinging" (Reelin' In The Years' archive film, YouTube
+ * RJlFAnqfPJM, clearest at 3:20): twenty-four, solidly built, short natural hair, a short full beard, the band's suit, a blue-grey
+ * jacket worn open over an orange shirt with a long collar, black trousers with orange stripes down the side. White drums with chrome
+ * hardware, the kick with no front head. His shoes are not seen and are a guess. The model has no striped lapels, no stripes down the
+ * leg, and keeps the front head on.
+ */
+const GEORGE_BROWN: Persona = {
+  id: 'georgebrown',
+  name: 'George "Funky" Brown',
+  figure: 'male',
+  build: 'average',
+  skin: '#5a3826',
+  hair: '#15100d',
+  hairStyle: 'natural',
+  beard: 'short',
+  top: 'jacket',
+  shirt: '#66758f',
+  under: '#e0481c',
+  neckwear: 'open',
+  trousers: '#17141a',
+  shoes: '#17141a',
+  footwear: 'shoes',
+  accent: '#e8892b',
+  headphones: false,
+  kit: { shell: '#e6e8e6', finish: 'gloss', hardware: 'chrome', rug: '#8c1a1e' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4946,6 +4974,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   jrrobinson: JR_ROBINSON,
   davidsilveria: DAVID_SILVERIA,
   clivebunker: CLIVE_BUNKER,
+  georgebrown: GEORGE_BROWN,
 };
 
 /**
