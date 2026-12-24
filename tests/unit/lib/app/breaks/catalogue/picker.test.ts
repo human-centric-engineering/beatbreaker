@@ -112,6 +112,7 @@ describe('drummerSection', () => {
       'mitchell',
       'baker',
       'fleetwood',
+      'johndensmore',
       'shrieve',
       'cindyblackman',
       'bonham',

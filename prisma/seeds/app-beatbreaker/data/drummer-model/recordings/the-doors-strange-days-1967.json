@@ -49,6 +49,24 @@
           "url": "https://www.songsterr.com/a/wa/song?id=6261"
         }
       ]
+    },
+    {
+      "title": "Strange Days",
+      "drummer_ids": ["drummer:john-densmore"],
+      "drums": {
+        "description": "Toms alone in the verse, the snare on every beat, then a backbeat on the ride.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:john-densmore-record-alignment",
+            "src:strange-days-the-doors-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "johndensmore",
+      "song_key": "strange-days",
+      "youtube": "https://www.youtube.com/watch?v=tHOK87ozcho"
     }
   ]
 }

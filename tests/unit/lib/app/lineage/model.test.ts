@@ -289,6 +289,7 @@ describe('the drummer model', () => {
       'drummer:joe-morello',
       'drummer:joey-jordison',
       'drummer:john-bonham',
+      'drummer:john-densmore',
       'drummer:josh-freese',
       'drummer:keith-moon',
       'drummer:kenney-jones',

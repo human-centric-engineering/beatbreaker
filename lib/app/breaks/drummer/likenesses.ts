@@ -4438,6 +4438,35 @@ const TRE_COOL: Persona = {
   kit: { shell: '#3a5f74', finish: 'oyster', hardware: 'chrome', rug: '#17a3b0' },
 };
 
+/**
+ * John Densmore with the Doors at the Hollywood Bowl, 5 July 1968, playing "Light My Fire" (the
+ * band's own upload of the concert film, YouTube edq9egDwPQI, at the kit at 9:15 to 9:20):
+ * twenty-three, slim, dark, wavy, shaggy hair over the ears, sideburns, clean-shaven, a dark red velvet jacket open over
+ * a patterned brown shirt and a white collar. The kit is the small Ludwig in Mod Orange with
+ * chrome hardware, on a black riser. The shirt's pattern and the white collar are not drawn, and his trousers
+ * and shoes are behind the kit, a guess.
+ */
+const JOHN_DENSMORE: Persona = {
+  id: 'johndensmore',
+  name: 'John Densmore',
+  figure: 'male',
+  build: 'slim',
+  skin: '#e3b596',
+  hair: '#2b1d17',
+  hairStyle: 'shaggy',
+  beard: 'none',
+  top: 'jacket',
+  shirt: '#5c0f18',
+  under: '#a5754c',
+  neckwear: 'open',
+  trousers: '#2a2528',
+  shoes: '#2a1c16',
+  footwear: 'boots',
+  accent: '#e2571f',
+  headphones: false,
+  kit: { shell: '#e2571f', finish: 'satin', hardware: 'chrome', rug: '#201e22' },
+};
+
 /** Each likeness by the catalogue style that plays them (the drummer record's `style_key`). */
 export const LIKENESSES: Readonly<Record<string, Persona>> = {
   copeland: COPELAND,
@@ -4575,6 +4604,7 @@ export const LIKENESSES: Readonly<Record<string, Persona>> = {
   rickallen: RICK_ALLEN,
   manukatche: MANU_KATCHE,
   trecool: TRE_COOL,
+  johndensmore: JOHN_DENSMORE,
 };
 
 /**

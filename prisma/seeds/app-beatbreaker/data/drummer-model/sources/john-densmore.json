@@ -1,0 +1,82 @@
+[
+  {
+    "id": "src:john-densmore-musicradar-2014",
+    "type": "magazine",
+    "title": "John Densmore talks drumming, classic tracks and his book The Doors Unhinged (MusicRadar)",
+    "url": "https://www.musicradar.com/news/drums/john-densmore-talks-drumming-classic-tracks-and-his-book-the-doors-unhinged-601088",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Interview: traditional grip and when he turns it over, Blakey and press rolls, rivets from Ed Thigpen and Chico Hamilton, a low ride, Gretsch to Ludwig in late 1967, holding the time without a bassist."
+  },
+  {
+    "id": "src:john-densmore-moderndrummer-2010",
+    "type": "magazine",
+    "title": "John Densmore (Modern Drummer, June 2010)",
+    "url": "https://www.moderndrummer.com/2010/06/john-densmore/",
+    "reliability": 0.85,
+    "accessed": "2026-12-24",
+    "notes": "Interview about the film When You're Strange: marching band, timpani, dance band, dynamics, the tom hits in The End, L.A. Woman in a couple of takes."
+  },
+  {
+    "id": "src:john-densmore-riders-lesson",
+    "type": "video_lesson",
+    "title": "John Densmore Drum Lesson - \"Riders On The Storm\" (The Doors' own channel)",
+    "url": "https://www.youtube.com/watch?v=BNgHN5kd5yw",
+    "reliability": 0.95,
+    "accessed": "2026-12-24",
+    "notes": "Read from the captions: his left hand plays the cymbal's pattern on the snare; rivets from Ed Thigpen."
+  },
+  {
+    "id": "src:john-densmore-mod-orange-nsmd-2017",
+    "type": "magazine",
+    "title": "John Densmore's Mod: the hunt for the Ludwig mod orange kit he used with the Doors (Not So Modern Drummer, 11 April 2017)",
+    "url": "https://www.notsomoderndrummer.com/not-so-modern-drummer/2017/4/11/john-densmores-mod-the-hunt-for-the-ludwig-mod-orange-kit-he-used-with-the-doors",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "A collector's research: 20, 12 and 14 inches, in use from September 1967, a white pearl Gretsch before it."
+  },
+  {
+    "id": "src:the-doors-hollywood-bowl-light-my-fire",
+    "type": "recording",
+    "title": "The Doors, Light My Fire, live at the Hollywood Bowl, 5 July 1968 (The Doors' own upload)",
+    "url": "https://www.youtube.com/watch?v=edq9egDwPQI",
+    "reliability": 0.9,
+    "accessed": "2026-12-24",
+    "notes": "He is close up at the kit at 9:15 to 9:20. Used for the likeness and the kit."
+  },
+  {
+    "id": "src:the-doors-1967-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "The Doors (album) (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/The_Doors_(album)",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: John Densmore, drums, backing vocals and tambourine, the only drummer. The bossa and rim-click clave of Break On Through."
+  },
+  {
+    "id": "src:waiting-for-the-sun-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "Waiting for the Sun (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Waiting_for_the_Sun",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: John Densmore, drums, backing vocals, percussion and handclaps, the only drummer."
+  },
+  {
+    "id": "src:la-woman-album-wikipedia",
+    "type": "encyclopedia",
+    "title": "L.A. Woman (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/L.A._Woman",
+    "reliability": 0.7,
+    "accessed": "2026-12-24",
+    "notes": "Personnel: John Densmore, drums, brushes and tambourine, the only drummer. Jerry Scheff on bass."
+  },
+  {
+    "id": "src:john-densmore-record-alignment",
+    "type": "analysis",
+    "title": "John Densmore's records laid against their sequences (dynamic programming over drum-band onsets, 2026-12-24)",
+    "reliability": 0.6,
+    "accessed": "2026-12-24",
+    "notes": "Share of the kept bars' kicks and snares with an onset on the record within 45 ms (by chance): Light My Fire, first verses and choruses 83% to 100% and 82% to 100%, organ solo without its fill bars 93% and 100% (50%, 31%), after the solos 95% and 89% (54%, 33%); Riders on the Storm 98% and 90% (42%, 32%); Roadhouse Blues 94% and 92% (56%, 36%); L.A. Woman 97% and 94% (49%, 27%); Hello, I Love You 94% and 97% (44%, 35%); Love Her Madly 98% and 96% (42%, 25%); Strange Days 94% and 90% (57%, 38%). Off-beat of the cymbals, in 24ths of the beat: Roadhouse Blues 16; Riders on the Storm and Light My Fire's solos 12; L.A. Woman and Love Her Madly 12.5 to 13."
+  }
+]

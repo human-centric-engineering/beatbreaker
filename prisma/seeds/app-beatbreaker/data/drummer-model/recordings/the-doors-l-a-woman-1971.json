@@ -17,19 +17,21 @@
       "title": "L.A. Woman",
       "drummer_ids": ["drummer:john-densmore"],
       "drums": {
-        "description": "Fast, driving rock shuffle that slows to a half-time section in the middle and accelerates back to full tempo.",
+        "description": "Fast, driving rock groove, near enough straight, that slows to a half-time section in the middle and accelerates back to full tempo.",
         "evidence": {
           "confidence": "widely_reported",
-          "source_ids": ["src:l-a-woman-song-wikipedia"]
+          "source_ids": ["src:l-a-woman-song-wikipedia", "src:john-densmore-record-alignment"]
         }
       },
-      "youtube": "https://www.youtube.com/watch?v=91vU3kHtnoU",
+      "youtube": "https://www.youtube.com/watch?v=wkNU7KTG2Wo",
       "transcriptions": [
         {
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=5593"
         }
-      ]
+      ],
+      "style_key": "johndensmore",
+      "song_key": "l-a-woman"
     },
     {
       "title": "Riders on the Storm",
@@ -47,7 +49,27 @@
           "site": "songsterr",
           "url": "https://www.songsterr.com/a/wa/song?id=23399"
         }
-      ]
+      ],
+      "style_key": "johndensmore",
+      "song_key": "riders-on-the-storm"
+    },
+    {
+      "title": "Love Her Madly",
+      "drummer_ids": ["drummer:john-densmore"],
+      "drums": {
+        "description": "A light, quick backbeat, the kick on 1 and 3 or on every beat.",
+        "evidence": {
+          "confidence": "likely",
+          "source_ids": [
+            "src:lakh-midi-clean",
+            "src:john-densmore-record-alignment",
+            "src:la-woman-album-wikipedia"
+          ]
+        }
+      },
+      "style_key": "johndensmore",
+      "song_key": "love-her-madly",
+      "youtube": "https://www.youtube.com/watch?v=qvI4c2EjpvM"
     }
   ],
   "evidence": {

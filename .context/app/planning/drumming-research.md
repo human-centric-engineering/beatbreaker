@@ -24970,3 +24970,85 @@ film was shot in monochrome and coloured afterwards.
 - The records, on Green Day's channel: Yhea380bYp0, Kxj1OcYfAgg, uB_EwbbBkZQ,
   AJDiYxKSAqQ, kRhAy_tiCi4, vlmhpGywG0g, Q3tRypF_3DE and p-LWwzbUXBc (YouTube), lined
   up; the film, NUTGr5t3MoY
+
+## EP. John Densmore (2026-12-24)
+
+The `johndensmore` style plays **songs** the way `trecool` does: each New picks one of his
+records, and its tempo and grooves come with it. His record
+(`drummer-model/drummers/john-densmore.json`) was a candidate and is now a draft at schema
+1.6.0, with `sources/john-densmore.json` and one new recording, _Waiting for the Sun_. He joins the
+Blues and psychedelic rock drummers.
+
+**Who he is.** John Paul Densmore, born on 1 December 1944 in Los Angeles (Wikipedia). Piano
+first, then marching band, orchestral timpani and dance band. He joined Ray Manzarek and Jim
+Morrison in 1965, brought in Robby Krieger, and stayed until the Doors ended in 1973. Then the
+Butts Band, with Krieger, until 1975.
+
+**What he does.** Elvin Jones is his idol (Wikipedia), and Art Blakey "comes to mind immediately"
+(MusicRadar). "I was the pulse without a bass player": on stage he held back Manzarek's left
+hand and answered Morrison's lines. "I'm a real fan of dynamics. That's everything to me"
+(Modern Drummer). He suggested a more Latin rhythm for Light My Fire (Wikipedia).
+
+**His hands.** He plays a traditional grip for press rolls, and "for a louder crack on the two and
+four, I use the new grip" (MusicRadar). The sequences show no grip. They write a cross-stick only
+in Light My Fire and one passage of L.A. Woman, and the line-up cannot tell a cross-stick from a
+snare. On Riders on the Storm he says his left hand plays the cymbal's pattern on the snare (his own lesson); the file has it
+in a few bars only.
+
+**Which records are his.** Wikipedia's personnel lists him as the only drummer on all five albums:
+_The Doors_, _Strange Days_, _Waiting for the Sun_, _Morrison Hotel_ and _L.A. Woman_.
+
+**The songs.** The scores are for the bars kept.
+
+| Song                | Year | Tempo (record) | Bars from (Lakh)                                              | On the record (by chance)                                                            |
+| ------------------- | ---- | -------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Light My Fire       | 1967 | 126            | "Light My Fire.1.mid", c9865cabea4caf32cd4cead3332321a8       | organ solo: kicks 93% (50%), snares 100% (31%); after the solos 95% (54%), 89% (33%) |
+| Strange Days        | 1967 | 121            | "Strange Days.mid", ab32e237c91cf2f8d2aeccc603c3f478          | kicks 94% (57%), snares 90% (38%)                                                    |
+| Hello, I Love You   | 1968 | 118 to 123     | "Hello, I Love You.1.mid", 07e75542cc7fd861b0bf6c7a248643fe   | kicks 94% (44%), snares 97% (35%)                                                    |
+| Roadhouse Blues     | 1970 | 120            | "Roadhouse Blues.3.mid", 90edbf84234ae3f01cfbe87e26dc69ee     | kicks 94% (56%), snares 92% (36%)                                                    |
+| Love Her Madly      | 1971 | 147            | "Love Her Madly.1.mid", 6f3b6510146cd262976640016cd5ebf9      | kicks 98% (42%), snares 96% (25%)                                                    |
+| L.A. Woman          | 1971 | 172 to 165     | "La Woman.mid", 1003ca48f676dc912fadd3b8e9043f01              | kicks 97% (49%), snares 94% (27%)                                                    |
+| Riders on the Storm | 1971 | 103.5          | "Riders on the Storm.6.mid", 67b28944e9ad0c2e09f59b7b3df1308c | kicks 98% (42%), snares 90% (32%)                                                    |
+
+**What the bars are.** Fan-made MIDI sequences by unknown hands, from the Lakh MIDI
+Dataset's `clean_midi` files (Colin Raffel, CC BY 4.0), each laid over the record. A
+note counts as on the record when an onset in its band falls within 45 ms. Hats, ride,
+toms and cymbals cannot be checked this way and rest on the sequence.
+
+**Swing, measured.** With each file lined up, the record's cymbal onsets were averaged over the
+beat. Roadhouse Blues puts the off-beat at 16/24, a 2:1 shuffle, and is written in triplets.
+Riders on the Storm and the solos of Light My Fire put it halfway: they are called jazz, but their
+eighths are straight. L.A. Woman and Love Her Madly are at about 12.5 to 13, written straight.
+
+**Bars cut or missing.** The file of Light My Fire has a stock fill every fourth bar of the solos,
+copied through. With those bars the snare match is 75%; without them, 100%. So the groove
+is kept, 48 bars of it, and the fills and most of the solos' length are not here. L.A. Woman loses the slow "Mr. Mojo Risin'" passage and the climb back to speed, bars 192 to
+264: the kick there is near chance and the record has some eighteen seconds more. Its smaller drift, 172 to 165, is
+in the sections' ratios. Riders on the Storm (about ten bars), Hello, I Love You
+(six) and Love Her Madly (29 seconds) are shorter than their records; nothing was added.
+
+**Left out, and why.** Break On Through: the best of three files has 82% of the kicks and 68% of the
+snares, and none writes the bossa's rim clicks. Love Me Two Times: 95% and 96% with note 31 read as the
+kick, but the file drifts against its own beat and the band's stops fall on no grid. The Crystal
+Ship: 97% and 83%, its snare figure wrong in the verse. Twentieth Century Fox (74% and 92%), People Are
+Strange (71% and 88%), Touch Me (85% and 64%), The Unknown Soldier and End of the Night: too loose. Spanish
+Caravan has no drums in the file. So there is no waltz or march here.
+
+**The style.** The sampled 1960s Ludwig, for the make he moved to in late 1967; weight 0.4 ("You're
+not a pounder." "Yeah, that's right"); figures and fills from the songs. The likeness is the Hollywood Bowl on 5 July
+1968: a dark red jacket, dark wavy hair, the small kit in Mod Orange.
+
+### Sources (EP)
+
+- Wikipedia: John Densmore; The Doors (album); Strange Days; Waiting for the Sun; Morrison
+  Hotel; L.A. Woman; Light My Fire; Riders on the Storm; Roadhouse Blues
+- "John Densmore talks drumming, classic tracks and his book The Doors Unhinged" (MusicRadar):
+  https://www.musicradar.com/news/drums/john-densmore-talks-drumming-classic-tracks-and-his-book-the-doors-unhinged-601088
+- "John Densmore" (Modern Drummer, June 2010): https://www.moderndrummer.com/2010/06/john-densmore/
+- "John Densmore's Mod" (Not So Modern Drummer, 2017):
+  https://www.notsomoderndrummer.com/not-so-modern-drummer/2017/4/11/john-densmores-mod-the-hunt-for-the-ludwig-mod-orange-kit-he-used-with-the-doors
+- John Densmore Drum Lesson, "Riders On The Storm" (The Doors' channel, read from its captions): BNgHN5kd5yw
+- Lakh MIDI Dataset, clean_midi (Colin Raffel, CC BY 4.0):
+  https://colinraffel.com/projects/lmd/
+- The records, on The Doors' channel: qoX6AKuYWL8, tHOK87ozcho, zJxJaV_oTd4, rtU0ss9Zki4,
+  qvI4c2EjpvM, wkNU7KTG2Wo and 7G2-FPlvY58 (YouTube), lined up; the film, edq9egDwPQI
