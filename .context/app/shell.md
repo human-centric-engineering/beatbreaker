@@ -89,11 +89,16 @@ the stage beside the music it plays (`components/app/studio/player/`).
   keeps the same player at the kit — do not move it into either branch.
 - **The circle view** (Phase 17, `components/app/studio/circle/`) is the bar
   as a circle, with the same bar over its foot and no drummer in its corner
-  (D92). Its notes come from `barHits` (`lib/app/breaks/circle/hits.ts`), which
+  (D92). Its notes come from `turnHits` (`lib/app/breaks/circle/hits.ts`), which
   asks `performStep` where they fall and `assignBar` who plays them, so do not
   work either out again there. React draws a bar at a time; `useBarClock` moves
   the playhead a frame at a time, as heard. The design is in
   [`planning/circle-view-plan.md`](./planning/circle-view-plan.md).
+- **A polyrhythm has a view of its own** (`bb.polyView`, D89), which starts at
+  the circle; `Stage` goes by whether section A has `poly`. In the circle it is
+  two shapes, and once round is one cycle rather than a bar: `polyTurnSteps`
+  and `polyShapes` (`lib/app/breaks/circle/poly.ts`) say how long and where the
+  corners are.
 - **A phone** has no bar: the footer is the transport, the Sound and Practise
   drawers keep the kit and the mixer, and Show / Section / Layer sit over the
   chart.

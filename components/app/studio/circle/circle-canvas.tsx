@@ -5,12 +5,9 @@ import { memo, useImperativeHandle, useRef } from 'react';
 import {
   CIRCLE_BOX,
   type CircleFigure,
-  type CirclePlayhead,
-  type Point,
-  bounceAt,
+  type Ink,
   limbName,
   limbSide,
-  onCircle,
 } from '@/lib/app/breaks/circle/drawing';
 import type { Limb } from '@/lib/app/breaks/drummer/kit-layout';
 import { LANE_DEFS } from '@/lib/app/breaks/lanes';
@@ -82,8 +79,11 @@ function LimbMark({ limb, lefty, cx, cy }: { limb: Limb; lefty: boolean; cx: num
   );
 }
 
-const colourOf = (lane: CircleFigure['streams'][number]['lane']) =>
-  lane ? LANE_DEFS[lane].color : 'var(--p-dim)';
+/** The colour each ink is: the lanes' own, as on the chart, and the circle's for the rest (`circle.css`). */
+function colourOf(ink: Ink): string {
+  if (ink === 'cross' || ink === 'pulse' || ink === 'plain') return `var(--c-${ink})`;
+  return LANE_DEFS[ink].color;
+}
 
 /**
  * The circles, drawn (Phase 17). What stands still is React's, once a bar; the
@@ -92,14 +92,12 @@ const colourOf = (lane: CircleFigure['streams'][number]['lane']) =>
  */
 export const CircleCanvas = memo(function CircleCanvas({
   figures,
-  playhead,
   join,
   lefty,
   label,
   ref,
 }: {
   figures: CircleFigure[];
-  playhead: CirclePlayhead;
   /** Draw the lines that join each stream's hits. */
   join: boolean;
   lefty: boolean;
@@ -121,12 +119,9 @@ export const CircleCanvas = memo(function CircleCanvas({
     const tails = all('tail');
     const over = fading.current;
     let old = over.length > 0;
-    // in the order they are drawn below: a ball a stream, or a dot a circle
-    const movers = figures.flatMap((f): ((at: number) => Point)[] =>
-      playhead === 'bounce'
-        ? f.streams.map((s) => (at) => bounceAt(f.cx, f.cy, f.r, s.times, at))
-        : [(at) => onCircle(f.cx, f.cy, f.r, at)]
-    );
+    // in the order they are drawn below
+    const movers = figures.flatMap((f) => f.movers);
+    const pointing = movers.filter((m) => m.pivot);
     const hits = figures.flatMap((f) => f.dots);
     // unknown, not dark: React hands an element, and the flash left on it, from one hit to another
     const glow = hits.map(() => -1);
@@ -136,13 +131,17 @@ export const CircleCanvas = memo(function CircleCanvas({
         heads.forEach((el, i) => {
           el.style.opacity = shown;
           if (!beat || !movers[i]) return;
-          const [x, y] = movers[i](beat.at);
+          const [x, y] = movers[i].at(beat.at);
           el.setAttribute('cx', x.toFixed(2));
           el.setAttribute('cy', y.toFixed(2));
-          arms[i]?.setAttribute('x2', x.toFixed(2));
-          arms[i]?.setAttribute('y2', y.toFixed(2));
         });
-        for (const el of arms) el.style.opacity = shown;
+        arms.forEach((el, i) => {
+          el.style.opacity = shown;
+          if (!beat || !pointing[i]) return;
+          const [x, y] = pointing[i].at(beat.at);
+          el.setAttribute('x2', x.toFixed(2));
+          el.setAttribute('y2', y.toFixed(2));
+        });
         flashes.forEach((el, i) => {
           const hit = hits[i];
           // since it sounded in this turn: one still to come in the bar has not
@@ -169,14 +168,12 @@ export const CircleCanvas = memo(function CircleCanvas({
             el.setAttribute('r', flashSize(f.r, left));
           });
         }
-        fading.current = hits.flatMap(({ x, y, r, lane }, i) =>
-          glow[i] > 0
-            ? [{ x, y, r, colour: LANE_DEFS[lane].color, until: now + glow[i] * FLASH_S }]
-            : []
+        fading.current = hits.flatMap(({ x, y, r, ink }, i) =>
+          glow[i] > 0 ? [{ x, y, r, colour: colourOf(ink), until: now + glow[i] * FLASH_S }] : []
         );
       },
     };
-  }, [figures, playhead]);
+  }, [figures]);
 
   return (
     <svg
@@ -207,7 +204,13 @@ export const CircleCanvas = memo(function CircleCanvas({
             />
           ))}
           {f.counts.map((t, i) => (
-            <text key={i} className={t.beat ? 'circle-count beat' : 'circle-count'} x={t.x} y={t.y}>
+            <text
+              key={i}
+              className={t.beat ? 'circle-count beat' : 'circle-count'}
+              x={t.x}
+              y={t.y}
+              style={t.ink && { fill: colourOf(t.ink) }}
+            >
               {t.text}
             </text>
           ))}
@@ -217,16 +220,15 @@ export const CircleCanvas = memo(function CircleCanvas({
                   key={s.key}
                   className="circle-join"
                   d={s.path}
-                  style={{ stroke: colourOf(s.lane) }}
+                  style={{
+                    stroke: colourOf(s.ink),
+                    fill: s.filled ? colourOf(s.ink) : undefined,
+                  }}
                 />
               ))
             : null}
           {f.dots.map((d) => (
-            <g
-              key={d.key}
-              className={`circle-dot ${d.look}`}
-              style={{ color: LANE_DEFS[d.lane].color }}
-            >
+            <g key={d.key} className={`circle-dot ${d.look}`} style={{ color: colourOf(d.ink) }}>
               <circle data-lane={d.lane} cx={d.x} cy={d.y} r={d.r} />
               {d.look === 'cross' ? (
                 <path
@@ -243,38 +245,32 @@ export const CircleCanvas = memo(function CircleCanvas({
               cx={d.x}
               cy={d.y}
               r={d.r}
-              style={{ stroke: LANE_DEFS[d.lane].color, opacity: 0 }}
+              style={{ stroke: colourOf(d.ink), opacity: 0 }}
             />
           ))}
-          {playhead === 'bounce' ? (
-            f.streams.map((s) => (
-              <circle
-                key={s.key}
-                data-head=""
-                className="circle-ball"
-                r={8 * (f.limb ? 0.85 : 1)}
-                style={{ stroke: s.lane ? colourOf(s.lane) : 'var(--brass-bright)', opacity: 0 }}
-              />
-            ))
-          ) : (
-            <>
+          {f.movers.map((m) =>
+            m.pivot ? (
               <line
+                key={m.key}
                 data-arm=""
                 className="circle-arm"
-                x1={f.cx}
-                y1={f.cy}
-                x2={f.cx}
-                y2={f.cy - f.r}
+                x1={m.pivot[0]}
+                y1={m.pivot[1]}
+                x2={m.pivot[0]}
+                y2={m.pivot[1]}
                 style={{ opacity: 0 }}
               />
-              <circle
-                data-head=""
-                className="circle-head"
-                r={21 * f.scale}
-                style={{ opacity: 0 }}
-              />
-            </>
+            ) : null
           )}
+          {f.movers.map((m) => (
+            <circle
+              key={m.key}
+              data-head=""
+              className={m.kind === 'ring' ? 'circle-head' : 'circle-ball'}
+              r={m.r}
+              style={{ stroke: m.kind === 'ring' ? undefined : colourOf(m.ink), opacity: 0 }}
+            />
+          ))}
         </g>
       ))}
       {TAILS.map((i) => (

@@ -38,7 +38,7 @@ and no new API. The view is a drawing of what the Studio already holds.
 
 ## 2. How it works
 
-**The hits are the notes you hear.** `barHits` asks `performStep` for each
+**The hits are the notes you hear.** `turnHits` asks `performStep` for each
 step of the bar at the Studio's swing and feel, and places each voice at
 `(step + offset) / steps` of the way round. So a swung hat sits late on the
 rim, a tuplet's notes are even, and the circle cannot disagree with the
@@ -59,6 +59,14 @@ heard (`audioLatency`), so the dots change when the playhead passes the top.
 kick, a snare and a hat on beat 1 share a spot. The kick is the largest disc,
 the snare smaller, the hat smallest, drawn in that order, so all three show.
 Colours are the lanes' own (`LANE_DEFS`), as on the chart and the grid.
+
+**A polyrhythm's turn is its cycle** (17-b), from one shared 1 to the next:
+two beats for a 3:2 in sextuplets, three bars for threes of sixteenths over
+four. A polymeter whose cycle is not whole bars goes round when both come back
+to the 1 together, and is drawn by its downbeats against the bars': a 3/4 over
+4/4 is a square and a triangle. The corners are the pulses, not every note; a
+bell or a clave is drawn by its strokes. The length comes from the whole
+pattern, so the layers bring in one shape at a time without changing it.
 
 ## 3. The view
 

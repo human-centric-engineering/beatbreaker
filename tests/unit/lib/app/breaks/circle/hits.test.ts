@@ -6,7 +6,13 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { auxLanes, barHits, playedLanes } from '@/lib/app/breaks/circle/hits';
+import {
+  type CirclePlay,
+  auxLanes,
+  barTurn,
+  playedLanes,
+  turnHits,
+} from '@/lib/app/breaks/circle/hits';
 import { assignBar } from '@/lib/app/breaks/drummer/sticking';
 import { generatePattern } from '@/lib/app/breaks/generate';
 import { emptyBar } from '@/lib/app/breaks/pattern';
@@ -14,6 +20,7 @@ import type { Pattern } from '@/lib/app/breaks/types';
 import { TEST_STYLE_KEYS, testStyle } from '@/tests/helpers/catalogue';
 
 const STRAIGHT = { swing: 0, feel: 0 };
+const barHits = (p: Pattern, bi: number, play: CirclePlay) => turnHits(p, barTurn(p, bi), play);
 
 function generated(style: string, seed = 3): Pattern {
   return generatePattern({
@@ -130,6 +137,26 @@ describe('barHits', () => {
     const hands = assignBar(p.bars[1], p.bars[0]);
     for (const h of barHits(p, 1, STRAIGHT))
       expect(h.limb).toBe(hands[Math.round(h.at * 16)][h.lane] ?? null);
+  });
+});
+
+describe('turnHits', () => {
+  it('goes round once in as many steps as it is given, across a bar line', () => {
+    const p = generated('funk', 9);
+    const both = turnHits(p, { from: 0, steps: 32 }, STRAIGHT);
+    const one = [0, 1].flatMap((bi) =>
+      barHits(p, bi, STRAIGHT).map((h) => ({ ...h, at: (h.at + bi) / 2 }))
+    );
+    expect(both.map((h) => ({ ...h, at: h.at.toFixed(6) }))).toEqual(
+      one.map((h) => ({ ...h, at: h.at.toFixed(6) }))
+    );
+    // and part of a bar is played by the hands that play it in the whole one
+    const half = turnHits(p, { from: 8, steps: 8 }, STRAIGHT);
+    expect(half.map((h) => [h.lane, h.limb])).toEqual(
+      barHits(p, 0, STRAIGHT)
+        .filter((h) => h.at >= 0.5)
+        .map((h) => [h.lane, h.limb])
+    );
   });
 });
 

@@ -17,7 +17,13 @@ import { useStudio } from '@/components/app/studio/studio-provider';
 import { Toggle } from '@/components/app/studio/toggle';
 import { SelectMenu } from '@/components/app/ui/select-menu';
 import { type SectionLetter } from '@/lib/app/breaks/audio/transport';
-import { GRID_SIZE, GRID_SIZE_MAX, GRID_SIZE_MIN, STAGE_VIEW } from '@/lib/app/breaks/browser-keys';
+import {
+  GRID_SIZE,
+  GRID_SIZE_MAX,
+  GRID_SIZE_MIN,
+  POLY_VIEW,
+  STAGE_VIEW,
+} from '@/lib/app/breaks/browser-keys';
 import { lastSlot, loopOver, loopedBarsOf } from '@/lib/app/breaks/bar-loop';
 import { type Engraving } from '@/lib/app/breaks/engrave';
 import {
@@ -88,7 +94,14 @@ function tempoChoices(r: TempoRatio): Segment<TempoRatio>[] {
 export function Stage() {
   const c = useStudio();
   const [gridSize, setGridSize] = useStoredSetting(GRID_SIZE);
-  const [stageView, setStageView] = useStoredSetting(STAGE_VIEW);
+  /* A polyrhythm keeps a view of its own, and starts in the circle (D89). By
+     section A, which is what makes the break one, so looking at another
+     section does not change the view under you. */
+  const [grooveView, setGrooveView] = useStoredSetting(STAGE_VIEW);
+  const [polyView, setPolyView] = useStoredSetting(POLY_VIEW);
+  const isPoly = !!c.view.A?.poly;
+  const stageView = isPoly ? polyView : grooveView;
+  const setStageView = isPoly ? setPolyView : setGrooveView;
   const chartView = stageView === 'chart';
   /* The player's bar from a phone's width up; the drummer kept in the chart
      view's corner from a tablet's. */

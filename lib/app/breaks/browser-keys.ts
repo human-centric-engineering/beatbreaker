@@ -7,6 +7,7 @@ import {
   type CircleLayout,
   type CirclePlayhead,
 } from '@/lib/app/breaks/circle/drawing';
+import { POLY_DRAWINGS, type PolyDrawing } from '@/lib/app/breaks/circle/poly-drawing';
 import { DEFAULT_CREATIVITY } from '@/lib/app/breaks/creativity';
 import { GRIP_CHOICES, type GripChoice } from '@/lib/app/breaks/drummer/grips';
 import { sharePayloadSchema } from '@/lib/app/breaks/schema';
@@ -136,6 +137,24 @@ export const DRUMMER_SEE_THROUGH: StoredSetting<boolean> = {
   fallback: false,
 };
 
+/**
+ * What the stage shows for a polyrhythm, kept apart from {@link STAGE_VIEW}
+ * (D89): one opens as shapes until you choose otherwise, and choosing for one
+ * leaves the grooves where they were.
+ */
+export const POLY_VIEW: StoredSetting<StageView> = {
+  key: 'bb.polyView',
+  schema: z.enum(STAGE_VIEWS),
+  fallback: 'circle',
+};
+
+/** How the circle view draws a polyrhythm: two shapes, or two bouncing balls. */
+export const POLY_DRAWING: StoredSetting<PolyDrawing> = {
+  key: 'bb.polyDrawing',
+  schema: z.enum(POLY_DRAWINGS),
+  fallback: 'shapes',
+};
+
 /** The circle view (Phase 17): one circle for everything (D88), or one for each hand and foot. */
 export const CIRCLE_LAYOUT: StoredSetting<CircleLayout> = {
   key: 'bb.circleLayout',
@@ -206,6 +225,8 @@ export const BROWSER_KEYS = [
   PATTERNS_TAB.key,
   MIDI_TIMING.key,
   STAGE_VIEW.key,
+  POLY_VIEW.key,
+  POLY_DRAWING.key,
   DRUMMER_HAND.key,
   DRUMMER_GRIP.key,
   DRUMMER_CHART.key,

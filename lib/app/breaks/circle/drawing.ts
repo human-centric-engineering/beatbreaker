@@ -26,7 +26,7 @@ export const CIRCLE_BOX = { w: 600, h: 560 } as const;
 export type Point = [x: number, y: number];
 
 const TAU = Math.PI * 2;
-const round2 = (n: number) => Math.round(n * 100) / 100;
+export const round2 = (n: number): number => Math.round(n * 100) / 100;
 
 /** The point `at` of the way round a circle, clockwise from the top. */
 export function onCircle(cx: number, cy: number, r: number, at: number): Point {
@@ -34,7 +34,7 @@ export function onCircle(cx: number, cy: number, r: number, at: number): Point {
 }
 
 /** From hit `i` to the one after it, round the top if it is the last. One hit alone is a whole turn. */
-function gapAfter(times: readonly number[], i: number): number {
+export function gapAfter(times: readonly number[], i: number): number {
   return i + 1 < times.length ? times[i + 1] - times[i] : 1 - times[i] + times[0];
 }
 
@@ -76,6 +76,18 @@ export function bounceAt(
   return bouncePoint(cx, cy, r, times[i], gap, Math.min(1, since / gap));
 }
 
+/** The ring round the rim that marks now, and the hand that points at it. */
+export function sweepMover(key: string, cx: number, cy: number, r: number, size = 21): CircleMover {
+  return {
+    key,
+    kind: 'ring',
+    ink: 'plain',
+    r: size,
+    at: (t) => onCircle(cx, cy, r, t),
+    pivot: [cx, cy],
+  };
+}
+
 /** The lines that join a drum's hits: a polygon under Sweep, the balls' own arcs under Bounce. */
 export function joinPath(
   playhead: CirclePlayhead,
@@ -99,9 +111,13 @@ export function joinPath(
 /** How a hit is drawn: a disc, a ring (a ghost, an open hat), or a disc crossed (a cross-stick). */
 export type DotLook = 'solid' | 'ring' | 'cross';
 
+/** What colours a mark: a lane's own colour, one of a polyrhythm's two rhythms', or neither. */
+export type Ink = LaneKey | 'cross' | 'pulse' | 'plain';
+
 export interface CircleDot {
   key: string;
   lane: LaneKey;
+  ink: Ink;
   /** When it sounds, as {@link CircleHit.at}. */
   at: number;
   x: number;
@@ -113,11 +129,25 @@ export interface CircleDot {
 /** The hits one line joins and one ball bounces between. */
 export interface CircleStream {
   key: string;
-  /** Whose colour it takes; null for a limb's, which may play several drums. */
-  lane: LaneKey | null;
+  /** Its colour; plain for a limb's, which may play several drums. */
+  ink: Ink;
   /** Each moment it is struck, once, in order. */
   times: number[];
   path: string;
+  /** A shape to see as one, its inside tinted too. */
+  filled?: boolean;
+}
+
+/** Something that moves with the music: where it is at any point of the turn. */
+export interface CircleMover {
+  key: string;
+  /** The ring that marks now, or a ball a stream is played by. */
+  kind: 'ring' | 'ball';
+  ink: Ink;
+  r: number;
+  at: (turn: number) => Point;
+  /** Where the hand that points at it turns, if it has one. */
+  pivot?: Point;
 }
 
 export interface CircleFigure {
@@ -130,9 +160,10 @@ export interface CircleFigure {
   /** How large its marks are drawn, against the one big circle's. */
   scale: number;
   ticks: { x: number; y: number; beat: boolean }[];
-  counts: { x: number; y: number; text: string; beat: boolean }[];
+  counts: { x: number; y: number; text: string; beat: boolean; ink?: Ink }[];
   streams: CircleStream[];
   dots: CircleDot[];
+  movers: CircleMover[];
 }
 
 /**
@@ -178,27 +209,31 @@ function figure(
   hits: readonly CircleHit[],
   meter: Meter,
   layout: CircleLayout,
-  playhead: CirclePlayhead
+  playhead: CirclePlayhead,
+  bars: number
 ): CircleFigure {
   const { cx, cy, r } = f;
   const scale = layout === 'one' ? 1 : 0.66;
-  const steps = stepsOf(meter);
+  const bar = stepsOf(meter);
+  const steps = bar * bars;
   const at = (step: number, out = 0) => onCircle(cx, cy, r + out, step / steps);
 
   const ticks: CircleFigure['ticks'] = [];
   const counts: CircleFigure['counts'] = [];
-  countLabelsOf(meter).forEach((label, i) => {
-    const beat = i % meter.sub === 0;
+  const labels = countLabelsOf(meter);
+  for (let i = 0; i < steps; i++) {
+    const label = labels[i % bar];
+    const beat = (i % bar) % meter.sub === 0;
     const [x, y] = at(i);
-    ticks.push({ x: round2(x), y: round2(y), beat: beat && isGroupStart(meter, i) });
-    if (layout !== 'one' || !(beat || (label === '+' && steps <= MAX_COUNTED_STEPS))) return;
+    ticks.push({ x: round2(x), y: round2(y), beat: beat && isGroupStart(meter, i % bar) });
+    if (layout !== 'one' || !(beat || (label === '+' && steps <= MAX_COUNTED_STEPS))) continue;
     const [tx, ty] = at(i, 33);
     counts.push({ x: round2(tx), y: round2(ty), text: beat ? label : '&', beat });
-  });
+  }
 
-  const streamOf = (lane: LaneKey | null, own: readonly CircleHit[]): CircleStream => {
+  const streamOf = (ink: Ink, own: readonly CircleHit[]): CircleStream => {
     const times = [...new Set(own.map((h) => (h.at + 1) % 1))].sort((a, b) => a - b);
-    return { key: lane ?? f.key, lane, times, path: joinPath(playhead, cx, cy, r, times) };
+    return { key: ink, ink, times, path: joinPath(playhead, cx, cy, r, times) };
   };
   const streams =
     layout === 'one'
@@ -209,7 +244,7 @@ function figure(
           )
         )
       : hits.length
-        ? [streamOf(null, hits)]
+        ? [streamOf('plain', hits)]
         : [];
 
   const dots = hits.map((h, i): CircleDot => {
@@ -217,6 +252,7 @@ function figure(
     return {
       key: `${h.lane}:${i}`,
       lane: h.lane,
+      ink: h.lane,
       at: h.at,
       x: round2(x),
       y: round2(y),
@@ -226,24 +262,34 @@ function figure(
   });
   // the largest first, so hits that land together sit inside each other and all show
   dots.sort((a, b) => b.r - a.r);
-  return { ...f, scale, ticks, counts, streams, dots };
+  const movers: CircleMover[] =
+    playhead === 'sweep'
+      ? [sweepMover(f.key, cx, cy, r, 21 * scale)]
+      : streams.map((s) => ({
+          key: s.key,
+          kind: 'ball',
+          ink: s.ink,
+          r: layout === 'one' ? 8 : 6.8,
+          at: (t) => bounceAt(cx, cy, r, s.times, t),
+        }));
+  return { ...f, scale, ticks, counts, streams, dots, movers };
 }
 
 /**
- * The bar as it is drawn. By limb, the hands are over the feet and each is on
+ * The bar, or `bars` of them, as it is drawn. By limb, the hands are over the feet and each is on
  * its own side, as the drummer sees them; `lefty` is a kit set up for the left
  * hand, whose leading limbs are the left ones.
  */
 export function drawCircle(
   hits: readonly CircleHit[],
   meter: Meter,
-  opts: { layout: CircleLayout; playhead: CirclePlayhead; lefty?: boolean }
+  opts: { layout: CircleLayout; playhead: CirclePlayhead; lefty?: boolean; bars?: number }
 ): CircleFigure[] {
-  const { layout, playhead, lefty } = opts;
+  const { layout, playhead, lefty, bars = 1 } = opts;
   const { w, h } = CIRCLE_BOX;
   if (layout === 'one') {
     const f = { key: 'one', limb: null, cx: w / 2, cy: h / 2, r: 228 };
-    return [figure(f, hits, meter, layout, playhead)];
+    return [figure(f, hits, meter, layout, playhead, bars)];
   }
   const limbs: Limb[] = ['other', 'lead', 'hatFoot', 'kickFoot'];
   return limbs.map((limb) => {
@@ -261,7 +307,8 @@ export function drawCircle(
       hits.filter((x) => x.limb === limb),
       meter,
       layout,
-      playhead
+      playhead,
+      bars
     );
   });
 }

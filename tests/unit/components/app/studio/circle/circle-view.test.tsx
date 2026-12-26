@@ -17,7 +17,8 @@ import { generatePattern } from '@/lib/app/breaks/generate';
 import { M44 } from '@/lib/app/breaks/meter';
 import { emptyBar } from '@/lib/app/breaks/pattern';
 import type { Pattern } from '@/lib/app/breaks/types';
-import { testStyle } from '@/tests/helpers/catalogue';
+import { patternFromPacked } from '@/lib/app/breaks/share';
+import { testPolyrhythms, testStyle } from '@/tests/helpers/catalogue';
 
 let fake: Studio;
 vi.mock('@/components/app/studio/studio-provider', async (importOriginal) => {
@@ -350,5 +351,39 @@ describe('following the music', () => {
     frame(4.9 * DUR);
     expect(headAt()).toBeCloseTo(0.25, 3);
     expect(lit()).toHaveLength(0);
+  });
+});
+
+describe('a polyrhythm', () => {
+  beforeEach(() => {
+    const entry = testPolyrhythms().entries[0];
+    A = patternFromPacked(entry.doc);
+    fake = studio({ playing: true });
+  });
+
+  it('is its two rhythms, each with a tick box, and its own controls', async () => {
+    const user = userEvent.setup();
+    render(<CircleView onView={vi.fn()} />);
+    expect(screen.getByText('Once round is 2 beats')).toBeInTheDocument();
+    expect(screen.queryByRole('radiogroup', { name: 'Layout' })).toBeNull();
+    expect(screen.queryByRole('checkbox', { name: 'Kick' })).toBeNull();
+    expect(document.querySelectorAll('.circle-join')).toHaveLength(2);
+    await user.click(screen.getByRole('checkbox', { name: '3 Floor tom' }));
+    expect(document.querySelectorAll('.circle-join')).toHaveLength(1);
+    expect(dots('t3')).toHaveLength(0);
+    expect(dots('s')).toHaveLength(2);
+    await user.click(screen.getByRole('radio', { name: 'Balls' }));
+    expect(JSON.parse(localStorage.getItem('bb.polyDrawing') ?? 'null')).toBe('balls');
+  });
+
+  it('goes round once a cycle: twice in this bar', () => {
+    render(<CircleView onView={vi.fn()} />);
+    send(3);
+    frame(3 * DUR);
+    expect(headAt()).toBeCloseTo(3 / 12, 3);
+    send(15);
+    frame(15 * DUR);
+    frame(15 * DUR);
+    expect(headAt()).toBeCloseTo(3 / 12, 3);
   });
 });

@@ -11,6 +11,10 @@
 .bb.player.circle {
   display: flex;
   flex-direction: column;
+  /* a polyrhythm's two rhythms: colours no drum has, since a rhythm is not a drum */
+  --c-cross: #ffb067;
+  --c-pulse: #9cc9ff;
+  --c-plain: var(--p-ink);
 }
 .bb .circle-body {
   container: circle / inline-size;
@@ -121,6 +125,16 @@
   white-space: nowrap;
 }
 
+/* How long once round is, under a polyrhythm's name. */
+.bb .circle-once {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--p-dim);
+}
+.bb .circle-key b {
+  font-weight: 600;
+}
+
 /* ---- the picture --------------------------------------------------- */
 .bb .circle-svg {
   display: block;
@@ -162,6 +176,7 @@
   stroke-width: 3;
   stroke-linejoin: round;
   opacity: 0.6;
+  fill-opacity: 0.12;
 }
 /* Each disc is edged in the ground's own colour, so one inside another reads as two. */
 .bb .circle-dot circle {

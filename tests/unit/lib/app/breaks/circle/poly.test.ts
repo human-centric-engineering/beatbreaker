@@ -1,0 +1,209 @@
+/**
+ * A polyrhythm's shapes: held to the whole library, since what they must be is
+ * what each entry is called.
+ */
+
+import { describe, expect, it } from 'vitest';
+
+import { turnHits } from '@/lib/app/breaks/circle/hits';
+import { polyNames, polyShapes, polyTurnSteps, turnWords } from '@/lib/app/breaks/circle/poly';
+import { alongAt, drawPoly } from '@/lib/app/breaks/circle/poly-drawing';
+import { onCircle } from '@/lib/app/breaks/circle/drawing';
+import { reducePattern } from '@/lib/app/breaks/layers';
+import { patternFromPacked } from '@/lib/app/breaks/share';
+import { patSteps } from '@/lib/app/breaks/pattern';
+import type { Pattern, Poly } from '@/lib/app/breaks/types';
+import { testPolyrhythms } from '@/tests/helpers/catalogue';
+
+type PolyPattern = Pattern & { poly: Poly };
+const LIBRARY = testPolyrhythms()
+  .entries.map((e) => ({ title: e.title, pat: patternFromPacked(e.doc) }))
+  .filter((e): e is { title: string; pat: PolyPattern } => !!e.pat.poly);
+
+const named = (title: string) => {
+  const hit = LIBRARY.find((e) => e.title.startsWith(title));
+  if (!hit) throw new Error(`no entry ${title}`);
+  return hit.pat;
+};
+const shapesOf = (p: PolyPattern) =>
+  polyShapes(p, p.poly, { from: 0, steps: polyTurnSteps(p, p.poly) });
+const corners = (p: PolyPattern) => {
+  const s = shapesOf(p);
+  return [s.cross.length, s.pulse.length];
+};
+
+describe('the library', () => {
+  it('has polyrhythms to hold this to', () => {
+    expect(LIBRARY.length).toBeGreaterThan(25);
+  });
+
+  it.each(LIBRARY.map((e) => [e.title, e.pat] as const))(
+    'draws %s as two shapes that start together',
+    (_, p) => {
+      const { cross, pulse } = shapesOf(p);
+      expect(cross.length).toBeGreaterThan(1);
+      expect(pulse.length).toBeGreaterThan(1);
+      expect(cross[0]).toBeCloseTo(0, 9);
+      expect(pulse[0]).toBeCloseTo(0, 9);
+      for (const t of [...cross, ...pulse]) expect(t).toBeLessThan(1);
+    }
+  );
+
+  it('gives a cross-rhythm as many corners as its name says, or that many to each beat', () => {
+    for (const { title, pat } of LIBRARY) {
+      const m = /^(\d+):(\d+)$/.exec(pat.poly.ratio);
+      if (!m || pat.poly.device === 'grouping') continue;
+      const [n, against] = corners(pat);
+      // quintuplet sixteenths are 5 to a beat, over four of them
+      if (/uplet 16ths/.test(title)) expect([n, against], title).toEqual([Number(m[1]) * 4, 4]);
+      else expect([n, against], title).toEqual([Number(m[1]), Number(m[2])]);
+    }
+  });
+
+  it('puts a hit on every corner of a cross-rhythm', () => {
+    for (const { title, pat } of LIBRARY) {
+      if (pat.poly.device !== 'cross-rhythm') continue;
+      const turn = { from: 0, steps: polyTurnSteps(pat, pat.poly) };
+      const hits = turnHits(pat, turn, { swing: 0, feel: 0 });
+      const shapes = polyShapes(pat, pat.poly, turn);
+      for (const tone of ['cross', 'pulse'] as const)
+        for (const t of shapes[tone])
+          expect(
+            hits.some((h) => pat.poly[tone].includes(h.lane) && Math.abs(h.at - t) < 1e-6),
+            `${title} ${tone} at ${t}`
+          ).toBe(true);
+    }
+  });
+});
+
+describe('once round', () => {
+  it('is one cycle, however long', () => {
+    const words = (title: string) => {
+      const p = named(title);
+      return turnWords(p, polyTurnSteps(p, p.poly));
+    };
+    expect(words('3:2, hands')).toBe('2 beats');
+    expect(words('3:4, quarter-note')).toBe('1 bar');
+    expect(words('Threes of sixteenths')).toBe('3 bars');
+    expect(words('Son clave')).toBe('2 bars');
+  });
+
+  it('sets a 3/4 against 4/4 by their downbeats: four to three', () => {
+    expect(corners(named('3/4 on the hats'))).toEqual([4, 3]);
+    expect(corners(named('7/8 on the cowbell'))).toEqual([8, 7]);
+  });
+
+  it('draws a bell by its strokes', () => {
+    const p = named('The standard bell');
+    expect(corners(p)).toEqual([7, 4]);
+  });
+
+  it('is the same at every layer, which bring in a shape at a time', () => {
+    const p = named('3:2, hands');
+    const turn = { from: 0, steps: polyTurnSteps(p, p.poly) };
+    const at = (level: number) => {
+      const s = polyShapes(reducePattern(p, level), p.poly, turn);
+      return [s.cross.length, s.pulse.length];
+    };
+    expect([at(1), at(2), at(3)]).toEqual([
+      [0, 2],
+      [3, 0],
+      [3, 2],
+    ]);
+  });
+
+  it('draws a pulse nobody plays from the ratio, and never goes past the pattern', () => {
+    const p = named('3:4, quarter-note');
+    const alone: Poly = { ...p.poly, pulse: [] };
+    expect(polyShapes(p, alone, { from: 0, steps: 24 }).pulse).toEqual([0, 0.25, 0.5, 0.75]);
+    const cut = { ...named('Threes of sixteenths') };
+    cut.bars = cut.bars.slice(0, 1);
+    expect(polyTurnSteps(cut, cut.poly)).toBe(patSteps(cut));
+  });
+});
+
+describe('polyNames', () => {
+  it('names each rhythm and what plays it', () => {
+    const names = (title: string) => {
+      const p = named(title);
+      const n = polyNames(p, p.poly);
+      return [n.cross.name, n.cross.on, n.pulse.name, n.pulse.on];
+    };
+    expect(names('3:2, hands')).toEqual(['3', 'Floor tom', '2', 'Snare']);
+    expect(names('3/4 on the hats')).toEqual(
+      ['3/4', 'Hi-hat', '4/4', 'Snare, Kick'].map((s) =>
+        s === 'Snare, Kick' ? expect.stringMatching(/Kick/) : s
+      )
+    );
+  });
+});
+
+describe('drawPoly', () => {
+  const p = named('3:2, hands');
+  const turn = { from: 0, steps: 12 };
+  const hits = turnHits(p, turn, { swing: 0, feel: 0 });
+  const draw = (drawing: 'shapes' | 'balls', still = false) =>
+    drawPoly(hits, polyShapes(p, p.poly, turn), p.poly, { drawing, steps: 12, still })[0];
+
+  it('runs a ball round each shape, on a corner as its pulse sounds', () => {
+    const f = draw('shapes');
+    const ball = (key: string) => f.movers.find((m) => m.key === key)!;
+    for (const [key, t] of [
+      ['cross', 1 / 3],
+      ['cross', 2 / 3],
+      ['pulse', 1 / 2],
+    ] as const) {
+      const [x, y] = ball(key).at(t);
+      const [ex, ey] = onCircle(f.cx, f.cy, f.r, t);
+      expect([x, y]).toEqual([expect.closeTo(ex, 6), expect.closeTo(ey, 6)]);
+    }
+    // halfway along a side it is on the straight line, inside the rim
+    const [x, y] = ball('cross').at(1 / 6);
+    expect(Math.hypot(x - f.cx, y - f.cy)).toBeCloseTo(f.r / 2, 6);
+    expect(f.movers.map((m) => m.kind)).toEqual(['ring', 'ball', 'ball']);
+  });
+
+  it('moves a corner to where swing puts its note, so the ball lands as it sounds', () => {
+    const late = hits.map((h) => (h.lane === 't3' && h.at > 0.5 ? { ...h, at: h.at + 0.02 } : h));
+    const f = drawPoly(late, polyShapes(p, p.poly, turn), p.poly, {
+      drawing: 'balls',
+      steps: 12,
+    })[0];
+    expect(f.streams.find((s) => s.key === 'cross')?.times).toEqual([
+      0,
+      expect.closeTo(1 / 3, 9),
+      expect.closeTo(2 / 3 + 0.02, 9),
+    ]);
+    const [x, y] = f.movers.find((m) => m.key === 'cross')!.at(2 / 3 + 0.02);
+    expect(Math.hypot(x - f.cx, y - f.cy)).toBeCloseTo(f.r, 6);
+  });
+
+  it('bounces them under Balls, and moves neither under reduced motion', () => {
+    expect(draw('balls').movers.map((m) => m.kind)).toEqual(['ball', 'ball']);
+    expect(draw('balls').streams[0].path).not.toBe(draw('shapes').streams[0].path);
+    expect(draw('balls', true).movers.map((m) => m.kind)).toEqual(['ring']);
+  });
+
+  it('numbers each rhythm’s pulses, the one they share once', () => {
+    expect(draw('shapes').counts.map((n) => [n.text, n.ink])).toEqual([
+      ['1', 'plain'],
+      ['2', 'pulse'],
+      ['2', 'cross'],
+      ['3', 'cross'],
+    ]);
+  });
+
+  it('shows both hits where the rhythms meet', () => {
+    const top = draw('shapes').dots.filter((d) => d.at === 0);
+    expect(top.map((d) => d.ink)).toEqual(['pulse', 'cross']);
+    expect(top[0].r).toBeGreaterThan(top[1].r + 2);
+  });
+});
+
+describe('alongAt', () => {
+  it('waits on a lone corner, and carries on over the top', () => {
+    expect(alongAt(0, 0, 10, [0], 0.7)).toEqual([expect.closeTo(0, 9), expect.closeTo(-10, 9)]);
+    const [x, y] = alongAt(0, 0, 10, [0.25, 0.75], 0);
+    expect(Math.hypot(x, y)).toBeCloseTo(0, 9);
+  });
+});

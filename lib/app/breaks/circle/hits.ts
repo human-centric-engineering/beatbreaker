@@ -21,9 +21,9 @@ export interface CircleHit {
   /** The value written for it: which of the lane's sounds it is. */
   value: number;
   /**
-   * How far round the bar it falls: 0 to 1, or a little under 0 for a note
-   * that leans ahead of beat 1, which is drawn at the end of the turn and
-   * sounds as the bar before it ends.
+   * How far round the turn it falls: 0 to 1, or a little under 0 for a note
+   * that leans ahead of the first beat, which is drawn at the end of the turn
+   * and sounds as the one before it ends.
    */
   at: number;
   /** The limb that plays it, or null for a part no limb does (a shaker). */
@@ -53,30 +53,47 @@ export function playedLanes(pats: readonly Pattern[]): LaneKey[] {
   return LANE_ORDER.filter((L) => have.has(L));
 }
 
+/** What one time round the circle covers, in steps from the section's first. */
+export interface Turn {
+  from: number;
+  steps: number;
+}
+
+/** The steps of bar `bi`, once round. */
+export function barTurn(pat: Pattern, bi: number): Turn {
+  const steps = patSteps(pat);
+  return { from: bi * steps, steps };
+}
+
 /**
- * Every note bar `bi` of `pat` plays, in time order. A flam's grace, a buzz's
+ * Every note `pat` plays in `turn`, in time order. A flam's grace, a buzz's
  * repeats and a tape echo are part of the note they belong to, not notes of
  * their own.
  *
- * The hands are read after the bar before it in the section, as the drummer
- * reads them after the bar just played.
+ * The hands of a bar are read after the bar before it in the section, as the
+ * drummer reads them after the bar just played.
  */
-export function barHits(pat: Pattern, bi: number, play: CirclePlay): CircleHit[] {
-  const bar = pat.bars[bi];
-  if (!bar) return [];
+export function turnHits(pat: Pattern, turn: Turn, play: CirclePlay): CircleHit[] {
   const steps = patSteps(pat);
   const aux = auxLanes(pat);
-  const before = pat.bars[bi - 1];
   const oneHand = oneHandOf(!!pat.attrs.oneHandHats, meterOfPat(pat));
-  const hands = assignBar(
-    barWithout(bar, aux),
-    before && barWithout(before, aux),
-    !!pat.attrs.doubleKick,
-    oneHand,
-    { bar: handsOf(pat, bi), before: before ? handsOf(pat, bi - 1) : null }
-  );
   const out: CircleHit[] = [];
-  for (let i = 0; i < steps; i++) {
+  const end = Math.min(turn.from + turn.steps, pat.bars.length * steps);
+  let hands: ReturnType<typeof assignBar> = [];
+  for (let step = turn.from; step < end; step++) {
+    const bi = Math.floor(step / steps);
+    const i = step - bi * steps;
+    const bar = pat.bars[bi];
+    if (step === turn.from || i === 0) {
+      const before = pat.bars[bi - 1];
+      hands = assignBar(
+        barWithout(bar, aux),
+        before && barWithout(before, aux),
+        !!pat.attrs.doubleKick,
+        oneHand,
+        { bar: handsOf(pat, bi), before: before ? handsOf(pat, bi - 1) : null }
+      );
+    }
     for (const v of performStep(pat, bar, i, { ...play, hats: 100 })) {
       if (v.ornament) continue;
       const limb = aux.includes(v.lane)
@@ -84,11 +101,10 @@ export function barHits(pat: Pattern, bi: number, play: CirclePlay): CircleHit[]
         : v.tuplet
           ? tupletLimb(v.lane, v.tuplet.hand)
           : hands[i]?.[v.lane];
-      const at = (i + v.offset) / steps;
       out.push({
         lane: v.lane,
         value: v.tuplet?.value ?? bar[v.lane][i],
-        at,
+        at: (step + v.offset - turn.from) / turn.steps,
         limb: limb ?? null,
       });
     }

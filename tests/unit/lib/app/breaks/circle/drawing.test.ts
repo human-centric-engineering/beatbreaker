@@ -95,7 +95,7 @@ describe('drawCircle, one circle', () => {
 
   it('joins each drum’s own hits, a moment struck twice counted once', () => {
     const f = draw([hit('k', 0.5), hit('k', 0), hit('s', 0.25), hit('s', 0.25)]);
-    expect(f.streams.map((s) => [s.lane, s.times])).toEqual([
+    expect(f.streams.map((s) => [s.ink, s.times])).toEqual([
       ['s', [0.25]],
       ['k', [0, 0.5]],
     ]);

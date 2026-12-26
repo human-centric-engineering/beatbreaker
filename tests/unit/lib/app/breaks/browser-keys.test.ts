@@ -84,6 +84,8 @@ describe('the browser keys', () => {
       'bb.midiTiming',
       'bb.patternsTab',
       'bb.pendingLink',
+      'bb.polyDrawing',
+      'bb.polyView',
       'bb.scratch',
       'bb.size',
       'bb.stageView',
