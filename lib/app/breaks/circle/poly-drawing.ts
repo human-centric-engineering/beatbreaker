@@ -1,4 +1,5 @@
 import {
+  ACCENTED,
   type Block,
   CIRCLE_BOX,
   type CircleDot,
@@ -8,6 +9,8 @@ import {
   type Point,
   alongAt,
   bounceAt,
+  isAccent,
+  isGhost,
   joinPath,
   legAt,
   onCircle,
@@ -91,7 +94,10 @@ const figure = (f: Figure): CircleFigure => ({
   ...f,
 });
 
-/** A hit as a disc at a place of its own. */
+/**
+ * A hit as a disc at a place of its own. Its size says whether it is a pulse,
+ * so a ghost is told by being hollow; an accent is a little larger.
+ */
 const disc = (h: CircleHit, i: number, tone: PolyTone | null, [x, y]: Point, r: number) => ({
   key: `${h.lane}:${i}`,
   lane: h.lane,
@@ -99,8 +105,8 @@ const disc = (h: CircleHit, i: number, tone: PolyTone | null, [x, y]: Point, r: 
   at: h.at,
   x: round2(x),
   y: round2(y),
-  r: round2(r),
-  look: 'solid' as const,
+  r: round2(isAccent(h.lane, h.value) ? r * ACCENTED : r),
+  look: isGhost(h.lane, h.value) ? ('ring' as const) : ('solid' as const),
 });
 
 /** The largest first, so one that lands with another lies over it and both show. */
@@ -386,7 +392,9 @@ function flower(p: Parts): CircleFigure[] {
       // one place each for every hit: the top, where the ball is as it sounds
       dots: p.hits.flatMap((h, i) => {
         const tone = p.toneOf(h);
-        return tone && p.isPulse(h) ? [disc(h, i, tone, [cx, cy - R[tone]], 10)] : [];
+        return tone && p.isPulse(h)
+          ? [{ ...disc(h, i, tone, [cx, cy - R[tone]], 10), r: 10, look: 'solid' }]
+          : [];
       }),
       movers: [
         {

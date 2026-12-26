@@ -13,7 +13,7 @@ import {
   onCircle,
 } from '@/lib/app/breaks/circle/drawing';
 import type { CircleHit } from '@/lib/app/breaks/circle/hits';
-import { LANE_ORDER } from '@/lib/app/breaks/lanes';
+import { LANE_ORDER, LANE_VALUES } from '@/lib/app/breaks/lanes';
 import { M44, meterOf } from '@/lib/app/breaks/meter';
 
 const hit = (lane: CircleHit['lane'], at: number, over: Partial<CircleHit> = {}): CircleHit => ({
@@ -86,7 +86,9 @@ describe('drawCircle, one circle', () => {
   });
 
   it('gives no two drums one size, so neither can hide the other', () => {
-    const radii = LANE_ORDER.map((L) => draw([hit(L, 0)]).dots[0].r).sort((a, b) => a - b);
+    const radii = LANE_ORDER.map(
+      (L) => draw([hit(L, 0, { value: L === 's' ? 2 : 1 })]).dots[0].r
+    ).sort((a, b) => a - b);
     for (let i = 1; i < radii.length; i++) expect(radii[i] - radii[i - 1]).toBeGreaterThan(1);
   });
 
@@ -114,6 +116,31 @@ describe('drawCircle, one circle', () => {
     ]);
     const look = Object.fromEntries(f.dots.map((d) => [d.at, d.look]));
     expect(look).toEqual({ 0: 'ring', 0.1: 'cross', 0.2: 'solid', 0.3: 'ring', 0.4: 'solid' });
+  });
+
+  it('draws a ghost smaller than a hit and an accent larger, in every layout', () => {
+    const hits = [1, 2, 3].map((value, i) => hit('s', i / 4, { value }));
+    const layouts = {
+      one: draw(hits),
+      limbs: drawCircle(hits, M44, { layout: 'limbs', playhead: 'sweep' })[0],
+      rings: drawCircle(hits, M44, { layout: 'rings', playhead: 'sweep' })[0],
+    };
+    for (const [name, f] of Object.entries(layouts)) {
+      const [ghost, plain, accent] = hits.map((h) => f.dots.find((d) => d.at === h.at)?.r ?? 0);
+      expect(ghost, name).toBeLessThan(plain * 0.8);
+      expect(accent, name).toBeGreaterThan(plain * 1.1);
+    }
+  });
+
+  it('gives no two drums one size on the shared rim, however each is struck', () => {
+    const radii = LANE_ORDER.flatMap((L) =>
+      ['ghost', 'hit', 'accent'].flatMap((name) => {
+        const at = LANE_VALUES[L].indexOf(name);
+        if (at < 0 && name !== 'hit') return [];
+        return [draw([hit(L, 0, { value: Math.max(0, at) + 1 })]).dots[0].r];
+      })
+    ).sort((a, b) => a - b);
+    radii.slice(1).forEach((r, i) => expect(r - radii[i]).toBeGreaterThan(0.4));
   });
 
   it('counts the beats and the ands of 4/4, and only the beats of a long bar', () => {

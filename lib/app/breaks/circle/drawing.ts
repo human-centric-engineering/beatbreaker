@@ -1,6 +1,6 @@
 import type { CircleHit } from '@/lib/app/breaks/circle/hits';
 import type { Limb } from '@/lib/app/breaks/drummer/kit-layout';
-import { LANE_ORDER } from '@/lib/app/breaks/lanes';
+import { LANE_ORDER, LANE_VALUES } from '@/lib/app/breaks/lanes';
 import { countLabelsOf, isGroupStart, stepsOf } from '@/lib/app/breaks/meter';
 import type { LaneKey, Meter } from '@/lib/app/breaks/types';
 
@@ -248,9 +248,23 @@ const ON_ONE: Record<LaneKey, number> = {
 /** A dot's radius where only one limb's hits share the rim. */
 const ON_ITS_OWN = 11;
 
+/** A ghost: a snare's quietest stroke, and no other drum's. */
+export const isGhost = (lane: LaneKey, value: number): boolean =>
+  LANE_VALUES[lane][value - 1] === 'ghost';
+export const isAccent = (lane: LaneKey, value: number): boolean =>
+  LANE_VALUES[lane][value - 1] === 'accent';
+
+/** How much larger an accent is drawn than a plain hit. */
+export const ACCENTED = 1.25;
+/* On the shared rim, where the sizes already tell the drums apart: about half
+   way to the next drum but one, so an accent is no other drum's size. */
+const ACCENTED_ON_ONE = 1.17;
+/* Between the hat foot and the ride, for the same reason. */
+const GHOSTED = 0.7;
+
 /** What a value looks like: only the ones a drummer plays differently stand apart. */
 function lookOf(lane: LaneKey, value: number): DotLook {
-  if (lane === 's' && value === 1) return 'ring';
+  if (isGhost(lane, value)) return 'ring';
   if (lane === 's' && value === 4) return 'cross';
   if (lane === 'h' && value >= 3) return 'ring';
   return 'solid';
@@ -327,8 +341,9 @@ function figure(
     const at = ringOf(h.lane);
     if (at === undefined) return [];
     const [x, y] = onCircle(cx, cy, at, h.at);
-    const ghost = h.lane === 's' && h.value === 1;
-    const size = (how.nested ? ON_ONE[h.lane] : ON_ITS_OWN) * scale * (ghost ? 0.65 : 1);
+    const accented = how.nested ? ACCENTED_ON_ONE : ACCENTED;
+    const played = isGhost(h.lane, h.value) ? GHOSTED : isAccent(h.lane, h.value) ? accented : 1;
+    const size = (how.nested ? ON_ONE[h.lane] : ON_ITS_OWN) * scale * played;
     return [
       {
         key: `${h.lane}:${i}`,
@@ -428,7 +443,7 @@ export function drawCircle(
       figure({ key: 'rings', ...middle }, rings, hits, meter, {
         ...how,
         // a dot fits between its ring and the next
-        scale: Math.min(0.9, (0.42 * gap) / ON_ITS_OWN),
+        scale: Math.min(0.9, (0.39 * gap) / ON_ITS_OWN),
         counted: true,
         gap,
       }),

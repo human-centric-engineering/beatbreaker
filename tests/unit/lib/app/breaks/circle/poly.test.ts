@@ -251,6 +251,42 @@ describe('drawPoly', () => {
   });
 });
 
+describe('drawPoly, how hard a note is struck', () => {
+  const p = named('3:2, hands');
+  const turn = { from: 0, steps: 12 };
+  const hits = turnHits(p, turn, { swing: 0, feel: 0 });
+  /** The snare's dot on the second pulse, struck as `value`. */
+  const struck = (drawing: PolyDrawing, value: number) =>
+    drawPoly(
+      hits.map((h) => (h.lane === 's' && h.at === 0.5 ? { ...h, value } : h)),
+      polyShapes(p, p.poly, turn),
+      p.poly,
+      { drawing, steps: 12 }
+    )
+      .flatMap((f) => f.dots)
+      .find((d) => d.lane === 's' && d.at === 0.5)!;
+
+  it.each(['shapes', 'side', 'star', 'balls'] as const)(
+    'draws a ghost hollow and an accent larger under %s, a pulse still a pulse’s size',
+    (drawing) => {
+      const [ghost, plain, accent] = [1, 2, 3].map((v) => struck(drawing, v));
+      expect([ghost.look, plain.look, accent.look]).toEqual(['ring', 'solid', 'solid']);
+      expect(ghost.r).toBe(plain.r);
+      expect(accent.r).toBeGreaterThan(plain.r * 1.2);
+    }
+  );
+
+  it('tells none apart under Flower, where every hit is in the one place', () => {
+    const dots = [1, 2, 3].map((v) => struck('flower', v));
+    expect(dots.map((d) => [d.r, d.look])).toEqual([1, 2, 3].map(() => [10, 'solid']));
+  });
+
+  it('draws a ghost’s block hollow under Bars', () => {
+    expect(struck('bars', 1)).toMatchObject({ look: 'ring', box: expect.anything() });
+    expect(struck('bars', 2).look).toBe('solid');
+  });
+});
+
 describe('drawPoly, a dozen corners or more', () => {
   it('gives the pulse a smaller circle of its own, and everything on it', () => {
     const q = named('Threes of sixteenths');
