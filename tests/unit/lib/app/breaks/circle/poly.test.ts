@@ -276,6 +276,22 @@ describe('drawPoly, how hard a note is struck', () => {
     }
   );
 
+  it('draws a ghost struck with a full hit of its rhythm as the full hit, whichever comes first', () => {
+    const ghost = { ...hits.find((h) => h.lane === 's' && h.at === 0.5)!, value: 1 };
+    const kick = { ...ghost, lane: 'k' as const };
+    const both = { cross: p.poly.cross, pulse: ['s', 'k'] as Poly['pulse'] };
+    for (const pair of [
+      [ghost, kick],
+      [kick, ghost],
+    ])
+      for (const drawing of ['shapes', 'side', 'star', 'balls', 'bars'] as const) {
+        const dots = drawPoly(pair, polyShapes(p, p.poly, turn), both, { drawing, steps: 12 });
+        const looks = dots.flatMap((f) => f.dots).map((d) => d.look);
+        expect(looks.length, drawing).toBeGreaterThan(0);
+        expect(new Set(looks), drawing).toEqual(new Set(['solid']));
+      }
+  });
+
   it('tells none apart under Flower, where every hit is in the one place', () => {
     const dots = [1, 2, 3].map((v) => struck('flower', v));
     expect(dots.map((d) => [d.r, d.look])).toEqual([1, 2, 3].map(() => [10, 'solid']));

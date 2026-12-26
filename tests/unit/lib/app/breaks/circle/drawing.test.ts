@@ -132,15 +132,26 @@ describe('drawCircle, one circle', () => {
     }
   });
 
-  it('gives no two drums one size on the shared rim, however each is struck', () => {
-    const radii = LANE_ORDER.flatMap((L) =>
-      ['ghost', 'hit', 'accent'].flatMap((name) => {
-        const at = LANE_VALUES[L].indexOf(name);
-        if (at < 0 && name !== 'hit') return [];
-        return [draw([hit(L, 0, { value: Math.max(0, at) + 1 })]).dots[0].r];
-      })
-    ).sort((a, b) => a - b);
-    radii.slice(1).forEach((r, i) => expect(r - radii[i]).toBeGreaterThan(0.4));
+  it('shows some of every drum’s colour where any two are struck together, however hard', () => {
+    /** From where to where a dot's colour is drawn, and how far out it covers. */
+    const drawn = (d: { r: number; look: string }) => {
+      const half = (d.look === 'ring' ? Math.min(2.5, d.r * 0.45) : 1.5) / 2;
+      return { covers: d.r + half, colour: d.look === 'ring' ? d.r + half : d.r - half };
+    };
+    const all = LANE_ORDER.flatMap((L) => LANE_VALUES[L].map((_, i) => ({ L, value: i + 1 })));
+    for (const a of all)
+      for (const b of all) {
+        if (a.L === b.L) continue;
+        for (const bars of [1, 2] as const) {
+          const [under, over] = drawCircle(
+            [hit(a.L, 0, { value: a.value }), hit(b.L, 0.0005, { value: b.value })],
+            M44,
+            { layout: 'one', playhead: 'sweep', bars }
+          )[0].dots.map(drawn);
+          const label = `${a.L}${a.value} with ${b.L}${b.value}`;
+          expect(under.colour - over.covers, label).toBeGreaterThan(0.9);
+        }
+      }
   });
 
   it('counts the beats and the ands of 4/4, and only the beats of a long bar', () => {

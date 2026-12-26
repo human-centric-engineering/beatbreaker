@@ -15,6 +15,7 @@ import {
   legAt,
   onCircle,
   round2,
+  stacked,
   sweepMover,
 } from '@/lib/app/breaks/circle/drawing';
 import type { CircleHit } from '@/lib/app/breaks/circle/hits';
@@ -72,6 +73,8 @@ interface Parts {
   toneOf: (h: CircleHit) => PolyTone | null;
   /** Whether a hit is one of the pulses its rhythm is drawn by. */
   isPulse: (h: CircleHit) => boolean;
+  /** Whether a hit is a ghost with nothing louder struck with it in its rhythm, which is one mark with it. */
+  isHollow: (h: CircleHit) => boolean;
   /** When each rhythm's pulses sound, in order. */
   times: Record<PolyTone, number[]>;
   shapes: Record<PolyTone, number[]>;
@@ -98,7 +101,14 @@ const figure = (f: Figure): CircleFigure => ({
  * A hit as a disc at a place of its own. Its size says whether it is a pulse,
  * so a ghost is told by being hollow; an accent is a little larger.
  */
-const disc = (h: CircleHit, i: number, tone: PolyTone | null, [x, y]: Point, r: number) => ({
+const disc = (
+  p: Parts,
+  h: CircleHit,
+  i: number,
+  tone: PolyTone | null,
+  [x, y]: Point,
+  r: number
+): CircleDot => ({
   key: `${h.lane}:${i}`,
   lane: h.lane,
   ink: tone ?? h.lane,
@@ -106,7 +116,7 @@ const disc = (h: CircleHit, i: number, tone: PolyTone | null, [x, y]: Point, r: 
   x: round2(x),
   y: round2(y),
   r: round2(isAccent(h.lane, h.value) ? r * ACCENTED : r),
-  look: isGhost(h.lane, h.value) ? ('ring' as const) : ('solid' as const),
+  look: p.isHollow(h) ? 'ring' : 'solid',
 });
 
 /** The largest first, so one that lands with another lies over it and both show. */
@@ -144,9 +154,8 @@ function together(p: Parts, bouncing: boolean): CircleFigure[] {
   const dots = p.hits.map((h, i): CircleDot => {
     const tone = toneOf(h);
     const size = !p.isPulse(h) ? 5 : tone === 'pulse' ? 15 : 9.5;
-    return disc(h, i, tone, onCircle(cx, cy, rimOf(tone), h.at), size * p.scale);
+    return disc(p, h, i, tone, onCircle(cx, cy, rimOf(tone), h.at), size * p.scale);
   });
-  dots.sort(bySize);
 
   const counts = TONES.flatMap((ink) => {
     const other = shapes[ink === 'cross' ? 'pulse' : 'cross'];
@@ -177,7 +186,7 @@ function together(p: Parts, bouncing: boolean): CircleFigure[] {
       rims: dense ? [r, rimOf('pulse')] : [r],
       counts,
       streams,
-      dots,
+      dots: stacked(dots),
       movers: bouncing ? balls : [sweepMover('now', cx, cy, r, 21), ...balls],
     }),
   ];
@@ -229,7 +238,7 @@ function sideBySide(p: Parts): CircleFigure[] {
         : [],
       dots: rowHits(p, row)
         .map(({ h, i, tone }) =>
-          disc(h, i, tone, onCircle(cx, cy, r, h.at), (p.isPulse(h) ? 8.5 : 4) * p.scale)
+          disc(p, h, i, tone, onCircle(cx, cy, r, h.at), (p.isPulse(h) ? 8.5 : 4) * p.scale)
         )
         .sort(bySize),
       movers: [sweepMover('now', cx, cy, r, 15), ...(p.still || !own.length ? [] : [ball])],
@@ -285,6 +294,7 @@ function onFloors(p: Parts): CircleFigure[] {
         .map(({ h, i, tone }) =>
           // a note ahead of the 1 sounds at the end of the turn before
           disc(
+            p,
             h,
             i,
             tone,
@@ -318,12 +328,12 @@ function inRows(p: Parts): CircleFigure[] {
     rowHits(p, row).flatMap(({ h, i, tone }): CircleDot[] => {
       const y = topOf(row) + height - 14;
       const at: Point = [alongRow(Math.max(0, h.at)) + 5, y];
-      if (!p.isPulse(h)) return [disc(h, i, tone, at, 3.5 * p.scale)];
+      if (!p.isPulse(h)) return [disc(p, h, i, tone, at, 3.5 * p.scale)];
       const k = p.times[row].findIndex((t) => Math.abs(t - ((h.at + 1) % 1)) < SAME);
       // two drums on one pulse are one block
       if (k < 0 || lit.has(`${row}:${k}`)) return [];
       lit.add(`${row}:${k}`);
-      return [{ ...disc(h, i, tone, at, 0), box: blockAt(row, k) }];
+      return [{ ...disc(p, h, i, tone, at, 0), box: blockAt(row, k) }];
     })
   );
   // the blocks first, so what is between two pulses lies over them
@@ -393,7 +403,7 @@ function flower(p: Parts): CircleFigure[] {
       dots: p.hits.flatMap((h, i) => {
         const tone = p.toneOf(h);
         return tone && p.isPulse(h)
-          ? [{ ...disc(h, i, tone, [cx, cy - R[tone]], 10), r: 10, look: 'solid' }]
+          ? [{ ...disc(p, h, i, tone, [cx, cy - R[tone]], 10), r: 10, look: 'solid' }]
           : [];
       }),
       movers: [
@@ -452,6 +462,9 @@ export function drawPoly(
       const tone = toneOf(h);
       return !!tone && shapes[tone].some((t) => isOn(h, t));
     },
+    isHollow: (h) =>
+      isGhost(h.lane, h.value) &&
+      !hits.some((o) => toneOf(o) === toneOf(h) && isOn(o, h.written) && !isGhost(o.lane, o.value)),
     times: { cross: timesOf('cross'), pulse: timesOf('pulse') },
     shapes,
     names: opts.names ?? { cross: '', pulse: '' },

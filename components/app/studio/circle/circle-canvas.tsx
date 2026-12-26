@@ -7,6 +7,7 @@ import {
   CIRCLE_BOX,
   type CircleFigure,
   type Ink,
+  edgeOf,
   limbSide,
 } from '@/lib/app/breaks/circle/drawing';
 import type { Limb } from '@/lib/app/breaks/drummer/kit-layout';
@@ -274,8 +275,7 @@ export const CircleCanvas = memo(function CircleCanvas({
                   cx={d.x}
                   cy={d.y}
                   r={d.r}
-                  // a small ring keeps its hole
-                  style={d.look === 'ring' ? { strokeWidth: Math.min(2.5, d.r * 0.45) } : undefined}
+                  style={{ strokeWidth: edgeOf(d) }}
                 />
               )}
               {d.look === 'cross' ? (

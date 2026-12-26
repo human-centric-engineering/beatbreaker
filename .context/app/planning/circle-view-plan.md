@@ -61,8 +61,10 @@ the snare smaller, the hat smallest, drawn in that order, so all three show.
 Colours are the lanes' own (`LANE_DEFS`), as on the chart and the grid.
 
 **A dot also says how hard its drum is struck** (added after 17-e). A groove's
-ghost is a small ring and an accent a larger disc; on the one shared rim the
-steps are smaller, so that an accent is never another drum's size. In a
+ghost is a small ring and an accent a larger disc; on the one shared rim, a
+drum whose edge an accent would cover is drawn larger for that moment (`stacked`),
+so every drum struck shows. A ghost struck with a full hit of the same rhythm is
+drawn as the full hit. In a
 polyrhythm size already says which hits are the pulses, so a ghost there keeps
 its size and is only hollow (under Bars, an outlined block), and an accent is a
 quarter larger. Bars and Flower do not show accents, and Flower does not show

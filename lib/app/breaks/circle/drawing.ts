@@ -256,11 +256,37 @@ export const isAccent = (lane: LaneKey, value: number): boolean =>
 
 /** How much larger an accent is drawn than a plain hit. */
 export const ACCENTED = 1.25;
-/* On the shared rim, where the sizes already tell the drums apart: about half
-   way to the next drum but one, so an accent is no other drum's size. */
-const ACCENTED_ON_ONE = 1.17;
-/* Between the hat foot and the ride, for the same reason. */
-const GHOSTED = 0.7;
+/** And a ghost, how much smaller. */
+const GHOSTED = 0.65;
+
+/** How wide a dot's edge is drawn: a ring's in its own colour, a disc's in the ground's. A small ring keeps its hole. */
+export const edgeOf = ({ look, r }: Pick<CircleDot, 'look' | 'r'>): number =>
+  look === 'ring' ? Math.min(2.5, r * 0.45) : 1.5;
+/** How far out a dot covers what is under it, and how far out its own colour goes. */
+const covers = (d: CircleDot) => d.r + edgeOf(d) / 2;
+const showsTo = (d: CircleDot) => d.r + (d.look === 'ring' ? 1 : -1) * (edgeOf(d) / 2);
+/** As much of a dot's colour as must be seen round one that lies over it. */
+const SEEN = 1;
+/** Dots whose middles are nearer than this lie on each other. */
+const TOGETHER = 3;
+
+/**
+ * Dots in the order to draw them: the largest first, and each large enough to
+ * be seen round those that land on it. An accent can be all but the size of
+ * the next drum up, which is then drawn larger for that one moment. Two dots of
+ * one colour are left alike.
+ */
+export function stacked(dots: readonly CircleDot[]): CircleDot[] {
+  const done: CircleDot[] = [];
+  for (const dot of [...dots].sort((a, b) => a.r - b.r)) {
+    const over = done.filter(
+      (d) => d.ink !== dot.ink && Math.hypot(d.x - dot.x, d.y - dot.y) < TOGETHER
+    );
+    const short = Math.max(0, ...over.map((d) => covers(d) + SEEN - showsTo(dot)));
+    done.push({ ...dot, r: round2(dot.r + short) });
+  }
+  return done.sort((a, b) => b.r - a.r);
+}
 
 /** What a value looks like: only the ones a drummer plays differently stand apart. */
 function lookOf(lane: LaneKey, value: number): DotLook {
@@ -341,8 +367,7 @@ function figure(
     const at = ringOf(h.lane);
     if (at === undefined) return [];
     const [x, y] = onCircle(cx, cy, at, h.at);
-    const accented = how.nested ? ACCENTED_ON_ONE : ACCENTED;
-    const played = isGhost(h.lane, h.value) ? GHOSTED : isAccent(h.lane, h.value) ? accented : 1;
+    const played = isGhost(h.lane, h.value) ? GHOSTED : isAccent(h.lane, h.value) ? ACCENTED : 1;
     const size = (how.nested ? ON_ONE[h.lane] : ON_ITS_OWN) * scale * played;
     return [
       {
@@ -357,8 +382,6 @@ function figure(
       },
     ];
   });
-  // the largest first, so hits that land together sit inside each other and all show
-  dots.sort((a, b) => b.r - a.r);
 
   const balls =
     playhead === 'sweep'
@@ -383,7 +406,7 @@ function figure(
     ticks,
     counts,
     streams,
-    dots,
+    dots: stacked(dots),
     movers: playhead === 'bounce' ? balls : [sweep, ...balls],
   };
 }

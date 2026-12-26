@@ -198,16 +198,14 @@
   fill: currentColor;
   fill-opacity: 0.4;
 }
-/* Each disc is edged in the ground's own colour, so one inside another reads as two. */
+/* Each disc is edged in the ground's own colour, so one inside another reads as two. How wide is `edgeOf`'s. */
 .bb .circle-dot circle {
   fill: currentColor;
   stroke: #121318;
-  stroke-width: 1.5;
 }
 .bb .circle-dot.ring circle {
   fill: #121318;
   stroke: currentColor;
-  stroke-width: 2.5;
 }
 .bb .circle-dot.ring rect {
   fill: none;
