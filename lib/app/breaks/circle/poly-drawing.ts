@@ -40,11 +40,17 @@ export const STILL_DRAWINGS: readonly PolyDrawing[] = ['shapes', 'side', 'bars']
 /** More petals than this run into each other. */
 const MAX_PETALS = 16;
 
-/** Whether two rhythms make a flower: each evenly spaced, from the 1, and not the same. */
+const shareNone = (a: number, b: number): boolean => (b ? shareNone(b, a % b) : a === 1);
+
+/**
+ * Whether two rhythms make a flower: each evenly spaced, from the 1, and their
+ * counts sharing no factor. A 6:4 is a 3:2 twice over, and its tip would go
+ * twice round the same five petals.
+ */
 export function flowers({ cross, pulse }: Record<PolyTone, readonly number[]>): boolean {
   const even = (ts: readonly number[]) => ts.every((t, i) => Math.abs(t - i / ts.length) < SAME);
   const petals = cross.length + pulse.length;
-  if (!cross.length || !pulse.length || cross.length === pulse.length) return false;
+  if (!cross.length || !pulse.length || !shareNone(cross.length, pulse.length)) return false;
   return petals <= MAX_PETALS && even(cross) && even(pulse);
 }
 
@@ -97,6 +103,9 @@ const disc = (h: CircleHit, i: number, tone: PolyTone | null, [x, y]: Point, r: 
   look: 'solid' as const,
 });
 
+/** The largest first, so one that lands with another lies over it and both show. */
+const bySize = (a: CircleDot, b: CircleDot) => b.r - a.r;
+
 /** The numbers 1 to n of a rhythm's pulses, unless there are too many to read. */
 const numbered = (ts: readonly number[], ink: PolyTone, at: (t: number) => Point) =>
   ts.length > MAX_NUMBERED
@@ -131,7 +140,7 @@ function together(p: Parts, bouncing: boolean): CircleFigure[] {
     const size = !p.isPulse(h) ? 5 : tone === 'pulse' ? 15 : 9.5;
     return disc(h, i, tone, onCircle(cx, cy, rimOf(tone), h.at), size * p.scale);
   });
-  dots.sort((a, b) => b.r - a.r);
+  dots.sort(bySize);
 
   const counts = TONES.flatMap((ink) => {
     const other = shapes[ink === 'cross' ? 'pulse' : 'cross'];
@@ -212,9 +221,11 @@ function sideBySide(p: Parts): CircleFigure[] {
             },
           ]
         : [],
-      dots: rowHits(p, row).map(({ h, i, tone }) =>
-        disc(h, i, tone, onCircle(cx, cy, r, h.at), (p.isPulse(h) ? 8.5 : 4) * p.scale)
-      ),
+      dots: rowHits(p, row)
+        .map(({ h, i, tone }) =>
+          disc(h, i, tone, onCircle(cx, cy, r, h.at), (p.isPulse(h) ? 8.5 : 4) * p.scale)
+        )
+        .sort(bySize),
       movers: [sweepMover('now', cx, cy, r, 15), ...(p.still || !own.length ? [] : [ball])],
     });
   });
@@ -264,10 +275,18 @@ function onFloors(p: Parts): CircleFigure[] {
             },
           ]
         : [],
-      dots: rowHits(p, row).map(({ h, i, tone }) =>
-        // a note ahead of the 1 sounds at the end of the turn before
-        disc(h, i, tone, [alongRow(Math.max(0, h.at)), floor], (p.isPulse(h) ? 7.5 : 3.5) * p.scale)
-      ),
+      dots: rowHits(p, row)
+        .map(({ h, i, tone }) =>
+          // a note ahead of the 1 sounds at the end of the turn before
+          disc(
+            h,
+            i,
+            tone,
+            [alongRow(Math.max(0, h.at)), floor],
+            (p.isPulse(h) ? 7.5 : 3.5) * p.scale
+          )
+        )
+        .sort(bySize),
       movers: own.length ? [{ key: row, kind: 'ball', ink: row, r, at }] : [],
     });
   });

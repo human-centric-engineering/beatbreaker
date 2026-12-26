@@ -348,8 +348,26 @@ describe('drawPoly, the other ways (17-d)', () => {
     expect(flowers({ cross: [], pulse: [0, 0.5] })).toBe(false);
     const even = (n: number) => Array.from({ length: n }, (_, i) => i / n);
     expect(flowers({ cross: even(16), pulse: even(12) })).toBe(false);
+    // six against four is three against two, twice round
+    expect(flowers({ cross: even(6), pulse: even(4) })).toBe(false);
+    expect(flowers({ cross: even(6), pulse: even(3) })).toBe(false);
+    expect(flowers({ cross: even(5), pulse: even(4) })).toBe(true);
     // one of them unticked leaves no flower: the shape that is left
     expect(draw('flower', { cross: [] })[0].key).toBe('poly');
+  });
+
+  it('lays a small dot over a large one it lands with, wherever they are drawn', () => {
+    const q = named('3:2 over the hat foot');
+    const all = { from: 0, steps: polyTurnSteps(q, q.poly) };
+    const own = turnHits(q, all, { swing: 0, feel: 0 });
+    for (const drawing of ['shapes', 'side', 'balls'] as const) {
+      const figs = drawPoly(own, polyShapes(q, q.poly, all), q.poly, { drawing, steps: all.steps });
+      const f = figs.find((x) => x.dots.some((d) => d.ink === 'k'))!;
+      const kick = f.dots.findIndex((d) => d.ink === 'k');
+      const under = f.dots.filter((d) => d.x === f.dots[kick].x && d.y === f.dots[kick].y);
+      expect(under.length).toBeGreaterThan(1);
+      expect(under.at(-1)!.r).toBe(Math.min(...under.map((d) => d.r)));
+    }
   });
 
   it('has nothing in the air under reduced motion', () => {
