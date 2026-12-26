@@ -44,8 +44,8 @@ describe('barHits', () => {
     p.bars[0].k[0] = 1;
     p.bars[0].s[4] = 3;
     expect(barHits(p, 0, STRAIGHT)).toEqual([
-      { lane: 'k', value: 1, at: 0, limb: 'kickFoot' },
-      { lane: 's', value: 3, at: 0.25, limb: expect.any(String) },
+      { lane: 'k', value: 1, at: 0, written: 0, limb: 'kickFoot' },
+      { lane: 's', value: 3, at: 0.25, written: 0.25, limb: expect.any(String) },
     ]);
   });
 
@@ -56,6 +56,7 @@ describe('barHits', () => {
     const [beat, e] = barHits(p, 0, { swing: 100, feel: 0 });
     expect(beat.at).toBe(0);
     expect(e.at).toBeCloseTo(1.66 / 16, 10);
+    expect(e.written).toBe(1 / 16);
   });
 
   it('puts a note that leans ahead of beat 1 just before the turn starts', () => {
@@ -145,7 +146,11 @@ describe('turnHits', () => {
     const p = generated('funk', 9);
     const both = turnHits(p, { from: 0, steps: 32 }, STRAIGHT);
     const one = [0, 1].flatMap((bi) =>
-      barHits(p, bi, STRAIGHT).map((h) => ({ ...h, at: (h.at + bi) / 2 }))
+      barHits(p, bi, STRAIGHT).map((h) => ({
+        ...h,
+        at: (h.at + bi) / 2,
+        written: (h.written + bi) / 2,
+      }))
     );
     expect(both.map((h) => ({ ...h, at: h.at.toFixed(6) }))).toEqual(
       one.map((h) => ({ ...h, at: h.at.toFixed(6) }))

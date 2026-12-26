@@ -73,12 +73,15 @@ export function drawPoly(
   const bouncing = opts.drawing === 'balls' && !opts.still;
   const tones = TONES.filter((t) => shapes[t].length);
 
-  /* A corner is where its note sounds, so a ball lands with the sound though
-     swing has moved it off the pulse: the nearest hit within half a step. */
-  const near = (tone: PolyTone, t: number) =>
-    hits.find((h) => poly[tone].includes(h.lane) && Math.abs(h.at - t) * opts.steps < 0.5);
+  const toneOf = (h: CircleHit): PolyTone | null =>
+    poly.cross.includes(h.lane) ? 'cross' : poly.pulse.includes(h.lane) ? 'pulse' : null;
+  /** Whether a hit is the one written on a pulse, wherever swing has since put it. */
+  const isOn = (h: CircleHit, t: number) => Math.abs(h.written - t) < SAME;
+  /* A corner is where its note sounds, so a ball lands with the sound. */
   const times = (tone: PolyTone) =>
-    shapes[tone].map((t) => ((near(tone, t)?.at ?? t) + 1) % 1).sort((a, b) => a - b);
+    shapes[tone]
+      .map((t) => ((hits.find((h) => toneOf(h) === tone && isOn(h, t))?.at ?? t) + 1) % 1)
+      .sort((a, b) => a - b);
 
   const streams = tones.map((ink): CircleStream => {
     const own = times(ink);
@@ -95,15 +98,10 @@ export function drawPoly(
      to stay apart. */
   const scale = Math.max(0.5, Math.min(1, 32 / opts.steps));
   const dots = hits.map((h, i): CircleDot => {
-    const ink = poly.cross.includes(h.lane)
-      ? 'cross'
-      : poly.pulse.includes(h.lane)
-        ? 'pulse'
-        : h.lane;
-    // a note that lands on a corner of its own shape is what the shape is made of
-    const corner =
-      (ink === 'cross' || ink === 'pulse') &&
-      shapes[ink].some((t) => Math.abs(t - h.at) * opts.steps < 0.5);
+    const tone = toneOf(h);
+    const ink = tone ?? h.lane;
+    // a note on a corner of its own shape is what the shape is made of
+    const corner = !!tone && shapes[tone].some((t) => isOn(h, t));
     const size = !corner ? 5 : ink === 'pulse' ? 15 : 9.5;
     const [x, y] = onCircle(cx, cy, r, h.at);
     return {
@@ -134,7 +132,7 @@ export function drawPoly(
         y: round2(y),
         text: String(k + 1),
         beat: true,
-        ink: shared ? 'plain' : ink,
+        ink: shared ? undefined : ink,
       });
     });
   }

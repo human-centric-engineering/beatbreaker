@@ -309,7 +309,7 @@ describe('Stage — a polyrhythm keeps a view of its own (D89)', () => {
     expect(circle()).toBeNull();
     act(() => load('poly-0'));
     expect(circle()).toHaveAccessibleName(
-      'Section A, 3:2, round a circle: 3 on Floor tom, 3 to a turn; 2 on Snare, 2 to a turn'
+      'Section A, 3:2, time round 1 of 2, round a circle: 3 on Floor tom, 3 to a turn; 2 on Snare, 2 to a turn'
     );
     act(() => load(groove()));
     expect(circle()).toBeNull();

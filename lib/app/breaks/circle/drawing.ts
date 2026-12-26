@@ -111,8 +111,8 @@ export function joinPath(
 /** How a hit is drawn: a disc, a ring (a ghost, an open hat), or a disc crossed (a cross-stick). */
 export type DotLook = 'solid' | 'ring' | 'cross';
 
-/** What colours a mark: a lane's own colour, one of a polyrhythm's two rhythms', or neither. */
-export type Ink = LaneKey | 'cross' | 'pulse' | 'plain';
+/** What colours a mark: a lane's own colour, one of a polyrhythm's two rhythms', the playhead's brass, or none. */
+export type Ink = LaneKey | 'cross' | 'pulse' | 'now' | 'plain';
 
 export interface CircleDot {
   key: string;
@@ -268,7 +268,8 @@ function figure(
       : streams.map((s) => ({
           key: s.key,
           kind: 'ball',
-          ink: s.ink,
+          // a limb's ball is no one drum's
+          ink: s.ink === 'plain' ? 'now' : s.ink,
           r: layout === 'one' ? 8 : 6.8,
           at: (t) => bounceAt(cx, cy, r, s.times, t),
         }));

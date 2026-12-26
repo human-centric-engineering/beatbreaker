@@ -38,10 +38,21 @@ export function polyTurnSteps(pat: Pattern, poly: Poly): number {
   // both come round to the 1 together only after several of each
   const once = slidesOver(pat, poly) ? (cycle * bar) / gcd(cycle, bar) : cycle;
   if (once >= all) return all;
-  // fives over a single beat: one pulse is no shape, so a whole bar of them
-  const pulses = written(pat, poly.pulse, { from: 0, steps: once }).length;
-  if (once < bar && bar % once === 0 && poly.pulse.length && pulses < 2) return bar;
+  // fives to a beat: one pulse is no shape, so a whole bar of them
+  if (isPerBeat(pat, poly) && bar % once === 0) return bar;
   return once;
+}
+
+/**
+ * A figure inside one beat, with only the beat played against it: quintuplet
+ * sixteenths, named 5:4 for the four they replace. Told by the pulse notes of
+ * the whole pattern, so that taking one away does not redraw it.
+ */
+function isPerBeat(pat: Pattern, poly: Poly): boolean {
+  const cycle = cycleOf(poly);
+  const all = patSteps(pat) * pat.bars.length;
+  if (!poly.pulse.length || cycle > (groupsOf(meterOfPat(pat))[1]?.start ?? Infinity)) return false;
+  return written(pat, poly.pulse, { from: 0, steps: all }).length < 1.5 * (all / cycle);
 }
 
 /** Where `lanes` are written in `turn`, as shares of it: each moment once, in order, before any swing. */
@@ -71,12 +82,6 @@ function every(gap: number, turn: Turn): number[] {
   return out;
 }
 
-function isEven(times: readonly number[]): boolean {
-  return (
-    times.length > 1 && times.every((t, i) => Math.abs(t - times[0] - i / times.length) < 1e-6)
-  );
-}
-
 /** The beats of the meter, the pulse a player counts. */
 function beats(pat: Pattern, turn: Turn): number[] {
   const bar = patSteps(pat);
@@ -102,13 +107,12 @@ export function polyShapes(pat: Pattern, poly: Poly, turn: Turn): Record<PolyTon
   else crossTimes = every(slides ? cycleOf(poly) : poly.beat / (poly.tuplet ?? 1), turn);
 
   let pulseTimes: number[];
-  const [, against] = /^\d+:(\d+)$/.exec(poly.ratio) ?? [];
+  const against = Number(/^\d+:(\d+)$/.exec(poly.ratio)?.[1]);
+  const named = (device === 'cross-rhythm' || device === 'hemiola') && against > 0;
   if (slides) pulseTimes = every(patSteps(pat), turn);
-  // a pulse nobody plays (a study of the cross-rhythm alone) is only in the name
-  else if (!pulse.length && Number(against))
-    pulseTimes = every(cycleOf(poly) / Number(against), turn);
-  else if ((device === 'cross-rhythm' || device === 'hemiola') && isEven(pulseNotes))
-    pulseTimes = pulseNotes;
+  /* From the name, not from the notes: a kick added between two pulses, or one
+     taken away, leaves the four of a 3:4 a four. */
+  else if (named && !isPerBeat(pat, poly)) pulseTimes = every(cycleOf(poly) / against, turn);
   else pulseTimes = beats(pat, turn);
 
   return {

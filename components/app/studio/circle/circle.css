@@ -14,7 +14,8 @@
   /* a polyrhythm's two rhythms: colours no drum has, since a rhythm is not a drum */
   --c-cross: #ffb067;
   --c-pulse: #9cc9ff;
-  --c-plain: var(--p-ink);
+  --c-now: var(--brass-bright);
+  --c-plain: var(--p-dim);
 }
 .bb .circle-body {
   container: circle / inline-size;

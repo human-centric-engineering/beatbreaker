@@ -81,7 +81,8 @@ function LimbMark({ limb, lefty, cx, cy }: { limb: Limb; lefty: boolean; cx: num
 
 /** The colour each ink is: the lanes' own, as on the chart, and the circle's for the rest (`circle.css`). */
 function colourOf(ink: Ink): string {
-  if (ink === 'cross' || ink === 'pulse' || ink === 'plain') return `var(--c-${ink})`;
+  if (ink === 'cross' || ink === 'pulse' || ink === 'now' || ink === 'plain')
+    return `var(--c-${ink})`;
   return LANE_DEFS[ink].color;
 }
 

@@ -11,7 +11,7 @@ import { alongAt, drawPoly } from '@/lib/app/breaks/circle/poly-drawing';
 import { onCircle } from '@/lib/app/breaks/circle/drawing';
 import { reducePattern } from '@/lib/app/breaks/layers';
 import { patternFromPacked } from '@/lib/app/breaks/share';
-import { patSteps } from '@/lib/app/breaks/pattern';
+import { clonePattern, patSteps } from '@/lib/app/breaks/pattern';
 import type { Pattern, Poly } from '@/lib/app/breaks/types';
 import { testPolyrhythms } from '@/tests/helpers/catalogue';
 
@@ -122,6 +122,28 @@ describe('once round', () => {
   });
 });
 
+describe('a study somebody has edited', () => {
+  it('keeps its shapes and its turn when a pulse note goes, or an extra one comes', () => {
+    const p = clonePattern(named('3:4, quarter-note')) as PolyPattern;
+    p.bars[0].k[6] = 0;
+    expect(corners(p)).toEqual([3, 4]);
+    p.bars[0].k[6] = 1;
+    p.bars[0].k[8] = 1;
+    expect(corners(p)).toEqual([3, 4]);
+    const half = clonePattern(named('3:2, ride over kick')) as PolyPattern;
+    half.bars[0].k[6] = 0;
+    expect(polyTurnSteps(half, half.poly)).toBe(12);
+    expect(corners(half)).toEqual([3, 2]);
+  });
+
+  it('puts corners only where there is something left to play', () => {
+    const p = named('Threes of sixteenths');
+    const s = polyShapes(p, p.poly, { from: 32, steps: 16 });
+    expect(s.cross).toHaveLength(5);
+    expect(s.pulse).toHaveLength(4);
+  });
+});
+
 describe('polyNames', () => {
   it('names each rhythm and what plays it', () => {
     const names = (title: string) => {
@@ -178,6 +200,21 @@ describe('drawPoly', () => {
     expect(Math.hypot(x - f.cx, y - f.cy)).toBeCloseTo(f.r, 6);
   });
 
+  it('takes the note written on the pulse however hard it is swung, not one swung next to it', () => {
+    const q = named('Threes of sixteenths');
+    const all = { from: 0, steps: 48 };
+    const swung = turnHits(q, all, { swing: 100, feel: 0 });
+    const f = drawPoly(swung, polyShapes(q, q.poly, all), q.poly, {
+      drawing: 'balls',
+      steps: 48,
+    })[0];
+    const cross = f.streams.find((s) => s.key === 'cross')!.times.map((t) => t * 48);
+    expect(cross.slice(0, 3)).toEqual([0, 3.66, 6].map((t) => expect.closeTo(t, 6)));
+    // and only the accents are corners: 16 of the snare's 48
+    const big = Math.max(...f.dots.filter((d) => d.ink === 'cross').map((d) => d.r));
+    expect(f.dots.filter((d) => d.ink === 'cross' && d.r === big)).toHaveLength(16);
+  });
+
   it('bounces them under Balls, and moves neither under reduced motion', () => {
     expect(draw('balls').movers.map((m) => m.kind)).toEqual(['ball', 'ball']);
     expect(draw('balls').streams[0].path).not.toBe(draw('shapes').streams[0].path);
@@ -186,7 +223,7 @@ describe('drawPoly', () => {
 
   it('numbers each rhythm’s pulses, the one they share once', () => {
     expect(draw('shapes').counts.map((n) => [n.text, n.ink])).toEqual([
-      ['1', 'plain'],
+      ['1', undefined],
       ['2', 'pulse'],
       ['2', 'cross'],
       ['3', 'cross'],

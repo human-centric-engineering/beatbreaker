@@ -28,6 +28,9 @@ import { useStoredSetting } from '@/lib/app/breaks/use-stored-setting';
 
 const STILL = '(prefers-reduced-motion: reduce)';
 
+/** A section not there to measure. */
+const ONE_BAR = { bar: 16, turn: 16, all: 16 };
+
 /** One time round the circle: the section, and which turn of it. */
 interface Round {
   letter: SectionLetter;
@@ -57,20 +60,29 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
      Of the whole pattern, so a layer that plays one rhythm alone still goes
      round in the same time. */
   const lengths = useMemo(() => {
-    const out: Partial<Record<SectionLetter, { bar: number; turn: number }>> = {};
+    const out: Partial<Record<SectionLetter, { bar: number; turn: number; all: number }>> = {};
     for (const l of c.letters) {
       const p: Pattern | null | undefined = c.patterns?.[l];
       if (!p) continue;
-      out[l] = { bar: patSteps(p), turn: p.poly ? polyTurnSteps(p, p.poly) : patSteps(p) };
+      const bar = patSteps(p);
+      const turn = p.poly ? polyTurnSteps(p, p.poly) : bar;
+      out[l] = { bar, turn, all: bar * p.bars.length };
     }
     return out;
   }, [c.patterns, c.letters]);
+  /* The steps of turn `n` of a section: fewer in the last, where the section
+     is not a whole number of cycles, since that is all of it that is played. */
+  const turnOf = (l: SectionLetter, n: number) => {
+    const { turn, all } = lengths[l] ?? ONE_BAR;
+    return { from: n * turn, steps: Math.max(1, Math.min(turn, all - n * turn)) };
+  };
   /** `at` of the way through a bar of a section, as a turn and how far round it. */
   const roundAt = (l: SectionLetter, barIdx: number, at: number) => {
-    const { bar, turn } = lengths[l] ?? { bar: 16, turn: 16 };
+    const { bar, turn } = lengths[l] ?? ONE_BAR;
     const step = (barIdx + at) * bar;
     const n = Math.floor(step / turn + 1e-9);
-    return { letter: l, turn: n, at: Math.max(0, step / turn - n) };
+    const { from, steps } = turnOf(l, n);
+    return { letter: l, turn: n, at: Math.max(0, (step - from) / steps) };
   };
 
   /* The turn on show: the one sounding; else the one looked at with the
@@ -98,18 +110,18 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
   const wanted = c.playing ? (heard ?? from) : (lookedHere ?? rest);
   const letter = c.view[wanted.letter] ? wanted.letter : 'A';
   const pat: Pattern | null = c.view[letter] ?? null;
-  const { bar, turn: steps } = lengths[letter] ?? { bar: 16, turn: 16 };
-  const turns = Math.max(1, Math.ceil(((pat?.bars.length ?? 1) * bar) / steps));
+  const { bar, turn: whole, all } = lengths[letter] ?? ONE_BAR;
+  const turns = Math.max(1, Math.ceil(all / whole));
   // a bar taken away under the playhead: the last there is
   const turn = Math.min(wanted.turn, turns - 1);
+  const { from: start, steps } = turnOf(letter, turn);
 
   const hits = useMemo(
-    () =>
-      pat ? turnHits(pat, { from: turn * steps, steps }, { swing: c.swing, feel: c.feel }) : [],
-    [pat, turn, steps, c.swing, c.feel]
+    () => (pat ? turnHits(pat, { from: start, steps }, { swing: c.swing, feel: c.feel }) : []),
+    [pat, start, steps, c.swing, c.feel]
   );
   const groove = useGrooveCircle(pat, hits, still);
-  const poly = usePolyCircle(pat, hits, { from: turn * steps, steps }, still);
+  const poly = usePolyCircle(pat, hits, { from: start, steps }, still);
   const face = poly ?? groove;
   const { figures } = face;
 
@@ -139,31 +151,31 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
 
   const look = (by: 1 | -1) =>
     setLooked({ letter, turn: Math.min(turns - 1, Math.max(0, turn + by)) });
-  const name = pat?.poly ? pat.poly.ratio : `bar ${turn + 1} of ${turns}`;
+  const nth = `${turn + 1} of ${turns}`;
+  const study = pat?.poly;
+  const name = study ? `${study.ratio}${turns > 1 ? `, time round ${nth}` : ''}` : `bar ${nth}`;
+  const unit = study ? 'time round' : 'bar';
+  const stepper = (by: 1 | -1) => (
+    <button
+      type="button"
+      className="player-btn"
+      aria-label={`${by < 0 ? 'Previous' : 'Next'} ${unit}`}
+      title={
+        c.playing
+          ? 'Pause to look through the section'
+          : `The ${unit} ${by < 0 ? 'before' : 'after'}`
+      }
+      disabled={c.playing || (by < 0 ? turn === 0 : turn >= turns - 1)}
+      onClick={() => look(by)}
+    >
+      {by < 0 ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
+    </button>
+  );
   const steppers =
-    // half a bar of a 3:2 is like the other half; bars are not alike
-    turns > 1 && steps >= bar ? (
+    turns > 1 ? (
       <span className="circle-steppers">
-        <button
-          type="button"
-          className="player-btn"
-          aria-label="Previous bar"
-          title={c.playing ? 'Pause to look through the bars' : 'The bar before'}
-          disabled={c.playing || turn === 0}
-          onClick={() => look(-1)}
-        >
-          <ChevronLeft size={18} />
-        </button>
-        <button
-          type="button"
-          className="player-btn"
-          aria-label="Next bar"
-          title={c.playing ? 'Pause to look through the bars' : 'The bar after'}
-          disabled={c.playing || turn >= turns - 1}
-          onClick={() => look(1)}
-        >
-          <ChevronRight size={18} />
-        </button>
+        {stepper(-1)}
+        {stepper(1)}
       </span>
     ) : null;
 
@@ -186,7 +198,10 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
                 {steppers}
               </div>
               {pat?.poly ? (
-                <p className="circle-once">Once round is {turnWords(pat, steps)}</p>
+                <p className="circle-once">
+                  Once round is {turnWords(pat, steps)}
+                  {turns > 1 ? ` · ${nth}` : null}
+                </p>
               ) : null}
             </div>
             {wide ? keys : null}

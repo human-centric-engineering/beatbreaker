@@ -364,7 +364,7 @@ describe('a polyrhythm', () => {
   it('is its two rhythms, each with a tick box, and its own controls', async () => {
     const user = userEvent.setup();
     render(<CircleView onView={vi.fn()} />);
-    expect(screen.getByText('Once round is 2 beats')).toBeInTheDocument();
+    expect(screen.getByText(/Once round is 2 beats/)).toBeInTheDocument();
     expect(screen.queryByRole('radiogroup', { name: 'Layout' })).toBeNull();
     expect(screen.queryByRole('checkbox', { name: 'Kick' })).toBeNull();
     expect(document.querySelectorAll('.circle-join')).toHaveLength(2);
@@ -374,6 +374,31 @@ describe('a polyrhythm', () => {
     expect(dots('s')).toHaveLength(2);
     await user.click(screen.getByRole('radio', { name: 'Balls' }));
     expect(JSON.parse(localStorage.getItem('bb.polyDrawing') ?? 'null')).toBe('balls');
+  });
+
+  it('says which time round it is while stopped, and steps through them', async () => {
+    const user = userEvent.setup();
+    fake = studio();
+    render(<CircleView onView={vi.fn()} />);
+    expect(screen.getByText(/Once round is 2 beats · 1 of 2/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Next time round' }));
+    expect(screen.getByRole('img', { name: /3:2, time round 2 of 2/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next time round' })).toBeDisabled();
+  });
+
+  it('goes round a last part of a cycle in the time it takes, all the way', () => {
+    const entry = testPolyrhythms().entries.find((e) =>
+      e.title.startsWith('Threes of sixteenths')
+    )!;
+    A = patternFromPacked(entry.doc);
+    A.bars = [...A.bars, A.bars[0]];
+    fake = studio({ playing: true });
+    render(<CircleView onView={vi.fn()} />);
+    send(8, 3);
+    frame(56 * DUR);
+    frame(56 * DUR);
+    expect(screen.getByText(/Once round is 1 bar · 2 of 2/)).toBeInTheDocument();
+    expect(headAt()).toBeCloseTo(0.5, 3);
   });
 
   it('goes round once a cycle: twice in this bar', () => {

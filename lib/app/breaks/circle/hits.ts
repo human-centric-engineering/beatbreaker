@@ -26,6 +26,8 @@ export interface CircleHit {
    * and sounds as the one before it ends.
    */
   at: number;
+  /** Where it is written, as a share of the turn: `at` before swing and feel move it. */
+  written: number;
   /** The limb that plays it, or null for a part no limb does (a shaker). */
   limb: Limb | null;
 }
@@ -105,6 +107,8 @@ export function turnHits(pat: Pattern, turn: Turn, play: CirclePlay): CircleHit[
         lane: v.lane,
         value: v.tuplet?.value ?? bar[v.lane][i],
         at: (step + v.offset - turn.from) / turn.steps,
+        // a tuplet's note is written where it sounds: neither swing nor feel moves it
+        written: (step + (v.tuplet ? v.offset : 0) - turn.from) / turn.steps,
         limb: limb ?? null,
       });
     }

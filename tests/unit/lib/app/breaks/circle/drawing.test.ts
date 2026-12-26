@@ -17,6 +17,7 @@ import { M44, meterOf } from '@/lib/app/breaks/meter';
 const hit = (lane: CircleHit['lane'], at: number, over: Partial<CircleHit> = {}): CircleHit => ({
   lane,
   at,
+  written: at,
   value: 2,
   limb: lane === 'k' ? 'kickFoot' : lane === 's' ? 'other' : 'lead',
   ...over,
@@ -158,6 +159,12 @@ describe('drawCircle, by limb', () => {
     expect(limbName('lead', false)).toBe('Right hand');
     expect(limbName('lead', true)).toBe('Left hand');
     expect(limbName('hatFoot', true)).toBe('Right foot');
+  });
+
+  it('bounces a limb’s ball in the playhead’s brass, and joins its hits quietly', () => {
+    const [, lead] = drawCircle(hits, M44, { layout: 'limbs', playhead: 'bounce' });
+    expect(lead.movers.map((m) => m.ink)).toEqual(['now']);
+    expect(lead.streams.map((s) => s.ink)).toEqual(['plain']);
   });
 
   it('keeps every circle, its name and its dots in the box', () => {
