@@ -179,6 +179,25 @@
   opacity: 0.6;
   fill-opacity: 0.12;
 }
+/* a ball's way along, to follow rather than to see as a shape */
+.bb .circle-join.dashed {
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+}
+.bb .circle-guide {
+  fill: none;
+  stroke: rgb(244 239 227 / 0.28);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+.bb .circle-block {
+  opacity: 0.18;
+}
+.bb .circle-dot rect {
+  fill: currentColor;
+  fill-opacity: 0.4;
+}
 /* Each disc is edged in the ground's own colour, so one inside another reads as two. */
 .bb .circle-dot circle {
   fill: currentColor;
@@ -205,6 +224,9 @@
   stroke: var(--brass);
   stroke-width: 1.5;
   opacity: 0.6;
+}
+.bb .circle-arm.bold {
+  stroke-width: 3;
 }
 /* A ring round the hits rather than a dot over them: at rest it is on beat 1, with most of the bar's drums under it. */
 .bb .circle-head {
@@ -265,6 +287,10 @@
   .bb .circle-looks .player-seg button {
     min-height: 44px;
     padding: 0 14px;
+  }
+  /* six ways to draw it, on one line */
+  .bb .circle-looks .player-seg.many button {
+    padding: 0 7px;
   }
   .bb .circle-looks .circle-key,
   .bb .circle-steppers .player-btn {

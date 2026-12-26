@@ -5291,9 +5291,9 @@ PR holds are in [`circle-view-plan.md`](./circle-view-plan.md).
 | PR   | What                                                                                                                 | Status                                             |
 | ---- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | 17-a | The view and its switch; One circle and By limb; Sweep and Bounce; tick boxes for the drums and the limbs; the phone | Built and gated 2026-12-26, `phase-17-circle-view` |
-| 17-b | Polyrhythms as Shapes and Balls, opening in the circle view                                                          | Built 2026-12-26, `phase-17-circle-view`           |
-| 17-c | Rings, By drum, the Shape playhead, two bars to a turn, Hear only these                                              | Built 2026-12-26, `phase-17-circle-view`           |
-| 17-d | Side by side, Star, Bars and Flower                                                                                  |                                                    |
+| 17-b | Polyrhythms as Shapes and Balls, opening in the circle view                                                          | Built and gated 2026-12-26, `phase-17-circle-view` |
+| 17-c | Rings, By drum, the Shape playhead, two bars to a turn, Hear only these                                              | Built and gated 2026-12-26, `phase-17-circle-view` |
+| 17-d | Side by side, Star, Bars and Flower                                                                                  | Built 2026-12-26, `phase-17-circle-view`           |
 | 17-e | A small circle beside each pattern in the lists                                                                      |                                                    |
 
 **Done when:** a drummer can open any break in the circle view, see which

@@ -293,6 +293,51 @@ describe('changing how many bars go round', () => {
   });
 });
 
+describe('more ways to draw a polyrhythm (17-d)', () => {
+  it('draws each it offers, and moves it with the music', async () => {
+    const user = userEvent.setup();
+    A = patternFromPacked(testPolyrhythms().entries[0].doc);
+    fake = studio({ playing: true });
+    render(<CircleView onView={vi.fn()} />);
+    const heads = () =>
+      [...document.querySelectorAll('[data-head]')].map((n) => n.getAttribute('cx'));
+    const pick = (name: string) => user.click(screen.getByRole('radio', { name }));
+    await pick('Side');
+    expect([...document.querySelectorAll('.circle-name')].map((n) => n.textContent)).toEqual([
+      '3 Floor tom',
+      '2 Snare',
+    ]);
+    await pick('Balls');
+    expect(document.querySelectorAll('.circle-join.dashed')).toHaveLength(2);
+    await pick('Bars');
+    expect(document.querySelectorAll('.circle-block')).toHaveLength(5);
+    send(0);
+    frame(0.2 * DUR);
+    const before = heads();
+    const arm = document.querySelector('[data-arm]')!;
+    const from = arm.getAttribute('x1');
+    frame(0.8 * DUR);
+    expect(heads()).not.toEqual(before);
+    // the line stands up: both its ends move
+    expect(arm.getAttribute('x1')).not.toBe(from);
+    expect(arm.getAttribute('x1')).toBe(arm.getAttribute('x2'));
+    await pick('Flower');
+    expect(document.querySelectorAll('[data-arm]')).toHaveLength(2);
+  });
+
+  it('offers no flower where the two make none, and draws shapes if one was chosen', () => {
+    localStorage.setItem('bb.polyDrawing', JSON.stringify('flower'));
+    const entry = testPolyrhythms().entries.find((e) =>
+      e.title.startsWith('Threes of sixteenths')
+    )!;
+    A = patternFromPacked(entry.doc);
+    fake = studio();
+    render(<CircleView onView={vi.fn()} />);
+    expect(screen.queryByRole('radio', { name: 'Flower' })).toBeNull();
+    expect(screen.getByRole('radio', { name: 'Shapes' })).toBeChecked();
+  });
+});
+
 describe('Hear only these', () => {
   it('goes by the boxes of the pattern playing, not of the one on show', async () => {
     const user = userEvent.setup();

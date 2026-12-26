@@ -64,7 +64,7 @@ function bouncePoint(
 }
 
 /** The hit a ball last left at `at`, and how much of the way it is to the next. */
-function legAt(times: readonly number[], at: number): { i: number; gap: number; u: number } {
+export function legAt(times: readonly number[], at: number): { i: number; gap: number; u: number } {
   // before the first hit, the ball is still on its way from the last
   let i = times.length - 1;
   if (times[0] <= at + 1e-9)
@@ -159,6 +159,15 @@ export interface CircleDot {
   y: number;
   r: number;
   look: DotLook;
+  /** Drawn as this block rather than a disc (Bars). */
+  box?: Block;
+}
+
+export interface Block {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
 }
 
 /** The hits one line joins and one ball bounces between. */
@@ -173,6 +182,8 @@ export interface CircleStream {
   path: string;
   /** A shape to see as one, its inside tinted too. */
   filled?: boolean;
+  /** A line to follow rather than a shape: a ball's way along. */
+  dashed?: boolean;
 }
 
 /** Something that moves with the music: where it is at any point of the turn. */
@@ -183,8 +194,10 @@ export interface CircleMover {
   ink: Ink;
   r: number;
   at: (turn: number) => Point;
-  /** Where the hand that points at it turns, if it has one. */
-  pivot?: Point;
+  /** The other end of the hand that points at it, if it has one: a middle, or something moving too. */
+  pivot?: Point | ((turn: number) => Point);
+  /** What colours that hand, where it is more than a pointer. */
+  arm?: Ink;
 }
 
 export interface CircleFigure {
@@ -193,6 +206,9 @@ export interface CircleFigure {
   limb: Limb | null;
   /** Whose circle it is, printed under it, where there is more than one. */
   name?: string;
+  /** Where that is, if not just under the rim, and in what colour. */
+  nameY?: number;
+  nameInk?: Ink;
   cx: number;
   cy: number;
   r: number;
@@ -204,6 +220,10 @@ export interface CircleFigure {
   counts: { x: number; y: number; text: string; beat: boolean; ink?: Ink }[];
   streams: CircleStream[];
   dots: CircleDot[];
+  /** Faint blocks behind the hits, for each pulse, played or not (Bars). */
+  blocks?: (Block & { ink: Ink })[];
+  /** A line that is only there to be seen: a floor, or a flower. */
+  guides?: { path: string; ink?: Ink }[];
   movers: CircleMover[];
 }
 

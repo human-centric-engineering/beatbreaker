@@ -7,8 +7,13 @@ import { describe, expect, it } from 'vitest';
 
 import { turnHits } from '@/lib/app/breaks/circle/hits';
 import { polyNames, polyShapes, polyTurnSteps, turnWords } from '@/lib/app/breaks/circle/poly';
-import { drawPoly } from '@/lib/app/breaks/circle/poly-drawing';
-import { alongAt, onCircle } from '@/lib/app/breaks/circle/drawing';
+import {
+  POLY_DRAWINGS,
+  type PolyDrawing,
+  drawPoly,
+  flowers,
+} from '@/lib/app/breaks/circle/poly-drawing';
+import { CIRCLE_BOX, type CircleFigure, alongAt, onCircle } from '@/lib/app/breaks/circle/drawing';
 import { reducePattern } from '@/lib/app/breaks/layers';
 import { patternFromPacked } from '@/lib/app/breaks/share';
 import { clonePattern, patSteps } from '@/lib/app/breaks/pattern';
@@ -164,7 +169,7 @@ describe('drawPoly', () => {
   const p = named('3:2, hands');
   const turn = { from: 0, steps: 12 };
   const hits = turnHits(p, turn, { swing: 0, feel: 0 });
-  const draw = (drawing: 'shapes' | 'balls', still = false) =>
+  const draw = (drawing: 'shapes' | 'star', still = false) =>
     drawPoly(hits, polyShapes(p, p.poly, turn), p.poly, { drawing, steps: 12, still })[0];
 
   it('runs a ball round each shape, on a corner as its pulse sounds', () => {
@@ -188,7 +193,7 @@ describe('drawPoly', () => {
   it('moves a corner to where swing puts its note, so the ball lands as it sounds', () => {
     const late = hits.map((h) => (h.lane === 't3' && h.at > 0.5 ? { ...h, at: h.at + 0.02 } : h));
     const f = drawPoly(late, polyShapes(p, p.poly, turn), p.poly, {
-      drawing: 'balls',
+      drawing: 'star',
       steps: 12,
     })[0];
     expect(f.streams.find((s) => s.key === 'cross')?.times).toEqual([
@@ -205,7 +210,7 @@ describe('drawPoly', () => {
     const all = { from: 0, steps: 48 };
     const swung = turnHits(q, all, { swing: 100, feel: 0 });
     const f = drawPoly(swung, polyShapes(q, q.poly, all), q.poly, {
-      drawing: 'balls',
+      drawing: 'star',
       steps: 48,
     })[0];
     const cross = f.streams.find((s) => s.key === 'cross')!.times.map((t) => t * 48);
@@ -215,10 +220,10 @@ describe('drawPoly', () => {
     expect(f.dots.filter((d) => d.ink === 'cross' && d.r === big)).toHaveLength(16);
   });
 
-  it('bounces them under Balls, and moves neither under reduced motion', () => {
-    expect(draw('balls').movers.map((m) => m.kind)).toEqual(['ball', 'ball']);
-    expect(draw('balls').streams[0].path).not.toBe(draw('shapes').streams[0].path);
-    expect(draw('balls', true).movers.map((m) => m.kind)).toEqual(['ring']);
+  it('bounces them under Star, and moves neither under reduced motion', () => {
+    expect(draw('star').movers.map((m) => m.kind)).toEqual(['ball', 'ball']);
+    expect(draw('star').streams[0].path).not.toBe(draw('shapes').streams[0].path);
+    expect(draw('star', true).movers.map((m) => m.kind)).toEqual(['ring']);
   });
 
   it('numbers each rhythm’s pulses, the one they share once', () => {
@@ -259,5 +264,128 @@ describe('alongAt', () => {
     expect(alongAt(0, 0, 10, [0], 0.7)).toEqual([expect.closeTo(0, 9), expect.closeTo(-10, 9)]);
     const [x, y] = alongAt(0, 0, 10, [0.25, 0.75], 0);
     expect(Math.hypot(x, y)).toBeCloseTo(0, 9);
+  });
+});
+
+describe('drawPoly, the other ways (17-d)', () => {
+  const p = named('3:2, ride over kick');
+  const turn = { from: 0, steps: polyTurnSteps(p, p.poly) };
+  const shapes = polyShapes(p, p.poly, turn);
+  const hits = turnHits(p, turn, { swing: 0, feel: 0 });
+  const draw = (drawing: PolyDrawing, over: { still?: boolean; cross?: number[] } = {}) =>
+    drawPoly(hits, { ...shapes, ...(over.cross && { cross: over.cross }) }, p.poly, {
+      drawing,
+      steps: turn.steps,
+      still: over.still,
+      names: { cross: '3', pulse: '2' },
+    });
+  const mover = (f: CircleFigure, key: string) => f.movers.find((m) => m.key === key)!;
+
+  it('puts a circle each side by side, a ball on a corner as its pulse sounds', () => {
+    const figs = draw('side');
+    expect(figs.map((f) => f.name)).toEqual(['3', '2']);
+    expect(figs.map((f) => f.streams[0].times.length)).toEqual([3, 2]);
+    figs.forEach((f) =>
+      f.streams[0].times.forEach((t) => {
+        const [x, y] = mover(f, f.key).at(t);
+        const [a, b] = onCircle(f.cx, f.cy, f.r, t);
+        expect(x).toBeCloseTo(a, 6);
+        expect(y).toBeCloseTo(b, 6);
+      })
+    );
+  });
+
+  it('lands each ball on its floor as its pulse sounds, and higher for a longer wait', () => {
+    const [three, two] = draw('balls');
+    const top = (f: CircleFigure) =>
+      Math.min(...Array.from({ length: 100 }, (_, i) => mover(f, f.key).at(i / 100)[1]));
+    for (const f of [three, two]) {
+      const ball = mover(f, f.key);
+      for (const t of f.streams[0].times) expect(ball.at(t)[1] + ball.r).toBeCloseTo(f.cy - 7, 6);
+    }
+    expect(two.cy - top(two)).toBeGreaterThan(three.cy - top(three));
+    // on the way along together
+    expect(mover(three, 'cross').at(0.4)[0]).toBeCloseTo(mover(two, 'pulse').at(0.4)[0], 6);
+  });
+
+  it('gives Bars a block a pulse, as long as the wait for the next, under one line', () => {
+    const [f] = draw('bars');
+    const wide = (ink: string) => f.blocks!.filter((b) => b.ink === ink).map((b) => b.w);
+    expect(wide('cross')).toHaveLength(3);
+    expect(wide('pulse')).toHaveLength(2);
+    expect(wide('pulse')[0] / wide('cross')[0]).toBeCloseTo(1.5, 1);
+    expect(f.dots.filter((d) => d.box)).toHaveLength(5);
+    const line = mover(f, 'now');
+    f.blocks!.forEach((b) => {
+      const t = (b.x - 20) / 560;
+      expect(line.at(t)[0]).toBeCloseTo(b.x, 1);
+    });
+    if (typeof line.pivot !== 'function') throw new Error('the line stands on itself');
+    expect(line.pivot(0.3)[0]).toBe(line.at(0.3)[0]);
+  });
+
+  it('draws a petal for every pulse of both, a ball at the top as each sounds', () => {
+    const [f] = draw('flower');
+    for (const tone of ['cross', 'pulse'] as const)
+      for (const t of shapes[tone]) {
+        const [x, y] = mover(f, tone).at(t);
+        expect(x).toBeCloseTo(f.cx, 6);
+        expect(y).toBeLessThan(f.cy - 200);
+      }
+    // the tip is furthest out once a petal
+    const out = Array.from({ length: 1000 }, (_, i) => {
+      const [x, y] = mover(f, 'tip').at(i / 1000);
+      return Math.hypot(x - f.cx, y - f.cy);
+    });
+    const peaks = out.filter((d, i) => d >= out.at(i - 1)! && d > out[(i + 1) % out.length]);
+    expect(peaks).toHaveLength(5);
+  });
+
+  it('offers a flower only to two different, even rhythms with room for the petals', () => {
+    expect(flowers(shapes)).toBe(true);
+    expect(flowers({ cross: [0, 0.5], pulse: [0, 0.5] })).toBe(false);
+    expect(flowers({ cross: [0, 0.3, 0.6], pulse: [0, 0.5] })).toBe(false);
+    expect(flowers({ cross: [], pulse: [0, 0.5] })).toBe(false);
+    const even = (n: number) => Array.from({ length: n }, (_, i) => i / n);
+    expect(flowers({ cross: even(16), pulse: even(12) })).toBe(false);
+    // one of them unticked leaves no flower: the shape that is left
+    expect(draw('flower', { cross: [] })[0].key).toBe('poly');
+  });
+
+  it('has nothing in the air under reduced motion', () => {
+    for (const drawing of POLY_DRAWINGS)
+      for (const f of draw(drawing, { still: true }))
+        expect(f.movers.map((m) => m.key)).toEqual(['now']);
+  });
+
+  it('keeps every study inside the box, both rhythms or neither, in every drawing', () => {
+    const { w, h } = CIRCLE_BOX;
+    for (const e of testPolyrhythms().entries) {
+      const q = patternFromPacked(e.doc);
+      if (!q.poly) continue;
+      const all = { from: 0, steps: polyTurnSteps(q, q.poly) };
+      const s = polyShapes(q, q.poly, all);
+      const own = turnHits(q, all, { swing: 60, feel: 100 });
+      for (const drawing of POLY_DRAWINGS)
+        for (const given of [s, { cross: [], pulse: [] }])
+          for (const f of drawPoly(own, given, q.poly, { drawing, steps: all.steps })) {
+            const keys = f.movers.map((m) => m.key);
+            expect(new Set(keys).size).toBe(keys.length);
+            const points = [
+              ...f.dots.map((d) => [d.x, d.y]),
+              ...[0, 0.13, 0.5, 0.99].flatMap((t) => f.movers.map((m) => m.at(t))),
+              ...(f.blocks ?? []).flatMap((b) => [
+                [b.x, b.y],
+                [b.x + b.w, b.y + b.h],
+              ]),
+            ];
+            for (const [x, y] of points) {
+              expect(x).toBeGreaterThan(0);
+              expect(x).toBeLessThan(w);
+              expect(y).toBeGreaterThan(0);
+              expect(y).toBeLessThan(h);
+            }
+          }
+    }
   });
 });

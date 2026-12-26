@@ -9,13 +9,34 @@ import type { HearsNote } from '@/lib/app/breaks/audio/transport';
 import { POLY_DRAWING } from '@/lib/app/breaks/browser-keys';
 import type { CircleHit, Turn } from '@/lib/app/breaks/circle/hits';
 import { type PolyTone, polyNames, polyShapes } from '@/lib/app/breaks/circle/poly';
-import { drawPoly } from '@/lib/app/breaks/circle/poly-drawing';
+import {
+  POLY_DRAWINGS,
+  type PolyDrawing,
+  STILL_DRAWINGS,
+  drawPoly,
+  flowers,
+} from '@/lib/app/breaks/circle/poly-drawing';
 import type { LaneKey, Pattern, Poly } from '@/lib/app/breaks/types';
 import { useStoredSetting } from '@/lib/app/breaks/use-stored-setting';
 
 /** The rhythm set against the pulse first, as a ratio names them: the 3, then the 2. */
 const TONES: PolyTone[] = ['cross', 'pulse'];
 type Part = PolyTone | 'rest';
+
+const WAYS: Record<PolyDrawing, { face: string; title: string }> = {
+  shapes: {
+    face: 'Shapes',
+    title: 'Two shapes in one circle: a ball is on a corner as each pulse sounds',
+  },
+  side: { face: 'Side', title: 'Side by side: a circle for each rhythm' },
+  star: { face: 'Star', title: 'Two balls bouncing in from one rim, whose ways cross in a star' },
+  balls: { face: 'Balls', title: 'Two balls bouncing left to right, each landing on its pulses' },
+  bars: { face: 'Bars', title: 'Two rows of blocks, and one line crossing both' },
+  flower: {
+    face: 'Flower',
+    title: 'Two arms turning against each other draw a petal for every pulse of both',
+  },
+};
 
 /** Which rhythm a drum is in, or neither. */
 function partOf(poly: Poly, lane: LaneKey): Part {
@@ -39,35 +60,50 @@ export function usePolyCircle(
   const poly = pat?.poly;
   const { from, steps } = turn;
 
+  const shapes = useMemo(
+    () => (pat && poly ? polyShapes(pat, poly, { from, steps }) : { cross: [], pulse: [] }),
+    [pat, poly, from, steps]
+  );
+  const names = useMemo(() => (pat && poly ? polyNames(pat, poly) : null), [pat, poly]);
+  /* Those there are to choose from: not a flower where the two make none, nor,
+     under reduced motion, one that is all balls in the air (D93). */
+  const ways = POLY_DRAWINGS.filter(
+    (d) => (d !== 'flower' || flowers(shapes)) && (!still || STILL_DRAWINGS.includes(d))
+  );
+  const shownAs = ways.includes(drawing) ? drawing : 'shapes';
   const figures = useMemo(() => {
-    if (!pat || !poly) return [];
-    const shapes = polyShapes(pat, poly, { from, steps });
+    if (!poly || !names) return [];
     return drawPoly(
       hits.filter((h) => !off[partOf(poly, h.lane)]),
       { cross: off.cross ? [] : shapes.cross, pulse: off.pulse ? [] : shapes.pulse },
       poly,
-      { drawing, steps, still }
+      {
+        drawing: shownAs,
+        steps,
+        still,
+        names: {
+          cross: `${names.cross.name} ${names.cross.on}`.trim(),
+          pulse: `${names.pulse.name} ${names.pulse.on}`.trim(),
+        },
+      }
     );
-  }, [pat, poly, hits, from, steps, off, drawing, still]);
+  }, [poly, names, hits, shapes, steps, off, shownAs, still]);
 
   const hears = useCallback<HearsNote>(
     ({ pat: playing, voice }) => !(playing.poly && off[partOf(playing.poly, voice.lane)]),
     [off]
   );
 
-  if (!pat || !poly) return { face: null, hears };
-  const names = polyNames(pat, poly);
+  if (!poly || !names) return { face: null, hears };
   const count = (lanes: readonly string[]) => hits.filter((h) => lanes.includes(h.lane)).length;
   const others = hits.length - count([...poly.cross, ...poly.pulse]);
-  const drawn = figures[0]?.streams ?? [];
   const face: CircleFace = {
     figures,
     join: true,
-    says: [...drawn]
-      .reverse()
-      .map((s) => {
-        const name = names[s.key === 'cross' ? 'cross' : 'pulse'];
-        return `${name.name}${name.on ? ` on ${name.on}` : ''}, ${s.times.length} to a turn`;
+    says: TONES.filter((tone) => !off[tone] && shapes[tone].length)
+      .map((tone) => {
+        const { name, on } = names[tone];
+        return `${name}${on ? ` on ${on}` : ''}, ${shapes[tone].length} to a turn`;
       })
       .join('; '),
     keys: (
@@ -97,24 +133,13 @@ export function usePolyCircle(
         ) : null}
       </fieldset>
     ),
-    looks: still ? null : (
+    looks: (
       <Segmented
         label="Drawn as"
         small
-        className="player-seg"
-        options={[
-          {
-            value: 'shapes' as const,
-            face: 'Shapes',
-            title: 'Two shapes in one circle: a ball is on a corner as each pulse sounds',
-          },
-          {
-            value: 'balls' as const,
-            face: 'Balls',
-            title: 'Two balls bouncing, each landing on its own pulses',
-          },
-        ]}
-        value={drawing}
+        className="player-seg many"
+        options={ways.map((value) => ({ value, ...WAYS[value] }))}
+        value={shownAs}
         onChange={setDrawing}
       />
     ),

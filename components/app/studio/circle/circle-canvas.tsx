@@ -2,7 +2,13 @@
 
 import { memo, useImperativeHandle, useRef } from 'react';
 
-import { CIRCLE_BOX, type CircleFigure, type Ink, limbSide } from '@/lib/app/breaks/circle/drawing';
+import {
+  type Block,
+  CIRCLE_BOX,
+  type CircleFigure,
+  type Ink,
+  limbSide,
+} from '@/lib/app/breaks/circle/drawing';
 import type { Limb } from '@/lib/app/breaks/drummer/kit-layout';
 import { LANE_DEFS } from '@/lib/app/breaks/lanes';
 
@@ -80,6 +86,11 @@ function colourOf(ink: Ink): string {
   return LANE_DEFS[ink].color;
 }
 
+/** A hit that is a block rather than a disc. */
+function BlockMark({ box, ...rest }: { box: Block } & React.SVGProps<SVGRectElement>) {
+  return <rect x={box.x} y={box.y} width={box.w} height={box.h} rx={4} {...rest} />;
+}
+
 /**
  * The circles, drawn (Phase 17). What stands still is React's, once a bar; the
  * playhead, the balls and the flashes are moved through the handle, straight
@@ -133,7 +144,13 @@ export const CircleCanvas = memo(function CircleCanvas({
         arms.forEach((el, i) => {
           el.style.opacity = shown;
           if (!beat || !pointing[i]) return;
-          const [x, y] = pointing[i].at(beat.at);
+          const { at, pivot } = pointing[i];
+          const [x, y] = at(beat.at);
+          if (typeof pivot === 'function') {
+            const [x1, y1] = pivot(beat.at);
+            el.setAttribute('x1', x1.toFixed(2));
+            el.setAttribute('y1', y1.toFixed(2));
+          }
           el.setAttribute('x2', x.toFixed(2));
           el.setAttribute('y2', y.toFixed(2));
         });
@@ -182,10 +199,35 @@ export const CircleCanvas = memo(function CircleCanvas({
         <g key={f.key} data-figure={f.key}>
           {f.limb ? <LimbMark limb={f.limb} lefty={lefty} cx={f.cx} cy={f.cy} /> : null}
           {f.name ? (
-            <text className="circle-name" x={f.cx} y={f.cy + f.r + (f.limb ? 28 : 21)}>
+            <text
+              className="circle-name"
+              x={f.cx}
+              y={f.nameY ?? f.cy + f.r + (f.limb ? 28 : 21)}
+              style={f.nameInk && { fill: colourOf(f.nameInk) }}
+            >
               {f.name}
             </text>
           ) : null}
+          {f.guides?.map((g, i) => (
+            <path
+              key={i}
+              className="circle-guide"
+              d={g.path}
+              style={g.ink && { stroke: colourOf(g.ink) }}
+            />
+          ))}
+          {f.blocks?.map((b, i) => (
+            <rect
+              key={i}
+              className="circle-block"
+              x={b.x}
+              y={b.y}
+              width={b.w}
+              height={b.h}
+              rx={4}
+              style={{ fill: colourOf(b.ink) }}
+            />
+          ))}
           {f.rims.map((r) => (
             <circle key={r} className="circle-rim" cx={f.cx} cy={f.cy} r={r} />
           ))}
@@ -213,7 +255,7 @@ export const CircleCanvas = memo(function CircleCanvas({
             ? f.streams.map((s) => (
                 <path
                   key={s.key}
-                  className="circle-join"
+                  className={s.dashed ? 'circle-join dashed' : 'circle-join'}
                   d={s.path}
                   style={{
                     stroke: colourOf(s.ink),
@@ -224,7 +266,11 @@ export const CircleCanvas = memo(function CircleCanvas({
             : null}
           {f.dots.map((d) => (
             <g key={d.key} className={`circle-dot ${d.look}`} style={{ color: colourOf(d.ink) }}>
-              <circle data-lane={d.lane} cx={d.x} cy={d.y} r={d.r} />
+              {d.box ? (
+                <BlockMark box={d.box} data-lane={d.lane} />
+              ) : (
+                <circle data-lane={d.lane} cx={d.x} cy={d.y} r={d.r} />
+              )}
               {d.look === 'cross' ? (
                 <path
                   d={`M${d.x - d.r / 2} ${d.y - d.r / 2}l${d.r} ${d.r}m0 ${-d.r}l${-d.r} ${d.r}`}
@@ -232,28 +278,35 @@ export const CircleCanvas = memo(function CircleCanvas({
               ) : null}
             </g>
           ))}
-          {f.dots.map((d) => (
-            <circle
-              key={d.key}
-              data-flash=""
-              className="circle-flash"
-              cx={d.x}
-              cy={d.y}
-              r={d.r}
-              style={{ stroke: colourOf(d.ink), opacity: 0 }}
-            />
-          ))}
+          {f.dots.map((d) =>
+            d.box ? (
+              <BlockMark
+                key={d.key}
+                box={d.box}
+                data-flash=""
+                className="circle-flash"
+                style={{ stroke: colourOf(d.ink), opacity: 0 }}
+              />
+            ) : (
+              <circle
+                key={d.key}
+                data-flash=""
+                className="circle-flash"
+                cx={d.x}
+                cy={d.y}
+                r={d.r}
+                style={{ stroke: colourOf(d.ink), opacity: 0 }}
+              />
+            )
+          )}
           {f.movers.map((m) =>
             m.pivot ? (
               <line
                 key={m.key}
                 data-arm=""
-                className="circle-arm"
-                x1={m.pivot[0]}
-                y1={m.pivot[1]}
-                x2={m.pivot[0]}
-                y2={m.pivot[1]}
-                style={{ opacity: 0 }}
+                className={m.arm ? 'circle-arm bold' : 'circle-arm'}
+                {...(typeof m.pivot === 'function' ? {} : { x1: m.pivot[0], y1: m.pivot[1] })}
+                style={{ stroke: m.arm && colourOf(m.arm), opacity: 0 }}
               />
             ) : null
           )}
