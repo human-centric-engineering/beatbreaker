@@ -165,6 +165,9 @@ export interface ScheduledStep {
   /** On a count-in step, the steps of the count still to come, this one included. */
   countLeft?: number;
   meter: Meter;
+  /** The section playing and the bar of it, so a drawing of the bar knows which one it is; absent on a count-in. */
+  letter?: SectionLetter;
+  barIdx?: number;
   bar: Bar | null;
   next: Bar | null;
   notes: { voice: Voice; when: number }[];
@@ -834,6 +837,8 @@ export class Transport {
         dur,
         slot: i,
         meter: m,
+        letter: pos.letter,
+        barIdx: pos.barIdx,
         bar,
         next: (after && snap.patterns[after.letter]?.bars[after.barIdx]) ?? null,
         sticking: handsOf(livePat, pos.barIdx),

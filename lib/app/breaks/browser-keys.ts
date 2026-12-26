@@ -1,6 +1,12 @@
 import { z } from 'zod';
 
 import { PATTERNS_TABS } from '@/components/app/shell/studio-address';
+import {
+  CIRCLE_LAYOUTS,
+  CIRCLE_PLAYHEADS,
+  type CircleLayout,
+  type CirclePlayhead,
+} from '@/lib/app/breaks/circle/drawing';
 import { DEFAULT_CREATIVITY } from '@/lib/app/breaks/creativity';
 import { GRIP_CHOICES, type GripChoice } from '@/lib/app/breaks/drummer/grips';
 import { sharePayloadSchema } from '@/lib/app/breaks/schema';
@@ -77,10 +83,11 @@ export const MIDI_TIMING: StoredSetting<(typeof MIDI_TIMINGS)[number]> = {
   fallback: 'played',
 };
 
-/** What the stage shows: the chart, or the 3D drummer playing it (experiment). */
-export const STAGE_VIEWS = ['chart', 'drummer'] as const;
+/** What the stage shows: the chart, the 3D drummer playing it (experiment), or the bar as a circle. */
+export const STAGE_VIEWS = ['chart', 'drummer', 'circle'] as const;
+export type StageView = (typeof STAGE_VIEWS)[number];
 
-export const STAGE_VIEW: StoredSetting<(typeof STAGE_VIEWS)[number]> = {
+export const STAGE_VIEW: StoredSetting<StageView> = {
   key: 'bb.stageView',
   schema: z.enum(STAGE_VIEWS),
   fallback: 'chart',
@@ -127,6 +134,27 @@ export const DRUMMER_SEE_THROUGH: StoredSetting<boolean> = {
   key: 'bb.drummerSeeThrough',
   schema: z.boolean(),
   fallback: false,
+};
+
+/** The circle view (Phase 17): one circle for everything (D88), or one for each hand and foot. */
+export const CIRCLE_LAYOUT: StoredSetting<CircleLayout> = {
+  key: 'bb.circleLayout',
+  schema: z.enum(CIRCLE_LAYOUTS),
+  fallback: 'one',
+};
+
+/** What moves in the circle view: a dot round the rim, or a ball bouncing between the hits. */
+export const CIRCLE_PLAYHEAD: StoredSetting<CirclePlayhead> = {
+  key: 'bb.circlePlayhead',
+  schema: z.enum(CIRCLE_PLAYHEADS),
+  fallback: 'sweep',
+};
+
+/** Whether the circle view joins each drum's hits with a line. */
+export const CIRCLE_JOIN: StoredSetting<boolean> = {
+  key: 'bb.circleJoin',
+  schema: z.boolean(),
+  fallback: true,
 };
 
 /**
@@ -182,6 +210,9 @@ export const BROWSER_KEYS = [
   DRUMMER_GRIP.key,
   DRUMMER_CHART.key,
   DRUMMER_SEE_THROUGH.key,
+  CIRCLE_LAYOUT.key,
+  CIRCLE_PLAYHEAD.key,
+  CIRCLE_JOIN.key,
   CREATIVITY.key,
   TOUR_SEEN.key,
   SCRATCH.key,

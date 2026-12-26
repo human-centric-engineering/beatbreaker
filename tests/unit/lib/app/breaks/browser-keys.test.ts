@@ -72,6 +72,9 @@ describe('the browser keys', () => {
     expect([...BROWSER_KEYS].sort()).toEqual(spelled);
     expect(new Set(BROWSER_KEYS).size).toBe(BROWSER_KEYS.length);
     expect(spelled).toEqual([
+      'bb.circleJoin',
+      'bb.circleLayout',
+      'bb.circlePlayhead',
       'bb.creativity',
       'bb.drummerChart',
       'bb.drummerGrip',

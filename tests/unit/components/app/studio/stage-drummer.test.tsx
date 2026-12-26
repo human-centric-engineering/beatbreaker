@@ -29,7 +29,10 @@ const mounts = vi.hoisted(() => ({ count: 0 }));
 vi.mock('@/components/app/studio/drummer/drummer-view', async () => {
   const { useEffect } = await import('react');
   return {
-    DrummerView: (p: { pip?: boolean; onExpand?: () => void; onChart?: () => void }) => {
+    DrummerView: (p: {
+      pip?: boolean;
+      onView?: (view: 'chart' | 'drummer' | 'circle') => void;
+    }) => {
       // counted once a mount, so a view change that remounted the player would show
       useEffect(() => {
         mounts.count++;
@@ -38,11 +41,11 @@ vi.mock('@/components/app/studio/drummer/drummer-view', async () => {
         <div data-testid="drummer-view-stub" data-pip={String(!!p.pip)}>
           the 3D drummer
           {p.pip ? (
-            <button type="button" onClick={p.onExpand}>
+            <button type="button" onClick={() => p.onView?.('drummer')}>
               Watch the drummer
             </button>
           ) : (
-            <button type="button" onClick={p.onChart}>
+            <button type="button" onClick={() => p.onView?.('chart')}>
               Chart view
             </button>
           )}
@@ -231,12 +234,49 @@ describe('Stage from a tablet up — the drummer always on screen', () => {
     expect(mounts.count).toBe(1);
   });
 
-  it("goes to the drummer from the docked bar's Drummer view", async () => {
+  it("goes to the drummer from the docked bar's View switch", async () => {
     const user = userEvent.setup();
     renderStage();
     await screen.findAllByRole('img', { name: /Drum notation/ });
 
-    await user.click(screen.getByRole('button', { name: 'Drummer view' }));
+    await user.click(screen.getByRole('radio', { name: 'Drummer' }));
     expect(screen.getByTestId('drummer-view-stub')).toHaveAttribute('data-pip', 'false');
+  });
+
+  it('gives the circle the stage: no drummer in the corner, no docked bar, the chart kept for print', async () => {
+    const user = userEvent.setup();
+    renderStage();
+    await screen.findAllByRole('img', { name: /Drum notation/ });
+
+    await user.click(screen.getByRole('radio', { name: 'Circle' }));
+    expect(screen.getByRole('img', { name: /round a circle/ })).toBeInTheDocument();
+    expect(screen.queryByTestId('drummer-view-stub')).toBeNull();
+    expect(document.querySelector('.stage')).toHaveClass('stage--circle');
+    expect(document.querySelector('.player-bar.docked')).toBeNull();
+    expect(document.querySelector('.player-bar.overlay')).not.toBeNull();
+    for (const stave of screen.getAllByRole('img', { name: /Drum notation/ }))
+      expect(stave.closest('.drummer-print')).not.toBeNull();
+    expect(JSON.parse(localStorage.getItem('bb.stageView') ?? 'null')).toBe('circle');
+
+    // and back, from the circle's own bar
+    await user.click(screen.getByRole('radio', { name: 'Chart' }));
+    expect(screen.queryByRole('img', { name: /round a circle/ })).toBeNull();
+    expect(screen.getByTestId('drummer-view-stub')).toHaveAttribute('data-pip', 'true');
+  });
+});
+
+describe('Stage on a phone — Show: Circle', () => {
+  it('shows the circle with its tick boxes, and leaves the transport to the footer', async () => {
+    stubWidth(PHONE);
+    const user = userEvent.setup();
+    renderStage();
+    await screen.findAllByRole('img', { name: /Drum notation/ });
+
+    const show = within(screen.getByRole('radiogroup', { name: 'Show' }));
+    await user.click(show.getByRole('radio', { name: 'Circle' }));
+    expect(screen.getByRole('img', { name: /round a circle/ })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Kick' })).toBeChecked();
+    expect(document.querySelector('.player-bar')).toBeNull();
+    expect(screen.queryByRole('radiogroup', { name: 'View' })).toBeNull();
   });
 });

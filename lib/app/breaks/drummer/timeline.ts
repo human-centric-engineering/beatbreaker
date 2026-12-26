@@ -161,7 +161,7 @@ function otherHand(limb: Limb | undefined): Hand {
  * time, the other hand on the snare — not a run of sixteenths to go hand to
  * hand. Battery's skank beat: open hats on every eighth, the snare on the "and"s.
  */
-function oneHandOf(oneHandHats: boolean, meter: Meter | undefined): boolean {
+export function oneHandOf(oneHandHats: boolean, meter: Meter | undefined): boolean {
   return oneHandHats || (!!meter && isEighths(meter));
 }
 
@@ -312,7 +312,7 @@ export function scheduledHits(
 const FOOT_OF: Partial<Record<LaneKey, Limb>> = { k: 'kickFoot', hf: 'hatFoot' };
 
 /** The limb a tuplet note is played with: its foot, or the hand written for it, lead for R. */
-function tupletLimb(lane: LaneKey, hand: LaneHand | undefined): Limb | undefined {
+export function tupletLimb(lane: LaneKey, hand: LaneHand | undefined): Limb | undefined {
   return FOOT_OF[lane] ?? (hand === 'L' ? 'other' : hand === 'R' ? 'lead' : undefined);
 }
 

@@ -1,0 +1,297 @@
+// @vitest-environment happy-dom
+
+/**
+ * The circle view (Phase 17), with a hand-built `useStudio()` so the clock can
+ * be driven a frame at a time: what is on the rim, what the tick boxes take
+ * off it, and that the playhead is where the speakers are.
+ */
+
+import { act, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { CircleView } from '@/components/app/studio/circle/circle-view';
+import type { Studio } from '@/components/app/studio/studio-provider';
+import type { ScheduledStep } from '@/lib/app/breaks/audio/transport';
+import { generatePattern } from '@/lib/app/breaks/generate';
+import { M44 } from '@/lib/app/breaks/meter';
+import { emptyBar } from '@/lib/app/breaks/pattern';
+import type { Pattern } from '@/lib/app/breaks/types';
+import { testStyle } from '@/tests/helpers/catalogue';
+
+let fake: Studio;
+vi.mock('@/components/app/studio/studio-provider', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/components/app/studio/studio-provider')>();
+  return { ...actual, useStudio: () => fake };
+});
+vi.mock('@/components/app/studio/player/player-bar', () => ({
+  PlayerBar: (p: { view?: React.ReactNode }) => <div data-testid="player-bar">{p.view}</div>,
+}));
+
+const DUR = 0.125;
+let now = 0;
+let latency = 0;
+let frames: FrameRequestCallback[] = [];
+let listeners: Set<(s: ScheduledStep) => void>;
+let A: Pattern;
+
+/** Kick on 1 and 3, snare on 2 and 4, hats in eighths; a shaker. Bar 2 has one kick. */
+function pattern(): Pattern {
+  const p = generatePattern({
+    style: testStyle('funk'),
+    meter: '4/4',
+    seed: 1,
+    bars: 2,
+    density: 50,
+    ghosts: 50,
+  });
+  const one = emptyBar(16);
+  one.k[0] = one.k[8] = 1;
+  one.s[4] = one.s[12] = 3;
+  for (let i = 0; i < 16; i += 2) one.h[i] = 1;
+  one.p1[0] = 1;
+  const two = emptyBar(16);
+  two.k[0] = 1;
+  return {
+    ...p,
+    attrs: {},
+    bars: [one, two],
+    perc: { p1: 'shaker' },
+    tuplets: undefined,
+    sticking: null,
+  };
+}
+
+function studio(over: Partial<Studio> = {}): Studio {
+  return {
+    view: { A },
+    patterns: { A },
+    viewMode: 'both',
+    arrangement: ['A'],
+    letters: ['A'],
+    position: null,
+    playing: false,
+    pausedAt: null,
+    cue: null,
+    swing: 0,
+    feel: 0,
+    subscribeSteps: (l: (s: ScheduledStep) => void) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    audioNow: () => now,
+    audioLatency: () => latency,
+    ...over,
+  } as unknown as Studio;
+}
+
+const send = (slot: number, barIdx = 0, t = (barIdx * 16 + slot) * DUR) =>
+  act(() => {
+    for (const l of listeners)
+      l({
+        t,
+        dur: DUR,
+        slot,
+        meter: M44,
+        letter: 'A',
+        barIdx,
+        bar: A.bars[barIdx],
+        next: null,
+        notes: [],
+      });
+  });
+const frame = (t: number) =>
+  act(() => {
+    now = t;
+    const due = frames;
+    frames = [];
+    for (const f of due) f(t * 1000);
+  });
+
+const dots = (lane?: string) =>
+  document.querySelectorAll(`circle[data-lane${lane ? `="${lane}"` : ''}]`);
+const head = () => document.querySelector('[data-head]') as SVGCircleElement;
+const lit = () =>
+  [...document.querySelectorAll<SVGElement>('[data-flash]')].filter(
+    (f) => Number(f.style.opacity) > 0
+  );
+/** Where the playhead is, as a share of the way round the one big circle. */
+const headAt = () => {
+  const x = Number(head().getAttribute('cx')) - 300;
+  const y = Number(head().getAttribute('cy')) - 280;
+  return (Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1;
+};
+
+beforeEach(() => {
+  localStorage.clear();
+  now = 0;
+  latency = 0;
+  frames = [];
+  listeners = new Set();
+  A = pattern();
+  fake = studio();
+  vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => frames.push(cb));
+  vi.stubGlobal('cancelAnimationFrame', () => {
+    frames = [];
+  });
+});
+afterEach(() => vi.unstubAllGlobals());
+
+describe('what is on the circle', () => {
+  it('opens on one circle with every hit the drummer plays, and says so', () => {
+    render(<CircleView onView={vi.fn()} />);
+    expect(screen.getByRole('radio', { name: 'One circle' })).toBeChecked();
+    expect([dots('k'), dots('s'), dots('h')].map((d) => d.length)).toEqual([2, 2, 8]);
+    expect(
+      screen.getByRole('img', {
+        name: 'Section A, bar 1 of 2, round a circle: Hi-hat 8, Snare 2, Kick 2',
+      })
+    ).toBeInTheDocument();
+  });
+
+  it('starts a percussionist’s part unticked, one tap from the circle', async () => {
+    const user = userEvent.setup();
+    render(<CircleView onView={vi.fn()} />);
+    const shaker = screen.getByRole('checkbox', { name: 'Shaker' });
+    expect(shaker).not.toBeChecked();
+    expect(dots('p1')).toHaveLength(0);
+    await user.click(shaker);
+    expect(dots('p1')).toHaveLength(1);
+  });
+
+  it('takes off a drum, or whatever a limb plays, and puts it back', async () => {
+    const user = userEvent.setup();
+    render(<CircleView onView={vi.fn()} />);
+    await user.click(screen.getByRole('checkbox', { name: 'Hi-hat' }));
+    expect(dots('h')).toHaveLength(0);
+    await user.click(screen.getByRole('checkbox', { name: 'Right foot' }));
+    expect(dots('k')).toHaveLength(0);
+    expect(dots('s')).toHaveLength(2);
+    await user.click(screen.getByRole('checkbox', { name: 'Right foot' }));
+    expect(dots('k')).toHaveLength(2);
+  });
+
+  it('gives each hand and foot a circle, named for a left-hander’s kit, and remembers the layout', async () => {
+    localStorage.setItem('bb.drummerHand', '"left"');
+    const user = userEvent.setup();
+    const { unmount } = render(<CircleView onView={vi.fn()} />);
+    await user.click(screen.getByRole('radio', { name: 'By limb' }));
+    const lead = document.querySelector('[data-figure="lead"]') as HTMLElement;
+    expect(lead).toHaveTextContent('Left hand');
+    expect(lead.querySelectorAll('[data-lane="h"]')).toHaveLength(8);
+    unmount();
+    render(<CircleView onView={vi.fn()} />);
+    expect(screen.getByRole('radio', { name: 'By limb' })).toBeChecked();
+  });
+
+  it('draws the joining lines only while they are asked for', async () => {
+    const user = userEvent.setup();
+    render(<CircleView onView={vi.fn()} />);
+    expect(document.querySelectorAll('.circle-join').length).toBe(3);
+    await user.click(screen.getByRole('checkbox', { name: 'Join the hits' }));
+    expect(document.querySelectorAll('.circle-join').length).toBe(0);
+  });
+
+  it('goes through the section’s bars while stopped, and not past its ends', async () => {
+    const user = userEvent.setup();
+    render(<CircleView onView={vi.fn()} />);
+    expect(screen.getByRole('button', { name: 'Previous bar' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Next bar' }));
+    expect(screen.getByRole('img', { name: /bar 2 of 2.*: Kick 1$/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next bar' })).toBeDisabled();
+  });
+
+  it('changes view from its own bar', async () => {
+    const onView = vi.fn();
+    const user = userEvent.setup();
+    render(<CircleView onView={onView} />);
+    const views = within(screen.getByTestId('player-bar')).getByRole('radiogroup', {
+      name: 'View',
+    });
+    await user.click(within(views).getByRole('radio', { name: 'Drummer' }));
+    expect(onView).toHaveBeenCalledExactlyOnceWith('drummer');
+  });
+});
+
+describe('following the music', () => {
+  it('waits at the top while stopped, and where Pause left it while paused', () => {
+    const { rerender } = render(<CircleView onView={vi.fn()} />);
+    expect(headAt()).toBeCloseTo(0, 3);
+    fake = studio({ cue: 0, pausedAt: { slot: 0, barIdx: 1, step: 4, loops: 0 } });
+    rerender(<CircleView onView={vi.fn()} />);
+    expect(screen.getByRole('img', { name: /bar 2 of 2/ })).toBeInTheDocument();
+    expect(headAt()).toBeCloseTo(0.25, 3);
+  });
+
+  it('glides between steps, flashing the hits as they sound', () => {
+    fake = studio({ playing: true });
+    render(<CircleView onView={vi.fn()} />);
+    send(0);
+    send(1);
+    frame(0.01);
+    expect(headAt()).toBeCloseTo(0.01 / (16 * DUR), 3);
+    // the kick and the hat on 1
+    expect(lit()).toHaveLength(2);
+    frame(DUR * 1.5);
+    expect(headAt()).toBeCloseTo(1.5 / 16, 3);
+  });
+
+  it('is where the speakers are, not where the audio clock is', () => {
+    latency = 0.1;
+    fake = studio({ playing: true });
+    render(<CircleView onView={vi.fn()} />);
+    send(0);
+    send(1);
+    frame(0.05);
+    // scheduled, but not heard yet: no playhead
+    expect(head().style.opacity).toBe('0');
+    frame(0.1 + DUR);
+    expect(headAt()).toBeCloseTo(1 / 16, 3);
+  });
+
+  it('changes the bar on the step that starts it, when it is heard', () => {
+    fake = studio({ playing: true });
+    render(<CircleView onView={vi.fn()} />);
+    send(15);
+    send(0, 1);
+    frame(15.5 * DUR);
+    expect(screen.getByRole('img', { name: /bar 1 of 2/ })).toBeInTheDocument();
+    frame(16.1 * DUR);
+    expect(screen.getByRole('img', { name: /bar 2 of 2/ })).toBeInTheDocument();
+  });
+
+  it('gives each drum a ball under Bounce, on the rim as it lands', async () => {
+    const user = userEvent.setup();
+    fake = studio({ playing: true });
+    render(<CircleView onView={vi.fn()} />);
+    await user.click(screen.getByRole('radio', { name: 'Bounce' }));
+    expect(document.querySelectorAll('[data-head]')).toHaveLength(3);
+    send(8);
+    frame(8 * DUR);
+    const r = [...document.querySelectorAll('[data-head]')].map((b) =>
+      Math.hypot(Number(b.getAttribute('cx')) - 300, Number(b.getAttribute('cy')) - 280)
+    );
+    // the hat and the kick land on 3; the snare is between 2 and 4, well inside
+    expect(r[0]).toBeCloseTo(228, 1);
+    expect(r[2]).toBeCloseTo(228, 1);
+    expect(r[1]).toBeLessThan(150);
+  });
+
+  it('with reduced motion, steps rather than glides, flashes nothing, and offers no Bounce', () => {
+    localStorage.setItem('bb.circlePlayhead', '"bounce"');
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: true,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    fake = studio({ playing: true });
+    render(<CircleView onView={vi.fn()} />);
+    expect(screen.queryByRole('radiogroup', { name: 'Playhead' })).toBeNull();
+    expect(document.querySelectorAll('[data-head]')).toHaveLength(1);
+    send(4);
+    frame(4.9 * DUR);
+    expect(headAt()).toBeCloseTo(0.25, 3);
+    expect(lit()).toHaveLength(0);
+  });
+});

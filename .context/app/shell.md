@@ -74,6 +74,7 @@ the stage beside the music it plays (`components/app/studio/player/`).
 | `player-pop.tsx`    | A tool button and the panel it opens; `PlayerPortal`, where panels open into                  |
 | `mixer-desk.tsx`    | The mixer as channel strips, a lamp per lane                                                  |
 | `sound-deck.tsx`    | The kit, the master chain and Humanise (`KitDeck`, `HumaniseDeck` from `kit-panel`)           |
+| `view-pick.tsx`     | The View switch: Chart, Drummer or Circle, the same in every view                             |
 | `drummer-tools.tsx` | The Camera menu and the drummer's settings                                                    |
 | `study-header.tsx`  | Who you are studying, the break, Inspired by [song], the creative twist                       |
 | `new-break.tsx`     | New break, and its panel: the song to hold, and the creativity slider                         |
@@ -86,6 +87,13 @@ the stage beside the music it plays (`components/app/studio/player/`).
   click from the middle, and docks the same bar at the foot of the stage.
   `Stage` renders `DrummerView` in one place for both views, so changing view
   keeps the same player at the kit — do not move it into either branch.
+- **The circle view** (Phase 17, `components/app/studio/circle/`) is the bar
+  as a circle, with the same bar over its foot and no drummer in its corner
+  (D92). Its notes come from `barHits` (`lib/app/breaks/circle/hits.ts`), which
+  asks `performStep` where they fall and `assignBar` who plays them, so do not
+  work either out again there. React draws a bar at a time; `useBarClock` moves
+  the playhead a frame at a time, as heard. The design is in
+  [`planning/circle-view-plan.md`](./planning/circle-view-plan.md).
 - **A phone** has no bar: the footer is the transport, the Sound and Practise
   drawers keep the kit and the mixer, and Show / Section / Layer sit over the
   chart.

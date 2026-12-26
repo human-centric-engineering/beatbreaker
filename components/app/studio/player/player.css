@@ -219,31 +219,16 @@
   display: none;
 }
 
-/* The way to the chart, over the picture at its bottom right: above the bar
-   while the bar is up, and down into the corner when it fades. Its word
-   stays, as the drummer's own does over the chart. */
-.bb .player-screen > .player-to-chart {
+/* The View switch over the picture at its bottom right, where the drummer's
+   bar is full of its own tools: above the bar while the bar is up, and down
+   into the corner when it fades. */
+.bb .player-screen > .player-views {
   position: absolute;
   right: 16px;
   bottom: calc(var(--bar-h, 64px) + 6px);
   z-index: 3;
-  height: 40px;
-  padding: 0 14px 0 10px;
   background: rgb(6 7 10 / 0.72);
-  transition:
-    bottom 0.4s ease,
-    background 0.14s ease,
-    color 0.14s ease;
-}
-.bb .player-screen > .player-to-chart .player-tool-face {
-  max-width: none;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--p-ink);
-}
-.bb .player-screen > .player-to-chart:hover {
-  background: rgb(6 7 10 / 0.88);
-  color: var(--brass-bright);
+  transition: bottom 0.4s ease;
 }
 /* While the section and the layer over the chapters are hidden, it comes down
    to the chapters, rather than hanging over the room they keep. Idle, the
@@ -253,11 +238,11 @@
   .bb
     .player:not(.is-idle)
     .player-screen:has(> .player-bar.overlay:not(:hover):not(:focus-within))
-    > .player-to-chart {
+    > .player-views {
     bottom: calc(var(--bar-low-h, var(--bar-h, 64px)) + 6px);
   }
 }
-.bb .player.is-idle:not(:focus-within) .player-screen > .player-to-chart {
+.bb .player.is-idle:not(:focus-within) .player-screen > .player-views {
   bottom: calc(var(--bar-low-h, var(--bar-h, 64px)) - var(--chapters-drop, 0px) + 6px);
 }
 
@@ -666,6 +651,20 @@
 .bb .player-seg.seg [role='radio'][aria-checked='true'] {
   background: var(--p-ink);
   color: #17140f;
+}
+/* Chart, Drummer or Circle: an icon and its word, the word going where the bar is short of room. */
+.bb .player-views.seg {
+  flex-wrap: nowrap;
+}
+.bb .player-views.seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 11px;
+}
+.bb .player-bar[data-fit$='-rows'] .player-view-face {
+  display: none;
 }
 /* Below Full break the layer is lit in brass: a thinned break, said loudly. */
 .bb .player-seg.layers [role='radio'][aria-checked='true']:not(:last-child) {
