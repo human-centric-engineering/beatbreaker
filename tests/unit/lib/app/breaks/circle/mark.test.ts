@@ -2,10 +2,16 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { circleMarkSchema, markOf, markOfStored } from '@/lib/app/breaks/circle/mark';
+import {
+  circleMarkSchema,
+  markOf,
+  markOfStored,
+  rowMarkSchema,
+} from '@/lib/app/breaks/circle/mark';
 import { emptyBar } from '@/lib/app/breaks/pattern';
 import { patternFromPacked } from '@/lib/app/breaks/share';
 import type { Pattern } from '@/lib/app/breaks/types';
+import { savedPatternListSchema } from '@/lib/validations/breaks';
 import { testCatalogue, testPolyrhythms, testRudiments } from '@/tests/helpers/catalogue';
 
 const groove = (set: (bar: Pattern['bars'][number]) => void): Pattern => {
@@ -74,5 +80,22 @@ describe('markOf', () => {
 describe('markOfStored', () => {
   it('has none for what does not read', () => {
     for (const doc of [null, 'x', {}, { ver: 4, A: 1 }]) expect(markOfStored(doc)).toBeNull();
+  });
+});
+
+describe('a mark on a list row', () => {
+  it('costs its own row the picture, never the list, when it does not read', () => {
+    const good = { id: 'a', title: 'A', style: 'funk', meter: '4/4', bpm: 90, level: 5 };
+    const rows = savedPatternListSchema.parse([
+      { ...good, mark: [{ ink: 'k', at: [0, 500] }] },
+      { ...good, mark: [{ ink: 'gong', at: [0] }] },
+      good,
+    ]);
+    expect(rows.map((r) => r.mark)).toEqual([[{ ink: 'k', at: [0, 500] }], null, undefined]);
+  });
+
+  it('may have as many times as the server can send', () => {
+    const at = Array.from({ length: 1000 }, (_, i) => i);
+    expect(rowMarkSchema.parse([{ ink: 'cross', at }])).toHaveLength(1);
   });
 });

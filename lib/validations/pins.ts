@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { circleMarkSchema } from '@/lib/app/breaks/circle/mark';
+import { rowMarkSchema } from '@/lib/app/breaks/circle/mark';
 import { cuidSchema } from '@/lib/validations/common';
 
 /**
@@ -92,7 +92,7 @@ export const pinnedTargetSchema = z.discriminatedUnion('kind', [
     mine: z.boolean(),
     style: z.string().optional(),
     level: z.number().optional(),
-    mark: circleMarkSchema.nullish(),
+    mark: rowMarkSchema,
     ...shownFields,
   }),
   z.object({

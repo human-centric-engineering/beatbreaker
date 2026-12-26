@@ -141,6 +141,15 @@ describe('a study somebody has edited', () => {
     expect(corners(half)).toEqual([3, 2]);
   });
 
+  it('does not count out a ratio nobody could play', () => {
+    const p = clonePattern(named('3:4, quarter-note')) as PolyPattern;
+    p.poly = { ...p.poly, ratio: '3:99999999' };
+    // the meter's own beats instead
+    expect(corners(p)).toEqual([3, 4]);
+    p.poly = { ...p.poly, ratio: '3:0' };
+    expect(corners(p)).toEqual([3, 4]);
+  });
+
   it('puts corners only where there is something left to play', () => {
     const p = named('Threes of sixteenths');
     const s = polyShapes(p, p.poly, { from: 32, steps: 16 });

@@ -20,7 +20,7 @@ import { SelectMenu } from '@/components/app/ui/select-menu';
 import { apiClient } from '@/lib/api/client';
 import { PATTERNS_TAB } from '@/lib/app/breaks/browser-keys';
 import { type CatalogueEntry, libraryGroups } from '@/lib/app/breaks/catalogue/types';
-import { circleMarkSchema } from '@/lib/app/breaks/circle/mark';
+import { rowMarkSchema } from '@/lib/app/breaks/circle/mark';
 import { FULL_LAYER, layerName } from '@/lib/app/breaks/layers';
 import { PRACTICE_LIBRARIES, styleLabel } from '@/lib/app/breaks/library';
 import { DEFAULT_METER, METER_KEYS } from '@/lib/app/breaks/meter';
@@ -591,7 +591,7 @@ const communityListSchema = z.array(
     meter: z.string(),
     bpm: z.number(),
     author: z.string().nullable(),
-    mark: circleMarkSchema.nullish(),
+    mark: rowMarkSchema,
   })
 );
 type CommunityRow = z.infer<typeof communityListSchema>[number];

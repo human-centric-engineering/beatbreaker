@@ -19,13 +19,18 @@ import type { LaneKey, Pattern } from '@/lib/app/breaks/types';
  * the turn, finer than a mark this size can show.
  */
 
+/* As many times as there are thousandths: a list is read whole or not at all,
+   so no mark the server can make may fail this. */
 const INKS = [...LANE_ORDER, 'cross', 'pulse'] as const satisfies readonly (LaneKey | PolyTone)[];
 
 export const circleMarkSchema = z
-  .array(z.object({ ink: z.enum(INKS), at: z.array(z.number().int().min(0).max(999)).max(256) }))
+  .array(z.object({ ink: z.enum(INKS), at: z.array(z.number().int().min(0).max(999)).max(1000) }))
   .max(2);
 
 export type CircleMark = z.infer<typeof circleMarkSchema>;
+
+/** A mark on a row a list sent. One that does not read costs its own row the picture, never the list. */
+export const rowMarkSchema = circleMarkSchema.nullish().catch(null);
 
 const thousandths = (times: readonly number[]) => [
   ...new Set(times.map((t) => Math.min(999, Math.round(t * 1000)))),

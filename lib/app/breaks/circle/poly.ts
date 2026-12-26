@@ -116,7 +116,13 @@ export function polyShapes(pat: Pattern, poly: Poly, turn: Turn): Record<PolyTon
 
   let pulseTimes: number[];
   const against = Number(/^\d+:(\d+)$/.exec(poly.ratio)?.[1]);
-  const named = (device === 'cross-rhythm' || device === 'hemiola') && against > 0;
+  /* A name is whatever its writer typed, and a list draws strangers' studies on
+     the server: a `3:99999999` must not be counted out. No pulse is finer than
+     a step. */
+  const named =
+    (device === 'cross-rhythm' || device === 'hemiola') &&
+    against > 0 &&
+    against <= cycleOf(poly) + 1e-9;
   if (slides) pulseTimes = every(patSteps(pat), turn);
   /* From the name, not from the notes: a kick added between two pulses, or one
      taken away, leaves the four of a 3:4 a four. */
