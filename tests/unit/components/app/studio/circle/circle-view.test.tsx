@@ -73,6 +73,7 @@ function studio(over: Partial<Studio> = {}): Studio {
     playing: false,
     pausedAt: null,
     cue: null,
+    barLoop: null,
     swing: 0,
     feel: 0,
     subscribeSteps: (l: (s: ScheduledStep) => void) => {
@@ -184,6 +185,19 @@ describe('what is on the circle', () => {
     expect(screen.getByRole('radio', { name: 'By limb' })).toBeChecked();
   });
 
+  it('by limb, offers nothing no limb plays, and does not count it', async () => {
+    const user = userEvent.setup();
+    render(<CircleView onView={vi.fn()} />);
+    await user.click(screen.getByRole('checkbox', { name: 'Shaker' }));
+    await user.click(screen.getByRole('radio', { name: 'By limb' }));
+    expect(screen.getByRole('checkbox', { name: 'Shaker' })).toBeDisabled();
+    expect(screen.getByRole('checkbox', { name: 'Shaker' })).not.toBeChecked();
+    expect(screen.queryByRole('img', { name: /Shaker/ })).toBeNull();
+    // and it is as it was left on One circle
+    await user.click(screen.getByRole('radio', { name: 'One circle' }));
+    expect(dots('p1')).toHaveLength(1);
+  });
+
   it('draws the joining lines only while they are asked for', async () => {
     const user = userEvent.setup();
     render(<CircleView onView={vi.fn()} />);
@@ -258,6 +272,49 @@ describe('following the music', () => {
     expect(screen.getByRole('img', { name: /bar 1 of 2/ })).toBeInTheDocument();
     frame(16.1 * DUR);
     expect(screen.getByRole('img', { name: /bar 2 of 2/ })).toBeInTheDocument();
+  });
+
+  it('holds the bar Play goes on from until it is heard, through the count-in', () => {
+    fake = studio({ cue: 0, pausedAt: { slot: 0, barIdx: 1, step: 4, loops: 0 } });
+    const { rerender } = render(<CircleView onView={vi.fn()} />);
+    // Play forgets the pause at once; nothing has sounded
+    fake = studio({ playing: true });
+    rerender(<CircleView onView={vi.fn()} />);
+    frame(0);
+    expect(screen.getByRole('img', { name: /bar 2 of 2/ })).toBeInTheDocument();
+    expect(head().style.opacity).toBe('0');
+  });
+
+  it('flashes a kick that leans ahead of beat 1 as the bar starts, not as it ends', () => {
+    A.attrs = { feel: { label: 'pushed', k: -0.05 } };
+    fake = studio({ playing: true, feel: 100 });
+    render(<CircleView onView={vi.fn()} />);
+    const kickLit = () => lit().some((f) => f.style.stroke === 'var(--steel)');
+    send(0);
+    frame(0.01);
+    expect(kickLit()).toBe(true);
+    send(15);
+    frame(15.98 * DUR);
+    expect(kickLit()).toBe(false);
+  });
+
+  it('carries a flash over the bar line, and leaves none on a hit still to come', () => {
+    fake = studio({ playing: true });
+    render(<CircleView onView={vi.fn()} />);
+    const tails = () =>
+      [...document.querySelectorAll<SVGElement>('[data-tail]')].filter(
+        (f) => Number(f.style.opacity) > 0
+      );
+    send(14);
+    send(0, 1);
+    frame(14.9 * DUR);
+    expect(lit()).toHaveLength(1);
+    frame(16.1 * DUR);
+    // bar 2 has its one kick; the last hat of bar 1 is still going out
+    expect(screen.getByRole('img', { name: /bar 2 of 2/ })).toBeInTheDocument();
+    frame(16.2 * DUR);
+    expect(lit()).toHaveLength(1);
+    expect(tails()).toHaveLength(1);
   });
 
   it('gives each drum a ball under Bounce, on the rim as it lands', async () => {

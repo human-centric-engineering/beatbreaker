@@ -20,7 +20,11 @@ export interface CircleHit {
   lane: LaneKey;
   /** The value written for it: which of the lane's sounds it is. */
   value: number;
-  /** How far round the bar it falls: 0 up to, not including, 1. */
+  /**
+   * How far round the bar it falls: 0 to 1, or a little under 0 for a note
+   * that leans ahead of beat 1, which is drawn at the end of the turn and
+   * sounds as the bar before it ends.
+   */
   at: number;
   /** The limb that plays it, or null for a part no limb does (a shaker). */
   limb: Limb | null;
@@ -80,8 +84,7 @@ export function barHits(pat: Pattern, bi: number, play: CirclePlay): CircleHit[]
         : v.tuplet
           ? tupletLimb(v.lane, v.tuplet.hand)
           : hands[i]?.[v.lane];
-      // a note that leans ahead of beat 1 is at the end of the turn before it
-      const at = ((((i + v.offset) / steps) % 1) + 1) % 1;
+      const at = (i + v.offset) / steps;
       out.push({
         lane: v.lane,
         value: v.tuplet?.value ?? bar[v.lane][i],

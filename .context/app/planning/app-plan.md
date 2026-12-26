@@ -5288,13 +5288,13 @@ the bar as a circle, its hits as dots, and a playhead going round. Asked for
 by the owner on 2026-12-26. The design, the decisions (D88–D94) and what each
 PR holds are in [`circle-view-plan.md`](./circle-view-plan.md).
 
-| PR   | What                                                                                                                 | Status                                                                |
-| ---- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| 17-a | The view and its switch; One circle and By limb; Sweep and Bounce; tick boxes for the drums and the limbs; the phone | Built 2026-12-26 on `phase-17-circle-view`; not yet through the gates |
-| 17-b | Polyrhythms as Shapes and Balls, opening in the circle view                                                          |                                                                       |
-| 17-c | Rings, By drum, the Shape playhead, two bars to a turn, Hear only these                                              |                                                                       |
-| 17-d | Side by side, Star, Bars and Flower                                                                                  |                                                                       |
-| 17-e | A small circle beside each pattern in the lists                                                                      |                                                                       |
+| PR   | What                                                                                                                 | Status                                             |
+| ---- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| 17-a | The view and its switch; One circle and By limb; Sweep and Bounce; tick boxes for the drums and the limbs; the phone | Built and gated 2026-12-26, `phase-17-circle-view` |
+| 17-b | Polyrhythms as Shapes and Balls, opening in the circle view                                                          |                                                    |
+| 17-c | Rings, By drum, the Shape playhead, two bars to a turn, Hear only these                                              |                                                    |
+| 17-d | Side by side, Star, Bars and Flower                                                                                  |                                                    |
+| 17-e | A small circle beside each pattern in the lists                                                                      |                                                    |
 
 **Done when:** a drummer can open any break in the circle view, see which
 limb plays what, hide what they are not working on, and follow the playhead

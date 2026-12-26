@@ -51,11 +51,11 @@ describe('barHits', () => {
     expect(e.at).toBeCloseTo(1.66 / 16, 10);
   });
 
-  it('brings a note that leans ahead of beat 1 round to the end of the turn', () => {
+  it('puts a note that leans ahead of beat 1 just before the turn starts', () => {
     const p = blank({ attrs: { feel: { label: 'pushed', k: -0.2 } } });
     p.bars[0].k[0] = 1;
     const [kick] = barHits(p, 0, { swing: 0, feel: 100 });
-    expect(kick.at).toBeCloseTo(1 - 0.2 / 16, 10);
+    expect(kick.at).toBeCloseTo(-0.2 / 16, 10);
   });
 
   it('spaces a tuplet evenly, on the hand written for it', () => {
@@ -118,7 +118,7 @@ describe('barHits', () => {
         const written = Object.values(bar).reduce((n, row) => n + row.filter(Boolean).length, 0);
         if (!inTuplets) expect(hits, `${style} bar ${bi}`).toHaveLength(written);
         for (const h of hits) {
-          expect(h.at).toBeGreaterThanOrEqual(0);
+          expect(h.at).toBeGreaterThan(-1 / 16);
           expect(h.at).toBeLessThan(1);
         }
       });

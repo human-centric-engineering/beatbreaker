@@ -102,6 +102,7 @@ export type DotLook = 'solid' | 'ring' | 'cross';
 export interface CircleDot {
   key: string;
   lane: LaneKey;
+  /** When it sounds, as {@link CircleHit.at}. */
   at: number;
   x: number;
   y: number;
@@ -134,19 +135,23 @@ export interface CircleFigure {
   dots: CircleDot[];
 }
 
-/** A dot's radius on the shared rim, largest for the drums drawn underneath. */
+/**
+ * A dot's radius on the shared rim, the drums drawn underneath largest. No two
+ * are alike: any two drums can be struck together, and the smaller then sits
+ * inside the larger rather than over it.
+ */
 const ON_ONE: Record<LaneKey, number> = {
-  k: 16,
-  c: 14,
-  t3: 12,
-  s: 11,
-  t1: 11,
-  t2: 11,
-  r: 6.5,
-  hf: 6.5,
-  h: 6,
+  k: 18,
+  c: 16,
+  t3: 14.4,
+  t2: 13,
+  t1: 11.8,
+  s: 10.6,
+  r: 8.2,
+  hf: 6.8,
+  h: 5.4,
   p1: 4,
-  p2: 3,
+  p2: 2.8,
 };
 /** A dot's radius where only one limb's hits share the rim. */
 const ON_ITS_OWN = 11;
@@ -192,7 +197,7 @@ function figure(
   });
 
   const streamOf = (lane: LaneKey | null, own: readonly CircleHit[]): CircleStream => {
-    const times = [...new Set(own.map((h) => h.at))].sort((a, b) => a - b);
+    const times = [...new Set(own.map((h) => (h.at + 1) % 1))].sort((a, b) => a - b);
     return { key: lane ?? f.key, lane, times, path: joinPath(playhead, cx, cy, r, times) };
   };
   const streams =

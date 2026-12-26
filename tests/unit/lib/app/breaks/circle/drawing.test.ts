@@ -11,6 +11,7 @@ import {
   onCircle,
 } from '@/lib/app/breaks/circle/drawing';
 import type { CircleHit } from '@/lib/app/breaks/circle/hits';
+import { LANE_ORDER } from '@/lib/app/breaks/lanes';
 import { M44, meterOf } from '@/lib/app/breaks/meter';
 
 const hit = (lane: CircleHit['lane'], at: number, over: Partial<CircleHit> = {}): CircleHit => ({
@@ -79,6 +80,17 @@ describe('drawCircle, one circle', () => {
     const radii = f.dots.map((d) => d.r);
     expect(radii[0]).toBeGreaterThan(radii[1] + 2);
     expect(radii[1]).toBeGreaterThan(radii[2] + 2);
+  });
+
+  it('gives no two drums one size, so neither can hide the other', () => {
+    const radii = LANE_ORDER.map((L) => draw([hit(L, 0)]).dots[0].r).sort((a, b) => a - b);
+    for (let i = 1; i < radii.length; i++) expect(radii[i] - radii[i - 1]).toBeGreaterThan(1);
+  });
+
+  it('draws and joins a hit ahead of beat 1 at the end of the turn', () => {
+    const f = draw([hit('k', -0.01), hit('k', 0.5)]);
+    expect(f.streams[0].times).toEqual([0.5, expect.closeTo(0.99, 10)]);
+    expect(f.dots.find((d) => d.at < 0)?.x).toBeLessThan(CIRCLE_BOX.w / 2);
   });
 
   it('joins each drum’s own hits, a moment struck twice counted once', () => {

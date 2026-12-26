@@ -25,19 +25,14 @@ import {
 } from '@/lib/app/breaks/browser-keys';
 import { drawCircle, limbName } from '@/lib/app/breaks/circle/drawing';
 import { auxLanes, barHits, playedLanes } from '@/lib/app/breaks/circle/hits';
+import { type Place, restingPlace } from '@/lib/app/breaks/circle/place';
 import type { Limb } from '@/lib/app/breaks/drummer/kit-layout';
 import { LANE_DEFS, laneName } from '@/lib/app/breaks/lanes';
 import { meterOfPat, patSteps } from '@/lib/app/breaks/pattern';
-import { type SectionLetter, patternsOf } from '@/lib/app/breaks/sections';
+import { patternsOf } from '@/lib/app/breaks/sections';
 import type { LaneKey, Pattern } from '@/lib/app/breaks/types';
 import { useStoredSetting } from '@/lib/app/breaks/use-stored-setting';
 import { cn } from '@/lib/utils';
-
-/** A bar of the break, by its section. */
-interface Place {
-  letter: SectionLetter;
-  barIdx: number;
-}
 
 const STILL = '(prefers-reduced-motion: reduce)';
 
@@ -77,27 +72,44 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
   const [heard, setHeard] = useState<Place | null>(null);
   const [looked, setLooked] = useState<Place | null>(null);
   const first = useChartSections().letter;
-  const held = c.playing ? null : c.pausedAt;
-  const cued = c.cue === null ? undefined : c.arrangement[c.cue];
-  const restLetter = cued && c.view[cued] ? cued : first;
-  const rest: Place = { letter: restLetter, barIdx: held?.barIdx ?? 0 };
-  const wanted = c.playing
-    ? (heard ?? rest)
-    : looked && looked.letter === rest.letter
-      ? looked
-      : rest;
+  const rest = restingPlace({
+    arrangement: c.arrangement,
+    plays: (l) => (c.viewMode === 'both' || c.viewMode === l) && !!c.view[l],
+    first,
+    paused: c.pausedAt,
+    cue: c.cue,
+    loop: c.barLoop,
+  });
+  /* Play forgets the pause and the cue it starts from before the first step
+     is heard, a whole bar before with a count-in: hold the place till then. */
+  const [from, setFrom] = useState<Place>(rest);
+  if (!c.playing) {
+    if (from.letter !== rest.letter || from.barIdx !== rest.barIdx) setFrom(rest);
+    if (heard) setHeard(null);
+  }
+  const lookedHere = looked && looked.letter === rest.letter ? looked : null;
+  const wanted = c.playing ? (heard ?? from) : (lookedHere ?? rest);
   const letter = c.view[wanted.letter] ? wanted.letter : 'A';
   const pat: Pattern | null = c.view[letter] ?? null;
   const bars = pat?.bars.length ?? 1;
   // a bar taken away under the playhead: the last there is
   const barIdx = Math.min(wanted.barIdx, bars - 1);
 
-  const hits = useMemo(
+  const played = useMemo(
     () => (pat ? barHits(pat, barIdx, { swing: c.swing, feel: c.feel }) : []),
     [pat, barIdx, c.swing, c.feel]
   );
-  const meter = meterOfPat(pat);
   const aux = useMemo(() => (pat ? auxLanes(pat) : []), [pat]);
+  // By limb has no circle for what no limb plays: it is not there to tick or to count
+  const hits = useMemo(
+    () => (layout === 'limbs' ? played.filter((h) => h.limb) : played),
+    [played, layout]
+  );
+  const limbless = (lane: LaneKey) =>
+    layout === 'limbs' &&
+    (aux.includes(lane) ||
+      (played.some((h) => h.lane === lane) && !hits.some((h) => h.lane === lane)));
+  const meter = meterOfPat(pat);
   /* The whole break's lanes, at every layer, so the list does not jump about
      as the bar, the section or the layer changes. */
   const lanes = useMemo(() => playedLanes(patternsOf(c.patterns)), [c.patterns]);
@@ -117,24 +129,24 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
   const canvas = useRef<CircleCanvasHandle>(null);
   const beat = useRef<CircleBeat | null>(null);
   useBarClock(c, (at: HeardBar | null) => {
-    if (at) {
-      if (heard?.letter !== at.letter || heard.barIdx !== at.barIdx)
-        setHeard({ letter: at.letter, barIdx: at.barIdx });
-      if (looked) setLooked(null);
-    } else if (heard) setHeard(null);
     beat.current = at && { at: still ? at.stepAt : at.at, seconds: at.seconds };
-    canvas.current?.paint(beat.current, !still);
+    if (looked) setLooked(null);
+    if (at && (heard?.letter !== at.letter || heard.barIdx !== at.barIdx))
+      setHeard({ letter: at.letter, barIdx: at.barIdx });
+    // a bar not on show yet is painted on its own drawing, below, not on this one
+    if (!at || (at.letter === letter && at.barIdx === barIdx))
+      canvas.current?.paint(beat.current, !still);
   });
   /* A new drawing starts with nothing moved: put the playhead back on it, or,
      stopped, at the place Play goes on from. */
-  const heldAt = held && pat && looked === null ? held.step / patSteps(pat) : 0;
+  const heldAt = pat && !lookedHere ? rest.step / patSteps(pat) : 0;
   useLayoutEffect(() => {
-    if (c.playing) canvas.current?.paint(beat.current, false);
+    if (c.playing) canvas.current?.paint(beat.current, !still);
     else {
       beat.current = null;
       canvas.current?.paint({ at: heldAt, seconds: 1 });
     }
-  }, [figures, c.playing, heldAt]);
+  }, [figures, c.playing, heldAt, still]);
 
   const look = (by: 1 | -1) =>
     setLooked({ letter, barIdx: Math.min(bars - 1, Math.max(0, barIdx + by)) });
@@ -187,10 +199,17 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
       <fieldset>
         <legend>Drums</legend>
         {lanes.map((lane) => (
-          <label key={lane} className={cn('circle-key', !laneOn(lane) && 'off')}>
+          <label
+            key={lane}
+            className={cn('circle-key', (!laneOn(lane) || limbless(lane)) && 'off')}
+            title={
+              limbless(lane) ? 'No hand or foot plays this one: One circle shows it' : undefined
+            }
+          >
             <input
               type="checkbox"
-              checked={laneOn(lane)}
+              checked={laneOn(lane) && !limbless(lane)}
+              disabled={limbless(lane)}
               onChange={(e) => setLanesOn({ ...lanesOn, [lane]: e.target.checked })}
               style={{ accentColor: LANE_DEFS[lane].color }}
             />

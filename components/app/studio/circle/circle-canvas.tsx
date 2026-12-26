@@ -34,6 +34,20 @@ export interface CircleCanvasHandle {
 /** How long a hit flashes for once it has sounded, in seconds. */
 const FLASH_S = 0.3;
 
+/** A flash outliving the drawing its hit was on: where, how big, and when it is over (seconds, the page's clock). */
+interface Fading {
+  x: number;
+  y: number;
+  r: number;
+  colour: string;
+  until: number;
+}
+/** As many hits as a kit can strike in the time one flash lasts, near enough. */
+const TAILS = [0, 1, 2, 3, 4, 5, 6, 7];
+
+/** A flash spreads as it fades: `left` is how much of it there is still to go, 1 to 0. */
+const flashSize = (r: number, left: number) => (r * (1.9 - 0.9 * left)).toFixed(2);
+
 /** A hand and a foot, drawn in a box about 42 by 44: the right one of each. */
 const HAND = {
   palm: 'M9 24Q9 20 13 20H29Q33 21 33 26V31Q32 41 21 41Q13 41 10 34Z',
@@ -94,6 +108,9 @@ export const CircleCanvas = memo(function CircleCanvas({
   ref?: React.Ref<CircleCanvasHandle>;
 }) {
   const svg = useRef<SVGSVGElement>(null);
+  /* The hits still flashing when the drawing under them changes: a bar's last
+     hits, mostly, whose flash carries on over the first of the next. */
+  const fading = useRef<Fading[]>([]);
 
   useImperativeHandle(ref, (): CircleCanvasHandle => {
     const all = (name: string) =>
@@ -101,6 +118,9 @@ export const CircleCanvas = memo(function CircleCanvas({
     const heads = all('head');
     const arms = all('arm');
     const flashes = all('flash');
+    const tails = all('tail');
+    const over = fading.current;
+    let old = over.length > 0;
     // in the order they are drawn below: a ball a stream, or a dot a circle
     const movers = figures.flatMap((f): ((at: number) => Point)[] =>
       playhead === 'bounce'
@@ -108,7 +128,8 @@ export const CircleCanvas = memo(function CircleCanvas({
         : [(at) => onCircle(f.cx, f.cy, f.r, at)]
     );
     const hits = figures.flatMap((f) => f.dots);
-    const glow = hits.map(() => 0);
+    // unknown, not dark: React hands an element, and the flash left on it, from one hit to another
+    const glow = hits.map(() => -1);
     return {
       paint(beat, lit = false) {
         const shown = beat ? '1' : '0';
@@ -131,8 +152,28 @@ export const CircleCanvas = memo(function CircleCanvas({
           if (left === glow[i]) return;
           glow[i] = left;
           el.style.opacity = left.toFixed(2);
-          if (left > 0) el.setAttribute('r', (hit.r * (1.9 - 0.9 * left)).toFixed(2));
+          if (hit && left > 0) el.setAttribute('r', flashSize(hit.r, left));
         });
+        const now = performance.now() / 1000;
+        if (old) {
+          old = false;
+          tails.forEach((el, i) => {
+            const f = lit ? over[i] : undefined;
+            const left = f ? Math.max(0, f.until - now) / FLASH_S : 0;
+            el.style.opacity = left.toFixed(2);
+            if (!f || !left) return;
+            old = true;
+            el.style.stroke = f.colour;
+            el.setAttribute('cx', String(f.x));
+            el.setAttribute('cy', String(f.y));
+            el.setAttribute('r', flashSize(f.r, left));
+          });
+        }
+        fading.current = hits.flatMap(({ x, y, r, lane }, i) =>
+          glow[i] > 0
+            ? [{ x, y, r, colour: LANE_DEFS[lane].color, until: now + glow[i] * FLASH_S }]
+            : []
+        );
       },
     };
   }, [figures, playhead]);
@@ -229,12 +270,15 @@ export const CircleCanvas = memo(function CircleCanvas({
               <circle
                 data-head=""
                 className="circle-head"
-                r={19 * f.scale}
+                r={21 * f.scale}
                 style={{ opacity: 0 }}
               />
             </>
           )}
         </g>
+      ))}
+      {TAILS.map((i) => (
+        <circle key={i} data-tail="" className="circle-flash" r={0} style={{ opacity: 0 }} />
       ))}
     </svg>
   );
