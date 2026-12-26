@@ -94,7 +94,7 @@ export const HOME_SESSIONS = 5;
 
 const CARD_SELECT = {
   id: true,
-  breakRef: { select: { ...TARGET_SELECT.breakRef.select, doc: true } },
+  breakRef: TARGET_SELECT.breakRef,
   libraryEntry: { select: { ...TARGET_SELECT.libraryEntry.select, doc: true } },
 } as const satisfies Prisma.PinSelect;
 
@@ -140,12 +140,13 @@ function toCard(
   visits: Map<string, PracticeVisitView>
 ): HomeCard | null {
   /* The document is read for the thumbnail and goes no further: `toTargetView`
-     spreads what it is given, and a card is not the way to fetch a pattern. */
+     spreads an entry as it is given, and a card is not the way to fetch a pattern. */
   const { breakRef, libraryEntry } = row;
   const doc = breakRef?.doc ?? libraryEntry?.doc;
   const target = toTargetView(
     {
-      breakRef: breakRef && withoutDoc(breakRef),
+      // which keeps the document to itself
+      breakRef,
       libraryEntry: libraryEntry && withoutDoc(libraryEntry),
     },
     userId

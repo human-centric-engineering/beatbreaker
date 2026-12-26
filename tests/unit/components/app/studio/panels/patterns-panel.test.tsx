@@ -628,3 +628,36 @@ describe('PracticePanel — Practising', () => {
     expect(screen.getByRole('heading', { name: 'Click and tempo' })).toBeTruthy();
   });
 });
+
+describe('the small circle beside each row (17-e)', () => {
+  const shapes = () => rows().map((r) => r.querySelectorAll('.mark polygon').length);
+
+  it('draws a library’s from the page and a saved pattern’s from the list, asking for neither', async () => {
+    const user = userEvent.setup();
+    vi.mocked(apiClient.get).mockResolvedValue([
+      {
+        ...row(MINE, 'Cold Carpet'),
+        mark: [
+          { ink: 'k', at: [0, 500, 625] },
+          { ink: 's', at: [250, 750] },
+        ],
+      },
+      // a document that did not read, and a list from before there were marks
+      { ...row(OTHER, 'Late Train'), mark: null },
+      row('cbrk00000000000000000003', 'Old Row'),
+    ]);
+    mount({ pins: onPractising() });
+    // a pinned famous break: its notes came with the page
+    expect(shapes()[0]).toBeGreaterThan(0);
+    expect(apiClient.get).not.toHaveBeenCalled(); // test-review:accept no_arg_called — nothing is fetched to draw a row
+
+    await user.click(screen.getByRole('tab', { name: 'All' }));
+    await screen.findByText('Cold Carpet');
+    expect(shapes()).toEqual([2, 0, 0]);
+    // one read for the list, none a row
+    expect(vi.mocked(apiClient.get).mock.calls.map(([url]) => url)).toEqual(['/api/v1/breaks']);
+    // an empty circle keeps the names in line, and none is read out
+    expect(document.querySelectorAll('.mark-rim')).toHaveLength(3);
+    expect(rows()[0]).toHaveAccessibleName(/^Cold Carpet/);
+  });
+});

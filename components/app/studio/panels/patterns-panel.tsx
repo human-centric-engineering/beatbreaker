@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { AddToSession } from '@/components/app/practice/add-to-session';
 import { SessionFromShelf } from '@/components/app/practice/session-from-shelf';
 import { PATTERNS_TABS, type PatternsTab } from '@/components/app/shell/studio-address';
+import { Mark, type MarkFrom } from '@/components/app/studio/panels/mark';
 import { PinButton, SHELF_LABEL } from '@/components/app/studio/pin-button';
 import { StudioHelp } from '@/components/app/studio/studio-help';
 import { useStudio } from '@/components/app/studio/studio-provider';
@@ -19,6 +20,7 @@ import { SelectMenu } from '@/components/app/ui/select-menu';
 import { apiClient } from '@/lib/api/client';
 import { PATTERNS_TAB } from '@/lib/app/breaks/browser-keys';
 import { type CatalogueEntry, libraryGroups } from '@/lib/app/breaks/catalogue/types';
+import { circleMarkSchema } from '@/lib/app/breaks/circle/mark';
 import { FULL_LAYER, layerName } from '@/lib/app/breaks/layers';
 import { PRACTICE_LIBRARIES, styleLabel } from '@/lib/app/breaks/library';
 import { DEFAULT_METER, METER_KEYS } from '@/lib/app/breaks/meter';
@@ -101,6 +103,7 @@ export function Row({
   right,
   hint,
   level,
+  from,
   onOpen,
   mine,
 }: {
@@ -111,6 +114,8 @@ export function Row({
   hint?: string;
   /** The layer it is pinned, saved or was left at — what _Add to a session_ adds it at. */
   level?: number;
+  /** What the small circle beside it is drawn from; without it, an empty one. */
+  from?: MarkFrom;
   /** Instead of the provider's `open` — the history steps its own way. */
   onOpen?: () => void;
   /** A saved pattern of yours, so it can be deleted. Never a library entry or someone else's. */
@@ -131,6 +136,7 @@ export function Row({
           else void c.open(target);
         }}
       >
+        <Mark from={from ?? {}} />
         <div className="nm">
           <b>{title}</b>
           <span>{sub}</span>
@@ -166,6 +172,19 @@ function useStyleLabel() {
   return useCallback((key: string | undefined) => (key ? styleLabel(styles, key) : ''), [styles]);
 }
 
+/** The document of a library entry, which came with the page. */
+function useEntryMark() {
+  const { libraries } = useStudio().catalogue;
+  const docs = useMemo(
+    () => new Map(libraries.flatMap((l) => l.entries.map((e) => [e.id, e.doc] as const))),
+    [libraries]
+  );
+  return (id: string): MarkFrom => {
+    const doc = docs.get(id);
+    return doc ? { doc } : {};
+  };
+}
+
 /**
  * One practice shelf. Exported for the Practice drawer, which shows
  * _Practising_ too — it is where you are when you are drilling something.
@@ -173,6 +192,7 @@ function useStyleLabel() {
 export function ShelfList({ shelf, empty }: { shelf: Shelf; empty: React.ReactNode }) {
   const { pins } = useStudio();
   const styleLabel = useStyleLabel();
+  const entryMark = useEntryMark();
   const list = pins.shelves[shelf];
   if (!list.length) return <div className="hint">{empty}</div>;
   return (
@@ -193,6 +213,7 @@ export function ShelfList({ shelf, empty }: { shelf: Shelf; empty: React.ReactNo
             <Row
               key={pin.id}
               target={{ libraryEntryId: t.id }}
+              from={entryMark(t.id)}
               title={t.title}
               sub={t.artist ?? styleLabel(t.styleKey)}
               right={tempo(t.bpm, t.meter)}
@@ -204,6 +225,7 @@ export function ShelfList({ shelf, empty }: { shelf: Shelf; empty: React.ReactNo
           <Row
             key={pin.id}
             target={{ breakId: t.id }}
+            from={t}
             title={t.title}
             level={t.level}
             mine={t.mine}
@@ -235,6 +257,7 @@ function UnsavedRow({ item, onOpen }: { item: UnsavedItem; onOpen: () => void })
           if (!current) onOpen();
         }}
       >
+        <Mark from={{ doc: item.payload.A }} />
         <div className="nm">
           <b>{item.target.title}</b>
           <span>{item.name}</span>
@@ -247,6 +270,7 @@ function UnsavedRow({ item, onOpen }: { item: UnsavedItem; onOpen: () => void })
 
 function RecentList() {
   const { history } = useStudio();
+  const entryMark = useEntryMark();
   const [all, setAll] = useState(false);
   const { items } = history;
   const shown = all ? items : items.slice(0, RECENT_SHOWN);
@@ -273,6 +297,7 @@ function RecentList() {
                 ? { libraryEntryId: item.target.id }
                 : { breakId: item.target.id }
             }
+            from={item.target.kind === 'entry' ? entryMark(item.target.id) : item.target}
             title={item.target.title}
             sub={
               item.target.kind === 'entry'
@@ -454,6 +479,7 @@ function AllList() {
             <Row
               key={r.id}
               target={{ breakId: r.id }}
+              from={r}
               title={r.title}
               sub={`${styleLabel(r.style)} · ${layerName(r.level, r.style)}`}
               level={r.level}
@@ -525,6 +551,7 @@ function LibrariesList() {
                   <Row
                     key={item.id}
                     target={{ libraryEntryId: item.id }}
+                    from={item}
                     title={item.title}
                     sub={item.artist}
                     right={tempo(item.bpm, item.meter)}
@@ -564,6 +591,7 @@ const communityListSchema = z.array(
     meter: z.string(),
     bpm: z.number(),
     author: z.string().nullable(),
+    mark: circleMarkSchema.nullish(),
   })
 );
 type CommunityRow = z.infer<typeof communityListSchema>[number];
@@ -633,6 +661,7 @@ function CommunityList() {
             <Row
               key={r.id}
               target={{ breakId: r.id }}
+              from={r}
               title={r.title}
               sub={`${r.author ? `@${r.author} · ` : ''}${styleLabel(r.style)}`}
               right={tempo(r.bpm, r.meter)}

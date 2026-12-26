@@ -1,6 +1,7 @@
 import type { Prisma } from '@prisma/client';
 
 import { PUBLIC } from '@/lib/app/breaks/catalogue/data';
+import { type CircleMark, markOfStored } from '@/lib/app/breaks/circle/mark';
 import { openableBy } from '@/lib/app/breaks/community/visibility';
 import type { PinTarget } from '@/lib/validations/pins';
 
@@ -27,6 +28,8 @@ export interface TargetBreak {
   /** False for someone else's shared pattern. */
   mine: boolean;
   updatedAt: Date;
+  /** The small circle a list draws beside it, or null for a document that does not read. */
+  mark: CircleMark | null;
 }
 
 /** A library entry — a famous break, opened as a scratch copy. */
@@ -71,6 +74,8 @@ export const TARGET_SELECT = {
       bpm: true,
       level: true,
       updatedAt: true,
+      // read for its mark, and goes no further
+      doc: true,
     },
   },
   libraryEntry: {
@@ -91,9 +96,9 @@ type TargetRow = Prisma.PinGetPayload<{ select: typeof TARGET_SELECT }>;
 /** A row's target as the API shows it, or null when it has none. */
 export function toTargetView(row: TargetRow, userId: string): TargetView | null {
   if (row.breakRef) {
-    const { userId: owner, ...b } = row.breakRef;
+    const { userId: owner, doc, ...b } = row.breakRef;
     // the owner's id is theirs — the view says only whether it is you
-    return { kind: 'break', ...b, mine: owner === userId };
+    return { kind: 'break', ...b, mine: owner === userId, mark: markOfStored(doc) };
   }
   if (row.libraryEntry) {
     const { library, ...e } = row.libraryEntry;

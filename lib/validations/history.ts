@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { circleMarkSchema } from '@/lib/app/breaks/circle/mark';
 import { oneTarget, targetFields } from '@/lib/validations/pins';
 
 /**
@@ -45,6 +46,7 @@ const visitedTargetSchema = z.discriminatedUnion('kind', [
     mine: z.boolean(),
     // which names its layers: a polyrhythm's are its streams
     style: z.string().optional(),
+    mark: circleMarkSchema.nullish(),
   }),
   z.object({
     kind: z.literal('entry'),

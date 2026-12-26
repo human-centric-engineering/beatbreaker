@@ -55,8 +55,14 @@ function isPerBeat(pat: Pattern, poly: Poly): boolean {
   return written(pat, poly.pulse, { from: 0, steps: all }).length < 1.5 * (all / cycle);
 }
 
-/** Where `lanes` are written in `turn`, as shares of it: each moment once, in order, before any swing. */
-function written(pat: Pattern, lanes: readonly LaneKey[], turn: Turn): number[] {
+/** Where `lanes` are written in `turn`, as shares of it: each moment once, in order, before any swing. Without `ghosts`, the snare's are left out. */
+export function written(
+  pat: Pattern,
+  lanes: readonly LaneKey[],
+  turn: Turn,
+  ghosts = true
+): number[] {
+  const counts = (L: LaneKey, v: number) => !!v && (ghosts || L !== 's' || v !== 1);
   const bar = patSteps(pat);
   const steps = new Set<number>();
   const add = (step: number) => {
@@ -64,12 +70,14 @@ function written(pat: Pattern, lanes: readonly LaneKey[], turn: Turn): number[] 
       steps.add((step - turn.from) / turn.steps);
   };
   pat.bars.forEach((b, bi) => {
-    for (const L of lanes) b[L].forEach((v, i) => v && add(bi * bar + i));
+    for (const L of lanes) b[L].forEach((v, i) => counts(L, v) && add(bi * bar + i));
   });
   for (const t of tupletsOf(pat))
     for (const L of tupletLanes(t))
       if (lanes.includes(L))
-        t.notes[L]?.forEach((v, j) => v && add(t.bar * bar + t.start + (j * t.span) / t.n));
+        t.notes[L]?.forEach(
+          (v, j) => counts(L, v) && add(t.bar * bar + t.start + (j * t.span) / t.n)
+        );
   return [...steps].sort((a, b) => a - b);
 }
 

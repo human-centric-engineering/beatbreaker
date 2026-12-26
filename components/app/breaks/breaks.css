@@ -1675,17 +1675,50 @@
 .bb .item:active {
   transform: translateY(1px);
 }
+/* The small circle beside a name (17-e): two shapes, in the circle view's
+   colours, a polyrhythm's darker on paper. */
+.bb .item .mark {
+  --c-cross: #c8691a;
+  --c-pulse: #3f7fc4;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: -3px 0;
+}
+/* the circle view's own two, on its dark ground */
+.dark .bb .item .mark {
+  --c-cross: #ffb067;
+  --c-pulse: #9cc9ff;
+}
+.bb .mark-rim {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.bb .mark polygon {
+  fill: currentColor;
+  fill-opacity: 0.14;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.bb .mark g circle {
+  fill: currentColor;
+}
 .bb .item .nm {
   flex: 1;
   min-width: 0;
 }
+/* On to a second line rather than cut short: with the circle beside them, the
+   studies that differ only at the end of their names would all read alike. */
 .bb .item .nm b {
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-size: 13.5px;
   font-weight: 600;
-  white-space: nowrap;
+  line-height: 1.25;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .bb .item .nm span {
   display: block;

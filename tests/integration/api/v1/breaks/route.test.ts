@@ -14,6 +14,7 @@
 import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { circleMarkSchema } from '@/lib/app/breaks/circle/mark';
 import { GET, POST } from '@/app/api/v1/breaks/route';
 import { deriveB, generatePattern } from '@/lib/app/breaks/generate';
 import { encodeBreak } from '@/lib/app/breaks/share';
@@ -113,7 +114,10 @@ describe('GET /api/v1/breaks', () => {
   });
 
   it('lists only the caller’s rows, newest first, with filters applied', async () => {
-    vi.mocked(prisma.break.findMany).mockResolvedValue([listRow()] as never);
+    vi.mocked(prisma.break.findMany).mockResolvedValue([
+      listRow({ doc: wireDoc() }),
+      listRow({ id: 'cbrk00000000000000000002', doc: { not: 'a break' } }),
+    ] as never);
     const res = await GET(
       new NextRequest('http://localhost:3000/api/v1/breaks?style=funk&meter=7/8&limit=10')
     );
@@ -123,8 +127,12 @@ describe('GET /api/v1/breaks', () => {
     // newest first, with the id as the tie-break the cursor needs
     expect(args?.orderBy).toEqual([{ createdAt: 'desc' }, { id: 'desc' }]);
     expect(args?.take).toBe(11);
-    // the list never carries the whole document
-    expect(args?.select).not.toHaveProperty('doc');
+    // the list never carries the whole document, only the mark drawn from it
+    const { data } = await json<{ data: Array<Record<string, unknown>> }>(res);
+    for (const row of data) expect(row).not.toHaveProperty('doc');
+    expect(circleMarkSchema.parse(data[0].mark).map((m) => m.ink)).toEqual(['k', 's']);
+    // and a document that does not read costs its row the mark, not the list
+    expect(data[1].mark).toBeNull();
   });
 
   it('drops the look-ahead row and returns a cursor when there is another page', async () => {

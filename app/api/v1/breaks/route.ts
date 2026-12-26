@@ -27,6 +27,7 @@ import { z } from 'zod';
 import { getRouteLogger } from '@/lib/api/context';
 import { successResponse } from '@/lib/api/responses';
 import { validateRequestBody } from '@/lib/api/validation';
+import { markOfStored } from '@/lib/app/breaks/circle/mark';
 import { loadBrushed } from '@/lib/app/breaks/catalogue/brushes';
 import { withAuth } from '@/lib/auth/guards';
 import { critique, playability } from '@/lib/app/breaks/critic';
@@ -40,7 +41,7 @@ import {
   listBreaksSchema,
 } from '@/lib/validations/breaks';
 
-/** What a list row carries — never the whole document. */
+/** What a list row carries — never the whole document: `GET` reads that for the row's mark and drops it. */
 const LIST_SELECT = {
   id: true,
   title: true,
@@ -65,6 +66,11 @@ const LIST_SELECT = {
 /** `links` is a JSON column, so it is external data on the way out too (H9). */
 function withLinks<T extends { links: unknown }>(row: T) {
   return { ...row, links: readStoredLinks(row.links) };
+}
+
+/** A list row: its `mark` in place of the document it is drawn from. */
+function toRow<T extends { links: unknown; doc: unknown }>({ doc, ...row }: T) {
+  return { ...withLinks(row), mark: markOfStored(doc) };
 }
 
 /*
@@ -115,7 +121,7 @@ export const GET = withAuth(
         ...(visibility ? { visibility } : {}),
         ...(q ? { title: { contains: q, mode: 'insensitive' as const } } : {}),
       },
-      select: LIST_SELECT,
+      select: { ...LIST_SELECT, doc: true },
       orderBy: [...ORDER[sort]],
       take: limit + 1,
       ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
@@ -125,7 +131,7 @@ export const GET = withAuth(
     const breaks = hasMore ? rows.slice(0, limit) : rows;
 
     log.info('Breaks listed', { count: breaks.length, style, meter, sort });
-    return successResponse(breaks.map(withLinks), {
+    return successResponse(breaks.map(toRow), {
       nextCursor: hasMore ? breaks[breaks.length - 1].id : null,
     });
   },

@@ -462,7 +462,7 @@ database rows only; input from outside is refused, not repaired.
 
 | Route                       | Does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/v1/breaks`        | The caller's own breaks. `sort=created` (default, newest first) or `updated`; `q` (case-insensitive title search), `style`, `meter`, `visibility`, `limit` (≤100, default 50), `cursor`. Every order ends on `id`, so the cursor holds across ties. `meta.nextCursor` comes from a look-ahead row. List rows carry `level`, `visibility`, `slug`, `difficulty`, `description` and `links`, never `doc`.                                                                                                             |
+| `GET /api/v1/breaks`        | The caller's own breaks. `sort=created` (default, newest first) or `updated`; `q` (case-insensitive title search), `style`, `meter`, `visibility`, `limit` (≤100, default 50), `cursor`. Every order ends on `id`, so the cursor holds across ties. `meta.nextCursor` comes from a look-ahead row. List rows carry `level`, `visibility`, `slug`, `difficulty`, `description` and `links`, never `doc`. Each row carries a `mark`, never its `doc`: see [Marks](#marks).                                            |
 | `POST /api/v1/breaks`       | `{ title, doc, visibility?, description?, links? }` — `visibility` is `private` (the default) or `link`, which mints a slug; never `published`. Owner is the session user (a `userId` in the body is ignored). `style`, `styleVersionId`, `meter`, `bpm`, `swing`, `seed`, `bars`, `level`, `gridHash` and `difficulty` are **derived from `doc`** (`columns.ts`). The response adds `critique: { score, playable }`. 201. `{ breaks: [...] }` saves up to 30 (`MAX_BULK_BREAKS`) in one transaction — all or none. |
 | `GET /api/v1/breaks/:id`    | One break if the caller owns it **or** it is not `private`, in a single query (`openSavedBreak`). A miss is **404, never 403**. `seed` is a string (BigInt). `mine` says whose it is; the owner's `userId`, the `parentId` and the `gridHash` are never sent (H8). `basedOn` is the credit line on a copy, while its parent is published. `critique` is computed on the way out, never stored.                                                                                                                      |
 | `PATCH /api/v1/breaks/:id`  | Owner only (someone else's shared break is a 404). Writes only the fields the request names: `title`, `doc`, `visibility` (`private` or `link`; the first move off private mints a slug, which is kept after), `description` (empty clears it), `links`. A new `doc` re-derives the list columns, `styleVersionId` included. This is what the Studio's autosave sends.                                                                                                                                              |
@@ -488,6 +488,17 @@ A copy — Save on someone else's pattern, or Save a copy — carries them.
 `/api/v1/drummer-profile`.
 
 Tests: `tests/integration/api/v1/breaks/`.
+
+### Marks
+
+A list row draws a small circle beside the name (17-e), from a `mark`:
+`[{ ink, at }]`, two shapes at most, `at` in thousandths of a turn. It is a
+polyrhythm's two rhythms, or the first bar's kick and snare without the
+ghosts, and `null` where the document does not read. The server works it out
+from `doc` as it lists (`markOfStored`, `lib/app/breaks/circle/mark.ts`), so a
+row costs about a hundred bytes and no request of its own. `GET /api/v1/breaks`,
+`/pins`, `/history` and `/public/patterns` send it for saved patterns; library
+entries need none, since their documents are already in the page.
 
 ## `/api/v1/pins` — practice shelves
 

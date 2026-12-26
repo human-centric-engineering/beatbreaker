@@ -55,6 +55,7 @@ const CARD = {
   publishedAt: '2026-02-01T00:00:00.000Z',
   author: 'ghostnotes',
   saves: 0,
+  mark: null,
 };
 
 beforeEach(() => {
