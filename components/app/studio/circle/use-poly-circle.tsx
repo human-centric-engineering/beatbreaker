@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useState } from 'react';
 
 import { CircleKey } from '@/components/app/studio/circle/circle-key';
-import type { CircleFace } from '@/components/app/studio/circle/use-groove-circle';
+import type { CircleFace, CirclePart } from '@/components/app/studio/circle/use-groove-circle';
 import { Segmented } from '@/components/app/studio/segmented';
 import type { HearsNote } from '@/lib/app/breaks/audio/transport';
 import { POLY_DRAWING } from '@/lib/app/breaks/browser-keys';
@@ -25,15 +25,15 @@ function partOf(poly: Poly, lane: LaneKey): Part {
 
 /**
  * A polyrhythm on the circle (17-b): its two rhythms as shapes, whatever
- * drums they are on, and a tick box for each. Null for a pattern that is not
- * one.
+ * drums they are on, and a tick box for each. No face for a pattern that is
+ * not one.
  */
 export function usePolyCircle(
   pat: Pattern | null,
   hits: readonly CircleHit[],
   turn: Turn,
   still: boolean
-): CircleFace | null {
+): CirclePart<CircleFace | null> {
   const [drawing, setDrawing] = useStoredSetting(POLY_DRAWING);
   const [off, setOff] = useState<Partial<Record<Part, boolean>>>({});
   const poly = pat?.poly;
@@ -50,21 +50,19 @@ export function usePolyCircle(
     );
   }, [pat, poly, hits, from, steps, off, drawing, still]);
 
-  // the section playing may be a groove, the B of a study: all of that is heard
   const hears = useCallback<HearsNote>(
-    ({ pat: playing, voice }) => !playing.poly || !off[partOf(playing.poly, voice.lane)],
+    ({ pat: playing, voice }) => !(playing.poly && off[partOf(playing.poly, voice.lane)]),
     [off]
   );
 
-  if (!pat || !poly) return null;
+  if (!pat || !poly) return { face: null, hears };
   const names = polyNames(pat, poly);
   const count = (lanes: readonly string[]) => hits.filter((h) => lanes.includes(h.lane)).length;
   const others = hits.length - count([...poly.cross, ...poly.pulse]);
   const drawn = figures[0]?.streams ?? [];
-  return {
+  const face: CircleFace = {
     figures,
     join: true,
-    hears,
     says: [...drawn]
       .reverse()
       .map((s) => {
@@ -121,4 +119,5 @@ export function usePolyCircle(
       />
     ),
   };
+  return { face, hears };
 }

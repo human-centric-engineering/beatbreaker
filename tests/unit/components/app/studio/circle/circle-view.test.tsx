@@ -17,7 +17,7 @@ import { generatePattern } from '@/lib/app/breaks/generate';
 import { M44 } from '@/lib/app/breaks/meter';
 import { emptyBar } from '@/lib/app/breaks/pattern';
 import { performStep } from '@/lib/app/breaks/perform';
-import type { Pattern } from '@/lib/app/breaks/types';
+import type { LaneKey, Pattern } from '@/lib/app/breaks/types';
 import { patternFromPacked } from '@/lib/app/breaks/share';
 import { testPolyrhythms, testStyle } from '@/tests/helpers/catalogue';
 
@@ -266,7 +266,62 @@ describe('more ways to draw it (17-c)', () => {
   });
 });
 
+describe('changing how many bars go round', () => {
+  it('stays on the bar looked at, both ways', async () => {
+    const user = userEvent.setup();
+    A.bars = [0, 1, 2, 3, 4, 5, 6, 7].map(() => emptyBar());
+    fake = studio();
+    render(<CircleView onView={vi.fn()} />);
+    for (let i = 0; i < 3; i++) await user.click(screen.getByRole('button', { name: 'Next bar' }));
+    await user.click(screen.getByRole('radio', { name: '2 bars' }));
+    expect(screen.getByRole('img', { name: /bars 3–4 of 8/ })).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: '1 bar' }));
+    expect(screen.getByRole('img', { name: /bar 4 of 8/ })).toBeInTheDocument();
+  });
+
+  it('stays on the bar a pause left, and does while it counts in', async () => {
+    const user = userEvent.setup();
+    fake = studio({ pausedAt: { slot: 0, barIdx: 1, step: 4, loops: 0 } });
+    const { rerender } = render(<CircleView onView={vi.fn()} />);
+    await user.click(screen.getByRole('radio', { name: '2 bars' }));
+    expect(headAt()).toBeCloseTo(20 / 32, 3);
+    // Play has forgotten the pause, and nothing is heard yet
+    fake = studio({ playing: true });
+    rerender(<CircleView onView={vi.fn()} />);
+    await user.click(screen.getByRole('radio', { name: '1 bar' }));
+    expect(screen.getByRole('img', { name: /bar 2 of 2/ })).toBeInTheDocument();
+  });
+});
+
 describe('Hear only these', () => {
+  it('goes by the boxes of the pattern playing, not of the one on show', async () => {
+    const user = userEvent.setup();
+    const B = patternFromPacked(testPolyrhythms().entries[0].doc);
+    fake = studio({ view: { A, B }, patterns: { A, B }, letters: ['A', 'B'] });
+    const { rerender } = render(<CircleView onView={vi.fn()} />);
+    await user.click(screen.getByRole('checkbox', { name: 'Hear only these' }));
+    await user.click(screen.getByRole('checkbox', { name: 'Kick' }));
+    // the polyrhythm on show, and the groove's kick is still not to be heard
+    fake = { ...fake, arrangement: ['B'] };
+    rerender(<CircleView onView={vi.fn()} />);
+    await user.click(screen.getByRole('checkbox', { name: '2 Snare' }));
+    const first = (pat: Pattern, lane: LaneKey) => {
+      const voice = performStep(pat, pat.bars[0], 0, { swing: 0, feel: 0, hats: 100 }).find(
+        (v) => v.lane === lane
+      )!;
+      return hears?.({ pat, barIdx: 0, step: 0, voice });
+    };
+    expect(first(A, 'k')).toBe(false);
+    expect(first(A, 'h')).toBe(true);
+    expect(first(B, 's')).toBe(false);
+    expect(first(B, 't3')).toBe(true);
+    // and the other way about
+    fake = { ...fake, arrangement: ['A'] };
+    rerender(<CircleView onView={vi.fn()} />);
+    expect(first(B, 's')).toBe(false);
+    expect(first(A, 'k')).toBe(false);
+  });
+
   const heardNotes = () =>
     A.bars.flatMap((bar, barIdx) =>
       Array.from({ length: 16 }, (_, step) =>

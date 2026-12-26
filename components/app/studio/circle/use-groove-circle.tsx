@@ -27,14 +27,19 @@ export interface CircleFace {
   figures: CircleFigure[];
   /** Whether the lines between hits are drawn. */
   join: boolean;
-  /** Whether a note is one of those shown: what "Hear only these" plays. */
-  hears: HearsNote;
   /** What is on it, for a screen reader. */
   says: string;
   /** The tick boxes, which are the key to the colours too. */
   keys: React.ReactNode;
   /** How it is drawn. */
   looks: React.ReactNode;
+}
+
+/** What a kind of pattern brings to the circle. */
+export interface CirclePart<Face> {
+  face: Face;
+  /** Whether a note of a pattern of this kind is ticked: what "Hear only these" plays. */
+  hears: HearsNote;
 }
 
 /** In the order a drummer names them: the hands first, the leading one before the other. */
@@ -47,7 +52,7 @@ export function useGrooveCircle(
   /** How many bars this turn is. */
   bars: number,
   still: boolean
-): CircleFace {
+): CirclePart<CircleFace> {
   const c = useStudio();
   const [layout, setLayout] = useStoredSetting(CIRCLE_LAYOUT);
   const [playhead, setPlayhead] = useStoredSetting(CIRCLE_PLAYHEAD);
@@ -100,8 +105,7 @@ export function useGrooveCircle(
       }),
     [shown, meter, layout, moving, lefty, bars, own, laneOn, perc]
   );
-  /* Asked as each note is scheduled, of the pattern playing, which may be
-     another section than the one on show. */
+  // of the pattern playing, which may be another section than the one on show
   const hears = useCallback<HearsNote>(
     ({ pat: playing, barIdx, step, voice }) => {
       const limb = limbOf(playing, barIdx, step, voice);
@@ -112,10 +116,9 @@ export function useGrooveCircle(
   );
   const count = (test: (h: CircleHit) => boolean) => hits.filter(test).length;
 
-  return {
+  const face: CircleFace = {
     figures,
     join,
-    hears,
     says: lanes
       .map((L) => [laneName(L, pat?.perc), shown.filter((h) => h.lane === L).length] as const)
       .filter(([, n]) => n > 0)
@@ -210,4 +213,5 @@ export function useGrooveCircle(
       </>
     ),
   };
+  return { face, hears };
 }

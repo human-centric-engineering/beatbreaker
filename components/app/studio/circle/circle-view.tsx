@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import {
   type CircleBeat,
@@ -18,6 +18,7 @@ import { PlayerPortal } from '@/components/app/studio/player/player-pop';
 import { PLAYER_WIDE, useMedia } from '@/components/app/studio/player/use-media';
 import { ViewPick } from '@/components/app/studio/player/view-pick';
 import { useStudio } from '@/components/app/studio/studio-provider';
+import type { HearsNote } from '@/lib/app/breaks/audio/transport';
 import { CIRCLE_BARS, DRUMMER_HAND, type StageView } from '@/lib/app/breaks/browser-keys';
 import { turnHits } from '@/lib/app/breaks/circle/hits';
 import { restingPlace } from '@/lib/app/breaks/circle/place';
@@ -32,10 +33,13 @@ const STILL = '(prefers-reduced-motion: reduce)';
 /** A section not there to measure. */
 const ONE_BAR = { bar: 16, turn: 16, all: 16 };
 
-/** One time round the circle: the section, and which turn of it. */
-interface Round {
+/**
+ * A place in a section, which says which turn is on show: kept as a step, not
+ * as a turn's number, since how long a turn is can change under it.
+ */
+interface Spot {
   letter: SectionLetter;
-  turn: number;
+  step: number;
 }
 
 /**
@@ -78,19 +82,19 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
     const { turn, all } = lengths[l] ?? ONE_BAR;
     return { from: n * turn, steps: Math.max(1, Math.min(turn, all - n * turn)) };
   };
-  /** `at` of the way through a bar of a section, as a turn and how far round it. */
+  /** `at` of the way through a bar of a section, as the turn it is in, where that starts, and how far round it. */
   const roundAt = (l: SectionLetter, barIdx: number, at: number) => {
     const { bar, turn } = lengths[l] ?? ONE_BAR;
     const step = (barIdx + at) * bar;
     const n = Math.floor(step / turn + 1e-9);
     const { from, steps } = turnOf(l, n);
-    return { letter: l, turn: n, at: Math.max(0, (step - from) / steps) };
+    return { letter: l, turn: n, step: from, at: Math.max(0, (step - from) / steps) };
   };
 
   /* The turn on show: the one sounding; else the one looked at with the
      arrows; else where Play will start. */
-  const [heard, setHeard] = useState<Round | null>(null);
-  const [looked, setLooked] = useState<Round | null>(null);
+  const [heard, setHeard] = useState<Spot | null>(null);
+  const [looked, setLooked] = useState<Spot | null>(null);
   const first = useChartSections().letter;
   const place = restingPlace({
     arrangement: c.arrangement,
@@ -100,12 +104,14 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
     cue: c.cue,
     loop: c.barLoop,
   });
-  const rest = roundAt(place.letter, place.barIdx, place.step / (lengths[place.letter]?.bar ?? 16));
+  const restBar = lengths[place.letter]?.bar ?? ONE_BAR.bar;
+  const restAt = roundAt(place.letter, place.barIdx, place.step / restBar).at;
+  const rest: Spot = { letter: place.letter, step: place.barIdx * restBar + place.step };
   /* Play forgets the pause and the cue it starts from before the first step
      is heard, a whole bar before with a count-in: hold the place till then. */
-  const [from, setFrom] = useState<Round>(rest);
+  const [from, setFrom] = useState<Spot>(rest);
   if (!c.playing) {
-    if (from.letter !== rest.letter || from.turn !== rest.turn) setFrom(rest);
+    if (from.letter !== rest.letter || from.step !== rest.step) setFrom(rest);
     if (heard) setHeard(null);
   }
   const lookedHere = looked && looked.letter === rest.letter ? looked : null;
@@ -115,7 +121,7 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
   const { bar, turn: whole, all } = lengths[letter] ?? ONE_BAR;
   const turns = Math.max(1, Math.ceil(all / whole));
   // a bar taken away under the playhead: the last there is
-  const turn = Math.min(wanted.turn, turns - 1);
+  const turn = Math.min(Math.floor(wanted.step / whole), turns - 1);
   const { from: start, steps } = turnOf(letter, turn);
 
   const hits = useMemo(
@@ -124,13 +130,21 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
   );
   const groove = useGrooveCircle(pat, hits, Math.max(1, Math.round(steps / bar)), still);
   const poly = usePolyCircle(pat, hits, { from: start, steps }, still);
-  const face = poly ?? groove;
-  const { figures, hears } = face;
+  const face = poly.face ?? groove.face;
+  const { figures } = face;
 
   /* Hear only these (17-c): what is ticked is what the speakers play, for as
      long as the box is ticked and the view is open, and no longer: a drum left
      silent by a view you have left would be a fault to go looking for. */
   const [only, setOnly] = useState(false);
+  /* By the boxes of the kind of pattern playing, not of the one on show: a
+     section's first notes are scheduled while the one before is still up. */
+  const grooveHears = groove.hears;
+  const polyHears = poly.hears;
+  const hears = useCallback<HearsNote>(
+    (note) => (note.pat.poly ? polyHears(note) : grooveHears(note)),
+    [polyHears, grooveHears]
+  );
   const { setHears } = c;
   useEffect(() => {
     if (!only) return;
@@ -145,15 +159,15 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
     const round = now && roundAt(now.letter, now.barIdx, still ? now.stepAt : now.at);
     beat.current = now &&
       round && { at: round.at, seconds: (now.seconds * steps) / Math.max(1, bar) };
-    if (round && (heard?.letter !== round.letter || heard.turn !== round.turn))
-      setHeard({ letter: round.letter, turn: round.turn });
+    if (round && (heard?.letter !== round.letter || heard.step !== round.step))
+      setHeard({ letter: round.letter, step: round.step });
     // a turn not on show yet is painted on its own drawing, below, not on this one
     if (!round || (round.letter === letter && round.turn === turn))
       canvas.current?.paint(beat.current, !still);
   });
   /* A new drawing starts with nothing moved: put the playhead back on it, or,
      stopped, at the place Play goes on from. */
-  const heldAt = pat && !lookedHere ? rest.at : 0;
+  const heldAt = pat && !lookedHere ? restAt : 0;
   useLayoutEffect(() => {
     if (c.playing) canvas.current?.paint(beat.current, !still);
     else {
@@ -163,7 +177,7 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
   }, [figures, c.playing, heldAt, still]);
 
   const look = (by: 1 | -1) =>
-    setLooked({ letter, turn: Math.min(turns - 1, Math.max(0, turn + by)) });
+    setLooked({ letter, step: whole * Math.min(turns - 1, Math.max(0, turn + by)) });
   const nth = `${turn + 1} of ${turns}`;
   const study = pat?.poly;
   /* The bars on show, by number: two to a turn is `1–2`. */
