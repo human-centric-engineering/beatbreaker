@@ -14,12 +14,14 @@ import {
 import { PlayerBar } from '@/components/app/studio/player/player-bar';
 import { PlayerPortal, PlayerTip, PlayerTips } from '@/components/app/studio/player/player-pop';
 import { PLAYER_WIDE, useMedia } from '@/components/app/studio/player/use-media';
+import { DrumClef, ViewPick } from '@/components/app/studio/player/view-pick';
 import { useStudio } from '@/components/app/studio/studio-provider';
 import {
   DRUMMER_CHART,
   DRUMMER_GRIP,
   DRUMMER_HAND,
   DRUMMER_SEE_THROUGH,
+  type StageView,
 } from '@/lib/app/breaks/browser-keys';
 import type { CameraView } from '@/lib/app/breaks/drummer/camera';
 import { guideFor } from '@/lib/app/breaks/drummer/grip-guide';
@@ -50,22 +52,6 @@ function hasWebGL(): boolean {
 
 const noSubscribe = () => () => {};
 
-/** The drum clef on a staff, as the corner chart draws it: the way to the whole chart. */
-function DrumClef({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M2 4.5h20M2 8.25h20M2 12h20M2 15.75h20M2 19.5h20"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        opacity="0.75"
-      />
-      <path d="M6.5 8.25v7.5M11 8.25v7.5" stroke="currentColor" strokeWidth="3" />
-    </svg>
-  );
-}
-
 /** How long the pointer can rest over the playing drummer before the controls fade, as a video's do. */
 const IDLE_MS = 2600;
 
@@ -90,14 +76,11 @@ const HOME_PX = 48;
  */
 export function DrummerView({
   pip = false,
-  onExpand,
-  onChart,
+  onView,
 }: {
   pip?: boolean;
-  /** Make the drummer the main view (the picture-in-picture clicked). */
-  onExpand?: () => void;
-  /** Change to the chart view. */
-  onChart?: () => void;
+  /** Change what the stage shows: to the drummer (the picture-in-picture clicked), or away. */
+  onView?: (view: StageView) => void;
 }) {
   const c = useStudio();
   const [hand, setHand] = useStoredSetting(DRUMMER_HAND);
@@ -251,22 +234,23 @@ export function DrummerView({
       />
     </>
   );
-  const chartButton = onChart ? (
-    <button
-      type="button"
-      className="player-tool player-to-chart"
-      onClick={onChart}
-      aria-label="Chart view"
-      title="The whole chart, with the drummer kept in the corner"
-    >
-      <DrumClef />
-      <span className="player-tool-face">Chart view</span>
-    </button>
-  ) : null;
+  // a phone's way back to the chart; from the player's width the View switch is over the picture
+  const chartButton =
+    onView && !wide ? (
+      <button
+        type="button"
+        className="player-tool"
+        onClick={() => onView('chart')}
+        aria-label="Chart view"
+        title="The whole chart"
+      >
+        <DrumClef size={22} />
+        <span className="player-tool-face">Chart view</span>
+      </button>
+    ) : null;
   const viewTools = (
     <>
-      {/* a wide screen has it over the picture, at the bottom right */}
-      {onChart && !wide ? chartButton : null}
+      {chartButton}
       {canFull ? (
         <PlayerTip tip={full ? 'Exit full screen' : 'Full screen'}>
           <button
@@ -362,7 +346,7 @@ export function DrummerView({
                   className="pip-expand"
                   onClick={() => {
                     if (dragged.current) dragged.current = false;
-                    else onExpand?.();
+                    else onView?.('drummer');
                   }}
                   onPointerDown={(e) => {
                     if (e.button !== 0) return;
@@ -417,7 +401,7 @@ export function DrummerView({
                 {wide ? (
                   <>
                     <PlayerBar variant="overlay" extra={tools} view={viewTools} hint={cue} />
-                    {chartButton}
+                    {onView ? <ViewPick value="drummer" onChange={onView} /> : null}
                   </>
                 ) : (
                   // a phone keeps the transport in its footer: here only what the drummer view adds

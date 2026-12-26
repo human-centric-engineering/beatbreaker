@@ -60,6 +60,7 @@ const mineCard: HomeCard = {
     bpm: 88,
     level: 4,
     mine: true,
+    mark: null,
     updatedAt: new Date('2026-09-20T00:00:00Z'),
   },
   level: 4,

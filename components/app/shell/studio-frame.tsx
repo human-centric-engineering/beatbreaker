@@ -26,6 +26,7 @@ import { useStudio } from '@/components/app/studio/studio-provider';
 import '@/components/app/breaks/breaks.css';
 import '@/components/app/shell/studio.css';
 import '@/components/app/studio/player/player.css';
+import '@/components/app/studio/circle/circle.css';
 
 /**
  * The Studio: a full-window app view in the site's frame.

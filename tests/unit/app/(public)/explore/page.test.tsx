@@ -42,6 +42,7 @@ function card(overrides: Record<string, unknown> = {}) {
     publishedAt: '2026-01-01T00:00:00.000Z',
     author: 'ghostnotes',
     saves: 3,
+    mark: null,
     ...overrides,
   };
 }

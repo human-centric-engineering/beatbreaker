@@ -15,13 +15,14 @@
  * Show choice flips, and which ones it does not.
  */
 
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Stage } from '@/components/app/studio/stage';
-import { StudioProvider } from '@/components/app/studio/studio-provider';
-import { testCatalogue } from '@/tests/helpers/catalogue';
+import { StudioProvider, useStudio } from '@/components/app/studio/studio-provider';
+import { testCatalogue, testPolyrhythms } from '@/tests/helpers/catalogue';
 import { LAPTOP, PHONE, stubWidth } from '@/tests/helpers/media';
 
 const mounts = vi.hoisted(() => ({ count: 0 }));
@@ -29,7 +30,10 @@ const mounts = vi.hoisted(() => ({ count: 0 }));
 vi.mock('@/components/app/studio/drummer/drummer-view', async () => {
   const { useEffect } = await import('react');
   return {
-    DrummerView: (p: { pip?: boolean; onExpand?: () => void; onChart?: () => void }) => {
+    DrummerView: (p: {
+      pip?: boolean;
+      onView?: (view: 'chart' | 'drummer' | 'circle') => void;
+    }) => {
       // counted once a mount, so a view change that remounted the player would show
       useEffect(() => {
         mounts.count++;
@@ -38,11 +42,11 @@ vi.mock('@/components/app/studio/drummer/drummer-view', async () => {
         <div data-testid="drummer-view-stub" data-pip={String(!!p.pip)}>
           the 3D drummer
           {p.pip ? (
-            <button type="button" onClick={p.onExpand}>
+            <button type="button" onClick={() => p.onView?.('drummer')}>
               Watch the drummer
             </button>
           ) : (
-            <button type="button" onClick={p.onChart}>
+            <button type="button" onClick={() => p.onView?.('chart')}>
               Chart view
             </button>
           )}
@@ -231,12 +235,98 @@ describe('Stage from a tablet up — the drummer always on screen', () => {
     expect(mounts.count).toBe(1);
   });
 
-  it("goes to the drummer from the docked bar's Drummer view", async () => {
+  it("goes to the drummer from the docked bar's View switch", async () => {
     const user = userEvent.setup();
     renderStage();
     await screen.findAllByRole('img', { name: /Drum notation/ });
 
-    await user.click(screen.getByRole('button', { name: 'Drummer view' }));
+    await user.click(screen.getByRole('radio', { name: 'Drummer' }));
     expect(screen.getByTestId('drummer-view-stub')).toHaveAttribute('data-pip', 'false');
+  });
+
+  it('gives the circle the stage: no drummer in the corner, no docked bar, the chart kept for print', async () => {
+    const user = userEvent.setup();
+    renderStage();
+    await screen.findAllByRole('img', { name: /Drum notation/ });
+
+    await user.click(screen.getByRole('radio', { name: 'Circle' }));
+    expect(screen.getByRole('img', { name: /round a circle/ })).toBeInTheDocument();
+    expect(screen.queryByTestId('drummer-view-stub')).toBeNull();
+    expect(document.querySelector('.stage')).toHaveClass('stage--circle');
+    expect(document.querySelector('.player-bar.docked')).toBeNull();
+    expect(document.querySelector('.player-bar.overlay')).not.toBeNull();
+    for (const stave of screen.getAllByRole('img', { name: /Drum notation/ }))
+      expect(stave.closest('.drummer-print')).not.toBeNull();
+    expect(JSON.parse(localStorage.getItem('bb.stageView') ?? 'null')).toBe('circle');
+
+    // and back, from the circle's own bar
+    await user.click(screen.getByRole('radio', { name: 'Chart' }));
+    expect(screen.queryByRole('img', { name: /round a circle/ })).toBeNull();
+    expect(screen.getByTestId('drummer-view-stub')).toHaveAttribute('data-pip', 'true');
+  });
+});
+
+describe('Stage on a phone — Show: Circle', () => {
+  it('shows the circle with its tick boxes, and leaves the transport to the footer', async () => {
+    stubWidth(PHONE);
+    const user = userEvent.setup();
+    renderStage();
+    await screen.findAllByRole('img', { name: /Drum notation/ });
+
+    const show = within(screen.getByRole('radiogroup', { name: 'Show' }));
+    await user.click(show.getByRole('radio', { name: 'Circle' }));
+    expect(screen.getByRole('img', { name: /round a circle/ })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Kick' })).toBeChecked();
+    expect(document.querySelector('.player-bar')).toBeNull();
+    expect(screen.queryByRole('radiogroup', { name: 'View' })).toBeNull();
+  });
+});
+
+describe('Stage — a polyrhythm keeps a view of its own (D89)', () => {
+  let load: (id: string) => void = () => {};
+  function Loader() {
+    const c = useStudio();
+    useEffect(() => {
+      load = c.loadLibraryEntry;
+    });
+    return null;
+  }
+  const show = () => {
+    const base = testCatalogue();
+    render(
+      <StudioProvider catalogue={{ ...base, libraries: [...base.libraries, testPolyrhythms()] }}>
+        <Loader />
+        <Stage />
+      </StudioProvider>
+    );
+  };
+  const groove = () => testCatalogue().libraries[0].entries[0].id;
+  const circle = () => screen.queryByRole('img', { name: /round a circle/ });
+
+  it('opens one in the circle as its shapes, and goes back to the chart for a groove', async () => {
+    show();
+    await screen.findAllByRole('img', { name: /Drum notation/ });
+    expect(circle()).toBeNull();
+    act(() => load('poly-0'));
+    expect(circle()).toHaveAccessibleName(
+      'Section A, 3:2, time round 1 of 2, round a circle: 3 on Floor tom, 3 to a turn; 2 on Snare, 2 to a turn'
+    );
+    act(() => load(groove()));
+    expect(circle()).toBeNull();
+    // nothing was chosen, so nothing was kept
+    expect(localStorage.getItem('bb.stageView')).toBeNull();
+  });
+
+  it('remembers another view chosen for a polyrhythm, without moving the grooves', async () => {
+    const user = userEvent.setup();
+    show();
+    await screen.findAllByRole('img', { name: /Drum notation/ });
+    act(() => load('poly-0'));
+    await user.click(screen.getByRole('radio', { name: 'Chart' }));
+    expect(circle()).toBeNull();
+    act(() => load('poly-1'));
+    expect(circle()).toBeNull();
+    expect(JSON.parse(localStorage.getItem('bb.polyView') ?? 'null')).toBe('chart');
+    expect(localStorage.getItem('bb.stageView')).toBeNull();
   });
 });

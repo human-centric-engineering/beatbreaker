@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { rowMarkSchema } from '@/lib/app/breaks/circle/mark';
 import { LINK_RULE, MAX_LINKS, parseReferenceLink } from '@/lib/app/breaks/links';
 import { isMeterKey } from '@/lib/app/breaks/meter';
 import { sharePayloadSchema } from '@/lib/app/breaks/schema';
@@ -112,6 +113,7 @@ export const savedPatternRowSchema = z.object({
   meter: z.string(),
   bpm: z.number(),
   level: z.number(),
+  mark: rowMarkSchema,
 });
 
 export const savedPatternListSchema = z.array(savedPatternRowSchema);

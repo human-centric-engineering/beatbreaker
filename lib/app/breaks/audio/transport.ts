@@ -109,7 +109,21 @@ export interface TransportSnapshot {
   mute: Record<string, boolean>;
   /** Lanes soloed in the mixer (D23). Any solo silences every lane not soloed. */
   laneSolo: Record<string, boolean>;
+  /**
+   * Which notes are heard, after the mixer: the circle view's "Hear only
+   * these" (17-c), which goes by hand and foot as well as by drum. The MIDI
+   * port does not ask, as with mute. Absent or null, every one.
+   */
+  hears?: HearsNote | null;
 }
+
+/** Whether a note the scheduler is about to play on the speakers is heard. */
+export type HearsNote = (note: {
+  pat: Pattern;
+  barIdx: number;
+  step: number;
+  voice: Voice;
+}) => boolean;
 
 /**
  * The solos that count: those on a lane the pattern plays. A solo left on a
@@ -165,6 +179,9 @@ export interface ScheduledStep {
   /** On a count-in step, the steps of the count still to come, this one included. */
   countLeft?: number;
   meter: Meter;
+  /** The section playing and the bar of it, so a drawing of the bar knows which one it is; absent on a count-in. */
+  letter?: SectionLetter;
+  barIdx?: number;
   bar: Bar | null;
   next: Bar | null;
   notes: { voice: Voice; when: number }[];
@@ -807,7 +824,8 @@ export class Transport {
       /* The fader is the lane channel's level, not part of the velocity
          (D39): the voice plays what the pattern wrote, and the channel makes
          it quieter. A silent lane skips the voice rather than playing it at 0. */
-      const level = laneGain(snap, v.lane);
+      const heard = snap.hears?.({ pat: livePat, barIdx: pos.barIdx, step: i, voice: v }) ?? true;
+      const level = heard ? laneGain(snap, v.lane) : 0;
       if (level) this.audio.playIn(v.lane, level, when, () => this.voice(v, when, v.velocity));
       /* The port hears the same note at the same velocity as the kit, before
          the mixer: a muted lane (or one a solo silences) is a lane you are playing
@@ -834,6 +852,8 @@ export class Transport {
         dur,
         slot: i,
         meter: m,
+        letter: pos.letter,
+        barIdx: pos.barIdx,
         bar,
         next: (after && snap.patterns[after.letter]?.bars[after.barIdx]) ?? null,
         sticking: handsOf(livePat, pos.barIdx),

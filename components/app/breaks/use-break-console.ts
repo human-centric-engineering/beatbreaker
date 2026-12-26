@@ -11,6 +11,7 @@ import {
   Transport,
   type PlayEvent,
   type ResumePoint,
+  type HearsNote,
   type ScheduledStep,
   type SectionLetter,
   type TransportSnapshot,
@@ -501,6 +502,11 @@ export interface BreakConsole {
    * React: a listener keeps what it hears in a ref, never in state.
    */
   subscribeSteps: (listener: (step: ScheduledStep) => void) => () => void;
+  /**
+   * Leave notes out of the speakers, after the mixer (17-c), until set back to
+   * null. Whoever sets it says on screen that it is on, and clears it on going.
+   */
+  setHears: (hears: HearsNote | null) => void;
   /**
    * While a session runs: the trainer's ramp and _match tempo_ are held off,
    * so an item's tempo is the tempo you hear. Your settings are not changed —
@@ -1113,6 +1119,9 @@ export function useBreakConsole(
      is the pulse you count, so layer 1 plays it alone and the click follows
      it. Nothing on any other pattern reads it. */
   const [feelCross, setFeelCross] = useState(false);
+  const [hears, setHearsFn] = useState<HearsNote | null>(null);
+  // a function in state is set through one, or React calls it
+  const setHears = useCallback((fn: HearsNote | null) => setHearsFn(() => fn), []);
   const [ramp, setRamp] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [loops, setLoops] = useState(0);
@@ -2620,6 +2629,7 @@ export function useBreakConsole(
       mix,
       mute,
       laneSolo: soloNow,
+      hears,
     }),
     [
       view,
@@ -2641,6 +2651,7 @@ export function useBreakConsole(
       mix,
       mute,
       soloNow,
+      hears,
     ]
   );
 
@@ -3515,6 +3526,7 @@ export function useBreakConsole(
     audioLatency,
     setClockListener,
     subscribeSteps,
+    setHears,
     sessionHold,
     setSessionHold,
     kit,

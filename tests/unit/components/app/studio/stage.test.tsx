@@ -344,7 +344,11 @@ describe('Stage', () => {
     /* No second picker on the grid: the player's bar has the only one. (The
        brush rack's groups are the lanes', not pickers of the section.) */
     const groups = screen.getAllByRole('radiogroup').map((g) => g.getAttribute('aria-label'));
-    expect(groups.filter((g) => !g?.endsWith(' brush'))).toEqual(['Section', 'Difficulty layer']);
+    expect(groups.filter((g) => !g?.endsWith(' brush'))).toEqual([
+      'Section',
+      'Difficulty layer',
+      'View',
+    ]);
 
     await user.click(screen.getByRole('radio', { name: 'B' }));
     expect(screen.getByText('Section B')).toBeTruthy();

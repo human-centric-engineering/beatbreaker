@@ -458,10 +458,10 @@ describe('DrummerView, kept in the corner of the chart view', () => {
   it('is one button that makes the drummer the main view, with none of the controls', async () => {
     stubWebGL(true);
     fakeStudio = { ...fakeStudio, view: { A: oneBar(), B: null } };
-    const onExpand = vi.fn();
+    const onView = vi.fn();
     const DrummerView = await loadDrummerView();
     const user = userEvent.setup();
-    const { container } = render(<DrummerView pip onExpand={onExpand} />);
+    const { container } = render(<DrummerView pip onView={onView} />);
 
     await screen.findByTestId('drummer-canvas-stub');
     // no bar, no camera, no settings — and the corner chart is the chart view's own
@@ -471,17 +471,17 @@ describe('DrummerView, kept in the corner of the chart view', () => {
     expect(capturedCanvasProps?.aside).toBe(false);
 
     await user.click(screen.getByRole('button', { name: 'Watch the drummer' }));
-    expect(onExpand).toHaveBeenCalledTimes(1);
+    expect(onView).toHaveBeenCalledExactlyOnceWith('drummer');
   });
 
   it('drags anywhere on the stage, and a drag is not the click that brings it to the middle', async () => {
     stubWebGL(true);
-    const onExpand = vi.fn();
+    const onView = vi.fn();
     const DrummerView = await loadDrummerView();
     const { container } = render(
       <div className="stage">
         <div className="player-dock">
-          <DrummerView pip onExpand={onExpand} />
+          <DrummerView pip onView={onView} />
         </div>
       </div>
     );
@@ -504,7 +504,7 @@ describe('DrummerView, kept in the corner of the chart view', () => {
     expect(player.style.top).toBe('60px');
     fireEvent.pointerUp(face, { clientX: 400, clientY: 160, pointerId: 1 });
     fireEvent.click(face);
-    expect(onExpand).not.toHaveBeenCalled();
+    expect(onView).not.toHaveBeenCalled();
     expect(player).not.toHaveClass('is-dragging');
 
     // never off the stage: no further left than its width, no lower than its foot
@@ -520,7 +520,7 @@ describe('DrummerView, kept in the corner of the chart view', () => {
     fireEvent.pointerMove(face, { clientX: 12, clientY: 11, pointerId: 1 });
     fireEvent.pointerUp(face, { pointerId: 1 });
     fireEvent.click(face);
-    expect(onExpand).toHaveBeenCalledTimes(1);
+    expect(onView).toHaveBeenCalledExactlyOnceWith('drummer');
   });
 
   it('leaves its corner to the header once moved aside, and goes back into it let go nearby', async () => {
@@ -578,26 +578,30 @@ describe('DrummerView, kept in the corner of the chart view', () => {
 });
 
 describe('DrummerView, as the main view', () => {
-  it('puts its tools in the bar, and Chart view over the picture, handing the stage back to the chart', async () => {
+  it('puts its tools in the bar, and the View switch over the picture, handing the stage to another view', async () => {
     stubWebGL(true);
-    const onChart = vi.fn();
+    const onView = vi.fn();
     const DrummerView = await loadDrummerView();
     const user = userEvent.setup();
-    const { container } = render(<DrummerView onChart={onChart} />);
+    const { container } = render(<DrummerView onView={onView} />);
 
     const bar = within(screen.getByTestId('player-bar'));
     expect(bar.getByRole('button', { name: 'Camera' })).toBeInTheDocument();
     expect(bar.getByRole('button', { name: 'Drummer settings' })).toBeInTheDocument();
-    expect(bar.queryByRole('button', { name: 'Chart view' })).toBeNull();
-    // over the picture, beside the bar rather than in it, and named in words as well as a clef
-    const toChart = screen.getByRole('button', { name: 'Chart view' });
-    expect(toChart.parentElement).toBe(container.querySelector('.player-screen'));
-    expect(toChart).toHaveTextContent('Chart view');
+    expect(bar.queryByRole('radiogroup', { name: 'View' })).toBeNull();
+    // over the picture, beside the bar rather than in it, and named in words as well as icons
+    const views = screen.getByRole('radiogroup', { name: 'View' });
+    expect(views.parentElement).toBe(container.querySelector('.player-screen'));
+    expect(within(views).getByRole('radio', { name: 'Drummer' })).toBeChecked();
+    const toChart = within(views).getByRole('radio', { name: 'Chart' });
+    expect(toChart).toHaveTextContent('Chart');
     await user.click(toChart);
-    expect(onChart).toHaveBeenCalledTimes(1);
+    expect(onView).toHaveBeenLastCalledWith('chart');
+    await user.click(within(views).getByRole('radio', { name: 'Circle' }));
+    expect(onView).toHaveBeenLastCalledWith('circle');
   });
 
-  it('lifts Chart view over the bar by the bar’s own height, measured again as it changes', async () => {
+  it('lifts the View switch over the bar by the bar’s own height, measured again as it changes', async () => {
     stubWebGL(true);
     let resized: (() => void) | undefined;
     vi.stubGlobal(
@@ -611,7 +615,7 @@ describe('DrummerView, as the main view', () => {
       }
     );
     const DrummerView = await loadDrummerView();
-    const { container } = render(<DrummerView onChart={vi.fn()} />);
+    const { container } = render(<DrummerView onView={vi.fn()} />);
     const player = container.querySelector('.player') as HTMLElement;
     const bar = screen.getByTestId('player-bar');
     let height = 72;
@@ -645,15 +649,15 @@ describe('DrummerView, as the main view', () => {
   it('keeps Chart view with its own tools on a phone, where the corner has no chart', async () => {
     stubWebGL(true);
     stubWidth(PHONE);
-    const onChart = vi.fn();
+    const onView = vi.fn();
     const DrummerView = await loadDrummerView();
     const user = userEvent.setup();
-    const { container } = render(<DrummerView onChart={onChart} />);
+    const { container } = render(<DrummerView onView={onView} />);
 
     const tools = container.querySelector('.player-phone-tools');
     expect(tools).not.toBeNull();
     await user.click(within(tools as HTMLElement).getByRole('button', { name: 'Chart view' }));
-    expect(onChart).toHaveBeenCalledTimes(1);
+    expect(onView).toHaveBeenCalledExactlyOnceWith('chart');
   });
 
   it('keeps only its own tools on a phone, whose transport is in the footer', async () => {

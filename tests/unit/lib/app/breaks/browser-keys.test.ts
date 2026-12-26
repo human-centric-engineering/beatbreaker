@@ -72,6 +72,10 @@ describe('the browser keys', () => {
     expect([...BROWSER_KEYS].sort()).toEqual(spelled);
     expect(new Set(BROWSER_KEYS).size).toBe(BROWSER_KEYS.length);
     expect(spelled).toEqual([
+      'bb.circleBars',
+      'bb.circleJoin',
+      'bb.circleLayout',
+      'bb.circlePlayhead',
       'bb.creativity',
       'bb.drummerChart',
       'bb.drummerGrip',
@@ -81,6 +85,8 @@ describe('the browser keys', () => {
       'bb.midiTiming',
       'bb.patternsTab',
       'bb.pendingLink',
+      'bb.polyDrawing',
+      'bb.polyView',
       'bb.scratch',
       'bb.size',
       'bb.stageView',

@@ -119,6 +119,7 @@ function pattern(overrides: Record<string, unknown> = {}) {
     publishedAt: '2026-01-01T00:00:00.000Z',
     author: null,
     saves: 0,
+    mark: null,
     visibility: 'link' as const,
     links: [],
     doc: doc(),
@@ -275,6 +276,7 @@ describe('variations (7A)', () => {
     publishedAt: '2026-02-01T00:00:00.000Z',
     author: 'ghostnotes',
     saves: 0,
+    mark: null,
   });
 
   it('lists a published pattern’s published variations, newest first by default', async () => {

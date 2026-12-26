@@ -108,6 +108,7 @@ beforeEach(() => {
         publishedAt: null,
         author: 'drummer2',
         saves: 3,
+        mark: null,
       },
     ],
     nextCursor: null,

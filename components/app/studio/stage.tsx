@@ -1,23 +1,29 @@
 'use client';
 
-import { Video } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 
 import { Stave, type StaveHandle } from '@/components/app/breaks/stave';
 import { StepEditor } from '@/components/app/breaks/step-editor';
 import { useChartFollow } from '@/components/app/studio/use-chart-follow';
+import { CircleView } from '@/components/app/studio/circle/circle-view';
 import { DrummerView } from '@/components/app/studio/drummer/drummer-view';
 import { PlayerBar } from '@/components/app/studio/player/player-bar';
-import { PlayerTip } from '@/components/app/studio/player/player-pop';
 import { StudyHeader } from '@/components/app/studio/player/study-header';
 import { PIP_WIDE, PLAYER_WIDE, useMedia } from '@/components/app/studio/player/use-media';
+import { ViewPick } from '@/components/app/studio/player/view-pick';
 import { type Segment, Segmented } from '@/components/app/studio/segmented';
 import { StudioHelp } from '@/components/app/studio/studio-help';
 import { useStudio } from '@/components/app/studio/studio-provider';
 import { Toggle } from '@/components/app/studio/toggle';
 import { SelectMenu } from '@/components/app/ui/select-menu';
 import { type SectionLetter } from '@/lib/app/breaks/audio/transport';
-import { GRID_SIZE, GRID_SIZE_MAX, GRID_SIZE_MIN, STAGE_VIEW } from '@/lib/app/breaks/browser-keys';
+import {
+  GRID_SIZE,
+  GRID_SIZE_MAX,
+  GRID_SIZE_MIN,
+  POLY_VIEW,
+  STAGE_VIEW,
+} from '@/lib/app/breaks/browser-keys';
 import { lastSlot, loopOver, loopedBarsOf } from '@/lib/app/breaks/bar-loop';
 import { type Engraving } from '@/lib/app/breaks/engrave';
 import {
@@ -88,7 +94,14 @@ function tempoChoices(r: TempoRatio): Segment<TempoRatio>[] {
 export function Stage() {
   const c = useStudio();
   const [gridSize, setGridSize] = useStoredSetting(GRID_SIZE);
-  const [stageView, setStageView] = useStoredSetting(STAGE_VIEW);
+  /* A polyrhythm keeps a view of its own, and starts in the circle (D89). By
+     section A, which is what makes the break one, so looking at another
+     section does not change the view under you. */
+  const [grooveView, setGrooveView] = useStoredSetting(STAGE_VIEW);
+  const [polyView, setPolyView] = useStoredSetting(POLY_VIEW);
+  const isPoly = !!c.view.A?.poly;
+  const stageView = isPoly ? polyView : grooveView;
+  const setStageView = isPoly ? setPolyView : setGrooveView;
   const chartView = stageView === 'chart';
   /* The player's bar from a phone's width up; the drummer kept in the chart
      view's corner from a tablet's. */
@@ -318,26 +331,19 @@ export function Stage() {
     );
   }
 
-  const toChart = () => setStageView('chart');
-  const toDrummer = () => setStageView('drummer');
-
   return (
-    <section
-      className={cn(
-        'stage',
-        chartView ? 'stage--chart' : 'stage--drummer',
-        chartView && pipShown && 'has-pip'
-      )}
-    >
+    <section className={cn('stage', `stage--${stageView}`, chartView && pipShown && 'has-pip')}>
       {/* The drummer: the picture in the drummer view, and — from a tablet's
           width up — kept small in the top corner of the chart view, so it
           never leaves the screen. One element in one place, so changing view
           keeps the same player at the kit. */}
       <div className="player-dock">
-        {chartView && !pipShown ? null : (
-          <DrummerView pip={chartView} onExpand={toDrummer} onChart={toChart} />
-        )}
+        {stageView === 'drummer' || (chartView && pipShown) ? (
+          <DrummerView pip={chartView} onView={setStageView} />
+        ) : null}
       </div>
+      {/* The circle has the stage to itself (D92): no drummer in its corner. */}
+      {stageView === 'circle' ? <CircleView onView={setStageView} /> : null}
 
       <StudyHeader>
         {/* A polyrhythm is learnt felt both ways round (D54): which of its
@@ -377,6 +383,11 @@ export function Stage() {
                 value: 'drummer' as const,
                 face: 'Drummer 3D',
                 title: 'Watch a drummer play the break, in 3D',
+              },
+              {
+                value: 'circle' as const,
+                face: 'Circle',
+                title: 'The bar as a circle, its hits round the rim',
               },
             ]}
             value={stageView}
@@ -755,21 +766,7 @@ export function Stage() {
       {/* Under the chart, the player's bar is docked at the foot of the stage:
           the same transport as over the drummer, where the drummer is small. */}
       {chartView && onPlayer ? (
-        <PlayerBar
-          variant="docked"
-          view={
-            <PlayerTip tip="Drummer view: watch the drummer play it, in 3D">
-              <button
-                type="button"
-                className="player-tool"
-                onClick={toDrummer}
-                aria-label="Drummer view"
-              >
-                <Video size={18} />
-              </button>
-            </PlayerTip>
-          }
-        />
+        <PlayerBar variant="docked" view={<ViewPick value="chart" onChange={setStageView} />} />
       ) : null}
     </section>
   );

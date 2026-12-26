@@ -1,0 +1,364 @@
+/* The circle view (Phase 17): the bar as a circle, on the player's dark
+ * ground. The tick boxes at the left, the picture in the middle, how it is
+ * drawn at the right; a narrower stage puts the last above the picture, and a
+ * phone stacks the lot. The bar at the foot is the drummer's own.
+ *
+ * `circle-body` measures itself (`container-type`), not the player round it:
+ * the player's panels are `fixed`, and must not be held inside a container.
+ */
+
+.bb .player.circle,
+.bb.player.circle {
+  display: flex;
+  flex-direction: column;
+  /* a polyrhythm's two rhythms: colours no drum has, since a rhythm is not a drum */
+  --c-cross: #ffb067;
+  --c-pulse: #9cc9ff;
+  --c-now: var(--brass-bright);
+  --c-plain: var(--p-dim);
+}
+.bb .circle-body {
+  container: circle / inline-size;
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 14px 16px 16px;
+}
+.bb .circle-side,
+.bb .circle-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.bb .circle-section {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+}
+.bb .circle-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  min-height: 36px;
+}
+.bb .circle-bar b {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bb .circle-bar b i {
+  font-style: normal;
+  color: var(--p-dim);
+}
+.bb .circle-steppers {
+  display: inline-flex;
+}
+.bb .circle-steppers .player-btn {
+  min-width: 32px;
+  padding: 0 4px;
+}
+
+/* ---- the tick boxes, and the key to the colours -------------------- */
+.bb .circle-keys fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.bb .circle-keys legend {
+  padding: 0 0 4px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p-dim);
+}
+.bb .circle-key {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 28px;
+  font-size: 13px;
+  color: var(--p-ink);
+  cursor: pointer;
+}
+.bb .circle-key.off {
+  color: var(--p-dim);
+}
+.bb .circle-key input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--brass);
+}
+.bb .circle-key i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.bb .circle-key span {
+  flex: 1;
+  min-width: 0;
+}
+.bb .circle-key small {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--p-dim);
+}
+.bb .circle-looks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
+.bb .circle-looks .circle-key span {
+  white-space: nowrap;
+}
+
+/* How long once round is, under a polyrhythm's name. */
+.bb .circle-once {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--p-dim);
+}
+.bb .circle-key b {
+  font-weight: 600;
+}
+
+/* ---- the picture --------------------------------------------------- */
+.bb .circle-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+.bb .circle-rim {
+  fill: none;
+  stroke: rgb(244 239 227 / 0.28);
+  stroke-width: 1.5;
+}
+.bb .circle-tick {
+  fill: rgb(244 239 227 / 0.42);
+}
+.bb .circle-tick.beat {
+  fill: rgb(244 239 227 / 0.68);
+}
+.bb .circle-count,
+.bb .circle-name {
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--p-dim);
+}
+.bb .circle-count {
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+.bb .circle-count.beat {
+  font-size: 18px;
+  fill: var(--p-ink);
+}
+.bb .circle-name {
+  font-size: 15px;
+  fill: var(--p-ink);
+}
+.bb .circle-join {
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  opacity: 0.6;
+  fill-opacity: 0.12;
+}
+/* a ball's way along, to follow rather than to see as a shape */
+.bb .circle-join.dashed {
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+}
+.bb .circle-guide {
+  fill: none;
+  stroke: rgb(244 239 227 / 0.28);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+.bb .circle-block {
+  opacity: 0.18;
+}
+.bb .circle-dot rect {
+  fill: currentColor;
+  fill-opacity: 0.4;
+}
+/* Each disc is edged in the ground's own colour, so one inside another reads as two. */
+.bb .circle-dot circle {
+  fill: currentColor;
+  stroke: #121318;
+  stroke-width: 1.5;
+}
+.bb .circle-dot.ring circle {
+  fill: #121318;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+.bb .circle-dot path {
+  fill: none;
+  stroke: #121318;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.bb .circle-flash {
+  fill: rgb(244 239 227 / 0.75);
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+.bb .circle-arm {
+  stroke: var(--brass);
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+.bb .circle-arm.bold {
+  stroke-width: 3;
+}
+/* A ring round the hits rather than a dot over them: at rest it is on beat 1, with most of the bar's drums under it. */
+.bb .circle-head {
+  fill: rgb(240 189 92 / 0.22);
+  stroke: var(--brass-bright);
+  stroke-width: 3;
+}
+.bb .circle-ball {
+  fill: var(--p-ink);
+  stroke-width: 4.5;
+}
+.bb .circle-limb path {
+  fill: none;
+  stroke: rgb(244 239 227 / 0.2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bb .circle-limb path.fill {
+  fill: rgb(244 239 227 / 0.2);
+  stroke: none;
+}
+
+/* A stage without room for both: the list keeps to its own words' width, clear of the rim. */
+@container circle (max-width: 860px) {
+  .bb .circle-side {
+    max-width: 136px;
+  }
+  .bb .circle-side .circle-key {
+    gap: 7px;
+    min-height: 25px;
+  }
+  .bb .circle-side .circle-key span {
+    flex: 0 1 auto;
+  }
+}
+
+/* ---- a phone: stacked, with a thumb's targets ---------------------- */
+@media (max-width: 639px) {
+  .bb .circle-side {
+    max-width: none;
+  }
+  /* the circle is as wide as the screen lets it be */
+  .bb .circle-svg {
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+  }
+  .bb .circle-keys fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .bb .circle-keys .circle-key {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--p-line);
+    border-radius: 10px;
+  }
+  .bb .circle-looks .player-seg button {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+  /* six ways to draw it, on one line */
+  .bb .circle-looks .player-seg.many button {
+    padding: 0 7px;
+  }
+  .bb .circle-looks .circle-key,
+  .bb .circle-steppers .player-btn {
+    min-height: 44px;
+  }
+  .bb .circle-steppers .player-btn {
+    min-width: 44px;
+  }
+}
+
+/* ---- from the player's width: the drummer's own height, the bar over its foot */
+@media (min-width: 640px) {
+  .bb .circle-body {
+    height: clamp(480px, 70vh, 780px);
+    /* the bar's room: the section and the layer, the chapters and a row or two */
+    padding-bottom: 136px;
+    /* the first row is the options', where they are not in the corner */
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .bb .circle-svg {
+    grid-row: 2;
+    height: 100%;
+  }
+  .bb .circle-side {
+    position: absolute;
+    top: 14px;
+    bottom: 136px;
+    left: 20px;
+    width: 204px;
+    overflow-y: auto;
+  }
+  /* the tempo on a row of its own: the bar is that much taller */
+  .bb .circle:has(> .player-bar[data-fit='three-rows']) .circle-body {
+    padding-bottom: 168px;
+  }
+  .bb .circle:has(> .player-bar[data-fit='three-rows']) .circle-side {
+    bottom: 168px;
+  }
+  .bb .circle-looks {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  /* No room beside the picture for the options: a row of their own over it,
+     clear of the caption. */
+  @container circle (max-width: 1200px) {
+    .bb .circle-looks {
+      position: static;
+      grid-row: 1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      margin: 0 0 10px 214px;
+    }
+  }
+  @container circle (max-width: 860px) {
+    .bb .circle-looks {
+      margin-left: 146px;
+    }
+  }
+}
+
+/* Paper gets the chart, whichever view is up. */
+@media print {
+  .bb.circle {
+    display: none !important;
+  }
+}

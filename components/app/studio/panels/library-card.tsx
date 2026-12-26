@@ -64,6 +64,7 @@ export function LibraryCard({
                 <Row
                   key={item.id}
                   target={{ libraryEntryId: item.id }}
+                  from={item}
                   title={item.title}
                   sub={item.artist}
                   right={tempo(item.bpm, item.meter)}

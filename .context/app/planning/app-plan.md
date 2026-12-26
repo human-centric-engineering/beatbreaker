@@ -5281,6 +5281,27 @@ drummers (the batches carry on beside 16-e, one fork at a time).
 
 ---
 
+### Phase 17 — The circle view · M
+
+**Goal:** a third way to see a pattern, beside the chart and the 3D drummer:
+the bar as a circle, its hits as dots, and a playhead going round. Asked for
+by the owner on 2026-12-26. The design, the decisions (D88–D94) and what each
+PR holds are in [`circle-view-plan.md`](./circle-view-plan.md).
+
+| PR   | What                                                                                                                 | Status                                             |
+| ---- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| 17-a | The view and its switch; One circle and By limb; Sweep and Bounce; tick boxes for the drums and the limbs; the phone | Built and gated 2026-12-26, `phase-17-circle-view` |
+| 17-b | Polyrhythms as Shapes and Star, opening in the circle view                                                           | Built and gated 2026-12-26, `phase-17-circle-view` |
+| 17-c | Rings, By drum, the Shape playhead, two bars to a turn, Hear only these                                              | Built and gated 2026-12-26, `phase-17-circle-view` |
+| 17-d | Side by side, Balls, Bars and Flower                                                                                 | Built and gated 2026-12-26, `phase-17-circle-view` |
+| 17-e | A small circle beside each pattern in the lists                                                                      | Built and gated 2026-12-26, `phase-17-circle-view` |
+
+**Done when:** a drummer can open any break in the circle view, see which
+limb plays what, hide what they are not working on, and follow the playhead
+in time with what they hear, on a laptop and on a phone.
+
+---
+
 ## 5. Ergonomic review — method and first findings
 
 ### Method
@@ -5703,6 +5724,13 @@ A–Z, a song is as big as its record (a guest signs in to share one too big
 for the link), the distinct-breaks rule covers generated grooves only, and
 16-e rebuilds the whole of the audit's list in its order. The table is in
 [Phase 16](#phase-16--songs-as-the-records-play-them--l).
+
+### Decided — 2026-12-26
+
+Phase 17, D88–D94: the circle view opens on One circle, polyrhythms open in
+the circle view, and a three-way View switch replaces the two one-way
+buttons. The table is in
+[`circle-view-plan.md`](./circle-view-plan.md#5-decisions).
 
 ### Proposed — 2026-11-01
 

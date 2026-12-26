@@ -7,6 +7,7 @@ import { lineageOf, type BasedOn } from '@/lib/app/breaks/community/sharing';
 import { usernameProblem } from '@/lib/app/breaks/community/username';
 import { readVisibility, type Visibility } from '@/lib/app/breaks/community/visibility';
 import { readStoredLinks, type StoredLink } from '@/lib/app/breaks/links';
+import { type CircleMark, markOfStored } from '@/lib/app/breaks/circle/mark';
 import { type SharePayload, storedPayloadSchema } from '@/lib/app/breaks/schema';
 import { breakDocFromPayload } from '@/lib/app/breaks/share';
 import { prisma } from '@/lib/db/client';
@@ -75,10 +76,12 @@ export interface PublicPatternCard {
   author: string | null;
   /** How many people saved a copy — "most saved". */
   saves: number;
+  /** The small circle a list draws beside it. */
+  mark: CircleMark | null;
 }
 
 /** One pattern, whole. */
-export interface PublicPattern extends Omit<PublicPatternCard, 'linkKinds'> {
+export interface PublicPattern extends Omit<PublicPatternCard, 'linkKinds' | 'mark'> {
   visibility: Exclude<Visibility, 'private'>;
   links: StoredLink[];
   doc: SharePayload;
@@ -100,6 +103,8 @@ const CARD_SELECT = {
   links: true,
   publishedAt: true,
   userId: true,
+  // read for its mark, and goes no further
+  doc: true,
   _count: { select: { children: true } },
 } as const satisfies Prisma.BreakSelect;
 
@@ -134,6 +139,7 @@ function toCard(row: CardRow, authors: Map<string, string>): PublicPatternCard {
     publishedAt: row.publishedAt?.toISOString() ?? null,
     author: authors.get(row.userId) ?? null,
     saves: row._count.children,
+    mark: markOfStored(row.doc),
   };
 }
 
