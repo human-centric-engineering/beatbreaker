@@ -1,20 +1,27 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { CircleKey } from '@/components/app/studio/circle/circle-key';
 import type { CircleFace } from '@/components/app/studio/circle/use-groove-circle';
 import { Segmented } from '@/components/app/studio/segmented';
+import type { HearsNote } from '@/lib/app/breaks/audio/transport';
 import { POLY_DRAWING } from '@/lib/app/breaks/browser-keys';
 import type { CircleHit, Turn } from '@/lib/app/breaks/circle/hits';
 import { type PolyTone, polyNames, polyShapes } from '@/lib/app/breaks/circle/poly';
 import { drawPoly } from '@/lib/app/breaks/circle/poly-drawing';
-import type { Pattern } from '@/lib/app/breaks/types';
+import type { LaneKey, Pattern, Poly } from '@/lib/app/breaks/types';
 import { useStoredSetting } from '@/lib/app/breaks/use-stored-setting';
 
 /** The rhythm set against the pulse first, as a ratio names them: the 3, then the 2. */
 const TONES: PolyTone[] = ['cross', 'pulse'];
 type Part = PolyTone | 'rest';
+
+/** Which rhythm a drum is in, or neither. */
+function partOf(poly: Poly, lane: LaneKey): Part {
+  if (poly.cross.includes(lane)) return 'cross';
+  return poly.pulse.includes(lane) ? 'pulse' : 'rest';
+}
 
 /**
  * A polyrhythm on the circle (17-b): its two rhythms as shapes, whatever
@@ -35,15 +42,19 @@ export function usePolyCircle(
   const figures = useMemo(() => {
     if (!pat || !poly) return [];
     const shapes = polyShapes(pat, poly, { from, steps });
-    const partOf = (h: CircleHit): Part =>
-      poly.cross.includes(h.lane) ? 'cross' : poly.pulse.includes(h.lane) ? 'pulse' : 'rest';
     return drawPoly(
-      hits.filter((h) => !off[partOf(h)]),
+      hits.filter((h) => !off[partOf(poly, h.lane)]),
       { cross: off.cross ? [] : shapes.cross, pulse: off.pulse ? [] : shapes.pulse },
       poly,
       { drawing, steps, still }
     );
   }, [pat, poly, hits, from, steps, off, drawing, still]);
+
+  // the section playing may be a groove, the B of a study: all of that is heard
+  const hears = useCallback<HearsNote>(
+    ({ pat: playing, voice }) => !playing.poly || !off[partOf(playing.poly, voice.lane)],
+    [off]
+  );
 
   if (!pat || !poly) return null;
   const names = polyNames(pat, poly);
@@ -53,6 +64,7 @@ export function usePolyCircle(
   return {
     figures,
     join: true,
+    hears,
     says: [...drawn]
       .reverse()
       .map((s) => {

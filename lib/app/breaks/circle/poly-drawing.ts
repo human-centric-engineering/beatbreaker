@@ -4,9 +4,8 @@ import {
   type CircleFigure,
   type CircleMover,
   type CircleStream,
-  type Point,
+  alongAt,
   bounceAt,
-  gapAfter,
   joinPath,
   onCircle,
   round2,
@@ -26,29 +25,6 @@ export type PolyDrawing = (typeof POLY_DRAWINGS)[number];
 
 /** Pulse first, so the shape set against it lies over it. */
 const TONES: PolyTone[] = ['pulse', 'cross'];
-
-/**
- * Where a ball running along the straight lines between `times` is at `at`:
- * at a corner as each is struck, and part of the way along the side between
- * them. One corner alone is a ball that waits there.
- */
-export function alongAt(
-  cx: number,
-  cy: number,
-  r: number,
-  times: readonly number[],
-  at: number
-): Point {
-  if (!times.length) return onCircle(cx, cy, r, at);
-  let i = times.length - 1;
-  for (let j = 0; j < times.length; j++) if (times[j] <= at + 1e-9) i = j;
-  if (times[0] > at + 1e-9) i = times.length - 1;
-  const since = (((at - times[i]) % 1) + 1) % 1;
-  const u = Math.min(1, since / gapAfter(times, i));
-  const [x0, y0] = onCircle(cx, cy, r, times[i]);
-  const [x1, y1] = onCircle(cx, cy, r, times[(i + 1) % times.length]);
-  return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u];
-}
 
 /** More corners than this, and they are not numbered: the numbers would run together. */
 const MAX_NUMBERED = 9;
@@ -72,6 +48,10 @@ export function drawPoly(
   const r = 228;
   const bouncing = opts.drawing === 'balls' && !opts.still;
   const tones = TONES.filter((t) => shapes[t].length);
+  /* Two shapes of a dozen corners both hug the rim and cannot be told apart
+     there: the pulse gets a smaller circle of its own, inside. */
+  const dense = TONES.some((t) => shapes[t].length > MAX_NUMBERED);
+  const rimOf = (tone: PolyTone | null) => (dense && tone === 'pulse' ? r * 0.74 : r);
 
   const toneOf = (h: CircleHit): PolyTone | null =>
     poly.cross.includes(h.lane) ? 'cross' : poly.pulse.includes(h.lane) ? 'pulse' : null;
@@ -89,7 +69,8 @@ export function drawPoly(
       key: ink,
       ink,
       times: own,
-      path: joinPath(bouncing ? 'bounce' : 'sweep', cx, cy, r, own),
+      r: rimOf(ink),
+      path: joinPath(bouncing ? 'bounce' : 'sweep', cx, cy, rimOf(ink), own),
       filled: !bouncing,
     };
   });
@@ -103,7 +84,7 @@ export function drawPoly(
     // a note on a corner of its own shape is what the shape is made of
     const corner = !!tone && shapes[tone].some((t) => isOn(h, t));
     const size = !corner ? 5 : ink === 'pulse' ? 15 : 9.5;
-    const [x, y] = onCircle(cx, cy, r, h.at);
+    const [x, y] = onCircle(cx, cy, rimOf(tone), h.at);
     return {
       key: `${h.lane}:${i}`,
       lane: h.lane,
@@ -144,7 +125,7 @@ export function drawPoly(
         kind: 'ball',
         ink: s.ink,
         r: 9,
-        at: (t) => (bouncing ? bounceAt : alongAt)(cx, cy, r, s.times, t),
+        at: (t) => (bouncing ? bounceAt : alongAt)(cx, cy, s.r, s.times, t),
       }));
   return [
     {
@@ -153,6 +134,7 @@ export function drawPoly(
       cx,
       cy,
       r,
+      rims: dense ? [r, rimOf('pulse')] : [r],
       scale: 1,
       ticks: [],
       counts,

@@ -4,7 +4,7 @@ import { assignBar } from '@/lib/app/breaks/drummer/sticking';
 import { barWithout, oneHandOf, tupletLimb } from '@/lib/app/breaks/drummer/timeline';
 import { LANE_ORDER, PERC_LANES, percInst } from '@/lib/app/breaks/lanes';
 import { meterOfPat, patSteps } from '@/lib/app/breaks/pattern';
-import { performStep } from '@/lib/app/breaks/perform';
+import { type Voice, performStep } from '@/lib/app/breaks/perform';
 import { tupletLanes, tupletsOf } from '@/lib/app/breaks/tuplets';
 import type { LaneKey, Pattern } from '@/lib/app/breaks/types';
 
@@ -67,49 +67,63 @@ export function barTurn(pat: Pattern, bi: number): Turn {
   return { from: bi * steps, steps };
 }
 
+/** Each bar's hands and feet, worked out once for as long as the pattern lives: the scheduler asks a note at a time. */
+const limbsKnown = new WeakMap<Pattern, ReturnType<typeof assignBar>[]>();
+
+/**
+ * The limb that plays `voice`, a note of step `step` of bar `bi`: the 3D
+ * drummer's own answer, or null for a part no limb plays. The hands of a bar
+ * are read after the bar before it in the section, as the drummer reads them
+ * after the bar just played.
+ */
+export function limbOf(
+  pat: Pattern,
+  bi: number,
+  step: number,
+  voice: Pick<Voice, 'lane' | 'tuplet'>
+): Limb | null {
+  const aux = auxLanes(pat);
+  if (aux.includes(voice.lane)) return null;
+  if (voice.tuplet) return tupletLimb(voice.lane, voice.tuplet.hand) ?? null;
+  let bars = limbsKnown.get(pat);
+  if (!bars) limbsKnown.set(pat, (bars = []));
+  const bar = pat.bars[bi];
+  if (!bar) return null;
+  if (!bars[bi]) {
+    const before = pat.bars[bi - 1];
+    bars[bi] = assignBar(
+      barWithout(bar, aux),
+      before && barWithout(before, aux),
+      !!pat.attrs.doubleKick,
+      oneHandOf(!!pat.attrs.oneHandHats, meterOfPat(pat)),
+      { bar: handsOf(pat, bi), before: before ? handsOf(pat, bi - 1) : null }
+    );
+  }
+  return bars[bi][step]?.[voice.lane] ?? null;
+}
+
 /**
  * Every note `pat` plays in `turn`, in time order. A flam's grace, a buzz's
  * repeats and a tape echo are part of the note they belong to, not notes of
  * their own.
- *
- * The hands of a bar are read after the bar before it in the section, as the
- * drummer reads them after the bar just played.
  */
 export function turnHits(pat: Pattern, turn: Turn, play: CirclePlay): CircleHit[] {
   const steps = patSteps(pat);
-  const aux = auxLanes(pat);
-  const oneHand = oneHandOf(!!pat.attrs.oneHandHats, meterOfPat(pat));
   const out: CircleHit[] = [];
   const end = Math.min(turn.from + turn.steps, pat.bars.length * steps);
-  let hands: ReturnType<typeof assignBar> = [];
   for (let step = turn.from; step < end; step++) {
     const bi = Math.floor(step / steps);
     const i = step - bi * steps;
     const bar = pat.bars[bi];
-    if (step === turn.from || i === 0) {
-      const before = pat.bars[bi - 1];
-      hands = assignBar(
-        barWithout(bar, aux),
-        before && barWithout(before, aux),
-        !!pat.attrs.doubleKick,
-        oneHand,
-        { bar: handsOf(pat, bi), before: before ? handsOf(pat, bi - 1) : null }
-      );
-    }
     for (const v of performStep(pat, bar, i, { ...play, hats: 100 })) {
       if (v.ornament) continue;
-      const limb = aux.includes(v.lane)
-        ? undefined
-        : v.tuplet
-          ? tupletLimb(v.lane, v.tuplet.hand)
-          : hands[i]?.[v.lane];
       out.push({
         lane: v.lane,
         value: v.tuplet?.value ?? bar[v.lane][i],
         at: (step + v.offset - turn.from) / turn.steps,
         // a tuplet's note is written where it sounds: neither swing nor feel moves it
         written: (step + (v.tuplet ? v.offset : 0) - turn.from) / turn.steps,
-        limb: limb ?? null,
+        limb: limbOf(pat, bi, i, v),
       });
     }
   }

@@ -2,13 +2,7 @@
 
 import { memo, useImperativeHandle, useRef } from 'react';
 
-import {
-  CIRCLE_BOX,
-  type CircleFigure,
-  type Ink,
-  limbName,
-  limbSide,
-} from '@/lib/app/breaks/circle/drawing';
+import { CIRCLE_BOX, type CircleFigure, type Ink, limbSide } from '@/lib/app/breaks/circle/drawing';
 import type { Limb } from '@/lib/app/breaks/drummer/kit-layout';
 import { LANE_DEFS } from '@/lib/app/breaks/lanes';
 
@@ -186,15 +180,15 @@ export const CircleCanvas = memo(function CircleCanvas({
     >
       {figures.map((f) => (
         <g key={f.key} data-figure={f.key}>
-          {f.limb ? (
-            <>
-              <LimbMark limb={f.limb} lefty={lefty} cx={f.cx} cy={f.cy} />
-              <text className="circle-name" x={f.cx} y={f.cy + f.r + 28}>
-                {limbName(f.limb, lefty)}
-              </text>
-            </>
+          {f.limb ? <LimbMark limb={f.limb} lefty={lefty} cx={f.cx} cy={f.cy} /> : null}
+          {f.name ? (
+            <text className="circle-name" x={f.cx} y={f.cy + f.r + (f.limb ? 28 : 21)}>
+              {f.name}
+            </text>
           ) : null}
-          <circle className="circle-rim" cx={f.cx} cy={f.cy} r={f.r} />
+          {f.rims.map((r) => (
+            <circle key={r} className="circle-rim" cx={f.cx} cy={f.cy} r={r} />
+          ))}
           {f.ticks.map((t, i) => (
             <circle
               key={i}

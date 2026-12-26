@@ -7,8 +7,8 @@ import { describe, expect, it } from 'vitest';
 
 import { turnHits } from '@/lib/app/breaks/circle/hits';
 import { polyNames, polyShapes, polyTurnSteps, turnWords } from '@/lib/app/breaks/circle/poly';
-import { alongAt, drawPoly } from '@/lib/app/breaks/circle/poly-drawing';
-import { onCircle } from '@/lib/app/breaks/circle/drawing';
+import { drawPoly } from '@/lib/app/breaks/circle/poly-drawing';
+import { alongAt, onCircle } from '@/lib/app/breaks/circle/drawing';
 import { reducePattern } from '@/lib/app/breaks/layers';
 import { patternFromPacked } from '@/lib/app/breaks/share';
 import { clonePattern, patSteps } from '@/lib/app/breaks/pattern';
@@ -234,6 +234,23 @@ describe('drawPoly', () => {
     const top = draw('shapes').dots.filter((d) => d.at === 0);
     expect(top.map((d) => d.ink)).toEqual(['pulse', 'cross']);
     expect(top[0].r).toBeGreaterThan(top[1].r + 2);
+  });
+});
+
+describe('drawPoly, a dozen corners or more', () => {
+  it('gives the pulse a smaller circle of its own, and everything on it', () => {
+    const q = named('Threes of sixteenths');
+    const all = { from: 0, steps: 48 };
+    const hits = turnHits(q, all, { swing: 0, feel: 0 });
+    const f = drawPoly(hits, polyShapes(q, q.poly, all), q.poly, {
+      drawing: 'shapes',
+      steps: 48,
+    })[0];
+    expect(f.rims).toHaveLength(2);
+    const out = (x: number, y: number) => Math.hypot(x - f.cx, y - f.cy);
+    for (const d of f.dots) expect(out(d.x, d.y)).toBeCloseTo(f.rims[d.ink === 'pulse' ? 1 : 0], 0);
+    const [x, y] = f.movers.find((m) => m.key === 'pulse')!.at(0);
+    expect(out(x, y)).toBeCloseTo(f.rims[1], 6);
   });
 });
 

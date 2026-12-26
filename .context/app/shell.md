@@ -99,6 +99,11 @@ the stage beside the music it plays (`components/app/studio/player/`).
   two shapes, and once round is one cycle rather than a bar: `polyTurnSteps`
   and `polyShapes` (`lib/app/breaks/circle/poly.ts`) say how long and where the
   corners are.
+- **Hear only these** (17-c) silences what the circle's boxes leave unticked,
+  by hand and foot as well as by drum. The view hands the console a question,
+  `setHears`, which the scheduler asks of each note after the mixer
+  (`TransportSnapshot.hears`); it is cleared when the box or the view goes, and
+  the MIDI port does not ask, as with mute.
 - **A phone** has no bar: the footer is the transport, the Sound and Practise
   drawers keep the kit and the mixer, and Show / Section / Layer sit over the
   chart.

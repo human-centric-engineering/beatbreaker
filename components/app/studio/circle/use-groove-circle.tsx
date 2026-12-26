@@ -6,13 +6,15 @@ import { CircleKey } from '@/components/app/studio/circle/circle-key';
 import { Segmented } from '@/components/app/studio/segmented';
 import { useStudio } from '@/components/app/studio/studio-provider';
 import {
+  CIRCLE_BARS,
   CIRCLE_JOIN,
   CIRCLE_LAYOUT,
   CIRCLE_PLAYHEAD,
   DRUMMER_HAND,
 } from '@/lib/app/breaks/browser-keys';
 import { type CircleFigure, drawCircle, limbName } from '@/lib/app/breaks/circle/drawing';
-import { type CircleHit, auxLanes, playedLanes } from '@/lib/app/breaks/circle/hits';
+import { type CircleHit, auxLanes, limbOf, playedLanes } from '@/lib/app/breaks/circle/hits';
+import type { HearsNote } from '@/lib/app/breaks/audio/transport';
 import type { Limb } from '@/lib/app/breaks/drummer/kit-layout';
 import { LANE_DEFS, laneName } from '@/lib/app/breaks/lanes';
 import { meterOfPat } from '@/lib/app/breaks/pattern';
@@ -25,6 +27,8 @@ export interface CircleFace {
   figures: CircleFigure[];
   /** Whether the lines between hits are drawn. */
   join: boolean;
+  /** Whether a note is one of those shown: what "Hear only these" plays. */
+  hears: HearsNote;
   /** What is on it, for a screen reader. */
   says: string;
   /** The tick boxes, which are the key to the colours too. */
@@ -40,11 +44,14 @@ const LIMBS: Limb[] = ['lead', 'other', 'kickFoot', 'hatFoot'];
 export function useGrooveCircle(
   pat: Pattern | null,
   played: readonly CircleHit[],
+  /** How many bars this turn is. */
+  bars: number,
   still: boolean
 ): CircleFace {
   const c = useStudio();
   const [layout, setLayout] = useStoredSetting(CIRCLE_LAYOUT);
   const [playhead, setPlayhead] = useStoredSetting(CIRCLE_PLAYHEAD);
+  const [barsRound, setBarsRound] = useStoredSetting(CIRCLE_BARS);
   const [join, setJoin] = useStoredSetting(CIRCLE_JOIN);
   const [hand] = useStoredSetting(DRUMMER_HAND);
   const lefty = hand === 'left';
@@ -78,15 +85,37 @@ export function useGrooveCircle(
     () => hits.filter((h) => laneOn(h.lane) && !(h.limb && limbsOff[h.limb])),
     [hits, laneOn, limbsOff]
   );
+  const perc = pat?.perc;
+  // a ring or a circle for what this section plays, in a bar it rests in too
+  const own = useMemo(() => (pat ? playedLanes([pat]) : []), [pat]);
   const figures = useMemo(
-    () => drawCircle(shown, meter, { layout, playhead: moving, lefty }),
-    [shown, meter, layout, moving, lefty]
+    () =>
+      drawCircle(shown, meter, {
+        layout,
+        playhead: moving,
+        lefty,
+        bars,
+        lanes: own.filter(laneOn),
+        laneLabel: (lane) => laneName(lane, perc),
+      }),
+    [shown, meter, layout, moving, lefty, bars, own, laneOn, perc]
+  );
+  /* Asked as each note is scheduled, of the pattern playing, which may be
+     another section than the one on show. */
+  const hears = useCallback<HearsNote>(
+    ({ pat: playing, barIdx, step, voice }) => {
+      const limb = limbOf(playing, barIdx, step, voice);
+      const on = lanesOn[voice.lane] ?? !auxLanes(playing).includes(voice.lane);
+      return on && (limb ? !limbsOff[limb] : layout !== 'limbs');
+    },
+    [lanesOn, limbsOff, layout]
   );
   const count = (test: (h: CircleHit) => boolean) => hits.filter(test).length;
 
   return {
     figures,
     join,
+    hears,
     says: lanes
       .map((L) => [laneName(L, pat?.perc), shown.filter((h) => h.lane === L).length] as const)
       .filter(([, n]) => n > 0)
@@ -133,7 +162,13 @@ export function useGrooveCircle(
           className="player-seg"
           options={[
             { value: 'one' as const, face: 'One circle', title: 'Every hit round one circle' },
+            {
+              value: 'rings' as const,
+              face: 'Rings',
+              title: 'A ring for each drum, one inside another',
+            },
             { value: 'limbs' as const, face: 'By limb', title: 'A circle for each hand and foot' },
+            { value: 'drums' as const, face: 'By drum', title: 'A circle for each drum' },
           ]}
           value={layout}
           onChange={setLayout}
@@ -150,11 +185,27 @@ export function useGrooveCircle(
                 face: 'Bounce',
                 title: 'A ball bouncing from hit to hit, landing as each one sounds',
               },
+              {
+                value: 'shape' as const,
+                face: 'Shape',
+                title: 'A ball running along the lines, on a corner as each hit sounds',
+              },
             ]}
             value={playhead}
             onChange={setPlayhead}
           />
         )}
+        <Segmented
+          label="Once round"
+          small
+          className="player-seg"
+          options={[
+            { value: 1 as const, face: '1 bar', title: 'One bar to a turn' },
+            { value: 2 as const, face: '2 bars', title: 'Two bars to a turn' },
+          ]}
+          value={barsRound}
+          onChange={setBarsRound}
+        />
         <CircleKey label="Join the hits" checked={join} onChange={setJoin} />
       </>
     ),

@@ -1,6 +1,6 @@
 /* The circle view (Phase 17): the bar as a circle, on the player's dark
  * ground. The tick boxes at the left, the picture in the middle, how it is
- * drawn at the right; a narrower stage puts the last over the picture, and a
+ * drawn at the right; a narrower stage puts the last above the picture, and a
  * phone stacks the lot. The bar at the foot is the drummer's own.
  *
  * `circle-body` measures itself (`container-type`), not the player round it:
@@ -281,9 +281,12 @@
     height: clamp(480px, 70vh, 780px);
     /* the bar's room: the section and the layer, the chapters and a row or two */
     padding-bottom: 136px;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    /* the first row is the options', where they are not in the corner */
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    row-gap: 0;
   }
   .bb .circle-svg {
+    grid-row: 2;
     height: 100%;
   }
   .bb .circle-side {
@@ -307,6 +310,23 @@
     right: 16px;
     flex-direction: column;
     align-items: flex-end;
+  }
+  /* No room beside the picture for the options: a row of their own over it,
+     clear of the caption. */
+  @container circle (max-width: 1200px) {
+    .bb .circle-looks {
+      position: static;
+      grid-row: 1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      margin: 0 0 10px 214px;
+    }
+  }
+  @container circle (max-width: 860px) {
+    .bb .circle-looks {
+      margin-left: 146px;
+    }
   }
 }
 

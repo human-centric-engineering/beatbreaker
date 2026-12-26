@@ -12,10 +12,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { CircleView } from '@/components/app/studio/circle/circle-view';
 import type { Studio } from '@/components/app/studio/studio-provider';
-import type { ScheduledStep } from '@/lib/app/breaks/audio/transport';
+import type { HearsNote, ScheduledStep } from '@/lib/app/breaks/audio/transport';
 import { generatePattern } from '@/lib/app/breaks/generate';
 import { M44 } from '@/lib/app/breaks/meter';
 import { emptyBar } from '@/lib/app/breaks/pattern';
+import { performStep } from '@/lib/app/breaks/perform';
 import type { Pattern } from '@/lib/app/breaks/types';
 import { patternFromPacked } from '@/lib/app/breaks/share';
 import { testPolyrhythms, testStyle } from '@/tests/helpers/catalogue';
@@ -32,6 +33,8 @@ vi.mock('@/components/app/studio/player/player-bar', () => ({
 const DUR = 0.125;
 let now = 0;
 let latency = 0;
+/** What the console was last told is heard. */
+let hears: HearsNote | null = null;
 let frames: FrameRequestCallback[] = [];
 let listeners: Set<(s: ScheduledStep) => void>;
 let A: Pattern;
@@ -83,6 +86,9 @@ function studio(over: Partial<Studio> = {}): Studio {
     },
     audioNow: () => now,
     audioLatency: () => latency,
+    setHears: (fn: HearsNote | null) => {
+      hears = fn;
+    },
     ...over,
   } as unknown as Studio;
 }
@@ -128,6 +134,7 @@ beforeEach(() => {
   localStorage.clear();
   now = 0;
   latency = 0;
+  hears = null;
   frames = [];
   listeners = new Set();
   A = pattern();
@@ -225,6 +232,80 @@ describe('what is on the circle', () => {
     });
     await user.click(within(views).getByRole('radio', { name: 'Drummer' }));
     expect(onView).toHaveBeenCalledExactlyOnceWith('drummer');
+  });
+});
+
+describe('more ways to draw it (17-c)', () => {
+  it('draws a ring or a circle for each drum ticked, resting or not', async () => {
+    const user = userEvent.setup();
+    render(<CircleView onView={vi.fn()} />);
+    await user.click(screen.getByRole('radio', { name: 'Rings' }));
+    expect(document.querySelectorAll('.circle-rim')).toHaveLength(3);
+    await user.click(screen.getByRole('radio', { name: 'By drum' }));
+    await user.click(screen.getByRole('button', { name: 'Next bar' }));
+    // bar 2 is one kick, and the hats and snare keep their circles
+    expect([...document.querySelectorAll('.circle-name')].map((n) => n.textContent)).toEqual([
+      'Hi-hat',
+      'Snare',
+      'Kick',
+    ]);
+    await user.click(screen.getByRole('checkbox', { name: 'Snare' }));
+    expect(document.querySelectorAll('.circle-rim')).toHaveLength(2);
+  });
+
+  it('puts two bars to a turn, and goes round once in both', async () => {
+    const user = userEvent.setup();
+    fake = studio({ playing: true });
+    render(<CircleView onView={vi.fn()} />);
+    await user.click(screen.getByRole('radio', { name: '2 bars' }));
+    expect(screen.getByRole('img', { name: /bars 1–2 of 2.*Kick 3/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Next/ })).toBeNull();
+    send(0, 1);
+    frame(16 * DUR);
+    expect(headAt()).toBeCloseTo(0.5, 3);
+  });
+});
+
+describe('Hear only these', () => {
+  const heardNotes = () =>
+    A.bars.flatMap((bar, barIdx) =>
+      Array.from({ length: 16 }, (_, step) =>
+        performStep(A, bar, step, { swing: 0, feel: 0, hats: 100 })
+          .filter((voice) => hears?.({ pat: A, barIdx, step, voice }) ?? true)
+          .map((voice) => `${barIdx}:${step}:${voice.lane}`)
+      ).flat()
+    );
+
+  it('plays what is ticked, drum and limb, and everything again once it is off or you leave', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<CircleView onView={vi.fn()} />);
+    expect(hears).toBeNull();
+    await user.click(screen.getByRole('checkbox', { name: 'Hear only these' }));
+    // the shaker is unticked from the start
+    expect(heardNotes().filter((n) => n.endsWith('p1'))).toEqual([]);
+    expect(heardNotes().filter((n) => n.endsWith(':k'))).toEqual(['0:0:k', '0:8:k', '1:0:k']);
+    await user.click(screen.getByRole('checkbox', { name: 'Right foot' }));
+    await user.click(screen.getByRole('checkbox', { name: 'Hi-hat' }));
+    expect(heardNotes()).toEqual(['0:4:s', '0:12:s']);
+    await user.click(screen.getByRole('checkbox', { name: 'Hear only these' }));
+    expect(hears).toBeNull();
+    await user.click(screen.getByRole('checkbox', { name: 'Hear only these' }));
+    expect(hears).not.toBeNull();
+    unmount();
+    expect(hears).toBeNull();
+  });
+
+  it('plays one rhythm of a polyrhythm alone', async () => {
+    const user = userEvent.setup();
+    A = patternFromPacked(testPolyrhythms().entries[0].doc);
+    fake = studio();
+    render(<CircleView onView={vi.fn()} />);
+    await user.click(screen.getByRole('checkbox', { name: 'Hear only these' }));
+    await user.click(screen.getByRole('checkbox', { name: '2 Snare' }));
+    const voice = (lane: 's' | 't3') =>
+      performStep(A, A.bars[0], 0, { swing: 0, feel: 0, hats: 100 }).find((v) => v.lane === lane)!;
+    expect(hears?.({ pat: A, barIdx: 0, step: 0, voice: voice('t3') })).toBe(true);
+    expect(hears?.({ pat: A, barIdx: 0, step: 0, voice: voice('s') })).toBe(false);
   });
 });
 

@@ -1,13 +1,14 @@
 'use client';
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import {
   type CircleBeat,
   CircleCanvas,
   type CircleCanvasHandle,
 } from '@/components/app/studio/circle/circle-canvas';
+import { CircleKey } from '@/components/app/studio/circle/circle-key';
 import { type HeardBar, useBarClock } from '@/components/app/studio/circle/use-bar-clock';
 import { useGrooveCircle } from '@/components/app/studio/circle/use-groove-circle';
 import { usePolyCircle } from '@/components/app/studio/circle/use-poly-circle';
@@ -17,7 +18,7 @@ import { PlayerPortal } from '@/components/app/studio/player/player-pop';
 import { PLAYER_WIDE, useMedia } from '@/components/app/studio/player/use-media';
 import { ViewPick } from '@/components/app/studio/player/view-pick';
 import { useStudio } from '@/components/app/studio/studio-provider';
-import { DRUMMER_HAND, type StageView } from '@/lib/app/breaks/browser-keys';
+import { CIRCLE_BARS, DRUMMER_HAND, type StageView } from '@/lib/app/breaks/browser-keys';
 import { turnHits } from '@/lib/app/breaks/circle/hits';
 import { restingPlace } from '@/lib/app/breaks/circle/place';
 import { polyTurnSteps, turnWords } from '@/lib/app/breaks/circle/poly';
@@ -50,6 +51,7 @@ interface Round {
 export function CircleView({ onView }: { onView: (view: StageView) => void }) {
   const c = useStudio();
   const [hand] = useStoredSetting(DRUMMER_HAND);
+  const [barsRound] = useStoredSetting(CIRCLE_BARS);
   const wide = useMedia(PLAYER_WIDE);
   /* Reduced motion (D93): the playhead steps, nothing flashes and nothing
      bounces, whatever was chosen. */
@@ -65,11 +67,11 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
       const p: Pattern | null | undefined = c.patterns?.[l];
       if (!p) continue;
       const bar = patSteps(p);
-      const turn = p.poly ? polyTurnSteps(p, p.poly) : bar;
+      const turn = p.poly ? polyTurnSteps(p, p.poly) : bar * barsRound;
       out[l] = { bar, turn, all: bar * p.bars.length };
     }
     return out;
-  }, [c.patterns, c.letters]);
+  }, [c.patterns, c.letters, barsRound]);
   /* The steps of turn `n` of a section: fewer in the last, where the section
      is not a whole number of cycles, since that is all of it that is played. */
   const turnOf = (l: SectionLetter, n: number) => {
@@ -120,10 +122,21 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
     () => (pat ? turnHits(pat, { from: start, steps }, { swing: c.swing, feel: c.feel }) : []),
     [pat, start, steps, c.swing, c.feel]
   );
-  const groove = useGrooveCircle(pat, hits, still);
+  const groove = useGrooveCircle(pat, hits, Math.max(1, Math.round(steps / bar)), still);
   const poly = usePolyCircle(pat, hits, { from: start, steps }, still);
   const face = poly ?? groove;
-  const { figures } = face;
+  const { figures, hears } = face;
+
+  /* Hear only these (17-c): what is ticked is what the speakers play, for as
+     long as the box is ticked and the view is open, and no longer: a drum left
+     silent by a view you have left would be a fault to go looking for. */
+  const [only, setOnly] = useState(false);
+  const { setHears } = c;
+  useEffect(() => {
+    if (!only) return;
+    setHears(hears);
+    return () => setHears(null);
+  }, [only, hears, setHears]);
 
   const canvas = useRef<CircleCanvasHandle>(null);
   const beat = useRef<CircleBeat | null>(null);
@@ -153,8 +166,16 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
     setLooked({ letter, turn: Math.min(turns - 1, Math.max(0, turn + by)) });
   const nth = `${turn + 1} of ${turns}`;
   const study = pat?.poly;
-  const name = study ? `${study.ratio}${turns > 1 ? `, time round ${nth}` : ''}` : `bar ${nth}`;
-  const unit = study ? 'time round' : 'bar';
+  /* The bars on show, by number: two to a turn is `1–2`. */
+  const firstBar = Math.floor(start / bar) + 1;
+  const lastBar = Math.max(firstBar, Math.ceil((start + steps) / bar));
+  const barsHere = lastBar > firstBar ? `${firstBar}–${lastBar}` : `${firstBar}`;
+  const barWord = lastBar > firstBar ? 'bars' : 'bar';
+  const barsInAll = Math.max(1, Math.round(all / bar));
+  const name = study
+    ? `${study.ratio}${turns > 1 ? `, time round ${nth}` : ''}`
+    : `${barWord} ${barsHere} of ${barsInAll}`;
+  const unit = study ? 'time round' : whole > bar ? 'bars' : 'bar';
   const stepper = (by: 1 | -1) => (
     <button
       type="button"
@@ -179,7 +200,17 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
       </span>
     ) : null;
 
-  const keys = <div className="circle-keys">{face.keys}</div>;
+  const keys = (
+    <div className="circle-keys">
+      {face.keys}
+      <CircleKey
+        label="Hear only these"
+        title="Silence what is not ticked, while the circle is open"
+        checked={only}
+        onChange={setOnly}
+      />
+    </div>
+  );
   return (
     <div ref={setRoot} className="bb player circle">
       <PlayerPortal.Provider value={root}>
@@ -192,7 +223,7 @@ export function CircleView({ onView }: { onView: (view: StageView) => void }) {
                   <b>{pat.poly.ratio}</b>
                 ) : (
                   <b>
-                    Bar {turn + 1} <i>of {turns}</i>
+                    {barWord} {barsHere} <i>of {barsInAll}</i>
                   </b>
                 )}
                 {steppers}

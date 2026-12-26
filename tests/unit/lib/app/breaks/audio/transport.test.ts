@@ -24,6 +24,7 @@ import {
   playableSlots,
   playableFrom,
   skipSlot,
+  type HearsNote,
 } from '@/lib/app/breaks/audio/transport';
 import { METER_KEYS, groupsOf, meterOf, stepsOf } from '@/lib/app/breaks/meter';
 import { MIDI_MAP } from '@/lib/app/breaks/midi';
@@ -223,6 +224,21 @@ describe('Transport', () => {
       expect(hit.mock.calls.map(([note]) => note).sort()).toEqual(
         [MIDI_MAP.k, MIDI_MAP.h, MIDI_MAP.s].sort()
       );
+    });
+
+    it('leaves out what is not to be heard, asking of each note, and sends it to the port', () => {
+      const hit = vi.fn<MidiSink['hit']>();
+      const hears = vi.fn<HearsNote>(({ step }) => step !== 4);
+      const { audio } = playOneBar(pat, { hears }, { hit });
+      expect(audio.kick).toHaveBeenCalledTimes(1);
+      expect(audio.hat).toHaveBeenCalledTimes(1);
+      expect(audio.snare).not.toHaveBeenCalled(); // test-review:accept no_arg_called — the note not heard
+      expect(hit.mock.calls.map(([note]) => note)).toContain(MIDI_MAP.s);
+      expect(hears.mock.calls.map(([n]) => [n.voice.lane, n.barIdx, n.step])).toEqual([
+        ['k', 0, 0],
+        ['h', 0, 2],
+        ['s', 0, 4],
+      ]);
     });
 
     it('keeps a soloed lane silent when it is muted too: mute wins', () => {

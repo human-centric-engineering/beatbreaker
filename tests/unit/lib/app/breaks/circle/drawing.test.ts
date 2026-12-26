@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
   CIRCLE_BOX,
+  CIRCLE_LAYOUTS,
+  CIRCLE_PLAYHEADS,
   bounceAt,
   drawCircle,
   joinPath,
@@ -176,5 +178,93 @@ describe('drawCircle, by limb', () => {
         expect(f.cx + f.r + 16).toBeLessThan(CIRCLE_BOX.w);
         expect(f.cy + f.r + room).toBeLessThan(CIRCLE_BOX.h);
       }
+  });
+});
+
+describe('drawCircle, rings', () => {
+  const hits = [hit('h', 0), hit('h', 0.5), hit('s', 0.25), hit('k', 0)];
+  const draw = (playhead: 'sweep' | 'bounce' | 'shape', lanes?: CircleHit['lane'][]) =>
+    drawCircle(hits, M44, { layout: 'rings', playhead, lanes })[0];
+
+  it('gives each drum a ring, the hats outside and the kick inside, and one it rests on too', () => {
+    const f = draw('sweep', ['h', 's', 't3', 'k']);
+    expect(f.rims).toHaveLength(4);
+    expect([...f.rims].sort((a, b) => b - a)).toEqual(f.rims);
+    const ring = (lane: string) => {
+      const d = f.dots.find((x) => x.lane === lane)!;
+      return Math.hypot(d.x - f.cx, d.y - f.cy);
+    };
+    expect(ring('h')).toBeCloseTo(f.rims[0], 1);
+    expect(ring('s')).toBeCloseTo(f.rims[1], 1);
+    expect(ring('k')).toBeCloseTo(f.rims[3], 1);
+  });
+
+  it('keeps every ring clear of the middle, its dots and its bounces clear of the next ring', () => {
+    for (let n = 1; n <= LANE_ORDER.length; n++) {
+      const lanes = LANE_ORDER.slice(0, n);
+      const f = drawCircle(
+        lanes.map((L) => hit(L, 0)),
+        M44,
+        { layout: 'rings', playhead: 'bounce', lanes }
+      )[0];
+      expect(Math.min(...f.rims)).toBeGreaterThan(50);
+      const gap = n > 1 ? f.rims[0] - f.rims[1] : 36;
+      for (const d of f.dots) expect(d.r * 2).toBeLessThan(gap);
+      f.movers.forEach((m, i) => {
+        const [x, y] = m.at(0.5);
+        expect(Math.hypot(x - f.cx, y - f.cy)).toBeGreaterThan(f.rims[i] - gap);
+      });
+    }
+  });
+
+  it('runs a ball a drum along its own lines under Shape', () => {
+    const f = draw('shape');
+    expect(f.movers.map((m) => m.kind)).toEqual(['ring', 'ball', 'ball', 'ball']);
+    const [x, y] = f.movers[1].at(0.25);
+    // halfway from the top to the bottom of the hats' ring: the middle
+    expect(Math.hypot(x - f.cx, y - f.cy)).toBeCloseTo(0, 6);
+  });
+});
+
+describe('drawCircle, by drum', () => {
+  it('gives every drum asked for a named circle inside the box, clear of the others', () => {
+    for (let n = 1; n <= LANE_ORDER.length; n++) {
+      const lanes = LANE_ORDER.slice(0, n);
+      const figs = drawCircle([hit(lanes[0], 0)], M44, {
+        layout: 'drums',
+        playhead: 'sweep',
+        lanes,
+        laneLabel: (L) => `the ${L}`,
+      });
+      expect(figs.map((f) => f.name)).toEqual(lanes.map((L) => `the ${L}`));
+      expect(figs[0].dots).toHaveLength(1);
+      for (const f of figs) {
+        expect(f.cx - f.r).toBeGreaterThan(8);
+        expect(f.cx + f.r).toBeLessThan(CIRCLE_BOX.w - 8);
+        expect(f.cy - f.r).toBeGreaterThan(8);
+        expect(f.cy + f.r + 28).toBeLessThan(CIRCLE_BOX.h);
+        for (const g of figs)
+          if (g !== f) expect(Math.hypot(f.cx - g.cx, f.cy - g.cy)).toBeGreaterThan(f.r + g.r + 20);
+      }
+    }
+  });
+});
+
+describe('drawCircle, two bars to a turn', () => {
+  it('counts both bars, by their beats', () => {
+    const f = drawCircle([], M44, { layout: 'one', playhead: 'sweep', bars: 2 })[0];
+    expect(f.counts.map((t) => t.text)).toEqual([...'12341234']);
+    expect(f.ticks).toHaveLength(32);
+  });
+});
+
+describe('drawCircle, every way', () => {
+  it('names each moving thing in a circle once', () => {
+    for (const layout of CIRCLE_LAYOUTS)
+      for (const playhead of CIRCLE_PLAYHEADS)
+        for (const f of drawCircle([hit('h', 0), hit('k', 0.5)], M44, { layout, playhead })) {
+          const keys = f.movers.map((m) => m.key);
+          expect(new Set(keys).size).toBe(keys.length);
+        }
   });
 });

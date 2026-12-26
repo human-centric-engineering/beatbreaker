@@ -155,18 +155,25 @@ export const POLY_DRAWING: StoredSetting<PolyDrawing> = {
   fallback: 'shapes',
 };
 
-/** The circle view (Phase 17): one circle for everything (D88), or one for each hand and foot. */
+/** The circle view (Phase 17): one circle for everything (D88), rings, or a circle a limb or a drum. */
 export const CIRCLE_LAYOUT: StoredSetting<CircleLayout> = {
   key: 'bb.circleLayout',
   schema: z.enum(CIRCLE_LAYOUTS),
   fallback: 'one',
 };
 
-/** What moves in the circle view: a dot round the rim, or a ball bouncing between the hits. */
+/** What moves in the circle view: a ring round the rim, or a ball bouncing between the hits or running along the lines. */
 export const CIRCLE_PLAYHEAD: StoredSetting<CirclePlayhead> = {
   key: 'bb.circlePlayhead',
   schema: z.enum(CIRCLE_PLAYHEADS),
   fallback: 'sweep',
+};
+
+/** How many bars go once round the circle view. */
+export const CIRCLE_BARS: StoredSetting<1 | 2> = {
+  key: 'bb.circleBars',
+  schema: z.union([z.literal(1), z.literal(2)]),
+  fallback: 1,
 };
 
 /** Whether the circle view joins each drum's hits with a line. */
@@ -234,6 +241,7 @@ export const BROWSER_KEYS = [
   CIRCLE_LAYOUT.key,
   CIRCLE_PLAYHEAD.key,
   CIRCLE_JOIN.key,
+  CIRCLE_BARS.key,
   CREATIVITY.key,
   TOUR_SEEN.key,
   SCRATCH.key,
